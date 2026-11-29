@@ -31,8 +31,10 @@ Each new or changed key costs a translation in 29 languages. So reword one sente
 
 ## The menu to try
 
-`tools/capture_rh.py <path to rh>` records the menu and the plan of each action, from a throwaway home. Run it with a
-build of `rh` from `main` when the menu or the plans change. The README of the branch has the details.
+`tools/capture_rh.py <path to rh>` records the menu and each action's plan in a throwaway home. It also captures
+the actual Finder labels from `rh menu --language` for every site language. Run it with the released `rh` when
+the menu, plans or translations change. Run `uv run tools/check_navigation.py` on the site branch to check keyboard
+navigation, touch layouts and the selected action across language changes.
 
 ## The animation
 
