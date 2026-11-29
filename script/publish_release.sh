@@ -38,7 +38,8 @@ log "Checking $TAG"
 [[ -z "$(git status --porcelain)" ]] || fail "the working tree is not clean"
 [[ "$(git rev-parse --abbrev-ref HEAD)" == "main" ]] || fail "HEAD is not main"
 git fetch origin main --quiet
-[[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || fail "HEAD is not what origin/main has: push (after the gate) or pull first"
+SOURCE="$(git rev-parse HEAD)"
+[[ "$SOURCE" == "$(git rev-parse origin/main)" ]] || fail "HEAD is not what origin/main has: push (after the gate) or pull first"
 ./script/verify_version.py >&2
 command -v gh >/dev/null || fail "gh is not installed"
 gh auth status >/dev/null 2>&1 || fail "gh is not signed in"
@@ -93,6 +94,24 @@ fi
 xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1 \
   || fail "the notarytool profile $NOTARY_PROFILE does not work (xcrun notarytool history --keychain-profile $NOTARY_PROFILE says why): store it again with xcrun notarytool store-credentials, then run this again"
 
+# A release built with a newer Xcode can pass locally while the supported Xcode crashes compiling the app.
+log "Waiting for the macOS CI build of $SOURCE"
+RUN=""
+for ((attempt = 0; attempt < 12; attempt++)); do
+  RUN="$(gh run list --repo "$REPOSITORY" --workflow ci.yml --branch main --commit "$SOURCE" --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+  [[ -z "$RUN" ]] || break
+  sleep 5
+done
+[[ -n "$RUN" ]] || fail "no CI run found for $SOURCE on main"
+gh run watch "$RUN" --repo "$REPOSITORY" --exit-status --interval 30 || fail "CI did not pass for $SOURCE (run $RUN)"
+
+check_source() {
+  git fetch origin main --quiet
+  [[ "$(git rev-parse HEAD)" == "$SOURCE" && "$(git rev-parse origin/main)" == "$SOURCE" && -z "$(git status --porcelain)" ]] \
+    || fail "the source changed while publishing $TAG; run the release from the verified commit"
+}
+check_source
+
 log "Building, notarizing and verifying the DMG"
 DMG="$ROOT/dist/Right-Here-$VERSION.dmg"
 [[ ! -e "$DMG" ]] || fail "$DMG exists: remove it first"
@@ -105,7 +124,8 @@ xcrun stapler validate "$DMG" >&2 || fail "the DMG is not stapled"
 cp "$DMG" "$RELEASE_WORK/Right-Here.dmg"
 
 log "Tagging and publishing $TAG"
-git tag -a "$TAG" -m "Right Here $VERSION"
+check_source
+git tag -a "$TAG" "$SOURCE" -m "Right Here $VERSION"
 git push origin "$TAG"
 gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
 

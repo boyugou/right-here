@@ -52,6 +52,10 @@ It refuses to run unless all of these are true:
 - `xcrun notarytool history --keychain-profile <profile>` works. So a profile that is gone is found before the build;
 - the active GitHub account has push access to this repository and the tap.
 
+Before signing, a real release waits for the CI workflow on the exact source commit to pass its macOS 26 build.
+This catches optimizer failures in the supported Xcode version when a newer Xcode builds the app locally.
+The script rechecks the checkout and remote main before building and tagging.
+
 Then it does these steps, and stops if a notarization fails or is not accepted:
 
 1. It builds with `script/package_dmg.sh`. That script signs inside-out, with the hardened runtime and a secure timestamp. It notarizes and
