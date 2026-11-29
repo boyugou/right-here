@@ -29,3 +29,13 @@ is the part that fails on some machines and in iCloud Drive; the Services work w
 The window was rendered headlessly in English, German, Arabic (right to left) and Japanese (dark) with
 `script/preview_setup.sh <out.png> <language> --onboarding`, which pretends the extension check is not ok. No text
 is cut off. The polling and the real extension toggle were not run.
+
+## After the extension is on (2026-11-29)
+
+In 1.4.2, enabling the extension replaced the Quick Actions advice with a generic invitation to right-click.
+A first click on a synced Desktop or Documents folder could still show none of the extension's menu entries.
+
+Overview now takes the terminal action's title from the folder preview. A fixed example could name an action
+the person removed or a different terminal. When the folder menu is empty the window says so.
+Overview suggests Quick Actions in iCloud Drive only when a configured action can accept a folder.
+The action registry already checks whether a preset needs selected files. The window uses the same check.

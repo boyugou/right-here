@@ -10795,182 +10795,182 @@
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "انقر بالزر الأيمن على مجلد في فايندر لإرساله إلى الوحدة الطرفية أو المحرر أو وكيل الذكاء الاصطناعي لديك."
+            "state": "needs_review",
+            "value": "انقر بالزر الأيمن على مجلد محلي في فايندر لرؤية عناصر قائمتك."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder-এ একটি ফোল্ডারে ডান-ক্লিক করে সেটি আপনার টার্মিনাল, এডিটর বা AI এজেন্টে পাঠান।"
+            "state": "needs_review",
+            "value": "আপনার মেনুর আইটেমগুলো দেখতে Finder-এ একটি স্থানীয় ফোল্ডারে ডান-ক্লিক করুন।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Klicke im Finder mit der rechten Maustaste auf einen Ordner, um ihn an dein Terminal, deinen Editor oder deinen KI-Agenten zu senden."
+            "state": "needs_review",
+            "value": "Klicke im Finder mit der rechten Maustaste auf einen lokalen Ordner, um deine Menüeinträge zu sehen."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Κάντε δεξί κλικ σε έναν φάκελο στο Finder για να τον στείλετε στο τερματικό, στον επεξεργαστή σας ή στον πράκτορα AI σας."
+            "state": "needs_review",
+            "value": "Κάντε δεξί κλικ σε έναν τοπικό φάκελο στο Finder για να δείτε τα στοιχεία του μενού σας."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Right-click a folder in Finder to send it to your terminal, editor or AI agent."
+            "value": "Right-click a local folder in Finder to see your menu items."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Haz clic con el botón derecho en una carpeta del Finder para enviarla a tu terminal, editor o agente de IA."
+            "state": "needs_review",
+            "value": "Haz clic con el botón derecho en una carpeta local del Finder para ver las opciones de tu menú."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "در Finder روی یک پوشه کلیک راست کنید تا آن را به ترمینال، ویرایشگر یا عامل هوش مصنوعی خود بفرستید."
+            "state": "needs_review",
+            "value": "برای دیدن گزینه‌های منو، در Finder روی یک پوشهٔ محلی کلیک راست کنید."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Faites un clic droit sur un dossier dans le Finder pour l’envoyer à votre terminal, à votre éditeur ou à votre agent IA."
+            "state": "needs_review",
+            "value": "Faites un clic droit sur un dossier local dans le Finder pour voir les éléments de votre menu."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "כדי לשלוח תיקיה למסוף, לעורך או לסוכן AI, יש ללחוץ עליה לחיצה ימנית ב-Finder."
+            "state": "needs_review",
+            "value": "כדי לראות את פריטי התפריט, יש ללחוץ לחיצה ימנית על תיקיה מקומית ב-Finder."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder में किसी फ़ोल्डर पर राइट-क्लिक करके उसे अपने टर्मिनल, एडिटर या AI एजेंट को भेजें।"
+            "state": "needs_review",
+            "value": "अपने मेन्यू के आइटम देखने के लिए Finder में किसी स्थानीय फ़ोल्डर पर राइट-क्लिक करें।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Klik kanan folder di Finder untuk mengirimnya ke terminal, editor, atau agen AI Anda."
+            "state": "needs_review",
+            "value": "Klik kanan folder lokal di Finder untuk melihat item menu Anda."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Fai clic destro su una cartella nel Finder per inviarla al terminale, all’editor o all’agente IA."
+            "state": "needs_review",
+            "value": "Fai clic destro su una cartella locale nel Finder per vedere le voci del tuo menu."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder でフォルダを右クリックすると、ターミナル、エディタ、AIエージェントに送れます。"
+            "state": "needs_review",
+            "value": "Finder でローカルフォルダを右クリックすると、メニュー項目が表示されます。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder에서 폴더를 오른쪽 클릭하면 터미널, 편집기 또는 AI 에이전트로 보낼 수 있습니다."
+            "state": "needs_review",
+            "value": "Finder에서 로컬 폴더를 오른쪽 클릭하면 메뉴 항목을 볼 수 있습니다."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder मधील फोल्डरवर उजवे-क्लिक करून ते तुमच्या टर्मिनल, एडिटर किंवा AI एजंटकडे पाठवा."
+            "state": "needs_review",
+            "value": "मेनूमधील पर्याय पाहण्यासाठी Finder मध्ये एखाद्या स्थानिक फोल्डरवर राइट-क्लिक करा."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Klik kanan pada folder dalam Finder untuk menghantarnya ke terminal, editor atau ejen AI anda."
+            "state": "needs_review",
+            "value": "Klik kanan pada folder setempat dalam Finder untuk melihat item menu anda."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Klik met de rechtermuisknop op een map in Finder om die naar je terminal, editor of AI-agent te sturen."
+            "state": "needs_review",
+            "value": "Klik in Finder met de rechtermuisknop op een lokale map om je menuopties te zien."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Kliknij folder prawym przyciskiem myszy w Finderze, aby wysłać go do terminala, edytora lub agenta AI."
+            "state": "needs_review",
+            "value": "Kliknij lokalny folder prawym przyciskiem myszy w Finderze, aby zobaczyć pozycje swojego menu."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Clique com o botão direito em uma pasta no Finder para enviá-la ao seu terminal, editor ou agente de IA."
+            "state": "needs_review",
+            "value": "Clique com o botão direito em uma pasta local no Finder para ver os itens do seu menu."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Faceți clic dreapta pe un dosar în Finder, pentru a-l trimite în terminal, în editor sau la agentul AI."
+            "state": "needs_review",
+            "value": "Faceți clic dreapta pe un dosar local în Finder pentru a vedea opțiunile din meniu."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Щелкните правой кнопкой мыши по папке в Finder, чтобы отправить ее в терминал, редактор или ИИ-агент."
+            "state": "needs_review",
+            "value": "Щёлкните правой кнопкой мыши по локальной папке в Finder, чтобы увидеть пункты своего меню."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder-இல் ஒரு கோப்புறையின் மீது வலது கிளிக் செய்து, அதை உங்கள் டெர்மினல், எடிட்டர் அல்லது AI முகவருக்கு அனுப்புங்கள்."
+            "state": "needs_review",
+            "value": "உங்கள் மெனுவில் உள்ள உருப்படிகளைக் காண Finder இல் உள்ளூர் கோப்புறையை வலது கிளிக் செய்யவும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder లో ఫోల్డర్పై రైట్-క్లిక్ చేసి, దాన్ని మీ టెర్మినల్, ఎడిటర్ లేదా AI ఏజెంట్కు పంపండి."
+            "state": "needs_review",
+            "value": "మీ మెనూలోని అంశాలను చూడటానికి Finder లో స్థానిక ఫోల్డర్‌పై రైట్-క్లిక్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "คลิกขวาที่โฟลเดอร์ใน Finder เพื่อส่งไปยังเทอร์มินัล โปรแกรมแก้ไข หรือเอเจนต์ AI ของคุณ"
+            "state": "needs_review",
+            "value": "คลิกขวาที่โฟลเดอร์ในเครื่องใน Finder เพื่อดูรายการในเมนูของคุณ"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Finder’da bir klasöre sağ tıklayarak onu terminalinize, düzenleyicinize veya YZ ajanınıza gönderin."
+            "state": "needs_review",
+            "value": "Menü öğelerinizi görmek için Finder’da yerel bir klasöre sağ tıklayın."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Клацніть папку правою кнопкою миші у Finder, щоб надіслати її до термінала, редактора або ШІ-агента."
+            "state": "needs_review",
+            "value": "Клацніть локальну папку правою кнопкою миші у Finder, щоб побачити пункти свого меню."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "کسی فولڈر پر Finder میں دائیں کلک کریں تاکہ اسے اپنے ٹرمینل، ایڈیٹر یا AI ایجنٹ کو بھیجا جا سکے۔"
+            "state": "needs_review",
+            "value": "اپنے مینو کے آئٹمز دیکھنے کے لیے Finder میں کسی مقامی فولڈر پر دائیں کلک کریں۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Bấm chuột phải vào một thư mục trong Finder để gửi nó đến terminal, trình soạn thảo hoặc tác tử AI."
+            "state": "needs_review",
+            "value": "Bấm chuột phải vào một thư mục trên máy trong Finder để xem các mục trong menu của bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "在访达中右键点击文件夹，即可将其发送到终端、编辑器或 AI 智能体。"
+            "state": "needs_review",
+            "value": "在访达中右键点击一个本地文件夹，即可查看菜单项。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "在 Finder 中的檔案夾上按右鍵，即可將其傳送到終端機、編輯器或 AI 代理程式。"
+            "state": "needs_review",
+            "value": "在 Finder 中的本機檔案夾上按右鍵，即可查看選單項目。"
           }
         }
       }
@@ -22135,6 +22135,376 @@
         }
       }
     },
+    "app.cloudFolderLocalHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إذا كان «سطح المكتب» أو «المستندات» يتزامن مع iCloud، فجرّب مجلدًا خارج iCloud Drive."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desktop বা Documents যদি iCloud-এর সঙ্গে সিঙ্ক হয়, তাহলে iCloud Drive-এর বাইরে একটি ফোল্ডারে চেষ্টা করুন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wenn iCloud „Schreibtisch“ oder „Dokumente“ synchronisiert, probiere einen Ordner außerhalb von iCloud Drive aus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Αν ο φάκελος «Γραφείο εργασίας» ή «Έγγραφα» συγχρονίζεται με το iCloud, δοκιμάστε έναν φάκελο εκτός του iCloud Drive."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If Desktop or Documents syncs with iCloud, try a folder outside iCloud Drive."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si Escritorio o Documentos se sincroniza con iCloud, prueba con una carpeta fuera de iCloud Drive."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اگر Desktop یا Documents با iCloud همگام می‌شود، یک پوشه خارج از iCloud Drive را امتحان کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Si le dossier Bureau ou Documents est synchronisé avec iCloud, essayez un dossier en dehors d’iCloud Drive."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אם ״מכתבה״ או ״מסמכים״ מסתנכרנות עם iCloud, כדאי לנסות תיקיה מחוץ ל-iCloud Drive."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "अगर डेस्कटॉप या दस्तावेज़ iCloud से सिंक होता है, तो iCloud Drive के बाहर कोई फ़ोल्डर आज़माएँ।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jika folder Desktop atau Dokumen disinkronkan dengan iCloud, coba folder di luar iCloud Drive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se la cartella Scrivania o Documenti è sincronizzata con iCloud, prova con una cartella fuori da iCloud Drive."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "「デスクトップ」や「書類」を iCloud と同期している場合は、iCloud Drive の外にあるフォルダで試してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "데스크탑이나 문서 폴더를 iCloud와 동기화하는 경우 iCloud Drive 밖에 있는 폴더에서 시도해 보세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desktop किंवा Documents हे iCloud सोबत सिंक होत असल्यास, iCloud Drive बाहेरील फोल्डर वापरून पाहा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jika folder Desktop atau Dokumen disegerakkan dengan iCloud, cuba folder di luar iCloud Drive."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Als iCloud Bureaublad of Documenten synchroniseert, probeer dan een map buiten iCloud Drive."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Jeśli iCloud synchronizuje folder Biurko lub Dokumenty, wypróbuj folder poza iCloud Drive."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Se a pasta Mesa ou Documentos estiver sincronizada com o iCloud, experimente uma pasta fora do iCloud Drive."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dacă dosarul Desktop sau Documente se sincronizează cu iCloud, încercați un dosar din afara iCloud Drive."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Если папка «Рабочий стол» или «Документы» синхронизируется с iCloud, попробуйте папку вне iCloud Drive."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desktop அல்லது Documents கோப்புறை iCloud உடன் ஒத்திசைக்கப்பட்டால், iCloud Drive க்கு வெளியே உள்ள கோப்புறையில் முயற்சிக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Desktop లేదా Documents ఫోల్డర్ iCloud తో సింక్ అవుతుంటే, iCloud Drive బయట ఉన్న ఫోల్డర్‌లో ప్రయత్నించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "หากเดสก์ท็อปหรือเอกสารซิงค์กับ iCloud ให้ลองใช้โฟลเดอร์ที่อยู่นอก iCloud Drive"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Masaüstü veya Belgeler klasörü iCloud ile eşitleniyorsa iCloud Drive dışında bir klasör deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Якщо папка «Робочий стіл» або «Документи» синхронізується з iCloud, спробуйте папку поза iCloud Drive."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اگر Desktop یا Documents کو iCloud سے سنک کیا جاتا ہے تو iCloud Drive سے باہر کسی فولڈر میں آزمائیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nếu Màn hình nền hoặc Tài liệu được đồng bộ với iCloud, hãy thử một thư mục bên ngoài iCloud Drive."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "如果“桌面”或“文稿”与 iCloud 同步，请在 iCloud 云盘以外的文件夹中试用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "如果「桌面」或「文件」與 iCloud 同步，請在 iCloud 雲碟以外的檔案夾中試用。"
+          }
+        }
+      }
+    },
+    "app.cloudFolderQuickActions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في iCloud Drive، انقر بالزر الأيمن على المجلد واختر «الإجراءات السريعة». ينطبق ذلك أيضًا على «سطح المكتب» و«المستندات» عند مزامنتهما مع iCloud."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive-এ কোনো ফোল্ডারে ডান-ক্লিক করে Quick Actions বেছে নিন। Desktop বা Documents ফোল্ডার iCloud-এর সঙ্গে সিঙ্ক করা থাকলেও একইভাবে করুন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Klicke in iCloud Drive mit der rechten Maustaste auf den Ordner und wähle „Schnellaktionen“. Das gilt auch für „Schreibtisch“ und „Dokumente“, wenn iCloud sie synchronisiert."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Στο iCloud Drive, κάντε δεξί κλικ στον φάκελο και επιλέξτε «Γρήγορες ενέργειες». Αυτό ισχύει και για τους φακέλους «Γραφείο εργασίας» και «Έγγραφα», αν συγχρονίζονται με το iCloud."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In iCloud Drive, including a synced Desktop or Documents folder, right-click the folder and choose Quick Actions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En iCloud Drive, haz clic con el botón derecho en la carpeta y elige «Acciones rápidas». Esto también se aplica a Escritorio y Documentos si se sincronizan con iCloud."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "در iCloud Drive روی پوشه کلیک راست کنید و Quick Actions را انتخاب کنید. این روش برای پوشه‌های Desktop و Documents که با iCloud همگام می‌شوند نیز کاربرد دارد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dans iCloud Drive, faites un clic droit sur le dossier et choisissez « Actions rapides ». Cela vaut aussi pour Bureau et Documents si ces dossiers sont synchronisés avec iCloud."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ב-iCloud Drive יש ללחוץ לחיצה ימנית על התיקיה ולבחור ב״פעולות מהירות״. כך גם בתיקיות ״מכתבה״ ו״מסמכים״ שמסתנכרנות עם iCloud."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive में फ़ोल्डर पर राइट-क्लिक करें और “त्वरित क्रिया मेन्यू” चुनें। यह iCloud से सिंक किए गए डेस्कटॉप और दस्तावेज़ फ़ोल्डर पर भी लागू होता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Di iCloud Drive, klik kanan folder lalu pilih Tindakan Cepat. Ini juga berlaku untuk folder Desktop dan Dokumen yang disinkronkan dengan iCloud."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "In iCloud Drive, fai clic destro sulla cartella e scegli «Azioni rapide». Questo vale anche per Scrivania e Documenti se sono sincronizzate con iCloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive では、フォルダを右クリックして「クイックアクション」を選びます。iCloud と同期している「デスクトップ」や「書類」でも同様です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive에서는 폴더를 오른쪽 클릭하고 ‘빠른 동작’을 선택하세요. iCloud와 동기화하는 데스크탑이나 문서 폴더에서도 마찬가지입니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive मध्ये फोल्डरवर राइट-क्लिक करा आणि Quick Actions निवडा. iCloud सोबत सिंक केलेल्या Desktop किंवा Documents फोल्डरलाही हे लागू होते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dalam iCloud Drive, klik kanan pada folder dan pilih Tindakan Cepat. Ini juga terpakai pada folder Desktop dan Dokumen yang disegerakkan dengan iCloud."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Klik in iCloud Drive met de rechtermuisknop op de map en kies ‘Snelle taken’. Dit geldt ook voor Bureaublad en Documenten als iCloud die mappen synchroniseert."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "W iCloud Drive kliknij folder prawym przyciskiem myszy i wybierz „Szybkie czynności”. Dotyczy to także folderów Biurko i Dokumenty, jeśli są synchronizowane z iCloud."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No iCloud Drive, clique com o botão direito na pasta e escolha “Ações Rápidas”. Isso também vale para Mesa e Documentos se essas pastas estiverem sincronizadas com o iCloud."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "În iCloud Drive, faceți clic dreapta pe dosar și alegeți „Acțiuni rapide”. Acest lucru este valabil și pentru dosarele Desktop și Documente dacă sunt sincronizate cu iCloud."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "В iCloud Drive щёлкните правой кнопкой мыши по папке и выберите «Быстрые действия». Это относится и к папкам «Рабочий стол» и «Документы», если они синхронизируются с iCloud."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive இல் கோப்புறையை வலது கிளிக் செய்து Quick Actions என்பதைத் தேர்ந்தெடுக்கவும். iCloud உடன் ஒத்திசைக்கப்படும் Desktop அல்லது Documents கோப்புறைக்கும் இது பொருந்தும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive లో ఫోల్డర్‌పై రైట్-క్లిక్ చేసి Quick Actions ఎంచుకోండి. iCloud తో సింక్ అయ్యే Desktop లేదా Documents ఫోల్డర్‌కూ ఇదే వర్తిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ใน iCloud Drive ให้คลิกขวาที่โฟลเดอร์แล้วเลือก “การทำงานด่วน” วิธีนี้ใช้ได้กับโฟลเดอร์เดสก์ท็อปหรือเอกสารที่ซิงค์กับ iCloud ด้วย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "iCloud Drive’da klasöre sağ tıklayın ve “Hızlı Eylemler”i seçin. Bu, iCloud ile eşitlenen Masaüstü ve Belgeler klasörleri için de geçerlidir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "В iCloud Drive клацніть папку правою кнопкою миші й виберіть «Швидкі дії». Це стосується й папок «Робочий стіл» і «Документи», якщо вони синхронізуються з iCloud."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‏iCloud Drive میں فولڈر پر دائیں کلک کریں اور Quick Actions منتخب کریں۔ یہ Desktop یا Documents کے ان فولڈرز پر بھی لاگو ہوتا ہے جو iCloud سے سنک ہوتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trong iCloud Drive, bấm chuột phải vào thư mục rồi chọn Tác vụ nhanh. Cách này cũng áp dụng cho thư mục Màn hình nền hoặc Tài liệu được đồng bộ với iCloud."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在 iCloud 云盘中，右键点击文件夹并选择“快速操作”。同步到 iCloud 的“桌面”和“文稿”文件夹也适用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在 iCloud 雲碟中的檔案夾上按右鍵，然後選擇「快速動作」。這也適用於同步到 iCloud 的「桌面」和「文件」檔案夾。"
+          }
+        }
+      }
+    },
     "app.commandStopped": {
       "comment": "Shown when a helper command that the setup window started (install, create the config file, open it) ended with an error and printed nothing. %@ is the exit status, a number.",
       "extractionState": "manual",
@@ -29571,6 +29941,192 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "試試檔案夾名稱或路徑的一部分。"
+          }
+        }
+      }
+    },
+    "app.firstFinderAction": {
+      "comment": "The placeholder is the full localized title of an action shown at the top level of the Finder menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "في فايندر، انقر بالزر الأيمن على مجلد محلي واختر «%1$@»."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder-এ একটি স্থানীয় ফোল্ডারে ডান-ক্লিক করে “%1$@” বেছে নিন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Klicke im Finder mit der rechten Maustaste auf einen lokalen Ordner und wähle „%1$@“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Στο Finder, κάντε δεξί κλικ σε έναν τοπικό φάκελο και επιλέξτε «%1$@»."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Finder, right-click a local folder and choose “%1$@”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "En el Finder, haz clic con el botón derecho en una carpeta local y elige «%1$@»."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "در Finder روی یک پوشهٔ محلی کلیک راست کنید و «%1$@» را انتخاب کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dans le Finder, faites un clic droit sur un dossier local et choisissez « %1$@ »."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ב-Finder יש ללחוץ לחיצה ימנית על תיקיה מקומית ולבחור ב״%1$@״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder में किसी स्थानीय फ़ोल्डर पर राइट-क्लिक करें और “%1$@” चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Di Finder, klik kanan folder lokal lalu pilih “%1$@”."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nel Finder, fai clic destro su una cartella locale e scegli «%1$@»."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder でローカルフォルダを右クリックし、「%1$@」を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder에서 로컬 폴더를 오른쪽 클릭하고 ‘%1$@’ 항목을 선택하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder मध्ये एखाद्या स्थानिक फोल्डरवर राइट-क्लिक करा आणि “%1$@” निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dalam Finder, klik kanan pada folder setempat dan pilih “%1$@”."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Klik in Finder met de rechtermuisknop op een lokale map en kies ‘%1$@’."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "W Finderze kliknij lokalny folder prawym przyciskiem myszy i wybierz „%1$@”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "No Finder, clique com o botão direito em uma pasta local e escolha “%1$@”."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "În Finder, faceți clic dreapta pe un dosar local și alegeți „%1$@”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "В Finder щёлкните правой кнопкой мыши по локальной папке и выберите «%1$@»."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder இல் உள்ளூர் கோப்புறையை வலது கிளிக் செய்து “%1$@” என்பதைத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder లో స్థానిక ఫోల్డర్‌పై రైట్-క్లిక్ చేసి “%1$@” ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ใน Finder ให้คลิกขวาที่โฟลเดอร์ในเครื่อง แล้วเลือก “%1$@”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder’da yerel bir klasöre sağ tıklayın ve “%1$@” öğesini seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "У Finder клацніть локальну папку правою кнопкою миші й виберіть «%1$@»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‏Finder میں کسی مقامی فولڈر پر دائیں کلک کریں اور ”%1$@“ منتخب کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trong Finder, bấm chuột phải vào một thư mục trên máy rồi chọn “%1$@”."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在访达中右键点击本地文件夹，然后选择「%1$@」。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "在 Finder 中的本機檔案夾上按右鍵，然後選擇『%1$@』。"
           }
         }
       }
@@ -42401,6 +42957,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Finder 中選取"
+          }
+        }
+      }
+    },
+    "app.noFolderMenuItems": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا تتضمن قائمتك في فايندر أي إجراءات للمجلدات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "আপনার Finder মেনুতে ফোল্ডারের জন্য কোনো অ্যাকশন নেই।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dein Finder-Menü enthält keine Aktionen für Ordner."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Το μενού σας στο Finder δεν περιέχει ενέργειες για φακέλους."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Finder menu has no actions for a folder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tu menú del Finder no tiene acciones para carpetas."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "در منوی Finder شما هیچ کنشی برای پوشه‌ها وجود ندارد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Votre menu du Finder ne contient aucune action pour les dossiers."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "בתפריט Finder שלך אין פעולות עבור תיקיות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "आपके Finder मेन्यू में फ़ोल्डर के लिए कोई क्रिया नहीं है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Menu Finder Anda tidak memiliki tindakan untuk folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il tuo menu del Finder non contiene azioni per le cartelle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder メニューにはフォルダで使えるアクションがありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder 메뉴에 폴더에 사용할 수 있는 동작이 없습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "तुमच्या Finder मेनूमध्ये फोल्डरसाठी कोणतीही क्रिया नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Menu Finder anda tiada tindakan untuk folder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Je Finder-menu bevat geen acties voor mappen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Twoje menu Findera nie zawiera czynności dla folderów."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Seu menu do Finder não tem ações para pastas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Meniul dvs. Finder nu conține acțiuni pentru dosare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "В вашем меню Finder нет действий для папок."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "உங்கள் Finder மெனுவில் கோப்புறைக்கான செயல்கள் எதுவும் இல்லை."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "మీ Finder మెనూలో ఫోల్డర్ కోసం చర్యలు ఏవీ లేవు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เมนู Finder ของคุณไม่มีการทำงานสำหรับโฟลเดอร์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder menünüzde klasörler için bir eylem yok."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "У вашому меню Finder немає дій для папок."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "آپ کے Finder مینو میں فولڈر کے لیے کوئی کارروائی نہیں ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Menu Finder của bạn không có tác vụ nào cho thư mục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "你的访达菜单中没有适用于文件夹的操作。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "你的 Finder 選單中沒有適用於檔案夾的動作。"
           }
         }
       }

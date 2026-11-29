@@ -106,6 +106,23 @@ struct SetupLoaderTests {
         #expect(snapshot.menuExamples[.folder]?.nodes.isEmpty == false)
     }
 
+    @Test func aFileOnlyQuickActionDoesNotOfferACloudFolderAction() async throws {
+        let machine = try Machine(); defer { machine.cleanUp() }
+        let loader = machine.loader(runner: FakeProcessRunner())
+        let config = """
+        [general]
+        terminal = "ghostty"
+        agents = ["claude"]
+        [services]
+        items = ["preset.review"]
+        """
+        try machine.writeConfig(config)
+        let filesOnly = try #require(await loader.menu().quickActions)
+        #expect(filesOnly.rows.first?.isAvailable == true && !filesOnly.hasFolderAction)
+        try machine.writeConfig(config + "\n[[preset]]\nid = \"review\"\ntitle = \"Review folder\"\nprompt = \"Review this project.\"\n")
+        #expect(await loader.menu().quickActions?.hasFolderAction == true)
+    }
+
     @Test func theMenuEditorIsInTheSnapshotAndIsReadAgainWithoutTheDoctor() async throws {
         let machine = try Machine(); defer { machine.cleanUp() }
         try machine.writeConfig("[menu]\nitems = [\"open-terminal\", \"-\", \"copy-path\"]\n")

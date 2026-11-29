@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.3 (2026-11-29)
+
+- **Try your first Finder action.** After setup, Overview shows the name of your terminal action as it appears in Finder. The hint follows your menu if you remove that action. For folders in iCloud Drive, including a synced Desktop or Documents folder, Overview explains when to use Quick Actions and where to try the regular menu.
+
 ## 1.4.2 (2026-11-29)
 
 - **Find the latest release from the app.** Choose **Right Here → View Latest Release** to open the update guide in your language. Compare the published version with the number in the sidebar, read its release notes and update your existing DMG or Homebrew installation. Older copies can reach the same guide from Help.

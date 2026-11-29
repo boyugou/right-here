@@ -38,11 +38,11 @@ Open **Right Here** from **Applications**.
 
 1. Choose your terminal, editor and AI agents. Click **Set Up**.
 2. If Right Here asks you to turn on its Finder extension, click **Finder Extension Settings**. Turn on **Right Here**.
-3. In Finder, right-click a local folder. Choose the item for your terminal, such as **Open in Terminal** or **Open in Ghostty**.
+3. In Finder, right-click a local folder. Choose the terminal action shown on **Overview**, such as **Open in Terminal** or **Open in Ghostty**.
 
 Your terminal opens in that folder. When you first start an agent in your terminal, macOS may ask for permission. Choose **Allow**.
 
-**If the menu is missing**, open **Checks** in Right Here. In iCloud Drive, right-click a folder and use **Quick Actions**.
+**If the menu is missing**, open **Checks** in Right Here. In iCloud Drive, right-click the folder and choose **Quick Actions** if you have a folder action enabled.
 This includes Desktop and Documents if they sync with iCloud. [Troubleshoot the Finder menu](docs/TROUBLESHOOTING.md#the-finder-menu-does-not-show).
 
 You can also [set up from a terminal](#use-the-command-line) or [set up with an AI assistant](docs/AGENT_SETUP.md).

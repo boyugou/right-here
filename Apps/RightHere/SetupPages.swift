@@ -416,10 +416,12 @@ struct StatusCard: View {
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
                 if state == .allSet {
-                    Text(l10n.string(.appAllSetHint))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    ForEach(model.firstFinderHints, id: \.key) { hint in
+                        Text(l10n.render(hint, isolatingValues: true))
+                    }
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                     if model.menuEditor?.isExact == true {
                         Button(l10n.string(.appMenuEdit)) { model.openMenuEditor() }
                             .buttonStyle(.bordered)

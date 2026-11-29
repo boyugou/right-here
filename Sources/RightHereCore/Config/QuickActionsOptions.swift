@@ -35,13 +35,16 @@ public struct QuickActionsState: Sendable, Equatable {
     }
 
     public var rows: [Row]
+    /// Whether one of the configured Quick Actions accepts a folder without any selected files.
+    public var hasFolderAction: Bool
     /// The actions that exist on this Mac and are not in the list, in the order the registry has them.
     public var choices: [Choice]
     /// The ids as a list to edit (`services.items`); the default list while the config writes none.
     public var list: ArgumentList
 
-    public init(rows: [Row], choices: [Choice], list: ArgumentList) {
+    public init(rows: [Row], hasFolderAction: Bool, choices: [Choice], list: ArgumentList) {
         self.rows = rows
+        self.hasFolderAction = hasFolderAction
         self.choices = choices
         self.list = list
     }
@@ -64,7 +67,13 @@ public enum QuickActionsOptions {
         }
         let taken = Set(ids)
         let choices = registry.catalog().filter { $0.available && !taken.contains($0.id) }.map { QuickActionsState.Choice(id: $0.id, title: $0.title, icon: $0.icon) }
-        return QuickActionsState(rows: rows, choices: choices, list: ArgumentList(key: key, items: ids, listed: listed, defaults: defaults, sharedDefaults: sharedDefaults))
+        let folder = HereContext(origin: .container, container: facts.homeDirectory)
+        let hasFolderAction = rows.contains { row in
+            guard row.isAvailable, let ref = ActionRef(parsing: row.id) else { return false }
+            return registry.info(ref, context: folder).available
+        }
+        return QuickActionsState(rows: rows, hasFolderAction: hasFolderAction, choices: choices,
+                                 list: ArgumentList(key: key, items: ids, listed: listed, defaults: defaults, sharedDefaults: sharedDefaults))
     }
 
     /// An action put in the list, at the end.

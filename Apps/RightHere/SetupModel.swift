@@ -321,6 +321,19 @@ final class SetupModel {
     private var menuExample: MenuExample? { snapshot?.menuExamples[menuSample] }
     var canPreviewMenuSamples: Bool { menuExample != nil }
 
+    var firstFinderHints: [LocalizedMessage] {
+        guard configIsThere, let nodes = snapshot?.menuExamples[.folder]?.nodes else { return [] }
+        let local: LocalizedMessage
+        if let terminal = nodes.first(where: { $0.actionID == ActionRef.openTerminal(nil).id }) {
+            local = .appFirstFinderAction(terminal.title)
+        } else {
+            local = nodes.isEmpty ? .appNoFolderMenuItems : .appAllSetHint
+        }
+        guard let quickActions else { return [local] }
+        if quickActions.hasFolderAction { return [local, .appCloudFolderQuickActions] }
+        return nodes.isEmpty ? [local] : [local, .appCloudFolderLocalHint]
+    }
+
     var menuSample: MenuPreviewSample {
         get { selectedMenuSample }
         set {

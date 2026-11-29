@@ -790,6 +790,36 @@ struct SetupModelMenuEditingTests {
 
     private func entries(_ mac: Mac) -> [String] { mac.model.menuEditor?.rows.map(\.entry) ?? [] }
 
+    @Test func firstFinderHintsFollowChangesToTheFolderMenuAndQuickActions() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        #expect(mac.model.firstFinderHints.isEmpty)
+        try mac.writeConfig("""
+        [general]
+        terminal = "ghostty"
+        [menu]
+        items = ["open-terminal", "new-file"]
+        [services]
+        items = ["copy-path.name"]
+        """)
+        await mac.model.refresh()
+        #expect(mac.model.firstFinderHints == [.appFirstFinderAction("Open in Ghostty"), .appCloudFolderQuickActions])
+        await mac.model.setTerminal("terminal")
+        #expect(mac.model.firstFinderHints == [.appFirstFinderAction("Open in Terminal"), .appCloudFolderQuickActions])
+        await mac.model.removeMenuRow(1)
+        mac.model.menuSample = .twoFiles
+        #expect(mac.model.menuRows.isEmpty)
+        #expect(mac.model.firstFinderHints == [.appAllSetHint, .appCloudFolderQuickActions])
+        #expect(await mac.model.removeChoice(.quickActions, at: 1))
+        #expect(mac.model.firstFinderHints == [.appAllSetHint, .appCloudFolderLocalHint])
+        await mac.model.removeMenuRow(1)
+        #expect(mac.model.firstFinderHints == [.appNoFolderMenuItems])
+        #expect(await mac.model.addChoice(.quickActions, "copy-path.absolute"))
+        #expect(mac.model.firstFinderHints == [.appNoFolderMenuItems, .appCloudFolderQuickActions])
+        try mac.writeConfig("[menu\n")
+        await mac.model.refresh()
+        #expect(mac.model.firstFinderHints.isEmpty)
+    }
+
     @Test func thePreviewSelectionStaysLocalAndRemembersWhichPresetBranchesWereClosed() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         let source = "[general]\nagents = [\"claude\"]\n[menu]\nitems = [\"presets\", \"new-file\"]\n"

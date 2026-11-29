@@ -117,7 +117,7 @@ extension LocalizedMessage {
     public static var appAiPromptTitle: LocalizedMessage { LocalizedMessage(.appAiPromptTitle) }
     /// Everything is set up.
     public static var appAllSet: LocalizedMessage { LocalizedMessage(.appAllSet) }
-    /// Right-click a folder in Finder to send it to your terminal, editor or AI agent.
+    /// Right-click a local folder in Finder to see your menu items.
     public static var appAllSetHint: LocalizedMessage { LocalizedMessage(.appAllSetHint) }
     /// Add App
     public static var appAppAddConfirm: LocalizedMessage { LocalizedMessage(.appAppAddConfirm) }
@@ -239,6 +239,10 @@ extension LocalizedMessage {
     public static var appClearRecents: LocalizedMessage { LocalizedMessage(.appClearRecents) }
     /// Clear Search
     public static var appClearSearch: LocalizedMessage { LocalizedMessage(.appClearSearch) }
+    /// If Desktop or Documents syncs with iCloud, try a folder outside iCloud Drive.
+    public static var appCloudFolderLocalHint: LocalizedMessage { LocalizedMessage(.appCloudFolderLocalHint) }
+    /// In iCloud Drive, including a synced Desktop or Documents folder, right-click the folder and choose Quick Actions.
+    public static var appCloudFolderQuickActions: LocalizedMessage { LocalizedMessage(.appCloudFolderQuickActions) }
     /// It did not finish (exit status %@).
     public static func appCommandStopped(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appCommandStopped, [argument1]) }
     /// Apply
@@ -319,6 +323,8 @@ extension LocalizedMessage {
     public static var appFindFolders: LocalizedMessage { LocalizedMessage(.appFindFolders) }
     /// Try part of a folder name or path.
     public static var appFindFoldersHint: LocalizedMessage { LocalizedMessage(.appFindFoldersHint) }
+    /// In Finder, right-click a local folder and choose “%1$@”.
+    public static func appFirstFinderAction(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appFirstFinderAction, [argument1]) }
     /// Choose another terminal or another way to start it on the agent's page (Agents).
     public static var appFixAgentLauncherWindow: LocalizedMessage { LocalizedMessage(.appFixAgentLauncherWindow) }
     /// Install it, or uncheck it on the Agents page.
@@ -457,6 +463,8 @@ extension LocalizedMessage {
     public static var appNewFileThenOpen: LocalizedMessage { LocalizedMessage(.appNewFileThenOpen) }
     /// Select it in Finder
     public static var appNewFileThenReveal: LocalizedMessage { LocalizedMessage(.appNewFileThenReveal) }
+    /// Your Finder menu has no actions for a folder.
+    public static var appNoFolderMenuItems: LocalizedMessage { LocalizedMessage(.appNoFolderMenuItems) }
     /// No matching folders
     public static var appNoMatchingFolders: LocalizedMessage { LocalizedMessage(.appNoMatchingFolders) }
     /// No pinned folders. Pin a recent folder below, or press Pin a Folder…
