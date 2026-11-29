@@ -50,7 +50,7 @@ It refuses to run unless all of these are true:
 - neither the tag nor the release exists;
 - `gh` is signed in;
 - `xcrun notarytool history --keychain-profile <profile>` works. So a profile that is gone is found before the build;
-- the tap can be read.
+- the active GitHub account has push access to this repository and the tap.
 
 Then it does these steps, and stops if a notarization fails or is not accepted:
 
@@ -59,7 +59,7 @@ Then it does these steps, and stops if a notarization fails or is not accepted:
    `script/dmg_settings.py`; `uvx` fetches it the first time), signs, notarizes and staples the DMG, and checks it with Gatekeeper. The
    output is `dist/Right-Here-<version>.dmg` and its `.sha256`.
 2. It tags `v<version>`.
-3. It makes the GitHub release, with the DMG, the checksum and the section of `CHANGELOG.md` as its notes.
+3. It makes the GitHub release, with the versioned DMG, its checksum, an identical copy named `Right-Here.dmg` for the website’s permanent download link, and the section of `CHANGELOG.md` as its notes.
 4. It puts a "superseded" banner on the release that `SUPERSEDES` names.
 5. It writes the new version and the DMG's checksum into `packaging/homebrew/right-here.rb`, and the tag and the checksum of GitHub's
    source archive of the tag into `rh.rb`.

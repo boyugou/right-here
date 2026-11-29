@@ -13,7 +13,7 @@
 [![MCP Server](https://img.shields.io/badge/MCP-server-6B57D2?style=flat-square)](#use-with-ai-assistants)
 [![Languages](https://img.shields.io/badge/languages-30-orange?style=flat-square)](#languages)
 
-[Website](https://boyugou.github.io/right-here/) · [Install](#install) · [Set up](#set-up) · [Command line](#use-the-command-line) · [AI assistants](#use-with-ai-assistants) · [Documentation](docs/INDEX.md) · [Changelog](CHANGELOG.md)
+[Website](https://boyugou.github.io/right-here/) · [Download for Mac](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg) · [Set up](#set-up) · [Command line](#use-the-command-line) · [AI assistants](#use-with-ai-assistants) · [Documentation](docs/INDEX.md) · [Changelog](CHANGELOG.md)
 
 <br>
 
@@ -85,7 +85,7 @@ flowchart LR
 
 You need a Mac with Apple silicon and macOS 26 or later.
 
-1. Download the DMG of the [latest release](https://github.com/boyugou/right-here/releases/latest). It is signed and notarized by Apple.
+1. [Download the DMG](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg). Right Here is signed with Developer ID and notarized by Apple. See the [release notes](https://github.com/boyugou/right-here/releases/latest) for changes.
 2. Open the DMG and drag **Right Here** to **Applications**.
 3. Open Right Here from **Applications**.
 

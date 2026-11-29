@@ -46,7 +46,11 @@ gh auth status >/dev/null 2>&1 || fail "gh is not signed in"
 ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1 || fail "the tag $TAG exists on origin"
 ! gh release view "$TAG" >/dev/null 2>&1 || fail "a release $TAG exists"
 TAP="${TAP:-$(gh repo view --json owner -q .owner.login)/homebrew-tap}"
-gh repo view "$TAP" >/dev/null 2>&1 || fail "the tap $TAP cannot be read"
+REPOSITORY="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
+for repo in "$REPOSITORY" "$TAP"; do
+  [[ "$(gh api "repos/$repo" --jq '.permissions.push')" == true ]] \
+    || fail "the active GitHub account needs push access to $repo"
+done
 
 # GitHub shows each line break of release notes as one, where a Markdown file joins wrapped lines: join the lines of a paragraph or a
 # list item, keep blank lines, headings, tables, quotes and the start of each item.
@@ -60,9 +64,10 @@ join_wrapped_lines() {
 }
 
 # The notes: the CHANGELOG section of this version, without its heading.
-NOTES="$(mktemp -t right-here-notes)"
+RELEASE_WORK="$(mktemp -d)"
+NOTES="$RELEASE_WORK/notes.md"
 TAP_DIR=""
-trap 'rm -f "$NOTES"; [[ -z "$TAP_DIR" ]] || rm -rf "$TAP_DIR"' EXIT
+trap 'rm -rf "$RELEASE_WORK"; [[ -z "$TAP_DIR" ]] || rm -rf "$TAP_DIR"' EXIT
 awk -v heading="## $VERSION" 'index($0, heading) == 1 { found = 1; next } found && /^## / { exit } found { print }' CHANGELOG.md \
   | sed -e '/./,$!d' | join_wrapped_lines > "$NOTES"
 # A link to a file of the repository (docs/decisions/…) is relative to the release page there, where it leads nowhere: point it at the tag.
@@ -96,10 +101,13 @@ DMG="$ROOT/dist/Right-Here-$VERSION.dmg"
 # The DMG must be notarized and stapled: a release that Gatekeeper would refuse is not published.
 xcrun stapler validate "$DMG" >&2 || fail "the DMG is not stapled"
 
+# GitHub resolves /releases/latest/download/ by the exact asset name. The tap uses the versioned file.
+cp "$DMG" "$RELEASE_WORK/Right-Here.dmg"
+
 log "Tagging and publishing $TAG"
 git tag -a "$TAG" -m "Right Here $VERSION"
 git push origin "$TAG"
-gh release create "$TAG" "$DMG" "$DMG.sha256" --title "$TITLE" --notes-file "$NOTES" --latest
+gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
 
 if [[ -n "${SUPERSEDES:-}" ]]; then
   log "Marking $SUPERSEDES as superseded"
