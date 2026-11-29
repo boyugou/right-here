@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1 (2026-11-29)
+
+- **Retry AI agent detection during setup.** If the first check stops early, choose agents by hand or press Try Again beside the checkboxes.
+  A refresh updates the suggested agents and remembers each checkbox you changed. Setup waits for the check to finish before saving your Finder menu.
+
 ## 1.3.0 (2026-11-16)
 
 - **A quieter, consistent interface.** A new current-directory icon and forest accent connect the app, the Finder toolbar and the
