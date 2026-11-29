@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 (2026-11-29)
+
+- **Preview the menu for a Finder selection.** Choose a folder background, one file or two files. See which actions appear for each selection, including presets that take only one file. Switching examples leaves your files and settings alone.
+- **Edit with the same selection in view.** The editor shows which entries apply to the example. You can still move or remove any configured entry. File previews open the branches containing agent presets on the first visit and remember the submenus you close.
+
 ## 1.3.2 (2026-11-29)
 
 - **Edit the Finder menu from Overview.** Once setup is ready, choose Edit Menu to go directly to the list you can change.

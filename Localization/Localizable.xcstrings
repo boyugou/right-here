@@ -34225,187 +34225,187 @@
       }
     },
     "app.menuCaption": {
-      "comment": "Caption under the title of the Finder menu preview in the setup window: it shows the menu for a folder, and Finder adds items for selected files when files are selected. Two short sentences at most.",
+      "comment": "Caption on the Finder Menu page. A submenu can be expanded here. Actions are run from Finder.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "هذه معاينة لقائمة مجلد. يمكنك توسيع القوائم الفرعية هنا؛ أما تنفيذ الإجراءات فيكون في فايندر. تظهر العناصر الخاصة بالملفات عند تحديد ملفات."
+            "value": "وسّع القوائم الفرعية في المعاينة. نفّذ الإجراءات في فايندر."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "এখানে একটি ফোল্ডারের মেনুর পূর্বরূপ দেখানো হচ্ছে। এখানে সাবমেনুগুলি প্রসারিত করুন; কাজগুলি চালাতে Finder ব্যবহার করুন। ফাইল নির্বাচন করলে ফাইল-নির্দিষ্ট আইটেম দেখা যায়।"
+            "value": "পূর্বরূপে সাবমেনুগুলি খুলুন। কাজগুলি Finder-এ চালান।"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dies ist eine Vorschau des Menüs für einen Ordner. Untermenüs lassen sich hier aufklappen; Aktionen führen Sie im Finder aus. Einträge für Dateien erscheinen, wenn Dateien ausgewählt sind."
+            "value": "Klappen Sie Untermenüs in der Vorschau auf. Aktionen führen Sie im Finder aus."
           }
         },
         "el": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Αυτή είναι μια προεπισκόπηση του μενού ενός φακέλου. Αναπτύξτε τα υπομενού εδώ· εκτελέστε τις ενέργειες στο Finder. Οι επιλογές για αρχεία εμφανίζονται όταν επιλέγετε αρχεία."
+            "value": "Αναπτύξτε τα υπομενού στην προεπισκόπηση. Εκτελέστε τις ενέργειες στο Finder."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This previews the menu for a folder. Expand submenus here; run actions in Finder. File-specific items appear when files are selected."
+            "value": "Expand submenus in the preview. Run actions in Finder."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Esta es una vista previa del menú de una carpeta. Aquí puede desplegar los submenús; las acciones se ejecutan en el Finder. Las opciones para archivos aparecen al seleccionar archivos."
+            "value": "Despliegue los submenús en la vista previa. Ejecute las acciones en el Finder."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "این پیش‌نمایش منوی یک پوشه است. زیرمنوها را اینجا باز کنید؛ عملیات را در Finder انجام دهید. گزینه‌های مخصوص فایل‌ها هنگام انتخاب فایل نمایش داده می‌شوند."
+            "value": "زیرمنوها را در پیش‌نمایش باز کنید. عملیات را در Finder انجام دهید."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Voici un aperçu du menu d’un dossier. Dépliez les sous-menus ici ; exécutez les actions dans le Finder. Les options propres aux fichiers apparaissent lorsque des fichiers sont sélectionnés."
+            "value": "Dépliez les sous-menus dans l’aperçu. Exécutez les actions dans le Finder."
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "זו תצוגה מקדימה של תפריט עבור תיקייה. אפשר להרחיב כאן תפריטי משנה; את הפעולות מבצעים ב-Finder. פריטים המיועדים לקבצים מופיעים כשבוחרים קבצים."
+            "value": "אפשר להרחיב תפריטי משנה בתצוגה המקדימה. את הפעולות מבצעים ב-Finder."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "यह फ़ोल्डर के मेनू का पूर्वावलोकन है। यहाँ सबमेनू खोलें; कार्रवाइयाँ चलाने के लिए Finder का उपयोग करें। फ़ाइलें चुनने पर फ़ाइलों से संबंधित विकल्प दिखाई देते हैं।"
+            "value": "पूर्वावलोकन में सबमेनू खोलें। कार्रवाइयाँ Finder में चलाएँ।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ini adalah pratinjau menu untuk folder. Buka submenu di sini; jalankan tindakan di Finder. Item khusus file muncul saat file dipilih."
+            "value": "Buka submenu di pratinjau. Jalankan tindakan di Finder."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Questa è un’anteprima del menu di una cartella. Espandi qui i sottomenu; esegui le azioni nel Finder. Le voci specifiche per i file appaiono quando selezioni dei file."
+            "value": "Espandi i sottomenu nell’anteprima. Esegui le azioni nel Finder."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "フォルダのメニューのプレビューです。ここではサブメニューを展開できます。アクションはFinderで実行してください。ファイル用の項目は、ファイルを選択すると表示されます。"
+            "value": "プレビューでサブメニューを展開できます。アクションはFinderで実行してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "폴더 메뉴의 미리보기입니다. 여기서는 하위 메뉴를 펼칠 수 있으며, 동작은 Finder에서 실행하세요. 파일을 선택하면 파일 관련 항목이 표시됩니다."
+            "value": "미리보기에서 하위 메뉴를 펼치세요. 동작은 Finder에서 실행하세요."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "हे फोल्डरच्या मेनूचे पूर्वावलोकन आहे. येथे उपमेनू उघडा; कृती करण्यासाठी Finder वापरा. फाइल निवडल्यावर फाइलशी संबंधित पर्याय दिसतात."
+            "value": "पूर्वावलोकनात उपमेनू उघडा. क्रिया Finder मध्ये चालवा."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ini ialah pratonton menu untuk folder. Kembangkan submenu di sini; jalankan tindakan dalam Finder. Item khusus fail muncul apabila fail dipilih."
+            "value": "Kembangkan submenu dalam pratonton. Jalankan tindakan dalam Finder."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Dit is een voorvertoning van het menu voor een map. Klap hier submenu’s open; voer acties uit in de Finder. Opties voor bestanden verschijnen wanneer u bestanden selecteert."
+            "value": "Klap submenu’s open in het voorbeeld. Voer acties uit in de Finder."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "To podgląd menu folderu. Tutaj możesz rozwijać podmenu; czynności wykonuj w Finderze. Pozycje dotyczące plików pojawiają się po zaznaczeniu plików."
+            "value": "Rozwiń podmenu w podglądzie. Czynności wykonuj w Finderze."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Esta é uma prévia do menu de uma pasta. Expanda os submenus aqui; execute as ações no Finder. Os itens específicos de arquivos aparecem quando você seleciona arquivos."
+            "value": "Expanda os submenus na prévia. Execute as ações no Finder."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Aceasta este o previzualizare a meniului unui dosar. Extindeți submeniurile aici; executați acțiunile în Finder. Opțiunile pentru fișiere apar când selectați fișiere."
+            "value": "Extindeți submeniurile în previzualizare. Executați acțiunile în Finder."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Это предварительный просмотр меню папки. Здесь можно раскрыть подменю, а действия выполняются в Finder. Пункты для файлов появляются при выборе файлов."
+            "value": "Раскройте подменю в области предпросмотра. Выполняйте действия в Finder."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "இது ஒரு கோப்புறையின் மெனு முன்னோட்டம். இங்கே துணைமெனுக்களை விரிவாக்கலாம்; செயல்களை Finder-இல் இயக்கவும். கோப்புகளைத் தேர்ந்தெடுக்கும்போது கோப்புகளுக்கான உருப்படிகள் தோன்றும்."
+            "value": "முன்னோட்டத்தில் துணைமெனுக்களை விரிவாக்கவும். செயல்களை Finder-இல் இயக்கவும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "ఇది ఫోల్డర్ మెనూ ప్రివ్యూ. ఇక్కడ ఉపమెనూలను విస్తరించవచ్చు; చర్యలను Finderలో అమలు చేయండి. ఫైల్‌లను ఎంచుకున్నప్పుడు వాటికి సంబంధించిన అంశాలు కనిపిస్తాయి."
+            "value": "ప్రివ్యూలో ఉపమెనూలను విప్పండి. చర్యలను Finderలో అమలు చేయండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "นี่คือตัวอย่างเมนูสำหรับโฟลเดอร์ คุณสามารถขยายเมนูย่อยได้ที่นี่ ส่วนการเรียกใช้คำสั่งให้ทำใน Finder รายการสำหรับไฟล์จะปรากฏเมื่อเลือกไฟล์"
+            "value": "ขยายเมนูย่อยในตัวอย่าง เรียกใช้คำสั่งใน Finder"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Bu, bir klasör menüsünün önizlemesidir. Alt menüleri burada genişletin; eylemleri Finder’da çalıştırın. Dosyalara özgü öğeler, dosyalar seçildiğinde görünür."
+            "value": "Önizlemede alt menüleri genişletin. Eylemleri Finder’da çalıştırın."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Це попередній перегляд меню папки. Тут можна розгорнути підменю, а дії виконуються у Finder. Пункти для файлів з’являються, коли вибрано файли."
+            "value": "Розгорніть підменю в попередньому перегляді. Виконуйте дії у Finder."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "یہ فولڈر کے مینو کا پیش نظارہ ہے۔ یہاں ذیلی مینو کھولیں؛ کارروائیاں Finder میں چلائیں۔ فائلیں منتخب کرنے پر فائلوں سے متعلق آئٹمز ظاہر ہوتے ہیں۔"
+            "value": "پیش نظارے میں ذیلی مینو کھولیں۔ کارروائیاں Finder میں چلائیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Đây là bản xem trước menu của thư mục. Bạn có thể mở rộng menu con tại đây; hãy thực hiện các thao tác trong Finder. Các mục dành riêng cho tệp xuất hiện khi bạn chọn tệp."
+            "value": "Mở rộng các menu con trong bản xem trước. Chạy thao tác trong Finder."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "文件夹菜单预览。可在此展开子菜单；执行操作请在访达中进行。选中文件后会显示针对文件的项目。"
+            "value": "在预览中展开子菜单。要执行操作，请前往访达。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "檔案夾選單預覽。可在此展開子選單；執行操作請在 Finder 中進行。選取檔案後會顯示針對檔案的項目。"
+            "value": "在預覽中展開子選單。若要執行動作，請前往 Finder。"
           }
         }
       }
@@ -34968,187 +34968,187 @@
       }
     },
     "app.menuEditCaption": {
-      "comment": "Caption above the list while the Finder menu is being edited. 'Config file' is the app's settings file (config.toml).",
+      "comment": "Menu editor caption. Changes take effect immediately in Finder and change the same menu settings for every selection.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "اسحب سطرًا لنقله. يُحفظ كل تغيير في ملف الإعداد فورًا. ويعرضه فايندر في المرة التالية التي تفتح فيها القائمة."
+            "state": "needs_review",
+            "value": "اسحب الصفوف لتغيير ترتيبها. يُحدّث كل تعديل قائمة فايندر فورًا لجميع التحديدات."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "সরাতে একটি লাইন টেনে আনুন। প্রতিটি পরিবর্তন সঙ্গে সঙ্গে কনফিগারেশন ফাইলে সংরক্ষিত হয়। মেনু পরের বার খুললে Finder তা দেখায়।"
+            "state": "needs_review",
+            "value": "সারি টেনে ক্রম বদলান। প্রতিটি পরিবর্তন সঙ্গে সঙ্গে সব নির্বাচনের জন্য Finder মেনুতে প্রযোজ্য হয়।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ziehe eine Zeile, um sie zu verschieben. Jede Änderung wird sofort in deiner Konfigurationsdatei gespeichert. Der Finder zeigt sie beim nächsten Öffnen des Menüs an."
+            "state": "needs_review",
+            "value": "Ziehen Sie Zeilen, um die Reihenfolge zu ändern. Jede Änderung gilt sofort für das Finder-Menü bei allen Auswahlen."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Σύρετε μια γραμμή για να τη μετακινήσετε. Κάθε αλλαγή αποθηκεύεται αμέσως στο αρχείο ρυθμίσεων. Το Finder την εμφανίζει την επόμενη φορά που ανοίγετε το μενού."
+            "state": "needs_review",
+            "value": "Σύρετε τις γραμμές για να αλλάξετε τη σειρά τους. Κάθε αλλαγή ενημερώνει αμέσως το μενού του Finder για όλες τις επιλογές."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drag a line to move it. Each change is saved to your config file at once. Finder shows it the next time you open the menu."
+            "value": "Drag rows to reorder them. Each edit immediately updates the Finder menu for all selections."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Arrastra una línea para moverla. Cada cambio se guarda de inmediato en tu archivo de configuración. El Finder lo muestra la próxima vez que abras el menú."
+            "state": "needs_review",
+            "value": "Arrastre las filas para reordenarlas. Cada cambio actualiza de inmediato el menú del Finder para todas las selecciones."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "برای جابه‌جا کردن، یک سطر را بکشید. هر تغییر بلافاصله در فایل پیکربندی شما ذخیره می‌شود. Finder آن را دفعهٔ بعد که منو را باز کنید نشان می‌دهد."
+            "state": "needs_review",
+            "value": "برای تغییر ترتیب، ردیف‌ها را بکشید. هر تغییر فوراً برای همهٔ انتخاب‌ها در منوی Finder اعمال می‌شود."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Faites glisser une ligne pour la déplacer. Chaque modification est enregistrée immédiatement dans votre fichier de configuration. Le Finder l’affiche la prochaine fois que vous ouvrez le menu."
+            "state": "needs_review",
+            "value": "Faites glisser les lignes pour les réordonner. Chaque modification s’applique immédiatement au menu du Finder pour toutes les sélections."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "כדי להזיז שורה, יש לגרור אותה. כל שינוי נשמר מיד בקובץ התצורה. Finder מציג אותו בפעם הבאה שהתפריט נפתח."
+            "state": "needs_review",
+            "value": "אפשר לגרור שורות כדי לשנות את סדרן. כל שינוי מעדכן מיד את תפריט Finder עבור כל הבחירות."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "किसी पंक्ति की जगह बदलने के लिए उसे ड्रैग करें। हर बदलाव तुरंत आपकी कॉन्फ़िगरेशन फ़ाइल में सहेजा जाता है। अगली बार जब आप मेन्यू खोलेंगे तो Finder उसे दिखाएगा।"
+            "state": "needs_review",
+            "value": "क्रम बदलने के लिए पंक्तियों को खींचें। हर बदलाव सभी चयनों के लिए Finder मेनू में तुरंत लागू होता है।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Seret baris untuk memindahkannya. Setiap perubahan langsung disimpan ke file konfigurasi Anda. Finder menampilkannya saat Anda membuka menu lagi."
+            "state": "needs_review",
+            "value": "Seret baris untuk mengubah urutannya. Setiap perubahan langsung memperbarui menu Finder untuk semua pilihan."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Trascina una riga per spostarla. Ogni modifica viene salvata subito nel file di configurazione. Il Finder la mostra la prossima volta che apri il menu."
+            "state": "needs_review",
+            "value": "Trascina le righe per riordinarle. Ogni modifica aggiorna subito il menu del Finder per tutte le selezioni."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "行をドラッグして移動します。変更はそのたびにすぐ設定ファイルへ保存されます。Finder には、次にメニューを開いたときに反映されます。"
+            "state": "needs_review",
+            "value": "行をドラッグして並べ替えます。変更はすぐに反映され、どの選択内容でも同じFinderメニューの設定が使われます。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "항목을 끌어서 옮기십시오. 변경할 때마다 바로 설정 파일에 저장됩니다. Finder에는 다음에 메뉴를 열 때 반영됩니다."
+            "state": "needs_review",
+            "value": "행을 드래그하여 순서를 바꾸세요. 변경 사항은 모든 선택에 대한 Finder 메뉴에 즉시 적용됩니다."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ओळ ड्रॅग करून हलवा. प्रत्येक बदल लगेच कॉन्फिगरेशन फाइलमध्ये जतन होतो. तुम्ही पुढच्या वेळी मेनू उघडाल तेव्हा Finder तो दाखवतो."
+            "state": "needs_review",
+            "value": "क्रम बदलण्यासाठी ओळी ओढा. प्रत्येक बदल सर्व निवडींसाठी Finder मेनूमध्ये लगेच लागू होतो."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Seret baris untuk mengalihkannya. Setiap perubahan disimpan dalam fail konfigurasi anda serta-merta. Finder menunjukkannya kali seterusnya anda membuka menu."
+            "state": "needs_review",
+            "value": "Seret baris untuk mengubah susunannya. Setiap perubahan terus mengemas kini menu Finder untuk semua pilihan."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Sleep een regel om hem te verplaatsen. Elke wijziging wordt meteen in het configuratiebestand opgeslagen. Finder toont die de volgende keer dat het menu wordt geopend."
+            "state": "needs_review",
+            "value": "Sleep rijen om de volgorde te wijzigen. Elke wijziging geldt direct voor het Finder-menu bij alle selecties."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Przeciągnij wiersz, aby go przenieść. Każda zmiana jest od razu zapisywana w pliku konfiguracji. Finder pokaże ją przy następnym otwarciu menu."
+            "state": "needs_review",
+            "value": "Przeciągaj wiersze, aby zmienić ich kolejność. Każda zmiana od razu aktualizuje menu Findera dla wszystkich zaznaczeń."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Arraste uma linha para movê-la. Cada alteração é salva no arquivo de configuração imediatamente. O Finder a mostra na próxima vez que o menu for aberto."
+            "state": "needs_review",
+            "value": "Arraste as linhas para reordená-las. Cada alteração atualiza imediatamente o menu do Finder para todas as seleções."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Trageți o linie pentru a o muta. Fiecare modificare se salvează imediat în fișierul de configurare. Finder o arată data viitoare când se deschide meniul."
+            "state": "needs_review",
+            "value": "Trageți rândurile pentru a le reordona. Fiecare modificare actualizează imediat meniul Finder pentru toate selecțiile."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Перетащите строку, чтобы переместить ее. Каждое изменение сразу сохраняется в файле конфигурации. Finder покажет его при следующем открытии меню."
+            "state": "needs_review",
+            "value": "Перетаскивайте строки, чтобы изменить их порядок. Каждое изменение сразу применяется к меню Finder для любого набора выбранных объектов."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "நகர்த்த ஒரு வரியை இழுக்கவும். ஒவ்வொரு மாற்றமும் உடனடியாக உங்கள் உள்ளமைவுக் கோப்பில் சேமிக்கப்படும். நீங்கள் அடுத்த முறை மெனுவைத் திறக்கும்போது Finder அதைக் காட்டும்."
+            "state": "needs_review",
+            "value": "வரிசையை மாற்ற வரிகளை இழுக்கவும். ஒவ்வொரு மாற்றமும் எல்லாத் தேர்வுகளுக்குமான Finder மெனுவில் உடனடியாகப் பிரதிபலிக்கும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "వరుసను తరలించడానికి దానిని లాగండి. ప్రతి మార్పు వెంటనే మీ కాన్ఫిగరేషన్ ఫైల్‌లో సేవ్ అవుతుంది. మీరు మెనూని తదుపరిసారి తెరిచినప్పుడు Finder దానిని చూపిస్తుంది."
+            "state": "needs_review",
+            "value": "క్రమాన్ని మార్చడానికి వరుసలను లాగండి. ప్రతి మార్పు అన్ని ఎంపికలకు సంబంధించిన Finder మెనూలో వెంటనే అమలవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ลากบรรทัดเพื่อย้าย การเปลี่ยนแปลงแต่ละครั้งจะถูกบันทึกลงไฟล์การกำหนดค่าของคุณทันที Finder จะแสดงในครั้งถัดไปที่คุณเปิดเมนู"
+            "state": "needs_review",
+            "value": "ลากแถวเพื่อเปลี่ยนลำดับ การแก้ไขแต่ละครั้งจะมีผลกับเมนู Finder ทันทีสำหรับทุกการเลือก"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Taşımak için bir satırı sürükleyin. Her değişiklik hemen yapılandırma dosyanıza kaydedilir. Finder bunu menüyü bir sonraki açışınızda gösterir."
+            "state": "needs_review",
+            "value": "Sırayı değiştirmek için satırları sürükleyin. Her değişiklik tüm seçimler için Finder menüsüne hemen uygulanır."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Перетягніть рядок, щоб перемістити його. Кожна зміна одразу зберігається у вашому файлі конфігурації. Finder покаже її наступного разу, коли ви відкриєте меню."
+            "state": "needs_review",
+            "value": "Перетягуйте рядки, щоб змінити їхній порядок. Кожна зміна одразу застосовується до меню Finder для будь-якого вибору."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "کسی آئٹم کو منتقل کرنے کے لیے اسے گھسیٹیں۔ ہر تبدیلی فوراً آپ کی کنفیگریشن فائل میں محفوظ ہو جاتی ہے۔ اگلی بار جب آپ مینو کھولیں گے تو Finder اسے دکھائے گا۔"
+            "state": "needs_review",
+            "value": "ترتیب بدلنے کے لیے قطاروں کو گھسیٹیں۔ ہر تبدیلی فوراً تمام انتخاب کے لیے Finder کے مینو پر لاگو ہوتی ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Kéo một mục để di chuyển nó. Mỗi thay đổi được lưu ngay vào tệp cấu hình của bạn. Finder sẽ hiển thị nó khi bạn mở menu lần sau."
+            "state": "needs_review",
+            "value": "Kéo các hàng để đổi thứ tự. Mỗi thay đổi cập nhật ngay menu Finder cho mọi lựa chọn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "拖动一项即可移动它。每项更改都会立即保存到配置文件中。下次打开菜单时访达便会显示。"
+            "state": "needs_review",
+            "value": "拖动菜单项即可调整顺序。无论选中什么，编辑都会立即应用到同一个访达菜单。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "拖移一項即可移動它。每項變更都會立即儲存到設定檔中。下次開啟選單時 Finder 便會顯示。"
+            "state": "needs_review",
+            "value": "拖移選單項目即可調整順序。無論選取什麼，編輯都會立即套用到同一個 Finder 選單。"
           }
         }
       }
@@ -36084,187 +36084,187 @@
       }
     },
     "app.menuEmpty": {
-      "comment": "Text in the Finder menu section of the setup window when the config leaves the menu empty or has an error. 'Checks' is the name of a section of the window (app.tabChecks); use the same word.",
+      "comment": "Empty Finder menu preview for a selection that shows no menu entries. The selection picker remains available.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد قائمة لعرضها الآن. يُذكر السبب ضمن الفحوصات."
+            "state": "needs_review",
+            "value": "لا توجد عناصر قائمة لهذا التحديد."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "এই মুহূর্তে দেখানোর মতো কোনো মেনু নেই। কারণটি “চেক” পৃষ্ঠায় দেওয়া আছে।"
+            "state": "needs_review",
+            "value": "এই নির্বাচনের জন্য মেনুতে কোনো আইটেম নেই।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Im Moment gibt es kein Menü zum Anzeigen. Der Grund steht auf der Seite „Prüfungen“."
+            "state": "needs_review",
+            "value": "Für diese Auswahl gibt es keine Menüeinträge."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Δεν υπάρχει μενού για εμφάνιση αυτή τη στιγμή. Η αιτία αναφέρεται στη σελίδα «Έλεγχοι»."
+            "state": "needs_review",
+            "value": "Δεν υπάρχουν στοιχεία μενού για αυτή την επιλογή."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There is no menu to show right now. The reason is listed under Checks."
+            "value": "No menu items for this selection."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ahora mismo no hay ningún menú que mostrar. El motivo aparece en Comprobaciones."
+            "state": "needs_review",
+            "value": "No hay elementos de menú para esta selección."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "در حال حاضر منوی قابل نمایشی وجود ندارد. دلیل آن در بخش بررسی‌ها فهرست شده است."
+            "state": "needs_review",
+            "value": "منو برای این انتخاب گزینه‌ای ندارد."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aucun menu à afficher pour l’instant. La raison figure sous Vérifications."
+            "state": "needs_review",
+            "value": "Le menu ne contient aucun élément pour cette sélection."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "אין כרגע תפריט להצגה. הסיבה מופיעה בעמוד ״בדיקות״."
+            "state": "needs_review",
+            "value": "אין פריטי תפריט לבחירה זו."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "अभी दिखाने के लिए कोई मेन्यू नहीं है। कारण जाँच में सूचीबद्ध है।"
+            "state": "needs_review",
+            "value": "इस चयन के लिए मेनू में कोई आइटम नहीं है।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Tidak ada menu yang bisa ditampilkan saat ini. Alasannya tercantum di bagian Pemeriksaan."
+            "state": "needs_review",
+            "value": "Tidak ada item menu untuk pilihan ini."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Al momento non c’è nessun menu da mostrare. Il motivo è elencato in Controlli."
+            "state": "needs_review",
+            "value": "Nessuna voce di menu per questa selezione."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "現在表示できるメニューがありません。理由は「確認」に表示されています。"
+            "state": "needs_review",
+            "value": "この選択内容に対するメニュー項目はありません。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "지금은 표시할 메뉴가 없습니다. 이유는 확인 항목에 나와 있습니다."
+            "state": "needs_review",
+            "value": "이 선택 항목에 해당하는 메뉴 항목이 없습니다."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "सध्या दाखवण्यासाठी कोणताही मेनू नाही. त्याचे कारण तपासण्या विभागात दिले आहे."
+            "state": "needs_review",
+            "value": "या निवडीसाठी मेनूमध्ये कोणतेही घटक नाहीत."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Tiada menu untuk dipaparkan buat masa ini. Sebabnya disenaraikan di bawah Semakan."
+            "state": "needs_review",
+            "value": "Tiada item menu untuk pilihan ini."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Er is op dit moment geen menu om te tonen. De reden staat onder Controles."
+            "state": "needs_review",
+            "value": "Geen menuonderdelen voor deze selectie."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Nie ma teraz menu do pokazania. Przyczyna jest podana w sekcji Kontrole."
+            "state": "needs_review",
+            "value": "Brak pozycji menu dla tego zaznaczenia."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "No momento não há menu para mostrar. O motivo está listado em Verificações."
+            "state": "needs_review",
+            "value": "Não há itens de menu para esta seleção."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Momentan nu există niciun meniu de afișat. Motivul este indicat în secțiunea Verificări."
+            "state": "needs_review",
+            "value": "Nu există elemente de meniu pentru această selecție."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Сейчас нечего показать. Причина указана на странице «Проверки»."
+            "state": "needs_review",
+            "value": "Для выбранных объектов в меню нет пунктов."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "இப்போது காட்ட மெனு எதுவும் இல்லை. காரணம் சோதனைகளின் கீழ் பட்டியலிடப்பட்டுள்ளது."
+            "state": "needs_review",
+            "value": "இந்தத் தேர்வுக்கான மெனு உருப்படிகள் எதுவும் இல்லை."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ప్రస్తుతం చూపించడానికి మెనూ ఏదీ లేదు. కారణం తనిఖీల కింద జాబితా చేయబడింది."
+            "state": "needs_review",
+            "value": "ఈ ఎంపికకు మెనూ అంశాలు లేవు."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ตอนนี้ไม่มีเมนูให้แสดง ดูเหตุผลได้ในหน้าการตรวจสอบ"
+            "state": "needs_review",
+            "value": "ไม่มีรายการเมนูสำหรับสิ่งที่เลือกนี้"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Şu anda gösterilecek bir menü yok. Nedeni Denetimler altında listelenmiştir."
+            "state": "needs_review",
+            "value": "Bu seçim için menü öğesi yok."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Зараз немає меню для показу. Причину наведено в розділі «Перевірки»."
+            "state": "needs_review",
+            "value": "Для цього вибору в меню немає пунктів."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "اس وقت دکھانے کے لیے کوئی مینو نہیں ہے۔ وجہ چیکس کے تحت درج ہے۔"
+            "state": "needs_review",
+            "value": "اس انتخاب کے لیے مینو میں کوئی آئٹم نہیں ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Hiện không có menu nào để hiển thị. Lý do được liệt kê trong phần Kiểm tra."
+            "state": "needs_review",
+            "value": "Không có mục menu nào cho lựa chọn này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "现在没有可显示的菜单。原因列在“检查”下。"
+            "state": "needs_review",
+            "value": "此选择没有可显示的菜单项。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "目前沒有可顯示的選單。原因列在「檢查」下。"
+            "state": "needs_review",
+            "value": "此選取範圍沒有可顯示的選單項目。"
           }
         }
       }
@@ -37385,187 +37385,187 @@
       }
     },
     "app.menuNothingHere": {
-      "comment": "Said in the menu editor on a line whose entries are not in the Finder menu on this Mac, for example because an app is not installed or no agent is enabled. A short sentence with no final period.",
+      "comment": "Menu editor note below a configured entry that produces no item for the current sample. No final period.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "لا يُعرض شيء لهذا على هذا الـ Mac"
+            "state": "needs_review",
+            "value": "لا يظهر عند هذا التحديد"
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "এই Mac-এ এর জন্য কিছু দেখানো হচ্ছে না"
+            "state": "needs_review",
+            "value": "এই নির্বাচনের জন্য দেখানো হয় না"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Dafür wird auf diesem Mac nichts angezeigt"
+            "state": "needs_review",
+            "value": "Wird bei dieser Auswahl nicht angezeigt"
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Δεν εμφανίζεται τίποτα γι’ αυτό σε αυτό το Mac"
+            "state": "needs_review",
+            "value": "Δεν εμφανίζεται για αυτή την επιλογή"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing is shown for this on this Mac"
+            "value": "Doesn’t appear for this selection"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "No se muestra nada para esto en este Mac"
+            "state": "needs_review",
+            "value": "No aparece para esta selección"
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "برای این مورد روی این مک چیزی نشان داده نمی‌شود"
+            "state": "needs_review",
+            "value": "برای این انتخاب نمایش داده نمی‌شود"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Rien ne s’affiche pour cette ligne sur ce Mac"
+            "state": "needs_review",
+            "value": "Ne s’affiche pas pour cette sélection"
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "שורה זו לא מציגה דבר ב-Mac זה"
+            "state": "needs_review",
+            "value": "אינו מופיע עבור בחירה זו"
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "इस Mac पर इसके लिए कुछ नहीं दिखाया जाता"
+            "state": "needs_review",
+            "value": "इस चयन के लिए नहीं दिखता"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Tidak ada yang ditampilkan untuk ini di Mac ini"
+            "state": "needs_review",
+            "value": "Tidak muncul untuk pilihan ini"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Su questo Mac non viene mostrato nulla per questa riga"
+            "state": "needs_review",
+            "value": "Non compare per questa selezione"
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "この Mac では何も表示されません"
+            "state": "needs_review",
+            "value": "この選択内容では表示されません"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "이 Mac에서는 아무것도 표시되지 않습니다"
+            "state": "needs_review",
+            "value": "이 선택에서는 표시되지 않음"
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "या Mac वर यासाठी काहीही दाखवले जात नाही"
+            "state": "needs_review",
+            "value": "या निवडीसाठी दिसत नाही"
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Tiada apa-apa dipaparkan untuk ini pada Mac ini"
+            "state": "needs_review",
+            "value": "Tidak dipaparkan untuk pilihan ini"
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Op deze Mac wordt hiervoor niets getoond"
+            "state": "needs_review",
+            "value": "Verschijnt niet bij deze selectie"
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Na tym Macu nic tu nie jest pokazywane"
+            "state": "needs_review",
+            "value": "Nie pojawia się dla tego zaznaczenia"
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Nada disto é exibido neste Mac"
+            "state": "needs_review",
+            "value": "Não aparece para esta seleção"
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Pe acest Mac nu se afișează nimic aici"
+            "state": "needs_review",
+            "value": "Nu apare pentru această selecție"
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "На этом Mac для этого ничего не отображается"
+            "state": "needs_review",
+            "value": "Не отображается при таком выборе"
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "இந்த Mac-இல் இதற்கு எதுவும் காட்டப்படுவதில்லை"
+            "state": "needs_review",
+            "value": "இந்தத் தேர்வுக்குத் தோன்றாது"
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ఈ Macలో దీనికి ఏదీ చూపబడదు"
+            "state": "needs_review",
+            "value": "ఈ ఎంపికకు కనిపించదు"
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ไม่แสดงอะไรสำหรับรายการนี้บน Mac เครื่องนี้"
+            "state": "needs_review",
+            "value": "ไม่แสดงสำหรับสิ่งที่เลือกนี้"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Bu Mac’te bunun için hiçbir şey gösterilmiyor"
+            "state": "needs_review",
+            "value": "Bu seçimde görünmez"
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "На цьому Mac для цього нічого не відображається"
+            "state": "needs_review",
+            "value": "Не відображається для цього вибору"
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "اس Mac پر اس کے لیے کچھ نہیں دکھایا جاتا"
+            "state": "needs_review",
+            "value": "اس انتخاب کے لیے ظاہر نہیں ہوتا"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Không hiển thị gì cho mục này trên máy Mac này"
+            "state": "needs_review",
+            "value": "Không xuất hiện với lựa chọn này"
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "这台 Mac 上不显示此项内容"
+            "state": "needs_review",
+            "value": "此选择下不显示"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "這台 Mac 上不顯示此項內容"
+            "state": "needs_review",
+            "value": "不會在此選取範圍中顯示"
           }
         }
       }
@@ -37752,6 +37752,750 @@
           "stringUnit": {
             "state": "translated",
             "value": "從選單中移除 %@"
+          }
+        }
+      }
+    },
+    "app.menuSampleFolder": {
+      "comment": "Finder menu sample for a right-click on the empty background of a folder. Keep the segment short.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "خلفية المجلد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ফোল্ডারের ফাঁকা অংশ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ordnerhintergrund"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Φόντο φακέλου"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder background"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fondo de la carpeta"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فضای خالی پوشه"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fond du dossier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "רקע התיקייה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "फ़ोल्डर की खाली जगह"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Latar folder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sfondo della cartella"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "フォルダの背景"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "폴더 배경"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "फोल्डरमधील रिकामी जागा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Latar belakang folder"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Mapachtergrond"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tło folderu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fundo da pasta"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fundalul dosarului"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Фон папки"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "கோப்புறையின் பின்னணி"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ఫోల్డర్ నేపథ్యం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "พื้นที่ว่างในโฟลเดอร์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Klasör arka planı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Тло папки"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "فولڈر کی خالی جگہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Nền thư mục"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "文件夹空白处"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "檔案夾空白處"
+          }
+        }
+      }
+    },
+    "app.menuSampleLabel": {
+      "comment": "Accessible and visible label of the sample picker on the Finder Menu page. The picker previews one of three examples.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "معاينة قائمة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "মেনুর পূর্বরূপ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vorschau für"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Προεπισκόπηση για"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview for"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vista previa para"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پیش‌نمایش برای"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aperçu pour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "תצוגה מקדימה עבור"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "मेनू का पूर्वावलोकन"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pratinjau untuk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Anteprima per"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プレビューの対象"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "미리보기 대상"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "मेनूचे पूर्वावलोकन"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pratonton untuk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Voorbeeld voor"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Podgląd dla"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prévia para"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Previzualizare pentru"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Предпросмотр для"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "மெனு முன்னோட்டம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "మెనూ ప్రివ్యూ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "แสดงตัวอย่างสำหรับ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Önizleme örneği"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Попередній перегляд для"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "مینو کا پیش نظارہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Xem trước cho"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "预览对象"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "預覽對象"
+          }
+        }
+      }
+    },
+    "app.menuSampleOneFile": {
+      "comment": "Finder menu sample for exactly one selected file. Keep the segment short.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ملف واحد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "১টি ফাইল"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 Datei"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 αρχείο"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 file"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 archivo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "۱ فایل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 fichier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "קובץ אחד"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 फ़ाइल"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 file"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 file"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1個のファイル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "파일 1개"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "१ फाइल"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 fail"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 bestand"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 plik"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 arquivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 fișier"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 файл"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 கோப்பு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 ఫైల్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 ไฟล์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 dosya"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 файл"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ایک فائل"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 tệp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 个文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "1 個檔案"
+          }
+        }
+      }
+    },
+    "app.menuSampleTwoFiles": {
+      "comment": "Finder menu sample for exactly two selected files. Keep the segment short.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ملفان"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "২টি ফাইল"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 Dateien"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 αρχεία"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 files"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 archivos"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "۲ فایل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 fichiers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "שני קבצים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 फ़ाइलें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 file"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 file"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2個のファイル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "파일 2개"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "२ फायली"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 fail"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 bestanden"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 pliki"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 arquivos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 fișiere"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 файла"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 கோப்புகள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 ఫైళ్లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 ไฟล์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 dosya"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 файли"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "دو فائلیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 tệp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 个文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "2 個檔案"
           }
         }
       }

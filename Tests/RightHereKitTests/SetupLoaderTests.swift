@@ -102,8 +102,8 @@ struct SetupLoaderTests {
         #expect(snapshot.configProblems.isEmpty)
         #expect(!snapshot.configHasErrors)
         let config = ConfigStore.load(paths: machine.paths)
-        #expect(snapshot.menu == MenuPreview.folderMenu(config.result, facts: machine.facts, folder: machine.home, localizer: .english))
-        #expect(!snapshot.menu.isEmpty)
+        #expect(snapshot.menuExamples[.folder]?.nodes == MenuBuilder(config: config.config, facts: machine.facts).build(for: HereContext(origin: .container, container: machine.home)))
+        #expect(snapshot.menuExamples[.folder]?.nodes.isEmpty == false)
     }
 
     @Test func theMenuEditorIsInTheSnapshotAndIsReadAgainWithoutTheDoctor() async throws {
@@ -112,16 +112,16 @@ struct SetupLoaderTests {
         let runner = FakeProcessRunner()
         let loader = machine.loader(runner: runner)
         let snapshot = await loader.load()
-        let editor = try #require(snapshot.menuEditor)
+        let editor = try #require(snapshot.menuExamples[.folder]?.editor)
         #expect(editor.rows.map(\.entry) == ["open-terminal", "-", "copy-path"] && !editor.usesDefaults)
         #expect(snapshot.menuTarget == .shared)
         let calls = runner.recorded.count
         let again = await loader.menu()
-        #expect(again.editor == editor && again.menu == snapshot.menu && again.target == .shared && again.problems.isEmpty)
+        #expect(again.examples[.folder]?.editor == editor && again.examples == snapshot.menuExamples && again.target == .shared && again.problems.isEmpty)
         #expect(runner.recorded.count == calls, "the doctor (and with it the login shell) is not asked for what an edit shows")
         // Another edit, made by hand meanwhile, is what the next read says.
         try machine.writeConfig("[menu]\nitems = [\"copy-path\"]\n")
-        #expect(await loader.menu().editor?.rows.map(\.entry) == ["copy-path"])
+        #expect(await loader.menu().examples[.folder]?.editor?.rows.map(\.entry) == ["copy-path"])
     }
 
     /// A read of the whole state that began before a change keeps what the change showed of the config, every part of it (`SetupSnapshot.take`): the default rows' "As in
@@ -132,7 +132,7 @@ struct SetupLoaderTests {
         try machine.writeConfig("[general]\nterminal = \"ghostty\"\neditor = \"vscode\"\nlanguage = \"de\"\nmystery = 1\n")
         try "[general]\nterminal = \"terminal\"\nagents = [\"claude\"]\n\n[menu]\nitems = [\"open-terminal\", \"copy-path\"]\n".write(to: machine.paths.localConfigFile, atomically: true, encoding: .utf8)
         let shown = await machine.loader(runner: FakeProcessRunner()).menu()
-        #expect(!shown.menu.isEmpty && shown.editor != nil && shown.target == .local && shown.general != nil && shown.agentsTarget == .local && !shown.agentOptions.isEmpty)
+        #expect(shown.examples[.folder]?.nodes.isEmpty == false && shown.examples[.folder]?.editor != nil && shown.target == .local && shown.general != nil && shown.agentsTarget == .local && !shown.agentOptions.isEmpty)
         #expect(shown.presets != nil && shown.newFile != nil && shown.copyPath != nil && shown.quickActions != nil && shown.apps != nil && !shown.problems.isEmpty)
         #expect(shown.language == "de" && shown.underneath == ["general.terminal": "ghostty"], "\(shown.underneath)")
         var snapshot = SetupSnapshot(configFile: machine.paths.configFile, home: machine.home)
@@ -146,31 +146,34 @@ struct SetupLoaderTests {
         func separators(_ nodes: [MenuNode]) -> Int { nodes.reduce(0) { $0 + ($1.kind == .separator ? 1 : 0) + separators($1.children) } }
         let with = await SetupLoader(facts: machine.facts, paths: machine.paths, runner: FakeProcessRunner(), helperPath: "/opt/rh/bin/rh", localizer: .english, finderShowsSeparators: true).menu()
         let without = await SetupLoader(facts: machine.facts, paths: machine.paths, runner: FakeProcessRunner(), helperPath: "/opt/rh/bin/rh", localizer: .english, finderShowsSeparators: false).menu()
-        #expect(separators(with.menu) >= 2, "there are separators in the menu, and one inside Open With")
-        #expect(separators(without.menu) == 0)
         func titles(_ nodes: [MenuNode]) -> [String] { nodes.filter { $0.kind != .separator }.flatMap { [$0.title] + titles($0.children) } }
-        #expect(titles(without.menu) == titles(with.menu), "only the separators are gone")
-        // What is edited is the config's list, separators included: the rows of the editor are not the preview.
-        #expect(without.editor?.rows.map(\.entry) == ["open-terminal", "-", "open-with", "-", "copy-path"])
+        for sample in MenuPreviewSample.allCases {
+            let before = try #require(with.examples[sample])
+            let after = try #require(without.examples[sample])
+            #expect(separators(before.nodes) >= 2)
+            #expect(separators(after.nodes) == 0)
+            #expect(titles(after.nodes) == titles(before.nodes), "only the separators are gone")
+            #expect(after.editor?.rows.map(\.entry) == ["open-terminal", "-", "open-with", "-", "copy-path"])
+        }
     }
 
     @Test func aConfigThatIsNotTOMLHasNoEditorAndOneThatIsNotThereHasNone() async throws {
         let machine = try Machine(); defer { machine.cleanUp() }
         let loader = machine.loader(runner: FakeProcessRunner())
-        #expect(await loader.menu().editor == nil, "a config is made by the setup, not by an edit")
+        #expect(await loader.menu().examples[.folder]?.editor == nil, "a config is made by the setup, not by an edit")
         try machine.writeConfig("[menu\nitems = []\n")
         let broken = await loader.menu()
-        #expect(broken.editor == nil && broken.menu.isEmpty && broken.problems.first?.severity == .error)
-        #expect(await loader.load().menuEditor == nil)
+        #expect(broken.examples.isEmpty && broken.problems.first?.severity == .error)
+        #expect(await loader.load().menuExamples[.folder]?.editor == nil)
         // An error in a setting leaves the rest of the file read: the menu is what Finder shows, and it is edited as `rh config` edits it.
         try machine.writeConfig("[general]\nterminal = \"nonsense\"\n")
         let withAnError = await loader.menu()
-        #expect(withAnError.editor != nil && !withAnError.menu.isEmpty && withAnError.problems.contains { $0.severity == .error && $0.path == "general.terminal" })
-        #expect(await loader.load().menuEditor != nil)
+        #expect(withAnError.examples[.folder]?.editor != nil && withAnError.examples[.folder]?.nodes.isEmpty == false && withAnError.problems.contains { $0.severity == .error && $0.path == "general.terminal" })
+        #expect(await loader.load().menuExamples[.folder]?.editor != nil)
         // This Mac's own file that is not TOML is left out, and nothing is edited by place while it is.
         try "[general\n".write(to: machine.paths.localConfigFile, atomically: true, encoding: .utf8)
         let overlayLeftOut = await loader.menu()
-        #expect(overlayLeftOut.editor == nil && overlayLeftOut.general == nil && overlayLeftOut.menu.isEmpty)
+        #expect(overlayLeftOut.examples.isEmpty && overlayLeftOut.general == nil)
     }
 
     @Test func everyEditorIsThereForAConfigThatCanBeEditedAndNoneForOneThatCannot() async throws {
@@ -178,18 +181,18 @@ struct SetupLoaderTests {
         try machine.writeConfig("[general]\nterminal = \"ghostty\"\nagents = [\"claude\"]\n\n[[agent.claude.variant]]\nid = \"opus\"\ntitle = \"Use Opus\"\narguments = [\"--model\", \"opus\"]\n")
         let loader = machine.loader(runner: FakeProcessRunner())
         let editable = await loader.menu()
-        #expect(editable.editor != nil && editable.general != nil && editable.presets != nil && editable.newFile != nil && editable.agentOptions.contains { $0.id == "claude" })
+        #expect(editable.examples[.folder]?.editor != nil && editable.general != nil && editable.presets != nil && editable.newFile != nil && editable.agentOptions.contains { $0.id == "claude" })
         let variants = editable.agentOptions.first { $0.id == "claude" }?.variants
         #expect(variants?.map(\.id) == ["opus"] && variants?.first?.entry == EntryLocation(target: .shared, position: 1) && variants?.first?.arguments.listed == ["--model", "opus"], "the places and the listed arguments of the start options")
         try machine.writeConfig("[general]\nterminal = \"ghostty\"\nagents = [\"claude\"\n")
         let broken = await loader.menu()
-        #expect(broken.editor == nil && broken.general == nil && broken.presets == nil && broken.newFile == nil && broken.agentOptions.isEmpty && broken.apps == nil)
+        #expect(broken.examples[.folder]?.editor == nil && broken.general == nil && broken.presets == nil && broken.newFile == nil && broken.agentOptions.isEmpty && broken.apps == nil)
         // An error in a setting is no reason to take the editors away: an entry the config refused is not among them, and a list that names what the config does not know is
         // not changed by place.
         let long = String(repeating: "x", count: 130)
         try machine.writeConfig("[general]\nterminal = \"ghostty\"\nagents = [\"claude\", \"nope\"]\n\n[[app]]\nid = \"team-term\"\nname = \"\(long)\"\nbundle_id = \"com.example.term\"\n")
         let withErrors = await loader.menu()
-        #expect(withErrors.editor != nil && withErrors.presets != nil && withErrors.newFile != nil && withErrors.agentOptions.contains { $0.id == "claude" })
+        #expect(withErrors.examples[.folder]?.editor != nil && withErrors.presets != nil && withErrors.newFile != nil && withErrors.agentOptions.contains { $0.id == "claude" })
         #expect(withErrors.general?.agentsAreExact == false, "the list names an agent the config does not know")
         #expect(withErrors.apps != nil && withErrors.apps?.rows.contains { $0.id == "team-term" } == false, "an entry the config refused is not edited by place")
     }
@@ -257,7 +260,7 @@ struct SetupLoaderTests {
         #expect(await loader.menu().target == .shared)
         try "[menu]\nitems = [\"copy-path\", \"open-editor\"]\n".write(to: machine.paths.localConfigFile, atomically: true, encoding: .utf8)
         let shown = await loader.menu()
-        #expect(shown.target == .local && shown.editor?.rows.map(\.entry) == ["copy-path", "open-editor"], "what decides here is what is shown")
+        #expect(shown.target == .local && shown.examples[.folder]?.editor?.rows.map(\.entry) == ["copy-path", "open-editor"], "what decides here is what is shown")
         // An overlay that does not list the menu leaves it to the shared file.
         try "[general]\nterminal = \"ghostty\"\n".write(to: machine.paths.localConfigFile, atomically: true, encoding: .utf8)
         #expect(await loader.menu().target == .shared)
@@ -275,7 +278,7 @@ struct SetupLoaderTests {
         let machine = try Machine(); defer { machine.cleanUp() }
         try machine.writeConfig("[general\nterminal = \"ghostty\"\n")
         let snapshot = await machine.loader(runner: FakeProcessRunner()).load()
-        #expect(snapshot.menu.isEmpty)
+        #expect(snapshot.menuExamples.isEmpty)
         #expect(snapshot.configHasErrors)
         #expect(snapshot.configProblems.first?.severity == .error)
         #expect(snapshot.configProblems.first?.summary(file: snapshot.configFile).hasPrefix("error: config.toml") == true)
@@ -288,7 +291,7 @@ struct SetupLoaderTests {
         let snapshot = await machine.loader(runner: FakeProcessRunner()).load()
         #expect(snapshot.configProblems.contains { $0.severity == .warning })
         #expect(!snapshot.configHasErrors)
-        #expect(!snapshot.menu.isEmpty)
+        #expect(snapshot.menuExamples[.folder]?.nodes.isEmpty == false)
     }
 
     @Test func theLoginShellIsAskedOncePerLoadAndGitNever() async throws {

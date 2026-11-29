@@ -16,19 +16,86 @@ public struct MenuPreviewRow: Sendable, Equatable, Identifiable {
     public let isExpanded: Bool
 }
 
+/// The three Finder clicks represented in the setup window. The file names belong only to the example.
+public enum MenuPreviewSample: String, CaseIterable, Sendable {
+    case folder, oneFile, twoFiles
+
+    fileprivate func context(folder: URL, files: [URL]) -> HereContext {
+        switch self {
+        case .folder: .finder(kind: .container, selected: [], targeted: folder)
+        case .oneFile: .finder(kind: .items, selected: Array(files.prefix(1)), targeted: folder)
+        case .twoFiles: .finder(kind: .items, selected: files, targeted: folder)
+        }
+    }
+}
+
+/// An example has a fixed folder and two ordinary files, and the Mac's actual installed applications. No example path is inspected.
+private struct MenuSampleFacts: SystemFacts {
+    let apps: CachingSystemFacts
+    let homeDirectory: URL
+    let files: [URL]
+    init(apps: any SystemFacts) {
+        self.apps = CachingSystemFacts(base: apps)
+        let folder = URL(fileURLWithPath: "/Menu Preview", isDirectory: true)
+        self.homeDirectory = folder
+        files = ["Notes.txt", "Draft.txt"].map { folder.appendingPathComponent($0, isDirectory: false) }
+    }
+
+    var currentDirectory: URL { homeDirectory }
+    var loginShell: String { apps.loginShell }
+    func isDirectory(_ url: URL) -> Bool? {
+        if url.path == homeDirectory.path { return true }
+        return files.contains(where: { $0.path == url.path }) ? false : nil
+    }
+    func isPackage(_ url: URL) -> Bool { false }
+    func fileExists(_ url: URL) -> Bool { isDirectory(url) != nil }
+    func itemState(_ url: URL) -> ItemState { fileExists(url) ? .present : .missing }
+    func onDiskPath(_ url: URL) -> String { url.path }
+    func gitRoot(containing url: URL) -> URL? { nil }
+    func applicationURL(bundleID: String) -> URL? { apps.applicationURL(bundleID: bundleID) }
+    func displayName(bundleID: String) -> String? { apps.displayName(bundleID: bundleID) }
+    func runsShellScripts(bundleID: String) -> Bool { apps.runsShellScripts(bundleID: bundleID) }
+    func bundleVersion(bundleID: String) -> String? { apps.bundleVersion(bundleID: bundleID) }
+    func applicationCopies(bundleID: String) -> [AppCopy] { apps.applicationCopies(bundleID: bundleID) }
+    func isRunning(bundleID: String) -> Bool { apps.isRunning(bundleID: bundleID) }
+    func environment(_ key: String) -> String? { apps.environment(key) }
+}
+
+public struct MenuExample: Equatable, Sendable {
+    public let nodes: [MenuNode]
+    public let editor: MenuEditorState?
+}
+
 /// The Finder menu as the setup window previews it, without Finder.
 public enum MenuPreview {
-    /// The menu the Finder extension shows on the background of the folder `folder`: the same builder, given the
-    /// context the extension makes for that click. With an error in a setting, the rest of the menu as the extension shows
-    /// it. Nothing when a file of the config was left out (`ConfigLoadResult.fileLeftOut`): the extension shows the
-    /// defaults then, or the shared file's menu alone, whatever the file says, and a picture of that tells the person
-    /// something that is not true of their file; the problems say what is wrong.
-    ///
-    /// - Parameter separators: Whether Finder draws the separators; when it does not (`FinderMenuPresentation`) the preview leaves them out, as Finder does.
-    public static func folderMenu(_ config: ConfigLoadResult, facts: any SystemFacts, folder: URL, localizer: Localizer, separators: Bool = true) -> [MenuNode] {
-        guard !config.fileLeftOut else { return [] }
-        let context = HereContext.finder(kind: .container, selected: [], targeted: folder)
-        return FinderMenuPresentation.nodes(MenuBuilder(config: config.config, facts: facts, localizer: localizer).build(for: context), separators: separators)
+    /// All examples share one config read and one cache of installed apps. A config file left out of that read cannot be previewed.
+    public static func examples(_ config: ConfigLoadResult, facts: any SystemFacts, localizer: Localizer, separators: Bool,
+                                editable: Bool, inFile: [String]?) -> [MenuPreviewSample: MenuExample] {
+        guard !config.fileLeftOut else { return [:] }
+        let machine = MenuSampleFacts(apps: facts)
+        let builder = MenuBuilder(config: config.config, facts: machine, localizer: localizer)
+        return Dictionary(uniqueKeysWithValues: MenuPreviewSample.allCases.map { sample in
+            let context = sample.context(folder: machine.homeDirectory, files: machine.files)
+            let menu = FinderMenuPresentation.nodes(builder.build(for: context), separators: separators)
+            let editor = editable ? MenuEditor.state(config: config.config, facts: machine, localizer: localizer, context: context, inFile: inFile) : nil
+            return (sample, MenuExample(nodes: menu, editor: editor))
+        })
+    }
+
+    /// The disclosure path to a preset action includes its ancestors even when presets live inside More Agent Options.
+    public static func presetSubmenus(_ nodes: [MenuNode]) -> Set<String> {
+        var open = Set<String>()
+        func visit(_ nodes: [MenuNode], parents: [String]) {
+            for (index, node) in nodes.enumerated() {
+                let path = parents + [String(index)]
+                if node.kind == .submenu { visit(node.children, parents: path) }
+                if let id = node.actionID, case .preset? = ActionRef(parsing: id) {
+                    for length in 1..<path.count { open.insert(path.prefix(length).joined(separator: ".")) }
+                }
+            }
+        }
+        visit(nodes, parents: [])
+        return open
     }
 
     /// The lines that can be seen: each entry in order, and after a submenu whose id is in `expanded` its own entries,
@@ -49,8 +116,7 @@ public enum MenuPreview {
         return rows
     }
 
-    /// The ids of every submenu with entries in it, at any depth: the only lines that can be open. The ids are positions, so
-    /// when the menu changes an open submenu keeps its id but may name another entry; `keepingOpen` drops the ones that are gone.
+    /// The positions of every submenu with entries in it, at any depth.
     public static func submenuIDs(_ nodes: [MenuNode]) -> Set<String> {
         var ids = Set<String>()
         func collect(_ nodes: [MenuNode], path: [Int]) {
@@ -64,8 +130,25 @@ public enum MenuPreview {
         return ids
     }
 
-    /// The submenus of `open` that the menu still has.
-    public static func keepingOpen(_ open: Set<String>, in nodes: [MenuNode]) -> Set<String> {
-        open.intersection(submenuIDs(nodes))
+    /// Finder groups have distinct icons that survive translations and renamed titles. Match each sibling once so duplicates
+    /// keep their order. A moved group stays open, while a different group at its old position starts closed.
+    public static func keepingOpen(_ open: Set<String>, from previous: [MenuNode], in current: [MenuNode]) -> Set<String> {
+        guard !open.isEmpty else { return [] }
+        var kept = Set<String>()
+        func match(_ old: [MenuNode], _ new: [MenuNode], oldPrefix: String, newPrefix: String) {
+            var available = new.indices.filter { new[$0].kind == .submenu && !new[$0].children.isEmpty }
+            for (index, node) in old.enumerated() where node.kind == .submenu && !node.children.isEmpty {
+                guard let slot = available.firstIndex(where: {
+                    let candidate = new[$0]
+                    return node.icon == candidate.icon && (node.icon != nil || node.title == candidate.title)
+                }) else { continue }
+                let next = available.remove(at: slot)
+                let oldPath = oldPrefix + String(index), newPath = newPrefix + String(next)
+                if open.contains(oldPath) { kept.insert(newPath) }
+                match(node.children, new[next].children, oldPrefix: oldPath + ".", newPrefix: newPath + ".")
+            }
+        }
+        match(previous, current, oldPrefix: "", newPrefix: "")
+        return kept
     }
 }

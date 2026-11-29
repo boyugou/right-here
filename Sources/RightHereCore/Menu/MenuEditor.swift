@@ -61,10 +61,9 @@ public enum MenuEditor {
     /// The groups in the order the menu editor offers them.
     public static let groupOrder = ["open-terminal", "open-editor", "open-with", "agents", "agents-more", "presets", "new-file", "copy-path"]
 
-    /// The editor's state for the menu of the folder `folder`, built by the code the Finder extension runs.
+    /// The editor's state for the menu of this Finder context, built by the code the Finder extension runs.
     /// - Parameter inFile: what the file that decides `menu.items` writes for it (`ConfigDocument.elements(of:)`), which the changes are held to.
-    public static func state(config: Config, facts: any SystemFacts, localizer: Localizer, folder: URL, inFile: [String]?) -> MenuEditorState {
-        let context = HereContext.finder(kind: .container, selected: [], targeted: folder)
+    public static func state(config: Config, facts: any SystemFacts, localizer: Localizer, context: HereContext, inFile: [String]?) -> MenuEditorState {
         let builder = MenuBuilder(config: config, facts: facts, localizer: localizer)
         let rows = builder.entries(for: context).enumerated().map { index, result in
             MenuEditorRow(position: index + 1, entry: result.entry, nodes: result.nodes, fallbackTitle: title(of: result.entry, localizer: localizer))

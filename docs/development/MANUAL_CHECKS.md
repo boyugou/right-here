@@ -139,6 +139,10 @@ they never open one. The preview is the same code as the extension's, not Finder
    - Click a line with a chevron in the window. Its entries open in place, indented. The chevron turns down.
    - Open the same submenu in Finder. Compare its entries and separators.
    - Click an entry in the window. Nothing happens.
+   - Switch to One File and right-click a regular file in Finder. With a file preset enabled, the preview opens the branch that contains it.
+   - Switch to Two Files and select a pair of regular files in Finder. Compare their menus again. New File is absent, and a preset limited
+     to one file is absent. An empty sample still lets you switch back.
+   - Choose Edit Menu and switch samples. Check that entries keep their place and a hidden entry describes the selected sample.
 3. Change `[menu] items`, or enable another agent. Choose Install or Repair and relaunch Finder.
    - The window and the Finder menu both follow the config.
    - An app that is not installed is missing from both.
@@ -157,7 +161,7 @@ they never open one. The preview is the same code as the extension's, not Finder
 7. Overview is the first section.
    - While the Finder extension is off, it shows its remaining action first: Settings to turn it on, or Repair when installation needs repair.
    - Once the extension is on, it shows the status and the default terminal and editor.
-   - "Finder Menu" is always the menu for a folder.
+   - Revisit Finder Menu. The example you last selected is still selected.
 8. Open Worktrees.
    - The list is for the repository of the folder that you chose with "Choose Folder…".
    - Without one, it is for the first repository of your pinned and recent folders. The app has no folder of its own

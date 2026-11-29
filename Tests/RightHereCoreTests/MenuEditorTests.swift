@@ -49,7 +49,7 @@ struct MenuBuilderEntriesTests {
 struct MenuEditorTests {
     /// The state of a config file that is read on its own: what the file writes for the list is what the config says.
     private func state(_ text: String = "") -> MenuEditorState {
-        MenuEditor.state(config: config(text), facts: machine(), localizer: .english, folder: folder, inFile: try? ConfigDocument(text).elements(of: MenuEditorState.key) ?? nil)
+        MenuEditor.state(config: config(text), facts: machine(), localizer: .english, context: HereContext(origin: .container, container: folder), inFile: try? ConfigDocument(text).elements(of: MenuEditorState.key) ?? nil)
     }
 
     private let listed = "[menu]\nitems = [\"open-terminal\", \"open-editor\", \"-\", \"copy-path\", \"open-with\", \"nonsense\"]\n"
@@ -232,7 +232,7 @@ struct MenuEditorTests {
     /// The state the window has on a Mac whose own config turns something off: the config is the two files laid over each other, and the list is the shared file's.
     private func machineState(shared: String, overlay: String) -> MenuEditorState {
         let merged = ConfigLayers.load(base: .text(shared), local: .text(overlay)).config
-        return MenuEditor.state(config: merged, facts: machine(), localizer: .english, folder: folder, inFile: try? ConfigDocument(shared).elements(of: MenuEditorState.key) ?? nil)
+        return MenuEditor.state(config: merged, facts: machine(), localizer: .english, context: HereContext(origin: .container, container: folder), inFile: try? ConfigDocument(shared).elements(of: MenuEditorState.key) ?? nil)
     }
 
     @Test func aListThatThisMacCutsShortIsNotEditedByPlace() throws {

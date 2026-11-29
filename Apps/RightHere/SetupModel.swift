@@ -146,8 +146,9 @@ final class SetupModel {
     /// Choices in this window remain available without adding them to pinned or recent folders.
     private var chosenRepositories: [URL] = []
     private var isRemovingWorktree = false
-    /// The submenus of the Finder menu that are open, by `MenuPreviewRow.id`.
-    private(set) var openSubmenus: Set<String> = []
+    private(set) var menuSample: MenuPreviewSample = .folder
+    /// Positions are local to one example. An empty set remembers that the person closed every branch.
+    private var openSubmenus: [MenuPreviewSample: Set<String>] = [:]
     /// The menu page shows rows to drag, remove and add to instead of the preview.
     private(set) var isEditingMenu = false
     /// The agent whose own options the Agents page shows in place of the list; `nil` is the list.
@@ -317,13 +318,24 @@ final class SetupModel {
         checks.first { $0.id == id }
     }
 
+    private var menuExample: MenuExample? { snapshot?.menuExamples[menuSample] }
+    var canPreviewMenuSamples: Bool { menuExample != nil }
+
+    func selectMenuSample(_ sample: MenuPreviewSample) {
+        guard sample != menuSample, let example = snapshot?.menuExamples[sample] else { return }
+        menuSample = sample
+        if sample != .folder, openSubmenus[sample] == nil {
+            openSubmenus[sample] = MenuPreview.presetSubmenus(example.nodes)
+        }
+    }
+
     /// The lines of the Finder menu preview that can be seen now.
     var menuRows: [MenuPreviewRow] {
-        MenuPreview.rows(snapshot?.menu ?? [], expanded: openSubmenus)
+        MenuPreview.rows(menuExample?.nodes ?? [], expanded: openSubmenus[menuSample] ?? [])
     }
 
     /// The menu as rows to edit, and what can be added to it; `nil` while the config cannot be edited (it has an error, or there is none).
-    var menuEditor: MenuEditorState? { snapshot?.menuEditor }
+    var menuEditor: MenuEditorState? { menuExample?.editor }
 
     /// This Mac's own config file lists the menu, so a change is made there and not in the shared one.
     var menuIsMachineOwn: Bool { snapshot?.menuTarget == .local }
@@ -380,7 +392,7 @@ final class SetupModel {
     }
 
     func toggleSubmenu(_ id: String) {
-        if !openSubmenus.insert(id).inserted { openSubmenus.remove(id) }
+        if !openSubmenus[menuSample, default: []].insert(id).inserted { openSubmenus[menuSample]?.remove(id) }
     }
 
     var showsFolderSearch: Bool { !folders.pins.isEmpty || !folders.recents.isEmpty || !folderQuery.isEmpty }
@@ -1053,6 +1065,7 @@ final class SetupModel {
         guard var current = snapshot, editedAt == nil || editedAt.map({ $0 <= started }) == true else { return }
         if let services, !checks.isEmpty { checks = checks.replacing(services) }
         editedAt = .now
+        let previousExamples = current.menuExamples
         current.take(shown)
         current.configState = read.state
         snapshot = current
@@ -1061,9 +1074,7 @@ final class SetupModel {
         if let open = agentDetail, !shown.agentOptions.contains(where: { $0.id == open }) { agentDetail = nil }
         if let open = presetDetail, shown.presets?.row(id: open) == nil { presetDetail = nil }
         if let open = variantDetail, !(shown.agentOptions.first { $0.id == open.agent }?.variants.contains { $0.id == open.id } ?? false) { variantDetail = nil }
-        openSubmenus = MenuPreview.keepingOpen(openSubmenus, in: shown.menu)
-        if shown.editor == nil { isEditingMenu = false }
-        warmIcons(shown.menu, editor: shown.editor, general: shown.general, apps: shown.apps)
+        updateMenuExamples(in: current, previous: previousExamples)
     }
 
     func showExtensionSettings() {
@@ -1272,6 +1283,7 @@ final class SetupModel {
             // The check of the Quick Actions that a change of their list made says they differ (`refreshEditable`): an older read does not know of the change, and would say they are as the config asks.
             if let services = checks.first(where: { $0.id == .services }) { loaded.checks = loaded.checks.replacing(services) }
         }
+        let previousExamples = snapshot?.menuExamples ?? [:]
         snapshot = loaded
         if let open = agentDetail, !loaded.agentOptions.contains(where: { $0.id == open }) { agentDetail = nil }
         if let open = presetDetail, loaded.presets?.row(id: open) == nil { presetDetail = nil }
@@ -1286,11 +1298,18 @@ final class SetupModel {
         applyWorktreeFolders(loaded.folders)
         offer = loaded.offer
         updateChoices(from: loaded.offer)
-        // The ids of the open submenus are positions: a changed menu may have another entry at a position that was open.
-        openSubmenus = MenuPreview.keepingOpen(openSubmenus, in: loaded.menu)
-        warmIcons(loaded.menu, editor: loaded.menuEditor, general: loaded.general, apps: loaded.apps, offer: loaded.offer)
+        updateMenuExamples(in: loaded, previous: previousExamples)
         if selectedTab == .worktrees { Task { await refreshWorktrees() } }
         if selectedTab == .config { Task { await openConfigPage(keepingDraft: true) } }
+    }
+
+    private func updateMenuExamples(in current: SetupSnapshot, previous: [MenuPreviewSample: MenuExample]) {
+        if menuEditor == nil { isEditingMenu = false }
+        for (sample, opened) in openSubmenus {
+            openSubmenus[sample] = MenuPreview.keepingOpen(opened, from: previous[sample]?.nodes ?? [], in: current.menuExamples[sample]?.nodes ?? [])
+        }
+        let nodes = MenuPreviewSample.allCases.flatMap { current.menuExamples[$0]?.nodes ?? [] }
+        warmIcons(nodes, editor: menuEditor, general: current.general, apps: current.apps, offer: current.offer)
     }
 
     func chooseAgent(_ id: String, selected: Bool) {
@@ -1464,8 +1483,8 @@ final class SetupModel {
     }
 
     /// For `--submenus`: these submenus of the Finder menu start open.
-    func simulate(openSubmenus ids: Set<String>) {
-        openSubmenus = ids
+    func simulateAllSubmenusOpen() {
+        openSubmenus[menuSample] = MenuPreview.submenuIDs(menuExample?.nodes ?? [])
         selectedTab = .menu
     }
 

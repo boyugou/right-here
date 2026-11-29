@@ -31,10 +31,8 @@ public struct SetupSnapshot: Sendable, Equatable {
     public var language: String?
     /// The copies of the app in the Applications folders, newest first (`AppCopies.installed`); `nil` when they were not looked at.
     public var installedCopies: [AppCopy]?
-    /// The Finder menu for a folder, built the way the Finder extension builds it; empty when the config has errors.
-    public var menu: [MenuNode]
-    /// The same menu as rows to edit, and what can be added to it; `nil` when the config has errors or there is none (an edit needs a text that reads).
-    public var menuEditor: MenuEditorState?
+    /// The Finder menus and corresponding editable rows for each sample. An unreadable config has no examples.
+    public var menuExamples: [MenuPreviewSample: MenuExample]
     /// The file an edit of the menu goes to: the machine's own when it lists the menu, else the shared one.
     public var menuTarget: ConfigTarget
     /// The terminal, the editor, the agents and the permission prompts as settings to edit; `nil` when the config has errors or there is none.
@@ -73,7 +71,7 @@ public struct SetupSnapshot: Sendable, Equatable {
     public var readAt: ContinuousClock.Instant
     public var configState: SetupConfigState?
 
-    public init(checks: [DoctorCheck] = [], menu: [MenuNode] = [], menuEditor: MenuEditorState? = nil, menuTarget: ConfigTarget = .shared, general: GeneralSettingsState? = nil, agentsTarget: ConfigTarget = .shared,
+    public init(checks: [DoctorCheck] = [], menuExamples: [MenuPreviewSample: MenuExample] = [:], menuTarget: ConfigTarget = .shared, general: GeneralSettingsState? = nil, agentsTarget: ConfigTarget = .shared,
                 agentOptions: [AgentOptionsState] = [], presets: PresetsState? = nil, newFile: NewFileState? = nil, copyPath: CopyPathState? = nil, quickActions: QuickActionsState? = nil, apps: AppsState? = nil, proposals: [ConfigProposal] = [], folders: FolderSnapshot = FolderSnapshot(),
                 configFile: URL, configExists: Bool = true, offer: SetupOffer? = nil, configProblems: [ConfigDiagnostic] = [], mcpCommand: String = AppIdentity.cliName, home: URL, readAt: ContinuousClock.Instant = .now,
                 agentCommands: LoginShellFacts? = nil, promptsOffByAlias: [String: String] = [:], language: String? = nil, installedCopies: [AppCopy]? = nil, underneath: [String: String] = [:], configState: SetupConfigState? = nil) {
@@ -84,8 +82,7 @@ public struct SetupSnapshot: Sendable, Equatable {
         self.agentCommands = agentCommands
         self.language = language
         self.installedCopies = installedCopies
-        self.menu = menu
-        self.menuEditor = menuEditor
+        self.menuExamples = menuExamples
         self.menuTarget = menuTarget
         self.general = general
         self.agentsTarget = agentsTarget
@@ -112,15 +109,14 @@ public struct SetupSnapshot: Sendable, Equatable {
 
     /// The parts that come from the config alone, as this snapshot has them.
     public var configPart: MenuSnapshot {
-        MenuSnapshot(menu: menu, editor: menuEditor, target: menuTarget, general: general, agentsTarget: agentsTarget, agentOptions: agentOptions, presets: presets, newFile: newFile,
+        MenuSnapshot(examples: menuExamples, target: menuTarget, general: general, agentsTarget: agentsTarget, agentOptions: agentOptions, presets: presets, newFile: newFile,
                      copyPath: copyPath, quickActions: quickActions, apps: apps, problems: configProblems, language: language, underneath: underneath)
     }
 
     /// The parts that come from the config alone, all of them, from `shown`: a read of the config after a change, or what the window showed when a read of the whole state that began before
     /// the change ends. One list of them, so that no part of an older read is shown beside the newer ones.
     public mutating func take(_ shown: MenuSnapshot) {
-        menu = shown.menu
-        menuEditor = shown.editor
+        menuExamples = shown.examples
         menuTarget = shown.target
         general = shown.general
         agentsTarget = shown.agentsTarget
@@ -138,8 +134,7 @@ public struct SetupSnapshot: Sendable, Equatable {
 
 /// The parts of the state that come from the config alone: what the editors redraw after a change, without asking the doctor (which starts the login shell).
 public struct MenuSnapshot: Sendable, Equatable {
-    public var menu: [MenuNode]
-    public var editor: MenuEditorState?
+    public var examples: [MenuPreviewSample: MenuExample]
     public var target: ConfigTarget
     public var general: GeneralSettingsState?
     public var agentsTarget: ConfigTarget
@@ -203,7 +198,7 @@ public struct SetupLoader: Sendable {
             config.bypassFlag(addedByAlias: doctor.shell.locations[agent.executable], of: agent).map { (agent.id, $0) }
         }, uniquingKeysWith: { first, _ in first })
         return SetupSnapshot(
-            checks: checks, menu: shown.menu, menuEditor: shown.editor, menuTarget: shown.target, general: shown.general, agentsTarget: shown.agentsTarget, agentOptions: shown.agentOptions, presets: shown.presets, newFile: shown.newFile,
+            checks: checks, menuExamples: shown.examples, menuTarget: shown.target, general: shown.general, agentsTarget: shown.agentsTarget, agentOptions: shown.agentOptions, presets: shown.presets, newFile: shown.newFile,
             copyPath: shown.copyPath, quickActions: shown.quickActions, apps: shown.apps, proposals: ConfigService(paths: paths).pending(), folders: await folders(),
             configFile: loaded.file, configExists: configExists, offer: offer,
             configProblems: loaded.result.diagnostics,
@@ -233,13 +228,12 @@ public struct SetupLoader: Sendable {
 
     private func menuSnapshot(_ loaded: LoadedConfig) -> MenuSnapshot {
         let localizer = self.localizer ?? loaded.config.localizer
-        // What is drawn of the menu isolates its names, as the Finder menu does (`Localizer.isolatingNames`).
-        let menu = MenuPreview.folderMenu(loaded.result, facts: facts, folder: facts.homeDirectory, localizer: localizer.isolatingNames(), separators: separators)
         // A file that is not TOML cannot be edited, and a config that is not there is made by the setup, not by an edit. One with an error in a setting can, as with
         // `rh config`: a change is refused for an error it brings, and a list or an entry that the config left out is not changed by place (`isExact`, `entryLocations`).
         let editable = !loaded.result.fileLeftOut && loaded.fileExists
         let service = ConfigService(paths: paths)
-        let editor = editable ? MenuEditor.state(config: loaded.config, facts: facts, localizer: localizer.isolatingNames(), folder: facts.homeDirectory, inFile: service.listed(MenuEditorState.key)) : nil
+        let examples = MenuPreview.examples(loaded.result, facts: facts, localizer: localizer.isolatingNames(), separators: separators,
+                                            editable: editable, inFile: editable ? service.listed(MenuEditorState.key) : nil)
         let general = editable ? GeneralSettings.state(config: loaded.config, facts: facts, listedAgents: service.listed(GeneralSettingsState.agentsKey)) : nil
         let options = general?.agents.compactMap { agent -> AgentOptionsState? in
             let entries = service.entryLocations(of: AgentVariants.table(of: agent.id), in: loaded.result)
@@ -254,7 +248,7 @@ public struct SetupLoader: Sendable {
         let quickActions = editable ? QuickActionsOptions.state(config: loaded.config, facts: facts, localizer: localizer, listed: service.listed(QuickActionsOptions.key),
                                                                 sharedDefaults: ActionRegistry.defaultServiceItems(enabledAgents: ConfigStore.sharedConfig(paths: paths).enabledAgents)) : nil
         let apps = editable ? AppOptions.state(config: loaded.config, entries: service.entryLocations(of: "app", in: loaded.result), facts: facts) : nil
-        return MenuSnapshot(menu: menu, editor: editor, target: service.owner(of: MenuEditorState.key), general: general,
+        return MenuSnapshot(examples: examples, target: service.owner(of: MenuEditorState.key), general: general,
                             agentsTarget: service.owner(of: GeneralSettingsState.agentsKey), agentOptions: options, presets: presets, newFile: newFile, copyPath: copyPath, quickActions: quickActions, apps: apps, problems: loaded.result.diagnostics,
                             language: loaded.config.language,
                             underneath: editable ? Self.underneath(service: service, shared: ConfigStore.sharedConfig(paths: paths), agents: options.map(\.id)) : [:])

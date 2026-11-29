@@ -1171,7 +1171,7 @@ MUTANTS = [
     ("a row moved down by the keyboard goes before the row below it", "Apps/RightHere/SetupModel.swift",
      "await moveMenuRows(from: IndexSet(integer: position - 1), to: offset > 0 ? target + 1 : target)", "await moveMenuRows(from: IndexSet(integer: position - 1), to: target)"),
     ("editing goes on when the config can no longer be edited", "Apps/RightHere/SetupModel.swift",
-     "if shown.editor == nil { isEditingMenu = false }", "_ = shown.editor"),
+     "if menuEditor == nil { isEditingMenu = false }", "_ = menuEditor"),
     ("the menu rows are read with the doctor after every change", "Apps/RightHere/SetupModel.swift",
      "        let read = await loader.configuration()\n", "        let read = await loader.configuration()\n        await refresh()\n"),
     # The Config page (ADR 0026).
@@ -1233,7 +1233,7 @@ MUTANTS = [
     ("a separator inside a submenu is left in", "Sources/RightHereKit/FinderMenuPresentation.swift",
      "copy.children = Self.nodes(node.children, separators: false)", "copy.children = node.children"),
     ("the window shows separators that Finder does not", "Sources/RightHereKit/SetupLoader.swift",
-     "localizer: localizer.isolatingNames(), separators: separators)", "localizer: localizer.isolatingNames())"),
+     "localizer: localizer.isolatingNames(), separators: separators,", "localizer: localizer.isolatingNames(), separators: true,"),
     # A list is changed by place only when the window showed the list the file has (ADR 0026).
     ("a change by place is made on a list that is not the one that was read", "Sources/RightHereCore/Config/ConfigDocument.swift",
      "        guard try elements(of: path) == items else { throw EditError.changedMeanwhile(path) }\n        return self", "        return self"),
@@ -2455,7 +2455,7 @@ MUTANTS = [
     ("the window edits nothing of a config with an error in a setting", "Sources/RightHereKit/SetupLoader.swift",
      "let editable = !loaded.result.fileLeftOut && loaded.fileExists", "let editable = !loaded.result.hasErrors && loaded.fileExists"),
     ("the menu's picture shows the defaults for a file that was left out", "Sources/RightHereKit/MenuPreview.swift",
-     "        guard !config.fileLeftOut else { return [] }\n", ""),
+     "        guard !config.fileLeftOut else { return [:] }\n", ""),
     ("an overlay that is not TOML is not said to be left out", "Sources/RightHereCore/Config/ConfigLayers.swift",
      "                                          diagnostics: baseDiagnostics + (built?.diagnostics ?? []) + localDiagnostics)\n            result.fileLeftOut = true\n",
      "                                          diagnostics: baseDiagnostics + (built?.diagnostics ?? []) + localDiagnostics)\n"),

@@ -129,6 +129,10 @@ private func loaded(_ config: Config, diagnostics: [ConfigDiagnostic] = []) -> C
     ConfigLoadResult(config: config, diagnostics: diagnostics)
 }
 
+private func folderPreview(_ config: ConfigLoadResult, localizer: Localizer) -> [MenuNode] {
+    MenuPreview.examples(config, facts: machine(), localizer: localizer, separators: true, editable: false, inFile: nil)[.folder]?.nodes ?? []
+}
+
 private let anError = ConfigDiagnostic(severity: .error, path: "", message: "expected ] to close the table", line: 1)
 private let aWarning = ConfigDiagnostic(severity: .warning, path: "general.terminl", message: "unknown key")
 
@@ -137,7 +141,7 @@ struct MenuPreviewFolderMenuTests {
     private let config = Config(enabledAgents: ["claude", "codex"])
 
     @Test func thePreviewIsWhatMenuBuilderBuildsForAFolder() {
-        let preview = MenuPreview.folderMenu(loaded(config), facts: machine(), folder: home, localizer: .english)
+        let preview = folderPreview(loaded(config), localizer: .english)
         let built = MenuBuilder(config: config, facts: machine(), localizer: .english).build(for: HereContext(origin: .container, container: home))
         #expect(preview == built)
         // Not only equal to itself: the menu a person with this config and these apps sees on a folder.
@@ -147,7 +151,7 @@ struct MenuPreviewFolderMenuTests {
     }
 
     @Test func everyEntryOfTheBuiltMenuIsOnSomeLineOfItsRows() {
-        let preview = MenuPreview.folderMenu(loaded(config), facts: machine(), folder: home, localizer: .english)
+        let preview = folderPreview(loaded(config), localizer: .english)
         var expanded: Set<String> = []
         while let next = MenuPreview.rows(preview, expanded: expanded).first(where: { $0.hasChildren && !$0.isExpanded }) { expanded.insert(next.id) }
         let all = MenuPreview.rows(preview, expanded: expanded)
@@ -156,18 +160,46 @@ struct MenuPreviewFolderMenuTests {
         #expect(all.count > preview.count)
     }
 
-    @Test func itIsTheMenuForAFolderAndNotTheOneForSelectedFiles() {
-        // The agent presets name files and New File needs at most one item, so two files get the first and no second:
-        // the opposite of a folder.
-        let config = Config(enabledAgents: ["claude"], menuItems: ["presets", "new-file"])
-        let files = HereContext(origin: .items, items: [home.appendingPathComponent("a.txt"), home.appendingPathComponent("b.txt")])
-        #expect(MenuBuilder(config: config, facts: machine()).build(for: files).map(\.title) == ["Agent Presets"])
-        let preview = MenuPreview.folderMenu(loaded(config), facts: machine(), folder: home, localizer: .english)
-        #expect(preview.map(\.title) == ["New File"])
+    @Test func eachSampleMatchesFinderIncludingTheNumberOfFilesAndTheInstalledApps() throws {
+        var config = Config(enabledAgents: ["claude"], menuItems: ["presets", "new-file", "open-with"])
+        config.presets = [AgentPreset(id: "solo", title: "One at a time", prompt: "Read {files}", maxFiles: 1)]
+        var facts = machine()
+        let files = ["a.txt", "b.txt"].map { home.appendingPathComponent($0, isDirectory: false) }
+        facts.files = Set(files.map(\.path))
+        // An actual directory with the example's name must not change the preview's regular file into a folder.
+        facts.directories.insert("/Menu Preview/Notes.txt")
+        let examples = MenuPreview.examples(loaded(config), facts: facts, localizer: .english, separators: false, editable: true, inFile: config.menuItems)
+        let selections: [(MenuPreviewSample, [URL], [String])] = [
+            (.folder, [], ["New File", "Open With"]),
+            (.oneFile, [files[0]], ["Agent Presets", "New File", "Open With"]),
+            (.twoFiles, files, ["Open With"]),
+        ]
+        for (sample, selected, titles) in selections {
+            let example = try #require(examples[sample])
+            let finder = HereContext.finder(kind: selected.isEmpty ? .container : .items, selected: selected, targeted: home)
+            let actual = MenuBuilder(config: config, facts: facts).build(for: finder)
+            #expect(example.nodes == FinderMenuPresentation.nodes(actual, separators: false))
+            #expect(example.nodes.map(\.title) == titles)
+            let editor = try #require(example.editor)
+            #expect(editor.rows.map(\.entry) == config.menuItems)
+            #expect(editor.rows.flatMap(\.nodes) == actual)
+            #expect(editor.isExact)
+        }
+    }
+
+    @Test func findingThePresetBranchesLeavesUnrelatedAndTopLevelActionsAlone() {
+        let config = Config(enabledAgents: ["claude"], menuItems: ["open-with", "agents-more", "new-file", "preset.review"])
+        let examples = MenuPreview.examples(loaded(config), facts: machine(), localizer: .english, separators: true, editable: false, inFile: nil)
+        let menu = examples[.oneFile]?.nodes ?? []
+        let open = MenuPreview.presetSubmenus(menu)
+        let rows = MenuPreview.rows(menu, expanded: open)
+        #expect(rows.filter(\.isExpanded).map(\.title) == ["More Agent Options", "Agent Presets"])
+        #expect(rows.contains { $0.title == "Review" && $0.level == 2 })
+        #expect(examples[.oneFile]?.editor == nil)
     }
 
     @Test func itFollowsTheLanguageItIsGiven() {
-        let german = MenuPreview.folderMenu(loaded(config), facts: machine(), folder: home, localizer: Localizer(languages: ["de"]))
+        let german = folderPreview(loaded(config), localizer: Localizer(languages: ["de"]))
         #expect(german.first?.title == "In Ghostty öffnen")
         #expect(german.contains { $0.title == "Neue Datei" })
     }
@@ -175,22 +207,22 @@ struct MenuPreviewFolderMenuTests {
     @Test func anErrorInASettingShowsTheRestOfTheMenuAndAFileLeftOutShowsNothing() {
         // The extension shows what is valid in a config with an error in a setting: that is the menu, and the problems say what is wrong.
         let anErrorInASetting = ConfigDiagnostic(severity: .error, path: "general.terminal", message: "unknown terminal \"nonsense\"")
-        let menu = MenuPreview.folderMenu(loaded(config), facts: machine(), folder: home, localizer: .english)
-        #expect(!menu.isEmpty && MenuPreview.folderMenu(loaded(config, diagnostics: [aWarning, anErrorInASetting]), facts: machine(), folder: home, localizer: .english) == menu)
+        let menu = folderPreview(loaded(config), localizer: .english)
+        #expect(!menu.isEmpty && folderPreview(loaded(config, diagnostics: [aWarning, anErrorInASetting]), localizer: .english) == menu)
         // A file that is not TOML is left out, and the menu would be the defaults whatever the file says.
         var leftOut = loaded(config, diagnostics: [anError])
         leftOut.fileLeftOut = true
-        #expect(MenuPreview.folderMenu(leftOut, facts: machine(), folder: home, localizer: .english).isEmpty)
+        #expect(folderPreview(leftOut, localizer: .english).isEmpty)
     }
 
     @Test func aWarningAloneStillShowsTheMenu() {
-        let menu = MenuPreview.folderMenu(loaded(config, diagnostics: [aWarning]), facts: machine(), folder: home, localizer: .english)
+        let menu = folderPreview(loaded(config, diagnostics: [aWarning]), localizer: .english)
         #expect(!menu.isEmpty)
     }
 
     @Test func aMenuWithNothingInItShowsNothing() {
         let empty = Config(menuItems: [])
-        #expect(MenuPreview.folderMenu(loaded(empty), facts: machine(), folder: home, localizer: .english).isEmpty)
+        #expect(folderPreview(loaded(empty), localizer: .english).isEmpty)
     }
 
     private func paths(in directory: URL) -> RHPaths {
@@ -203,14 +235,14 @@ struct MenuPreviewFolderMenuTests {
         try "[general\nterminal = \"ghostty\"\n".write(to: paths(in: directory).configFile, atomically: true, encoding: .utf8)
         let result = ConfigStore.load(paths: paths(in: directory)).result
         #expect(result.hasErrors)
-        #expect(MenuPreview.folderMenu(result, facts: machine(), folder: home, localizer: .english).isEmpty)
+        #expect(folderPreview(result, localizer: .english).isEmpty)
     }
 
     @Test func noConfigFileMeansTheDefaultMenu() throws {
         let directory = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let result = ConfigStore.load(paths: paths(in: directory)).result
-        let menu = MenuPreview.folderMenu(result, facts: machine(), folder: home, localizer: .english)
+        let menu = folderPreview(result, localizer: .english)
         #expect(menu.map(\.title).contains("Copy Path"))
         #expect(menu == MenuBuilder(config: .default, facts: machine()).build(for: HereContext(origin: .container, container: home)))
     }

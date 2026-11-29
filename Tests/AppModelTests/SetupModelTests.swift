@@ -790,6 +790,54 @@ struct SetupModelMenuEditingTests {
 
     private func entries(_ mac: Mac) -> [String] { mac.model.menuEditor?.rows.map(\.entry) ?? [] }
 
+    @Test func thePreviewSelectionStaysLocalAndRemembersWhichPresetBranchesWereClosed() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        let source = "[general]\nagents = [\"claude\"]\n[menu]\nitems = [\"presets\", \"new-file\"]\n"
+        try mac.writeConfig(source)
+        await mac.model.refresh()
+        let calls = mac.runner.calls.count
+        #expect(mac.model.menuSample == .folder && mac.model.menuRows.map(\.title) == ["New File"])
+        mac.model.selectMenuSample(.oneFile)
+        let presets = try #require(mac.model.menuRows.first { $0.title == "Agent Presets" })
+        #expect(presets.isExpanded && mac.model.menuRows.contains { $0.title == "Review" })
+        mac.model.toggleSubmenu(presets.id)
+        mac.model.selectMenuSample(.twoFiles)
+        #expect(mac.model.menuRows.contains { $0.title == "Review" })
+        #expect(!mac.model.menuRows.contains { $0.title == "New File" })
+        mac.model.selectMenuSample(.oneFile)
+        #expect(!mac.model.menuRows.contains { $0.title == "Review" })
+        #expect(mac.runner.calls.count == calls && text(mac) == source)
+        await mac.model.refresh()
+        #expect(mac.model.menuSample == .oneFile && mac.model.menuRows.first?.isExpanded == false)
+        mac.model.setEditingMenu(true)
+        mac.model.selectMenuSample(.twoFiles)
+        #expect(mac.model.menuEditor?.rows.last?.nodes.isEmpty == true)
+        await mac.model.removeMenuRow(2)
+        #expect(entries(mac) == ["presets"] && mac.model.menuRows.contains { $0.title == "Review" })
+        await mac.model.undoEdit()
+        #expect(text(mac) == source && mac.model.menuSample == .twoFiles)
+    }
+
+    @Test func anEmptySelectionCanSwitchBackAndARepairKeepsTheSample() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        mac.model.selectMenuSample(.twoFiles)
+        #expect(!mac.model.canPreviewMenuSamples && mac.model.menuSample == .folder)
+        try mac.writeConfig("[menu]\nitems = [\"new-file\"]\n")
+        await mac.model.refresh()
+        mac.model.selectMenuSample(.twoFiles)
+        #expect(mac.model.canPreviewMenuSamples && mac.model.menuRows.isEmpty)
+        mac.model.selectMenuSample(.folder)
+        #expect(mac.model.menuRows.map(\.title) == ["New File"])
+        mac.model.selectMenuSample(.twoFiles)
+        mac.model.setEditingMenu(true)
+        try mac.writeConfig("[menu\n")
+        await mac.model.refresh()
+        #expect(!mac.model.canPreviewMenuSamples && mac.model.menuEditor == nil && !mac.model.isEditingMenu)
+        try mac.writeConfig("[menu]\nitems = [\"reveal\"]\n")
+        await mac.model.refresh()
+        #expect(mac.model.canPreviewMenuSamples && mac.model.menuSample == .twoFiles && !mac.model.menuRows.isEmpty)
+    }
+
     @Test func overviewOpensTheEditorWhereAChoiceCanBeAddedAndUndone() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         await mac.model.refresh()
@@ -3043,7 +3091,7 @@ struct SetupModelGapTests {
         #expect(now.copyPath == fresh.copyPath, "Copy Path")
         #expect(now.quickActions == fresh.quickActions, "Quick Actions")
         #expect(now.general == fresh.general, "the terminal")
-        #expect(now.menuEditor == fresh.menuEditor, "the rows of the menu editor")
+        #expect(now.menuExamples == fresh.menuExamples, "each preview and its rows to edit")
         #expect(now.configProblems == fresh.configProblems, "the config's problems")
     }
 

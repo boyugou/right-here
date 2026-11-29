@@ -369,7 +369,7 @@ extension LocalizedMessage {
     public static var appMcpCopied: LocalizedMessage { LocalizedMessage(.appMcpCopied) }
     /// Add to Menu
     public static var appMenuAdd: LocalizedMessage { LocalizedMessage(.appMenuAdd) }
-    /// This previews the menu for a folder. Expand submenus here; run actions in Finder. File-specific items appear when files are selected.
+    /// Expand submenus in the preview. Run actions in Finder.
     public static var appMenuCaption: LocalizedMessage { LocalizedMessage(.appMenuCaption) }
     /// The menu preview is unavailable until the configuration errors are fixed.
     public static var appMenuConfigError: LocalizedMessage { LocalizedMessage(.appMenuConfigError) }
@@ -377,7 +377,7 @@ extension LocalizedMessage {
     public static var appMenuDefaultNote: LocalizedMessage { LocalizedMessage(.appMenuDefaultNote) }
     /// Edit Menu
     public static var appMenuEdit: LocalizedMessage { LocalizedMessage(.appMenuEdit) }
-    /// Drag a line to move it. Each change is saved to your config file at once. Finder shows it the next time you open the menu.
+    /// Drag rows to reorder them. Each edit immediately updates the Finder menu for all selections.
     public static var appMenuEditCaption: LocalizedMessage { LocalizedMessage(.appMenuEditCaption) }
     /// Done
     public static var appMenuEditDone: LocalizedMessage { LocalizedMessage(.appMenuEditDone) }
@@ -389,7 +389,7 @@ extension LocalizedMessage {
     public static func appMenuEditedMoved(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appMenuEditedMoved, [argument1]) }
     /// Removed “%@”
     public static func appMenuEditedRemoved(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appMenuEditedRemoved, [argument1]) }
-    /// There is no menu to show right now. The reason is listed under Checks.
+    /// No menu items for this selection.
     public static var appMenuEmpty: LocalizedMessage { LocalizedMessage(.appMenuEmpty) }
     /// Not in the Menu
     public static var appMenuHiddenHeading: LocalizedMessage { LocalizedMessage(.appMenuHiddenHeading) }
@@ -403,10 +403,18 @@ extension LocalizedMessage {
     public static var appMenuMoveUp: LocalizedMessage { LocalizedMessage(.appMenuMoveUp) }
     /// Set up Right Here to preview your Finder menu.
     public static var appMenuNeedsSetup: LocalizedMessage { LocalizedMessage(.appMenuNeedsSetup) }
-    /// Nothing is shown for this on this Mac
+    /// Doesn’t appear for this selection
     public static var appMenuNothingHere: LocalizedMessage { LocalizedMessage(.appMenuNothingHere) }
     /// Remove %@ from the menu
     public static func appMenuRemoveItem(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appMenuRemoveItem, [argument1]) }
+    /// Folder background
+    public static var appMenuSampleFolder: LocalizedMessage { LocalizedMessage(.appMenuSampleFolder) }
+    /// Preview for
+    public static var appMenuSampleLabel: LocalizedMessage { LocalizedMessage(.appMenuSampleLabel) }
+    /// 1 file
+    public static var appMenuSampleOneFile: LocalizedMessage { LocalizedMessage(.appMenuSampleOneFile) }
+    /// 2 files
+    public static var appMenuSampleTwoFiles: LocalizedMessage { LocalizedMessage(.appMenuSampleTwoFiles) }
     /// Separator
     public static var appMenuSeparator: LocalizedMessage { LocalizedMessage(.appMenuSeparator) }
     /// Submenu, collapsed

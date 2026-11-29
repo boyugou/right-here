@@ -153,7 +153,7 @@ struct MenuReviewTests {
     @Test func whatTheMenuEditorOffersToAddNeverMakesTwoLinesThatReadTheSame() {
         let facts = reviewMachine()
         let config = Config(enabledAgents: ["claude"])
-        let state = MenuEditor.state(config: config, facts: facts, localizer: .english, folder: URL(fileURLWithPath: code), inFile: nil)
+        let state = MenuEditor.state(config: config, facts: facts, localizer: .english, context: HereContext(origin: .container, container: URL(fileURLWithPath: code)), inFile: nil)
         var sameTitle: [String] = []
         var submenuRepeats: [String] = []
         for choice in state.choices where choice.section != .group {

@@ -561,7 +561,7 @@ struct FirstRunCard: View {
 
 // MARK: Finder menu
 
-/// The menu Finder shows for a folder, built by the code the extension runs: the lines it would show, with the submenus that open
+/// The menu Finder shows for the selected example, built by the code the extension runs: the lines it would show, with the submenus that open
 /// in place. With Edit, the lines become rows that can be dragged, removed and added to (`MenuEditorView`).
 struct MenuPage: View {
     let model: SetupModel
@@ -598,51 +598,140 @@ struct MenuPage: View {
                 }
             }
 
-            if model.snapshot == nil {
-                ProgressRow(message: .appChecking)
-            } else if model.isEditingMenu, let editor = model.menuEditor {
-                MenuEditorView(model: model, editor: editor)
-            } else if model.menuRows.isEmpty {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text(l10n.string(model.snapshot?.configHasErrors == true ? .appMenuConfigError : !model.configIsThere ? .appMenuNeedsSetup : .appMenuEmpty))
-                        .font(.callout)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if model.snapshot?.configHasErrors == true {
-                        Button(l10n.string(SetupTab.config.titleKey)) { Task { await model.showConfigProblem() } }
-                            .buttonStyle(.bordered)
-                    } else if !model.configIsThere {
-                        Button(l10n.string(SetupTab.overview.titleKey)) { model.select(.overview) }
-                            .buttonStyle(.bordered)
-                    }
-                }
-            } else {
-                // A picture of the menu as Finder shows it, as wide as its lines, so that it does not read as one more list of settings. A line
-                // longer than the page (a title of the person's own) cuts it at the page's width instead of widening the page.
-                let menu = VStack(spacing: 0) {
-                    ForEach(model.menuRows) { row in
-                        MenuLine(row: row, image: model.image(for: row.icon)) {
-                            model.toggleSubmenu(row.id)
-                        }
-                    }
-                }
-                .padding(.vertical, 5)
-                .frame(minWidth: 280)
-                // On a stage of the group's colour across the page, the menu in its middle: a menu on the bare page, at its leading edge, floated
-                // there with the right half of the page empty (a design review of 0.3.21).
-                ViewThatFits(in: .horizontal) {
-                    menu.fixedSize(horizontal: true, vertical: false)
-                    menu
-                }
-                .background(MenuCard())
-                .padding(24)
-                .frame(maxWidth: .infinity)
-                .panel()
+            VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+                if model.canPreviewMenuSamples { MenuSamplePicker(model: model) }
+                menuContent
             }
             if let state = model.newFile { NewFilePanel(model: model, state: state) }
             if let state = model.copyPath { CopyPathPanel(model: model, state: state) }
             if let state = model.quickActions { QuickActionsPanel(model: model, state: state) }
         }
     }
+
+    @ViewBuilder private var menuContent: some View {
+        if model.snapshot == nil {
+            ProgressRow(message: .appChecking)
+        } else if model.isEditingMenu, let editor = model.menuEditor {
+            MenuEditorView(model: model, editor: editor)
+        } else if model.menuRows.isEmpty {
+            emptyMenu
+        } else {
+            // A picture of the menu as Finder shows it, as wide as its lines, so that it does not read as one more list of settings. A line
+            // longer than the page (a title of the person's own) cuts it at the page's width instead of widening the page.
+            let menu = VStack(spacing: 0) {
+                ForEach(model.menuRows) { row in
+                    MenuLine(row: row, image: model.image(for: row.icon)) {
+                        model.toggleSubmenu(row.id)
+                    }
+                }
+            }
+            .padding(.vertical, 5)
+            .frame(minWidth: 280)
+            // On a stage of the group's colour across the page, the menu in its middle: a menu on the bare page, at its leading edge, floated
+            // there with the right half of the page empty (a design review of 0.3.21).
+            ViewThatFits(in: .horizontal) {
+                menu.fixedSize(horizontal: true, vertical: false)
+                menu
+            }
+            .background(MenuCard())
+            .padding(24)
+            .frame(maxWidth: .infinity)
+            .panel()
+        }
+    }
+
+    @ViewBuilder private var emptyMenu: some View {
+        if !model.configIsThere || model.snapshot?.configHasErrors == true {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(l10n.string(emptyMenuMessage))
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                if model.snapshot?.configHasErrors == true {
+                    Button(l10n.string(SetupTab.config.titleKey)) { Task { await model.showConfigProblem() } }
+                        .buttonStyle(.bordered)
+                } else if !model.configIsThere {
+                    Button(l10n.string(SetupTab.overview.titleKey)) { model.select(.overview) }
+                        .buttonStyle(.bordered)
+                }
+            }
+        } else {
+            EmptyList { Text(l10n.string(.appMenuEmpty)) }
+        }
+    }
+
+    private var emptyMenuMessage: LocalizationKey {
+        if model.snapshot?.configHasErrors == true && !model.canPreviewMenuSamples { return .appMenuConfigError }
+        return model.configIsThere ? .appMenuEmpty : .appMenuNeedsSetup
+    }
+}
+
+private struct MenuSamplePicker: View {
+    let model: SetupModel
+    @Environment(\.localizer) private var l10n
+    @Environment(\.colorScheme) private var scheme
+
+    private func title(_ sample: MenuPreviewSample) -> String {
+        switch sample {
+        case .folder: l10n.string(.appMenuSampleFolder)
+        case .oneFile: l10n.string(.appMenuSampleOneFile)
+        case .twoFiles: l10n.string(.appMenuSampleTwoFiles)
+        }
+    }
+
+    private var picker: some View {
+        Picker(l10n.string(.appMenuSampleLabel), selection: Binding(get: { model.menuSample }, set: model.selectMenuSample)) {
+            ForEach(MenuPreviewSample.allCases, id: \.self) { sample in Text(verbatim: title(sample)).tag(sample) }
+        }
+    }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) {
+                Text(l10n.string(.appMenuSampleLabel))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                #if STANDINS
+                picturedSegments
+                #else
+                picker.pickerStyle(.segmented).labelsHidden()
+                #endif
+            }
+            .fixedSize()
+            #if STANDINS
+            LabeledContent(l10n.string(.appMenuSampleLabel)) {
+                ChoiceMenu(shown: title(model.menuSample), font: .body, accessibilityLabel: l10n.string(.appMenuSampleLabel)) { EmptyView() }
+            }
+            #else
+            picker.pickerStyle(.menu)
+            #endif
+        }
+    }
+
+    #if STANDINS
+    // ImageRenderer cannot draw the native segmented picker. Its three segments are as wide as the longest label.
+    private var picturedSegments: some View {
+        HStack(spacing: 0) {
+            ForEach(MenuPreviewSample.allCases, id: \.self) { sample in
+                ZStack {
+                    ForEach(MenuPreviewSample.allCases, id: \.self) { item in Text(verbatim: title(item)).hidden() }
+                    Text(verbatim: title(sample))
+                }
+                .font(.body)
+                .padding(.horizontal, 12)
+                .frame(height: 23)
+                .background {
+                    if model.menuSample == sample {
+                        Capsule().fill(scheme == .dark ? Color.white.opacity(0.16) : Color.white)
+                            .shadow(color: .black.opacity(0.15), radius: 1.5, y: 0.5)
+                    }
+                }
+            }
+        }
+        .padding(0.5)
+        .background(Color.primary.opacity(0.08), in: Capsule())
+    }
+    #endif
 }
 
 /// The ground of the menu's picture: a menu's light sheet with a hairline edge and a soft shadow, as macOS draws a context menu.

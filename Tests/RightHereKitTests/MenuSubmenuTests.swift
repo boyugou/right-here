@@ -34,11 +34,20 @@ struct MenuSubmenuTests {
         #expect(MenuPreview.submenuIDs([]).isEmpty)
     }
 
+    @Test func reorderingAndRenamingKeepOnlyTheSameBranchesOpen() {
+        func presets(_ title: String) -> MenuNode {
+            MenuNode(kind: .submenu, title: title, icon: MenuBuilder.groupIcon("presets"), actionID: nil, children: [entry("Review")])
+        }
+        let old = [group("More", [entry("A"), presets("Presets")]), group("Copy", [entry("B")])]
+        let new = [group("New", [entry("C")]), group("More", [presets("Vorlagen")])]
+        #expect(MenuPreview.keepingOpen(["0", "0.1", "1"], from: old, in: new) == ["1", "1.0"])
+    }
+
     @Test func aMenuThatChangedKeepsOnlyTheOpenSubmenusItStillHas() {
         // The ids are positions: "2" was Copy Path, and after the config dropped that entry a "2" would open whatever is now third.
         let changed = [entry("Run"), group("Open With", [entry("Terminal")])]
-        #expect(MenuPreview.keepingOpen(["1", "2", "7"], in: changed) == ["1"])
-        #expect(MenuPreview.keepingOpen(["1", "2"], in: menu) == ["1", "2"])
-        #expect(MenuPreview.keepingOpen([], in: menu).isEmpty)
+        #expect(MenuPreview.keepingOpen(["1", "2", "7"], from: menu, in: changed) == ["1"])
+        #expect(MenuPreview.keepingOpen(["1", "2"], from: menu, in: menu) == ["1", "2"])
+        #expect(MenuPreview.keepingOpen([], from: menu, in: menu).isEmpty)
     }
 }

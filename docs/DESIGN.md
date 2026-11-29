@@ -249,17 +249,14 @@ icons for the life of the process, so a right-click costs milliseconds.
 
 The setup window shows this menu without Finder, so that a person can see what the extension will offer and why an
 entry is missing (the extension needs System Settings and a Finder relaunch before anything shows).
-`MenuPreview.folderMenu` runs `MenuBuilder` on the config and the installed apps as they are when the window opens or
-`rh setup` has run, in the language of the window (`general.language`, or the system's), with the context the extension makes for a click on a folder's
-background (`HereContext.finder`); `MenuPreview.rows` flattens the tree into the lines the window draws, with a
-submenu opening in place. The app carries the extension's glyph catalog (`Apps/FinderExtension/Assets.xcassets`, a
-source of both targets in `project.yml`), so the icons are the menu's own. The section "Finder menu" is open unless a
-check needs attention (the first-run card and the list of checks keep the focus), until the person opens or closes it
-once. With an error in a setting it shows what the extension offers, which is the rest of the menu, beside the problems; it
-shows nothing when a file of the config was left out (`ConfigLoadResult.fileLeftOut`: it is not TOML or cannot be read), since
-the extension then offers the defaults, or the shared file's menu alone, whatever the file says. It is the
-menu for a folder: the items a selection of files adds (the agent presets) appear in Finder only. It is the same
-code, not a statement about Finder; `docs/development/MANUAL_CHECKS.md` (5) compares the two in a real window.
+`MenuPreview.examples` builds the three Finder contexts for a folder background, one file and two files. Each example uses the
+current config and installed applications. The file selections use ordinary files in memory. Switching examples changes the menu
+and the editor's rendering of its rows. Every editor still writes the same ordered list in the config.
+`MenuPreview.rows` draws the result with submenus that open in place. The app and extension share their glyph catalog.
+An error in one setting leaves the rest of the menu visible. An unreadable config file suppresses the preview because
+the menu built without that file could give the wrong impression of its contents.
+[ADR 0035](decisions/0035-finder-menu-selection-preview.md) records the interaction.
+[Manual checks](development/MANUAL_CHECKS.md) section 5 compares the preview with Finder.
 
 ## 8. Config
 

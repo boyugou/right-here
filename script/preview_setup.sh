@@ -20,6 +20,7 @@
 #   ./script/preview_setup.sh out.png en --picks-not-applied  after a setup that kept a config that was there: the choices it could not apply, with the edits, and a warning
 #   ./script/preview_setup.sh out.png en --demo             a healthy setup with canned checks, folders, worktrees and menu (screenshots)
 #   ./script/preview_setup.sh out.png en --demo --tab folders
+#   ./script/preview_setup.sh out.png en --demo --tab menu --sample oneFile  the preview with one file selected (also folder and twoFiles)
 #   ./script/preview_setup.sh out.png en --demo --submenus  the Finder menu with every submenu open
 #   ./script/preview_setup.sh out.png en --demo --editing   the Finder menu page while it is edited: rows to drag, and the note of a change just made
 #   ./script/preview_setup.sh out.png en --demo --tab config  the Config page: the text, a change an assistant proposed, the recent changes
@@ -67,6 +68,10 @@ for ((i = 0; i < ${#args[@]}; i++)); do
     --tab)
       i=$((i + 1))
       TAB="${args[$i]:?preview_setup.sh: --tab needs a section}"
+      ;;
+    --sample)
+      i=$((i + 1))
+      case "${args[$i]:-}" in folder|oneFile|twoFiles) FLAGS+=(--sample "${args[$i]}") ;; *) echo "preview_setup.sh: --sample needs folder, oneFile or twoFiles" >&2; exit 2 ;; esac
       ;;
     --agent)
       i=$((i + 1))
@@ -211,19 +216,14 @@ func demoFacts() -> FakeSystemFacts {
 
 /// The Finder menu of the demo Mac: the default layout, for the terminal, editor and agents of the demo's checks. With --long-titles it is the
 /// menu of the demo's config, whose start option has a title longer than the page, to look at a menu line that does not fit.
-func demoMenu(_ facts: FakeSystemFacts) -> [MenuNode] {
+func demoMenuExamples(_ facts: FakeSystemFacts) -> [MenuPreviewSample: MenuExample] {
     let config = flag("--long-titles") ? demoConfig(bypass: false) : Config(terminal: "ghostty", editor: "vscode", enabledAgents: ["claude", "codex"])
-    let menu = MenuPreview.folderMenu(ConfigLoadResult(config: config, diagnostics: []), facts: facts, folder: facts.homeDirectory, localizer: .system)
-    requireNothingOfThisMac(menuTitles(menu))
-    return menu
-}
-
-/// The Finder menu of the demo Mac as rows to edit, for --editing.
-func demoMenuEditor(_ facts: FakeSystemFacts) -> MenuEditorState {
-    let config = Config(terminal: "ghostty", editor: "vscode", enabledAgents: ["claude", "codex"])
-    let editor = MenuEditor.state(config: config, facts: facts, localizer: .system, folder: facts.homeDirectory, inFile: config.menuItems)
-    requireNothingOfThisMac(editor.rows.flatMap { menuTitles($0.nodes) } + editor.choices.map(\.title))
-    return editor
+    let examples = MenuPreview.examples(ConfigLoadResult(config: config, diagnostics: []), facts: facts, localizer: .system,
+                                        separators: FinderMenuPresentation.showsSeparators(), editable: true, inFile: config.menuItems)
+    for example in examples.values {
+        requireNothingOfThisMac(menuTitles(example.nodes) + (example.editor?.choices.map(\.title) ?? []))
+    }
+    return examples
 }
 
 /// The terminal, the editor and the agents of the demo Mac: Claude Code, Codex and lazygit in the menu, Goose (which has no flag for the permission switch) and the others not.
@@ -390,11 +390,6 @@ func demoConfigPage() -> ConfigPageState {
     requireNothingOfThisMac([text, summary] + change.diff + history.map(\.summary))
     return ConfigPageState(target: .shared, text: ConfigService.ConfigText(text: text, digest: "demo", exists: true), problem: nil,
                            proposals: [ProposalPreview(proposal: proposal, change: change, problem: nil)], history: flag("--empty") ? [] : history, validation: .standalone)
-}
-
-/// Every submenu of a menu, for --submenus.
-func allSubmenus(_ nodes: [MenuNode]) -> Set<String> {
-    MenuPreview.submenuIDs(nodes)
 }
 
 /// The Finder menu's own glyphs. The app finds them in its asset catalog (Apps/FinderExtension/Assets.xcassets, which
@@ -581,7 +576,7 @@ func demoSnapshot(_ facts: FakeSystemFacts) -> SetupSnapshot {
     var apps = demoApps(facts)
     if !flag("--demo") { apps.rows = [] }
     return SetupSnapshot(
-        checks: demoChecks(), menu: demoMenu(facts), menuEditor: demoMenuEditor(facts), general: general, agentOptions: demoAgentOptions(facts, general: general, bypass: flag("--switch-on")), presets: demoPresets(flag("--switch-on")), newFile: demoNewFile(facts), copyPath: demoCopyPath(), quickActions: demoQuickActions(facts), apps: apps, folders: folders,
+        checks: demoChecks(), menuExamples: demoMenuExamples(facts), general: general, agentOptions: demoAgentOptions(facts, general: general, bypass: flag("--switch-on")), presets: demoPresets(flag("--switch-on")), newFile: demoNewFile(facts), copyPath: demoCopyPath(), quickActions: demoQuickActions(facts), apps: apps, folders: folders,
         configFile: URL(fileURLWithPath: "\(demoHome)/.config/right-here/config.toml"), configProblems: [], mcpCommand: "rh",
         home: URL(fileURLWithPath: demoHome), agentCommands: demoAgentCommands(general))
 }
@@ -732,7 +727,8 @@ func render(to path: String) async {
     if flag("--repairing") { model.simulate(phase: .piece(.finderExtension)) }
     if flag("--repaired") { model.simulate(repaired: SetupReport(steps: [
         SetupStep(.config, .unchanged), SetupStep(.runnerScript, .updated), SetupStep(.cliLink, .unchanged), SetupStep(.services, .updated), SetupStep(.finderExtension, .unchanged)])) }
-    if flag("--submenus") { model.simulate(openSubmenus: allSubmenus(model.snapshot?.menu ?? [])) }
+    if let name = value(of: "--sample"), let sample = MenuPreviewSample(rawValue: name) { model.selectMenuSample(sample) }
+    if flag("--submenus") { model.simulateAllSubmenusOpen() }
     if flag("--demo") && tab == .config {
         model.simulate(configPage: flag("--config-unreadable")
             ? ConfigPageState(target: .shared, text: nil, problem: .failure(ConfigService.Failure.unreadable(file: "\(demoHome)/.config/right-here/config.toml",
@@ -747,7 +743,7 @@ func render(to path: String) async {
         model.simulate(configPage: demoConfigPage())
         model.selectedTab = tab
     }
-    if flag("--editing") { model.simulateEditingMenu(edit: ConfigEdit(message: .appMenuEditedMoved(model.snapshot?.menu.first?.title ?? ""), key: "menu.items", tab: .menu, digest: nil)) }
+    if flag("--editing") { model.simulateEditingMenu(edit: ConfigEdit(message: .appMenuEditedMoved(model.menuRows.first?.title ?? ""), key: "menu.items", tab: .menu, digest: nil)) }
     if let agent = value(of: "--agent") { model.openAgentOptions(agent) }
     if let preset = value(of: "--preset") { model.openPreset(preset) }
     if let template = value(of: "--template") { model.openTemplate(template) }
