@@ -27,7 +27,10 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DOWNLOAD = "https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg"
+VERSION = (ROOT / "tools/release-version.txt").read_text().strip()
+RELEASES = "https://github.com/boyugou/right-here/releases"
+DOWNLOAD = f"{RELEASES}/download/v{VERSION}/Right-Here-{VERSION}.dmg"
+NOTES = f"{RELEASES}/tag/v{VERSION}"
 HIT_TEST = """element => {
     const rect = element.getBoundingClientRect();
     return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
@@ -38,16 +41,18 @@ FIRST_SETUP = [
     '"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup',
     "rh setup",
 ]
+UPGRADES = ["brew upgrade --cask right-here", "brew upgrade boyugou/tap/rh"]
+TEST_CLIPBOARD = """Object.defineProperty(navigator, 'clipboard', {value: {
+    async writeText(text) {
+        if (window.refuseCopy) throw new Error('Clipboard unavailable');
+        window.copiedCommand = text;
+    }
+}})"""
 
 
 def check_first_setup(browser, base, language, width):
     page = browser.new_page(viewport={"width": width, "height": 800}, reduced_motion="reduce")
-    page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {value: {
-        async writeText(text) {
-            if (window.refuseCopy) throw new Error('Clipboard unavailable');
-            window.copiedCommand = text;
-        }
-    }})""")
+    page.add_init_script(TEST_CLIPBOARD)
     strings = json.loads((ROOT / "i18n" / f"{language}.json").read_text())
     try:
         page.goto(f"{base}/index.html?lang={language}")
@@ -99,11 +104,69 @@ def check_setup_without_clipboard(browser, base):
             page.goto(f"{base}/docs.html#terminal-setup")
             rows = page.locator("#setup .setup-command")
             assert rows.locator("code").all_text_contents() == FIRST_SETUP
-            for row in rows.all():
+            upgrades = page.locator("#update .setup-command")
+            assert upgrades.locator("code").all_text_contents() == UPGRADES
+            expect(page.locator("#update .release-version bdi")).to_have_text(VERSION)
+            expect(page.locator('#update a[href$=".dmg"]')).to_have_attribute("href", DOWNLOAD)
+            for row in [*rows.all(), *upgrades.all()]:
                 expect(row.locator("code")).to_be_visible()
                 expect(row.locator("button")).to_be_hidden()
         finally:
             page.close()
+
+
+def check_updates(browser, base, language, width):
+    page = browser.new_page(viewport={"width": width, "height": 700}, reduced_motion="reduce")
+    page.add_init_script(TEST_CLIPBOARD)
+    strings = json.loads((ROOT / "i18n" / f"{language}.json").read_text())
+    download_name = f"{strings['home.hero.download']} {VERSION} (.dmg)"
+    docs = f"{base}/docs.html?lang={language}"
+    try:
+        page.goto(f"{base}/index.html?lang={language}")
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        hero = page.locator(".hero")
+        download = hero.locator(".primary")
+        expect(download).to_have_accessible_name(download_name)
+        expect(download).to_have_attribute("href", DOWNLOAD)
+        expect(hero.get_by_role("link", name=strings["release.notes"])).to_have_attribute("href", NOTES)
+        hero.get_by_role("link", name=strings["update.title"]).click()
+        expect(page).to_have_url(docs + "#update")
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        section = page.locator("#update")
+        expect(section.locator("h2")).to_be_in_viewport()
+        expect(section.locator(".release-version bdi")).to_have_text(VERSION)
+        expect(section.locator(".release-version")).to_be_in_viewport()
+        expect(section.get_by_role("link", name=strings["release.notes"])).to_have_attribute("href", NOTES)
+        expect(section.get_by_role("link", name=download_name)).to_have_attribute("href", DOWNLOAD)
+        commands = section.locator(".setup-command")
+        assert commands.locator("code").all_text_contents() == UPGRADES
+        expect(section.locator('[data-i18n="update.cli"] code').last).to_have_text("rh --version")
+        for row, command in zip(commands.all(), UPGRADES):
+            assert row.locator("code").evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+            row.get_by_role("button").press("Enter")
+            expect(row.get_by_role("status")).to_have_text(strings["setup.copied"])
+            assert page.evaluate("window.copiedCommand") == command
+        page.evaluate("window.refuseCopy = true")
+        commands.last.get_by_role("button").click()
+        expect(commands.last.get_by_role("status")).to_have_text(strings["setup.manualCopy"])
+        assert page.evaluate("getSelection().toString()") == UPGRADES[-1]
+
+        # An already-installed app's Help menu opens the unfragmented guide.
+        page.goto(docs)
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        intro = page.locator(".doc-intro")
+        expect(intro.locator(".release-version bdi")).to_have_text(VERSION)
+        expect(intro.locator(".release-version")).to_be_in_viewport()
+        intro_link = intro.get_by_role("link", name=strings["update.title"])
+        expect(intro_link).to_be_in_viewport()
+        expect(page.locator(".toc").get_by_role("link", name=strings["update.title"])).to_have_attribute("href", "#update")
+        intro_link.press("Enter")
+        expect(page).to_have_url(docs + "#update")
+        assert section.locator("h2").evaluate(HIT_TEST)
+        print(f"{width}px, {language}: version comparison, release assets and both update commands OK")
+    finally:
+        page.close()
+
 
 def check_menu(page, language, width, next_control):
     strings = json.loads((ROOT / "i18n" / f"{language}.json").read_text())
@@ -237,6 +300,7 @@ if __name__ == "__main__":
                     check(browser, base, *viewport)
                 for width, lang in [(320, "ar"), (390, "zh-Hans"), (1100, "en")]:
                     check_first_setup(browser, base, lang, width)
+                    check_updates(browser, base, lang, width)
                 check_setup_without_clipboard(browser, base)
                 if browser_name == "chrome":
                     check_forced_colors(browser, base)

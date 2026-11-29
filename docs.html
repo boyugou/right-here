@@ -108,11 +108,17 @@
 </div>
 <div class="wrap"><p id="lang-status" class="status-msg" role="status" hidden></p></div>
 </header>
-<main id="main" class="wrap docs">
+<main id="main" class="wrap docs docs-guide">
+<header class="doc-intro">
+<h1 data-i18n="docs.title">Documentation</h1>
+<p class="lead" data-i18n="doc.lead">How to install, set up, configure and fix Right Here.</p>
+<div class="release-links"><strong class="release-version"><span data-i18n="release.latest">Latest version</span> <bdi dir="ltr">1.4.1</bdi></strong><a href="#update" data-i18n="update.title">Update Right Here</a></div>
+</header>
 <nav class="toc" data-i18n-aria-label="docs.toc" aria-label="On this page">
 <h2 data-i18n="docs.toc">On this page</h2>
 <ol>
 <li><a href="#install" data-i18n="doc.install.title">Install</a></li>
+<li><a href="#update" data-i18n="update.title">Update Right Here</a></li>
 <li><a href="#setup" data-i18n="doc.setup.title">Set up</a></li>
 <li><a href="#use" data-i18n="doc.use.title">Use it</a></li>
 <li><a href="#actions" data-i18n="d.actions.title">Actions</a></li>
@@ -126,25 +132,49 @@
 </ol>
 </nav>
 <div class="doc-body">
-<h1 data-i18n="docs.title">Documentation</h1>
-<p class="lead" data-i18n="doc.lead">How to install, set up, configure and fix Right Here.</p>
-<p class="banner" data-i18n="doc.status4">Right Here has been public since version 1.0. You need a Mac with Apple silicon and macOS 26 or later.</p>
-<p><a href="index.html" data-keep-lang data-i18n="docs.home">Back to the overview</a></p>
-
 <section id="install" aria-labelledby="install-h">
 <h2 id="install-h" data-i18n="doc.install.title">Install</h2>
+<p data-i18n="home.setup.lead">You need a Mac with Apple silicon and macOS 26 or later.</p>
 <ol class="numbered">
-<li><a href="https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg" rel="noopener"><span data-i18n="home.hero.download">Download</span> <bdi>(.dmg)</bdi></a> · <a href="https://github.com/boyugou/right-here/releases/latest" rel="noopener" data-i18n="release.notes">Release notes</a></li>
+<li><a href="https://github.com/boyugou/right-here/releases/download/v1.4.1/Right-Here-1.4.1.dmg" rel="noopener"><span data-i18n="home.hero.download">Download</span> <bdi dir="ltr">1.4.1 (.dmg)</bdi></a> · <a href="https://github.com/boyugou/right-here/releases/tag/v1.4.1" rel="noopener" data-i18n="release.notes">Release notes</a></li>
 <li data-i18n="doc.install.2">Open the DMG and drag Right Here to Applications.</li>
 <li data-i18n="doc.install.3">Open Right Here from Applications.</li>
 </ol>
 <p data-i18n="doc.install.brew">Or install it with Homebrew, from the project's own tap:</p>
 <pre><code>brew install --cask boyugou/tap/right-here</code></pre>
 <p data-i18n="doc.install.move">Right Here must run from your Applications folder. A copy that runs from the DMG or from Downloads cannot set up: the window asks you to move it, and <code>rh setup</code> refuses.</p>
-<p data-i18n="doc.install.update2">To update, drag the new app over the old one and choose Replace, or run <code>brew upgrade --cask right-here</code>. Then open Right Here and press Install or Repair. Your config file stays as it is.</p>
 <p data-i18n="doc.install.source2">You can also build Right Here yourself. You need Xcode 26 or later and <code>xcodegen</code>:</p>
 <pre><code>brew install xcodegen
 ./script/install_local.sh     # builds the app, copies it to ~/Applications and runs rh setup</code></pre>
+</section>
+
+<section id="update" aria-labelledby="update-h">
+<h2 id="update-h" data-i18n="update.title">Update Right Here</h2>
+<div class="release-links"><strong class="release-version"><span data-i18n="release.latest">Latest version</span> <bdi dir="ltr">1.4.1</bdi></strong><a href="https://github.com/boyugou/right-here/releases/tag/v1.4.1" rel="noopener" data-i18n="release.notes">Release notes</a></div>
+<p data-i18n="update.compare">Look under Right Here in the app’s sidebar for your installed version. If it matches this number, you’re up to date.</p>
+<h3><bdi dir="ltr">Right Here.app</bdi></h3>
+<div class="update-methods">
+<div class="dmg-update">
+<h4><bdi dir="ltr">DMG</bdi></h4>
+<p data-i18n="update.dmg">If you installed from a DMG, quit Right Here. Open the new DMG and replace the existing app in the same Applications folder.</p>
+<a href="https://github.com/boyugou/right-here/releases/download/v1.4.1/Right-Here-1.4.1.dmg" rel="noopener"><span data-i18n="home.hero.download">Download</span> <bdi dir="ltr">1.4.1 (.dmg)</bdi></a>
+</div>
+<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-cask-update">Homebrew · Right Here.app</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-cask-update" data-i18n-data-copied="setup.copied" data-copied="Copied" data-i18n-data-manual="setup.manualCopy" data-manual="Copy manually" data-i18n="setup.copy">Copy</button></figcaption>
+<pre><code>brew upgrade --cask right-here</code></pre>
+</figure>
+</div>
+<p data-i18n="update.reopen">Reopen Right Here from Applications and check the version in the sidebar. Your settings are kept. Choose “Install or Repair” if the app asks for a repair.</p>
+<h3 data-i18n="update.cliTitle">Command-line tool only</h3>
+<p data-i18n="update.cli">If you installed only <code>rh</code> with Homebrew, run this command. Check the installed version with <code>rh --version</code>.</p>
+<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-formula-update">Homebrew · rh</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-formula-update" data-i18n-data-copied="setup.copied" data-copied="Copied" data-i18n-data-manual="setup.manualCopy" data-manual="Copy manually" data-i18n="setup.copy">Copy</button></figcaption>
+<pre><code>brew upgrade boyugou/tap/rh</code></pre>
+</figure>
 </section>
 
 <section id="setup" aria-labelledby="setup-h">
@@ -176,7 +206,7 @@
 <p data-i18n="doc.first.p1">If there is no config file, the setup window shows the terminals and editors on your Mac and the agents that Right Here knows. It selects the ones that it finds.</p>
 <p data-i18n="doc.first.p2">Press Set Up. The window runs the same steps as <code>rh setup</code> and lists what it did.</p>
 <p data-i18n="doc.first.p3">Then a card shows three steps. Its button opens System Settings for the Finder extension. The window checks every two seconds, so the card changes when you turn the extension on.</p>
-<p data-i18n="doc.first.p4">After the first setup, the app changes your config file only when you change a setting. Open Config opens the file. Install or Repair runs the other steps of setup again, and leaves the config as it is. Use it after you replace the app with a newer copy.</p>
+<p data-i18n="doc.first.p4">After the first setup, the app changes your config file only when you change a setting. Open Config opens the file. Install or Repair runs the other steps of setup again, and leaves the config as it is.</p>
 <p class="beta" data-i18n="doc.first.tried">Tests cover the setup with temporary folders and fake runners. Not tried on a real Mac yet: the first run in a real window, and the card when you turn the extension on.</p>
 <h3 id="terminal-setup" data-i18n="home.setup.cli.title">From a terminal</h3>
 <p data-i18n="setup.preview">Use the command for your installation. Add <code>--dry-run</code> to preview the changes.</p>

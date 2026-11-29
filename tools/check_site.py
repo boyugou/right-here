@@ -130,6 +130,18 @@ for name in PAGES:
             if lab not in p.ids:
                 errors.append(f"{name}: label for={lab} has no control")
 
+# Updating the version file without regenerating the checked-in HTML would publish the previous release.
+version = (ROOT / "tools/release-version.txt").read_text().strip()
+releases = "https://github.com/boyugou/right-here/releases"
+for name, page in parsed.items():
+    if name not in ("index.html", "docs.html"):
+        continue
+    anchors = [a for tag, a in page.tags if tag == "a"]
+    downloads = {a["href"] for a in anchors if a.get("href", "").endswith(".dmg")}
+    notes = {a["href"] for a in anchors if a.get("data-i18n") == "release.notes"}
+    if downloads != {f"{releases}/download/v{version}/Right-Here-{version}.dmg"} or notes != {f"{releases}/tag/v{version}"}:
+        errors.append(f"{name}: regenerate release links for {version}")
+
 # links and fragments
 checked = 0
 for name, p in parsed.items():

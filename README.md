@@ -47,6 +47,8 @@ macOS's (the names of buttons, pages and menu items are the app's); a review by 
   other `i18n/*.json` files, run `python3 tools/check_i18n.py`. A key that no page uses any more has to leave
   `en.json` (and every language file); the check says so.
 - The structure of a page: `tools/render_pages.py` holds the page templates.
+- `tools/release-version.txt` contains the public release number (`X.Y.Z`). Rendering the pages uses this number for
+  the version labels, DMG filenames and release notes. A cached page and its download therefore refer to the same release.
 - The privacy page says what `docs/appstore/PRIVACY.md` on `main` says, paragraph for paragraph (the `priv.*` keys).
   When that file changes, change the same keys in `i18n/en.json`, the date `POLICY_DATE` in `tools/render_pages.py`,
   and translate the changed keys. Keep the register of the existing privacy translations (formal "you" where the

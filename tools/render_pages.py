@@ -385,8 +385,14 @@ def tile(name, glyph, title="title", body="body"):
             f'<h3 data-i18n="home.what.{name}.{title}"></h3><p data-i18n="home.what.{name}.{body}"></p></article>')
 
 
-DOWNLOAD_URL = "https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg"
-DOWNLOAD_LABEL = '<span data-i18n="home.hero.download"></span> <bdi>(.dmg)</bdi>'
+VERSION = (ROOT / "tools/release-version.txt").read_text(encoding="utf-8").strip()
+if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", VERSION):
+    raise SystemExit("tools/release-version.txt must contain a version such as X.Y.Z, without a v prefix")
+RELEASES = "https://github.com/boyugou/right-here/releases"
+DOWNLOAD_URL = f"{RELEASES}/download/v{VERSION}/Right-Here-{VERSION}.dmg"
+DOWNLOAD_LABEL = f'<span data-i18n="home.hero.download"></span> <bdi dir="ltr">{VERSION} (.dmg)</bdi>'
+RELEASE_NOTES = f'<a href="{RELEASES}/tag/v{VERSION}" rel="noopener" data-i18n="release.notes"></a>'
+LATEST_VERSION = f'<strong class="release-version"><span data-i18n="release.latest"></span> <bdi dir="ltr">{VERSION}</bdi></strong>'
 AGENT_GUIDE = "https://github.com/boyugou/right-here/blob/main/docs/AGENT_SETUP.md"
 INSTALLATIONS = [
     ("system", "DMG · /Applications", '"/Applications/Right Here.app/Contents/Helpers/rh" setup'),
@@ -423,6 +429,7 @@ INDEX = f"""<main id="main">
 <a class="btn secondary" href="#try" data-i18n="home.hero.try"></a>
 <a class="btn secondary" href="docs.html" data-keep-lang data-i18n="home.hero.docs"></a>
 </div>
+<div class="release-links">{RELEASE_NOTES}<a href="docs.html#update" data-keep-lang data-i18n="update.title"></a></div>
 </div>
 <figure class="shot demo">
 <picture>
@@ -694,11 +701,17 @@ TROUBLE = "".join([
     trouble("doc.t9.title", "doc.t9.body2"),
 ])
 
-DOCS = f"""<main id="main" class="wrap docs">
+DOCS = f"""<main id="main" class="wrap docs docs-guide">
+<header class="doc-intro">
+<h1 data-i18n="docs.title"></h1>
+<p class="lead" data-i18n="doc.lead"></p>
+<div class="release-links">{LATEST_VERSION}<a href="#update" data-i18n="update.title"></a></div>
+</header>
 <nav class="toc" data-i18n-aria-label="docs.toc">
 <h2 data-i18n="docs.toc"></h2>
 <ol>
 <li><a href="#install" data-i18n="doc.install.title"></a></li>
+<li><a href="#update" data-i18n="update.title"></a></li>
 <li><a href="#setup" data-i18n="doc.setup.title"></a></li>
 <li><a href="#use" data-i18n="doc.use.title"></a></li>
 <li><a href="#actions" data-i18n="d.actions.title"></a></li>
@@ -712,25 +725,39 @@ DOCS = f"""<main id="main" class="wrap docs">
 </ol>
 </nav>
 <div class="doc-body">
-<h1 data-i18n="docs.title"></h1>
-<p class="lead" data-i18n="doc.lead"></p>
-<p class="banner" data-i18n="doc.status4"></p>
-<p><a href="index.html" data-keep-lang data-i18n="docs.home"></a></p>
-
 <section id="install" aria-labelledby="install-h">
 <h2 id="install-h" data-i18n="doc.install.title"></h2>
+<p data-i18n="home.setup.lead"></p>
 <ol class="numbered">
-<li><a href="{DOWNLOAD_URL}" rel="noopener">{DOWNLOAD_LABEL}</a> · <a href="https://github.com/boyugou/right-here/releases/latest" rel="noopener" data-i18n="release.notes"></a></li>
+<li><a href="{DOWNLOAD_URL}" rel="noopener">{DOWNLOAD_LABEL}</a> · {RELEASE_NOTES}</li>
 <li data-i18n="doc.install.2"></li>
 <li data-i18n="doc.install.3"></li>
 </ol>
 <p data-i18n="doc.install.brew"></p>
 <pre><code>brew install --cask boyugou/tap/right-here</code></pre>
 <p data-i18n="doc.install.move"></p>
-<p data-i18n="doc.install.update2"></p>
 <p data-i18n="doc.install.source2"></p>
 <pre><code>brew install xcodegen
 ./script/install_local.sh     # builds the app, copies it to ~/Applications and runs rh setup</code></pre>
+</section>
+
+<section id="update" aria-labelledby="update-h">
+<h2 id="update-h" data-i18n="update.title"></h2>
+<div class="release-links">{LATEST_VERSION}{RELEASE_NOTES}</div>
+<p data-i18n="update.compare"></p>
+<h3><bdi dir="ltr">Right Here.app</bdi></h3>
+<div class="update-methods">
+<div class="dmg-update">
+<h4><bdi dir="ltr">DMG</bdi></h4>
+<p data-i18n="update.dmg"></p>
+<a href="{DOWNLOAD_URL}" rel="noopener">{DOWNLOAD_LABEL}</a>
+</div>
+{setup_command("cask-update", "Homebrew · Right Here.app", "brew upgrade --cask right-here")}
+</div>
+<p data-i18n="update.reopen"></p>
+<h3 data-i18n="update.cliTitle"></h3>
+<p data-i18n="update.cli"></p>
+{setup_command("formula-update", "Homebrew · rh", "brew upgrade boyugou/tap/rh")}
 </section>
 
 <section id="setup" aria-labelledby="setup-h">
