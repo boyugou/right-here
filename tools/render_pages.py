@@ -338,7 +338,7 @@ def try_section():
 <p class="try-summary" lang="en" dir="ltr">{html.escape(PLANS[CHOSEN]["summary"], quote=False)}</p>
 <p class="try-detail">{labels} <code class="try-text" dir="ltr">{html.escape(text, quote=False)}</code></p>
 </div>
-<button class="try-back" type="button" hidden data-i18n="home.try.back"></button>
+<button class="try-back" type="button" hidden aria-keyshortcuts="Escape" data-i18n="home.try.back"></button>
 </section>
 </div>
 <p class="note" data-i18n="home.try.note3"></p>

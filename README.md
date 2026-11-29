@@ -103,7 +103,9 @@ python3 tools/check_i18n.py     # keys, English text in the HTML, empty values, 
 python3 tools/check_site.py     # links, ids, images and their real sizes, alt text, page weight, no path or account name of this Mac
 ```
 
-After editing the download links or navigation, run `uv run tools/check_navigation.py` with Chrome installed. It checks the keyboard paths at phone, tablet and desktop sizes.
+After editing the download links or navigation, run `uv run tools/check_navigation.py` with Chrome installed.
+Run `uv run tools/check_navigation.py --browser webkit` to check the same paths with Playwright's WebKit engine.
+Both cover phone, tablet and desktop sizes, including returning from an action to its menu row.
 
 The pages say what is built and what has not been checked on a real Mac (Shortcuts and Spotlight, presets in a real
 terminal, iCloud Drive sync, the setup window's first run and its card against the real extension switch, iTerm2,

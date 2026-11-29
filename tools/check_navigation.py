@@ -2,8 +2,10 @@
 # requires-python = ">=3.10"
 # dependencies = ["playwright>=1.50,<2"]
 # ///
-"""Exercise the Finder demo, installer links and docs navigation with an isolated Chrome profile."""
+"""Exercise the Finder demo, installer links and docs navigation in Chrome or WebKit."""
+import argparse
 import json
+import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -24,7 +26,7 @@ HIT_TEST = """element => {
     return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
 }"""
 
-def check_menu(page, language, width):
+def check_menu(page, language, width, next_control):
     strings = json.loads((ROOT / "i18n" / f"{language}.json").read_text())
     rtl = page.locator("html").get_attribute("dir") == "rtl"
     enter = "ArrowLeft" if rtl else "ArrowRight"
@@ -80,7 +82,10 @@ def check_menu(page, language, width):
     expect(panel.locator(".try-text")).to_have_text("untitled.xlsx")
     if width < 1000:
         expect(panel).to_be_focused()
-        page.keyboard.press("Tab")
+        page.keyboard.press("Escape")
+        expect(sheet).to_be_focused()
+        sheet.press("Enter")
+        page.keyboard.press(next_control)
         expect(panel.locator(".try-back")).to_be_focused()
         page.keyboard.press("Enter")
         expect(sheet).to_be_focused()
@@ -94,15 +99,17 @@ def check_menu(page, language, width):
 
 def check(browser, base, width, height, language):
     page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+    # With the Mac's default keyboard navigation, WebKit includes buttons and links on Option-Tab.
+    next_control = "Alt+Tab" if browser.browser_type.name == "webkit" and sys.platform == "darwin" else "Tab"
     try:
         page.goto(f"{base}/index.html?lang={language}")
         expect(page.locator("html")).to_have_attribute("lang", language)
         expect(page.locator(".actions .primary").first).to_have_attribute("href", DOWNLOAD)
-        check_menu(page, language, width)
+        check_menu(page, language, width, next_control)
         page.goto(f"{base}/docs.html?lang={language}")
         expect(page.locator("html")).to_have_attribute("lang", language)
         expect(page.locator("#install ol a").first).to_have_attribute("href", DOWNLOAD)
-        page.keyboard.press("Tab")
+        page.keyboard.press(next_control)
         skip = page.locator(".skip")
         expect(skip).to_be_focused()
         assert skip.evaluate(HIT_TEST), f"{width}px: focused skip link covered"
@@ -119,11 +126,14 @@ def check(browser, base, width, height, language):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", choices=("chrome", "webkit"), default="chrome")
+    browser_name = parser.parse_args().browser
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=ROOT)) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as pw:
-                browser = pw.chromium.launch(channel="chrome")
+                browser = pw.webkit.launch() if browser_name == "webkit" else pw.chromium.launch(channel="chrome")
                 for viewport in [(390, 844, "zh-Hans"), (768, 800, "de"), (1024, 480, "ar"), (1440, 900, "en")]:
                     check(browser, f"http://127.0.0.1:{server.server_port}", *viewport)
                 browser.close()

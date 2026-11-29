@@ -87,12 +87,19 @@
     }
   }
 
-  back.addEventListener('click', function () {
+  function returnToSelection() {
     for (var sub = selected.closest('.m-sub'); sub; sub = sub.parentElement.closest('.m-sub')) {
       closeOthers(sub.parentElement);
       setOpen(sub.parentElement, true);
     }
     selected.focus();
+  }
+
+  back.addEventListener('click', returnToSelection);
+  panel.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !stacked.matches || event.defaultPrevented) return;
+    returnToSelection();
+    event.preventDefault();
   });
 
   menu.addEventListener('click', function (event) {
