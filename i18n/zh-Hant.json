@@ -224,7 +224,7 @@
   "doc.use.title": "使用方式",
   "doc.use.p1": "在 Finder 中，對檔案夾、檔案或視窗的空白處按右鍵，然後選擇一個動作。在終端機中，使用 `rh`：",
   "doc.use.icloud": "Finder 在 iCloud Drive 中不會顯示延伸功能選單，包括 iCloud 同步的「桌面」或「文件」檔案夾。請在那裡使用快速動作。你可以在「系統設定」›「鍵盤」›「鍵盤快速鍵」›「服務」中為它們設定鍵盤快速鍵。",
-  "doc.use.preview2": "設定視窗的「Finder 選單」頁面會顯示某個檔案夾的選單。在那裡點按「編輯選單」，即可移動、加入或移除各行：「顯示於Finder」、儲存庫連結和「拷貝路徑」的更多形式起初不在選單中。`rh menu --explain` 會說明選單省略了什麼，以及原因。",
+  "doc.use.selectionPreview": "在設定視窗的「Finder 選單」頁面，可以預覽在檔案夾空白處、一個檔案或兩個檔案上按右鍵時顯示的選單。在那裡點按「編輯選單」，即可移動、加入或移除各行：「顯示於Finder」、儲存庫連結和「拷貝路徑」的更多形式起初不在選單中。`rh menu --explain` 會說明選單省略了什麼，以及原因。",
   "doc.use.completion": "`rh --generate-completion-script zsh` 會為你的 shell 輸出自動完成指令碼。它也支援 `bash` 和 `fish`。",
   "doc.actions.p1": "每個動作都有一個 id。`rh actions` 會列出目前檔案夾可用的動作。`rh actions --all` 還會列出其他動作，並說明它們為什麼無法使用。",
   "doc.actions.terminal": "在你的終端機中打開該檔案夾。",

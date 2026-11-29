@@ -224,7 +224,7 @@
   "doc.use.title": "Cara menggunakannya",
   "doc.use.p1": "Dalam Finder, klik kanan pada folder, fail atau bahagian kosong tetingkap. Kemudian pilih satu tindakan. Dalam terminal, gunakan `rh`:",
   "doc.use.icloud": "Finder tidak menunjukkan menu sambungan dalam iCloud Drive. Ini termasuk folder Desktop atau Dokumen yang disegerakkan oleh iCloud. Gunakan Tindakan Cepat di situ. Anda boleh memberikannya pintasan papan kekunci dalam Seting Sistem › Papan Kekunci › Pintasan Papan Kekunci › Perkhidmatan.",
-  "doc.use.preview2": "Halaman Menu Finder dalam tetingkap persediaan menunjukkan menu untuk sebuah folder. Tekan Edit Menu di sana untuk mengalihkan baris, menambahnya atau mengeluarkannya: Tunjukkan dalam Finder, pautan repositori dan bentuk lain Salin Laluan tidak berada dalam menu pada mulanya. `rh menu --explain` memberitahu apa yang ditinggalkan oleh menu dan sebabnya.",
+  "doc.use.selectionPreview": "Pada halaman Menu Finder, lihat menu yang muncul apabila anda mengklik kanan ruang kosong dalam folder, satu fail atau dua fail. Tekan Edit Menu di sana untuk mengalihkan baris, menambahnya atau mengeluarkannya: Tunjukkan dalam Finder, pautan repositori dan bentuk lain Salin Laluan tidak berada dalam menu pada mulanya. `rh menu --explain` memberitahu apa yang ditinggalkan oleh menu dan sebabnya.",
   "doc.use.completion": "`rh --generate-completion-script zsh` mencetak skrip pelengkapan untuk cangkerang anda. Ia juga menerima `bash` dan `fish`.",
   "doc.actions.p1": "Setiap tindakan mempunyai id. `rh actions` menyenaraikan tindakan untuk folder semasa. `rh actions --all` turut menyenaraikan yang lain, dan memberitahu sebab ia tidak tersedia.",
   "doc.actions.terminal": "Membuka folder dalam terminal anda.",

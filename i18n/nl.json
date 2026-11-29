@@ -224,7 +224,7 @@
   "doc.use.title": "Gebruik",
   "doc.use.p1": "Klik in Finder met de rechtermuisknop op een map, een bestand of het lege deel van een venster. Kies daarna een actie. Gebruik in een terminal `rh`:",
   "doc.use.icloud": "Finder toont geen extensiemenu in iCloud Drive. Dit geldt ook voor een map Bureaublad of Documenten die iCloud synchroniseert. Gebruik daar de Snelle taken. Je kunt ze sneltoetsen geven in Systeeminstellingen › Toetsenbord › Toetscombinaties › Voorzieningen.",
-  "doc.use.preview2": "De pagina Finder-menu van het instelvenster toont het menu voor een map. Druk daar op „Wijzig menu” om regels te verplaatsen, toe te voegen of weg te halen: „Toon in Finder”, de repositorylinks en meer vormen van „Kopieer pad” staan eerst niet in het menu. `rh menu --explain` zegt wat het menu weglaat en waarom.",
+  "doc.use.selectionPreview": "Op de pagina ‘Finder-menu’ zie je welk menu verschijnt als je met de rechtermuisknop op de achtergrond van een map, op één bestand of op twee bestanden klikt. Druk daar op „Wijzig menu” om regels te verplaatsen, toe te voegen of weg te halen: „Toon in Finder”, de repositorylinks en meer vormen van „Kopieer pad” staan eerst niet in het menu. `rh menu --explain` zegt wat het menu weglaat en waarom.",
   "doc.use.completion": "`rh --generate-completion-script zsh` geeft een aanvulscript voor je shell. Het werkt ook met `bash` en `fish`.",
   "doc.actions.p1": "Elke actie heeft een id. `rh actions` toont de acties voor de huidige map. `rh actions --all` toont ook de andere en zegt waarom ze niet beschikbaar zijn.",
   "doc.actions.terminal": "Opent de map in je terminal.",

@@ -224,7 +224,7 @@
   "doc.use.title": "Cara menggunakan",
   "doc.use.p1": "Di Finder, klik kanan pada folder, file, atau bagian kosong jendela. Lalu pilih sebuah tindakan. Di terminal, gunakan `rh`:",
   "doc.use.icloud": "Finder tidak menampilkan menu ekstensi di iCloud Drive. Ini termasuk folder Desktop atau Dokumen yang disinkronkan iCloud. Gunakan Tindakan Cepat di sana. Anda dapat memberinya pintasan keyboard di Pengaturan Sistem › Papan Ketik › Pintasan Papan Ketik › Layanan.",
-  "doc.use.preview2": "Halaman Menu Finder di jendela penyiapan menampilkan menu untuk sebuah folder. Tekan Edit Menu di sana untuk memindahkan baris, menambahkannya, atau menghapusnya: Tampilkan pada Finder, tautan repositori, dan bentuk lain dari Salin Jalur tidak ada di menu pada awalnya. `rh menu --explain` menjelaskan apa yang tidak disertakan menu, dan alasannya.",
+  "doc.use.selectionPreview": "Di halaman Menu Finder, lihat menu yang muncul saat Anda mengeklik kanan area kosong dalam folder, satu file, atau dua file sekaligus. Tekan Edit Menu di sana untuk memindahkan baris, menambahkannya, atau menghapusnya: Tampilkan pada Finder, tautan repositori, dan bentuk lain dari Salin Jalur tidak ada di menu pada awalnya. `rh menu --explain` menjelaskan apa yang tidak disertakan menu, dan alasannya.",
   "doc.use.completion": "`rh --generate-completion-script zsh` mencetak skrip pelengkapan untuk shell Anda. Perintah ini juga menerima `bash` dan `fish`.",
   "doc.actions.p1": "Setiap tindakan memiliki id. `rh actions` mencantumkan tindakan untuk folder saat ini. `rh actions --all` juga mencantumkan tindakan lainnya, dan menjelaskan mengapa tindakan itu tidak tersedia.",
   "doc.actions.terminal": "Membuka folder di terminal Anda.",

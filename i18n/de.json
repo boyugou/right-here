@@ -224,7 +224,7 @@
   "doc.use.title": "Verwenden",
   "doc.use.p1": "Klicke im Finder mit der rechten Maustaste auf einen Ordner, eine Datei oder den leeren Teil eines Fensters. Wähle dann eine Aktion. In einem Terminal verwendest du `rh`:",
   "doc.use.icloud": "In iCloud Drive zeigt der Finder kein Erweiterungsmenü. Das gilt auch für die Ordner „Schreibtisch“ und „Dokumente“, wenn iCloud sie synchronisiert. Verwende dort die Schnellaktionen. Du kannst ihnen unter Systemeinstellungen › Tastatur › Tastaturkurzbefehle › Dienste Tastaturkurzbefehle zuweisen.",
-  "doc.use.preview2": "Die Seite „Finder-Menü“ des Einrichtungsfensters zeigt das Menü für einen Ordner. Drücke dort „Menü bearbeiten“, um Zeilen zu verschieben, hinzuzufügen oder zu entfernen: „Im Finder zeigen“, die Repository-Links und weitere Formen von „Pfad kopieren“ stehen anfangs nicht im Menü. `rh menu --explain` sagt, was das Menü weglässt und warum.",
+  "doc.use.selectionPreview": "Auf der Seite „Finder-Menü“ siehst du, welches Menü ein Rechtsklick auf den Ordnerhintergrund, eine Datei oder zwei Dateien öffnet. Drücke dort „Menü bearbeiten“, um Zeilen zu verschieben, hinzuzufügen oder zu entfernen: „Im Finder zeigen“, die Repository-Links und weitere Formen von „Pfad kopieren“ stehen anfangs nicht im Menü. `rh menu --explain` sagt, was das Menü weglässt und warum.",
   "doc.use.completion": "`rh --generate-completion-script zsh` gibt ein Vervollständigungsskript für deine Shell aus. Es versteht auch `bash` und `fish`.",
   "doc.actions.p1": "Jede Aktion hat eine ID. `rh actions` listet die Aktionen für den aktuellen Ordner auf. `rh actions --all` listet auch die übrigen auf und sagt, warum sie nicht verfügbar sind.",
   "doc.actions.terminal": "Öffnet den Ordner in deinem Terminal.",

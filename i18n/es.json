@@ -224,7 +224,7 @@
   "doc.use.title": "Usar",
   "doc.use.p1": "En el Finder, haz clic derecho en una carpeta, un archivo o la parte vacía de una ventana. Después elige una acción. En una terminal, usa `rh`:",
   "doc.use.icloud": "El Finder no muestra ningún menú de extensiones en iCloud Drive. Esto incluye una carpeta Escritorio o Documentos que iCloud sincroniza. Usa allí las Acciones rápidas. Puedes asignarles atajos de teclado en Ajustes del Sistema › Teclado › Atajos de teclado › Servicios.",
-  "doc.use.preview2": "La página Menú del Finder de la ventana de configuración muestra el menú de una carpeta. Pulsa ahí «Editar menú» para mover líneas, añadirlas o quitarlas: «Mostrar en el Finder», los enlaces del repositorio y más formas de «Copiar ruta» no están en el menú al principio. `rh menu --explain` indica qué deja fuera el menú, y por qué.",
+  "doc.use.selectionPreview": "En la página Menú del Finder puedes ver qué menú aparece al hacer clic con el botón derecho en el fondo de una carpeta, en un archivo o en dos archivos. Pulsa ahí «Editar menú» para mover líneas, añadirlas o quitarlas: «Mostrar en el Finder», los enlaces del repositorio y más formas de «Copiar ruta» no están en el menú al principio. `rh menu --explain` indica qué deja fuera el menú, y por qué.",
   "doc.use.completion": "`rh --generate-completion-script zsh` imprime un script de autocompletado para tu shell. También acepta `bash` y `fish`.",
   "doc.actions.p1": "Cada acción tiene un id. `rh actions` lista las acciones de la carpeta actual. `rh actions --all` lista también las demás, e indica por qué no están disponibles.",
   "doc.actions.terminal": "Abre la carpeta en tu terminal.",

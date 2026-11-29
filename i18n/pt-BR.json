@@ -224,7 +224,7 @@
   "doc.use.title": "Como usar",
   "doc.use.p1": "No Finder, clique com o botão direito em uma pasta, um arquivo ou na parte vazia de uma janela. Depois escolha uma ação. Em um terminal, use o `rh`:",
   "doc.use.icloud": "O Finder não mostra menu de extensões no iCloud Drive. Isso inclui uma pasta Mesa ou Documentos que o iCloud sincroniza. Use as Ações Rápidas ali. Você pode atribuir atalhos de teclado a elas em Ajustes do Sistema › Teclado › Atalhos de Teclado › Serviços.",
-  "doc.use.preview2": "A página Menu do Finder da janela de configuração mostra o menu de uma pasta. Clique ali em “Editar Menu” para mover linhas, adicioná-las ou removê-las: “Mostrar no Finder”, os links do repositório e mais formas de “Copiar Caminho” ficam fora do menu no início. O `rh menu --explain` diz o que o menu deixa de fora, e por quê.",
+  "doc.use.selectionPreview": "Na página Menu do Finder, veja qual menu aparece ao clicar com o botão direito no fundo de uma pasta, em um arquivo ou em dois arquivos. Clique ali em “Editar Menu” para mover linhas, adicioná-las ou removê-las: “Mostrar no Finder”, os links do repositório e mais formas de “Copiar Caminho” ficam fora do menu no início. O `rh menu --explain` diz o que o menu deixa de fora, e por quê.",
   "doc.use.completion": "O `rh --generate-completion-script zsh` imprime um script de autocompletar para o seu shell. Ele também aceita `bash` e `fish`.",
   "doc.actions.p1": "Cada ação tem um id. O `rh actions` lista as ações da pasta atual. O `rh actions --all` lista também as outras, e diz por que elas não estão disponíveis.",
   "doc.actions.terminal": "Abre a pasta no seu terminal.",

@@ -224,7 +224,7 @@
   "doc.use.title": "Kullanım",
   "doc.use.p1": "Finder’da bir klasöre, bir dosyaya ya da pencerenin boş bir yerine sağ tıklayın. Sonra bir eylem seçin. Bir terminalde `rh` kullanın:",
   "doc.use.icloud": "Finder, iCloud Drive içinde genişletme menüsü göstermez. iCloud’un eşitlediği bir Masaüstü veya Belgeler klasörü de buna dahildir. Orada Hızlı Eylemler’i kullanın. Onlara Sistem Ayarları › Klavye › Klavye Kestirmeleri › Servisler bölümünden klavye kestirmesi verebilirsiniz.",
-  "doc.use.preview2": "Kurulum penceresinin Finder menüsü sayfası, bir klasör için menüyü gösterir. Satırları taşımak, eklemek ya da çıkarmak için orada Menüyü Düzenle düğmesine basın: Finder’da Göster, depo bağlantıları ve Yolu Kopyala’nın diğer biçimleri başlangıçta menüde yer almaz. `rh menu --explain` menünün neyi dışarıda bıraktığını ve nedenini söyler.",
+  "doc.use.selectionPreview": "Finder menüsü sayfasında bir klasörün boş alanına, bir dosyaya veya seçili iki dosyaya sağ tıkladığınızda açılan menüyü görebilirsiniz. Satırları taşımak, eklemek ya da çıkarmak için orada Menüyü Düzenle düğmesine basın: Finder’da Göster, depo bağlantıları ve Yolu Kopyala’nın diğer biçimleri başlangıçta menüde yer almaz. `rh menu --explain` menünün neyi dışarıda bıraktığını ve nedenini söyler.",
   "doc.use.completion": "`rh --generate-completion-script zsh` kabuğunuz için bir tamamlama betiği yazdırır. Ayrıca `bash` ve `fish` kabul eder.",
   "doc.actions.p1": "Her eylemin bir kimliği vardır. `rh actions` geçerli klasör için eylemleri listeler. `rh actions --all` diğerlerini de listeler ve neden kullanılamadıklarını söyler.",
   "doc.actions.terminal": "Klasörü terminalinizde açar.",

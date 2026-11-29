@@ -224,7 +224,7 @@
   "doc.use.title": "Użycie",
   "doc.use.p1": "W Finderze kliknij prawym przyciskiem myszy folder, plik lub puste miejsce w oknie. Potem wybierz akcję. W terminalu użyj `rh`:",
   "doc.use.icloud": "Finder nie pokazuje menu rozszerzenia w iCloud Drive. Dotyczy to także folderu Biurko lub Dokumenty, który synchronizuje iCloud. Użyj tam Szybkich czynności. Możesz przypisać im skróty klawiszowe w Ustawieniach systemowych › Klawiatura › Skróty klawiszowe › Usługi.",
-  "doc.use.preview2": "Strona Menu Findera w oknie konfiguracji pokazuje menu dla folderu. Naciśnij tam Edytuj menu, aby przenosić wiersze, dodawać je lub usuwać: Pokaż w Finderze, łącza repozytorium i kolejne formy akcji Kopiuj ścieżkę są początkowo poza menu. `rh menu --explain` mówi, co menu pomija i dlaczego.",
+  "doc.use.selectionPreview": "Na stronie „Menu Findera” możesz sprawdzić, jakie menu otwiera kliknięcie prawym przyciskiem myszy w pustym miejscu folderu, na jednym pliku lub na dwóch zaznaczonych plikach. Naciśnij tam Edytuj menu, aby przenosić wiersze, dodawać je lub usuwać: Pokaż w Finderze, łącza repozytorium i kolejne formy akcji Kopiuj ścieżkę są początkowo poza menu. `rh menu --explain` mówi, co menu pomija i dlaczego.",
   "doc.use.completion": "`rh --generate-completion-script zsh` wypisuje skrypt uzupełniania dla Twojej powłoki. Przyjmuje też `bash` i `fish`.",
   "doc.actions.p1": "Każda akcja ma identyfikator. `rh actions` wypisuje akcje dla bieżącego folderu. `rh actions --all` wypisuje też pozostałe i mówi, dlaczego nie są dostępne.",
   "doc.actions.terminal": "Otwiera folder w terminalu.",

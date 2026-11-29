@@ -751,7 +751,7 @@ DOCS = f"""<main id="main" class="wrap docs">
 <p data-i18n="doc.use.p1"></p>
 <pre><code>{USE}</code></pre>
 <p data-i18n="doc.use.icloud"></p>
-<p data-i18n="doc.use.preview2"></p>
+<p data-i18n="doc.use.selectionPreview"></p>
 <p data-i18n="doc.use.completion"></p>
 </section>
 

@@ -224,7 +224,7 @@
   "doc.use.title": "Use it",
   "doc.use.p1": "In Finder, right-click a folder, a file or the empty part of a window. Then choose an action. In a terminal, use `rh`:",
   "doc.use.icloud": "Finder shows no extension menu in iCloud Drive. This includes a Desktop or Documents folder that iCloud syncs. Use the Quick Actions there. You can give them keyboard shortcuts in System Settings › Keyboard › Keyboard Shortcuts › Services.",
-  "doc.use.preview2": "The Finder menu page of the setup window shows the menu for a folder. Press Edit Menu there to move lines, add them or take them out: Reveal in Finder, the repository links and more forms of Copy Path are not in the menu at first. `rh menu --explain` says what the menu leaves out, and why.",
+  "doc.use.selectionPreview": "On the Finder Menu page, preview a right-click on a folder background, one file or two files. Press Edit Menu there to move lines, add them or take them out: Reveal in Finder, the repository links and more forms of Copy Path are not in the menu at first. `rh menu --explain` says what the menu leaves out, and why.",
   "doc.use.completion": "`rh --generate-completion-script zsh` prints a completion script for your shell. It also takes `bash` and `fish`.",
   "doc.actions.p1": "Each action has an id. `rh actions` lists the actions for the current folder. `rh actions --all` also lists the others, and says why they are not available.",
   "doc.actions.terminal": "Opens the folder in your terminal.",

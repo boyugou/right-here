@@ -224,7 +224,7 @@
   "doc.use.title": "Utilizare",
   "doc.use.p1": "În Finder, fă clic dreapta pe un dosar, un fișier sau pe partea goală a unei ferestre. Apoi alege o acțiune. Într-un terminal, folosește `rh`:",
   "doc.use.icloud": "Finder nu arată niciun meniu de extensie în iCloud Drive. Aceasta include un dosar Desktop sau Documente pe care îl sincronizează iCloud. Folosește acolo Acțiunile rapide. Le poți atribui scurtături din tastatură în Configurări sistem › Tastatură › Scurtături din tastatură › Servicii.",
-  "doc.use.preview2": "Pagina Meniu Finder din fereastra de configurare arată meniul pentru un dosar. Apasă acolo „Editați meniul” ca să muți rânduri, să le adaugi sau să le scoți: „Afișați în Finder”, linkurile depozitului și alte forme ale acțiunii „Copiați calea” sunt la început în afara meniului. `rh menu --explain` spune ce lasă meniul afară și de ce.",
+  "doc.use.selectionPreview": "Pe pagina „Meniul Finder” poți vedea meniul care se deschide când dai clic dreapta pe fundalul unui dosar, pe un fișier sau pe două fișiere. Apasă acolo „Editați meniul” ca să muți rânduri, să le adaugi sau să le scoți: „Afișați în Finder”, linkurile depozitului și alte forme ale acțiunii „Copiați calea” sunt la început în afara meniului. `rh menu --explain` spune ce lasă meniul afară și de ce.",
   "doc.use.completion": "`rh --generate-completion-script zsh` afișează un script de completare pentru shell-ul tău. Acceptă de asemenea `bash` și `fish`.",
   "doc.actions.p1": "Fiecare acțiune are un id. `rh actions` listează acțiunile pentru dosarul curent. `rh actions --all` le listează și pe celelalte și spune de ce nu sunt disponibile.",
   "doc.actions.terminal": "Deschide dosarul în terminalul tău.",

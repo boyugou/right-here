@@ -224,7 +224,7 @@
   "doc.use.title": "Cách dùng",
   "doc.use.p1": "Trong Finder, nhấp chuột phải vào một thư mục, một tệp hoặc vùng trống của cửa sổ. Sau đó chọn một tác vụ. Trong terminal, dùng `rh`:",
   "doc.use.icloud": "Finder không hiển thị menu của phần mở rộng trong iCloud Drive. Điều này bao gồm thư mục Màn hình nền hoặc Tài liệu mà iCloud đồng bộ. Hãy dùng Tác vụ nhanh ở đó. Bạn có thể gán phím tắt cho chúng trong Cài đặt hệ thống › Bàn phím › Phím tắt › Dịch vụ.",
-  "doc.use.preview2": "Trang “Menu Finder” của cửa sổ thiết lập hiển thị menu cho một thư mục. Nhấn “Sửa menu” ở đó để di chuyển, thêm hoặc bỏ các dòng: “Hiển thị trong Finder”, các liên kết kho git và các dạng khác của “Sao chép đường dẫn” ban đầu không có trong menu. `rh menu --explain` cho biết menu bỏ sót những gì, và vì sao.",
+  "doc.use.selectionPreview": "Trên trang “Menu Finder”, bạn có thể xem menu xuất hiện khi bấm chuột phải vào vùng trống trong thư mục, một tệp hoặc hai tệp đã chọn. Nhấn “Sửa menu” ở đó để di chuyển, thêm hoặc bỏ các dòng: “Hiển thị trong Finder”, các liên kết kho git và các dạng khác của “Sao chép đường dẫn” ban đầu không có trong menu. `rh menu --explain` cho biết menu bỏ sót những gì, và vì sao.",
   "doc.use.completion": "`rh --generate-completion-script zsh` in ra một tập lệnh tự hoàn thành lệnh cho shell của bạn. Lệnh này cũng nhận `bash` và `fish`.",
   "doc.actions.p1": "Mỗi tác vụ có một id. `rh actions` liệt kê các tác vụ cho thư mục hiện tại. `rh actions --all` cũng liệt kê các tác vụ còn lại, và cho biết vì sao chúng không khả dụng.",
   "doc.actions.terminal": "Mở thư mục trong terminal của bạn.",

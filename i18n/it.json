@@ -224,7 +224,7 @@
   "doc.use.title": "Usalo",
   "doc.use.p1": "Nel Finder, fai clic destro su una cartella, un file o la parte vuota di una finestra. Poi scegli un’azione. In un terminale, usa `rh`:",
   "doc.use.icloud": "In iCloud Drive il Finder non mostra alcun menu delle estensioni. Questo vale anche per una cartella Scrivania o Documenti che iCloud sincronizza. Lì usa le Azioni rapide. Puoi assegnare loro scorciatoie da tastiera in Impostazioni di Sistema › Tastiera › Scorciatoie da tastiera › Servizi.",
-  "doc.use.preview2": "La pagina Menu del Finder della finestra di configurazione mostra il menu per una cartella. Lì premi «Modifica menu» per spostare righe, aggiungerle o toglierle: «Mostra nel Finder», i link del repository e altre forme di «Copia percorso» all’inizio non sono nel menu. `rh menu --explain` dice cosa il menu lascia fuori, e perché.",
+  "doc.use.selectionPreview": "Nella pagina Menu del Finder puoi vedere il menu che si apre facendo clic destro sullo sfondo di una cartella, su un file o su due file. Lì premi «Modifica menu» per spostare righe, aggiungerle o toglierle: «Mostra nel Finder», i link del repository e altre forme di «Copia percorso» all’inizio non sono nel menu. `rh menu --explain` dice cosa il menu lascia fuori, e perché.",
   "doc.use.completion": "`rh --generate-completion-script zsh` stampa uno script di completamento per la tua shell. Accetta anche `bash` e `fish`.",
   "doc.actions.p1": "Ogni azione ha un id. `rh actions` elenca le azioni per la cartella corrente. `rh actions --all` elenca anche le altre, e dice perché non sono disponibili.",
   "doc.actions.terminal": "Apre la cartella nel tuo terminale.",
