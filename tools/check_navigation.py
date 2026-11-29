@@ -18,6 +18,13 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
+    def handle(self):
+        try:
+            super().handle()
+        except (ConnectionResetError, BrokenPipeError):
+            # Closing a test page abandons any outstanding asset requests.
+            pass
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DOWNLOAD = "https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg"
@@ -125,6 +132,25 @@ def check(browser, base, width, height, language):
         page.close()
 
 
+def check_forced_colors(browser, base):
+    page = browser.new_page(forced_colors="active")
+    try:
+        page.goto(f"{base}/index.html?lang=ar")
+        expect(page.locator("html")).to_have_attribute("dir", "rtl")
+        menu = page.locator(".try-menu")
+        initial = menu.locator('[aria-pressed="true"]')
+        original_action = initial.get_attribute("data-action")
+        editor = menu.locator('[data-action="open.editor"]')
+        expect(initial).to_have_css("border-inline-start-style", "solid")
+        expect(editor).to_have_css("border-inline-start-style", "none")
+        editor.click()
+        expect(editor).to_have_css("border-inline-start-style", "solid")
+        expect(menu.locator(f'[data-action="{original_action}"]')).to_have_css("border-inline-start-style", "none")
+        print("Forced colors: the selection marker follows the chosen action")
+    finally:
+        page.close()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chrome", "webkit"), default="chrome")
@@ -134,8 +160,11 @@ if __name__ == "__main__":
         try:
             with sync_playwright() as pw:
                 browser = pw.webkit.launch() if browser_name == "webkit" else pw.chromium.launch(channel="chrome")
+                base = f"http://127.0.0.1:{server.server_port}"
                 for viewport in [(390, 844, "zh-Hans"), (768, 800, "de"), (1024, 480, "ar"), (1440, 900, "en")]:
-                    check(browser, f"http://127.0.0.1:{server.server_port}", *viewport)
+                    check(browser, base, *viewport)
+                if browser_name == "chrome":
+                    check_forced_colors(browser, base)
                 browser.close()
         finally:
             server.shutdown()

@@ -289,6 +289,9 @@ details > summary { border-radius: 4px; }
   .m-row[aria-pressed="true"] img.m-ico { filter: none; }
 }
 .m-row[aria-pressed="true"] .m-ico.plain { background: transparent; color: inherit; border-color: currentColor; }
+@media (forced-colors: active) {
+  .m-row[aria-pressed="true"] { border-inline-start: 3px solid ButtonText; padding-inline-start: 5px; font-weight: 600; }
+}
 .m-sub { position: absolute; top: -6px; inset-inline-start: calc(100% + 3px); width: max-content; min-width: 9rem; max-width: 38cqi; padding: 5px; z-index: 2;
   background: var(--surface); border: 1px solid var(--border); border-radius: 11px; box-shadow: var(--shadow); }
 .m-sub .m-sub { max-width: 27cqi; }
