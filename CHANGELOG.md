@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2 (2026-11-29)
+
+- **Edit the Finder menu from Overview.** Once setup is ready, choose Edit Menu to go directly to the list you can change.
+- **Click a name to add it.** In Not in the Menu, clicking a menu item, Copy Path format or AI agent adds it to the list.
+  The checkbox and the space beside the name work too. Each agent’s install link and options button can be used independently.
+
 ## 1.3.1 (2026-11-29)
 
 - **Retry AI agent detection during setup.** If the first check stops early, choose agents by hand or press Try Again beside the checkboxes.
