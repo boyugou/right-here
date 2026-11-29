@@ -745,6 +745,8 @@ extension LocalizedMessage {
     public static var appVariantTagBuiltIn: LocalizedMessage { LocalizedMessage(.appVariantTagBuiltIn) }
     /// Version %@
     public static func appVersion(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appVersion, [argument1]) }
+    /// View Latest Release
+    public static var appViewLatestRelease: LocalizedMessage { LocalizedMessage(.appViewLatestRelease) }
     /// Branch: %1$@
     public static func appWorktreeBranch(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appWorktreeBranch, [argument1]) }
     /// Detached HEAD

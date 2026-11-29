@@ -375,6 +375,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appVariantRemove = "app.variantRemove"
     case appVariantTagBuiltIn = "app.variantTagBuiltIn"
     case appVersion = "app.version"
+    case appViewLatestRelease = "app.viewLatestRelease"
     case appWorktreeBranch = "app.worktreeBranch"
     case appWorktreeDetached = "app.worktreeDetached"
     case appWorktreeMadeHere = "app.worktreeMadeHere"

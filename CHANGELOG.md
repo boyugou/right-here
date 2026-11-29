@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2 (2026-11-29)
+
+- **Find the latest release from the app.** Choose **Right Here → View Latest Release** to open the update guide in your language. Compare the published version with the number in the sidebar, read its release notes and update your existing DMG or Homebrew installation. Older copies can reach the same guide from Help.
+
 ## 1.4.1 (2026-11-29)
 
 - **Undo after pressing Done.** The Finder menu preview keeps the latest menu edit and its Undo button above the sample. Open the menu again in Finder to see the saved change.

@@ -77,12 +77,12 @@ sed -i '' -E "s#\]\(([^):\#][^):]*)\)#](${REPO_URL}/blob/${TAG}/\1)#g" "$NOTES"
 [[ -s "$NOTES" ]] || fail "the CHANGELOG section of $VERSION is empty or missing"
 TITLE="${RELEASE_TITLE:-Right Here $VERSION}"
 # What every release says beside its own changes: who can run it and how to update.
-printf '\n%s\n' "Needs a Mac with Apple silicon and macOS 26 or later. To update, replace the app in Applications with the one in the DMG (or run \`brew upgrade --cask right-here\`), then open Right Here and press Install or Repair." >> "$NOTES"
+printf '\n%s\n' "Needs a Mac with Apple silicon and macOS 26 or later. To update, quit Right Here and replace your existing app with the one in the DMG, or run \`brew upgrade --cask right-here\` for a Homebrew installation. Reopen Right Here. If the checks ask for a repair, choose Install or Repair." >> "$NOTES"
 
 if [[ "$DRY_RUN" == 1 ]]; then
   echo "title: $TITLE"
   echo "supersedes: ${SUPERSEDES:-nothing}"
-  echo "would build and notarize dist/Right-Here-$VERSION.dmg, tag $TAG at $(git rev-parse --short HEAD), publish the release, update the cask and the formula and copy them to $TAP. The notes:"
+  echo "would build and notarize dist/Right-Here-$VERSION.dmg, tag $TAG at $(git rev-parse --short HEAD), publish the release, update $TAP, and publish matching website download links. The notes:"
   echo "-----"
   cat "$NOTES"
   echo "-----"
@@ -163,6 +163,9 @@ git -C "$TAP_DIR" add Casks/right-here.rb Formula/rh.rb
 # The tap's commits carry this repository's identity, not the global one.
 git -C "$TAP_DIR" -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" commit --quiet -m "right-here and rh $VERSION"
 git -C "$TAP_DIR" push --quiet origin HEAD
+
+log "Publishing the matching website download and update guide"
+./script/publish_site_release.py --expect "$VERSION" --tap "$TAP"
 
 echo "published: $(gh release view "$TAG" --json url -q .url)"
 echo "$TAP has right-here and rh $VERSION. packaging/homebrew has them too: look at the change, commit it and push." >&2

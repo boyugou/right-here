@@ -57,6 +57,11 @@ struct RightHereApp: App {
         .defaultSize(width: 860, height: 580)
         .defaultLaunchBehavior(.presented)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button(model.localizer.string(.appViewLatestRelease)) {
+                    NSWorkspace.shared.open(AppIdentity.guideURL(language: model.localizer.resolvedLanguage, section: "update"))
+                }
+            }
             CommandGroup(after: .textEditing) {
                 Button(model.localizer.string(.appFindFolders)) { model.findFolders() }
                     .keyboardShortcut("f", modifiers: .command)

@@ -48,6 +48,12 @@ struct GuideURLTests {
         #expect(AppIdentity.guideURL(language: "zh-Hans").absoluteString == "https://boyugou.github.io/right-here/docs.html?lang=zh-Hans")
         #expect(AppIdentity.guideURL(language: "pt-BR").absoluteString == "https://boyugou.github.io/right-here/docs.html?lang=pt-BR")
     }
+
+    @Test(arguments: Localizer.supportedLanguages)
+    func theReleaseCommandOpensTheUpdateSectionInTheWindowsLanguage(language: String) {
+        #expect(AppIdentity.guideURL(language: language, section: "update").absoluteString ==
+                "https://boyugou.github.io/right-here/docs.html?lang=\(language)#update")
+    }
 }
 
 @Suite("KnownAgents: install pages")

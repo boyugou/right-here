@@ -122,8 +122,10 @@ To set up from a terminal, use the command for your installation.
 Append `--dry-run` to preview the changes. Setup links the command as `~/.local/bin/rh` and shows how to add that directory to your
 shell's `PATH` if needed. To use an AI assistant, press **Copy Setup Prompt for AI** in the app and paste the prompt into your assistant.
 
-**To update,** download the new DMG and drag the app over the old one. Choose **Replace**. With Homebrew, run `brew upgrade --cask right-here`
-instead. Then open Right Here and press **Install or Repair**. Your config file stays as it is.
+**To update,** choose **Right Here → View Latest Release**, or open the [update guide](https://boyugou.github.io/right-here/docs.html#update).
+Compare its version with the number in the app’s sidebar. For a DMG installation, quit Right Here and replace the app in its original
+Applications folder. For a Homebrew cask, run `brew upgrade --cask right-here`. Reopen Right Here and check the version. If the checks
+ask for a repair, choose **Install or Repair**. Your configuration stays in place.
 
 **If the menu is missing,** run `rh doctor`: it checks each part and says what to fix. In a folder in iCloud Drive (Desktop and
 Documents too, when they are in iCloud), Finder shows no menus of extensions: use right-click › **Quick Actions** there.

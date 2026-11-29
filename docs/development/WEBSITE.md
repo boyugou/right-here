@@ -61,6 +61,10 @@ initial, a page with the extension), never that app's own artwork, so the pictur
 
 ## Publish
 
+The version shown in the download and update links comes from `tools/release-version.txt` on the site branch.
+The release publisher updates it after the notarized DMG and matching Homebrew cask are public. See the
+[release procedure](RELEASING.md) to retry that step.
+
 1. In the repository settings, choose Pages, source branch `gh-pages`, folder root.
 2. Run `python3 tools/set_base_url.py https://<user>.github.io/right-here/` on the branch once. Then canonical,
    hreflang, Open Graph and the sitemap have absolute URLs.

@@ -68,10 +68,15 @@ Then it does these steps, and stops if a notarization fails or is not accepted:
 5. It writes the new version and the DMG's checksum into `packaging/homebrew/right-here.rb`, and the tag and the checksum of GitHub's
    source archive of the tag into `rh.rb`.
 6. It copies both to the tap (`TAP`, by default `<owner>/homebrew-tap`) and pushes it, with this repository's git identity.
+7. It runs `script/publish_site_release.py`. This reads the actual latest public release and the published cask, matches their
+   version and DMG checksums, regenerates and checks the site in a fresh checkout, and pushes its updated links to `gh-pages`.
 
 If the copy to the tap fails, the release is already public and its tag cannot be moved, so do not run the script again: copy
 `packaging/homebrew/right-here.rb` to the tap's `Casks/` and `rh.rb` to its `Formula/` by hand, commit with this repository's identity
 and push, then commit `packaging/homebrew` here.
+
+To finish an interrupted website update after the tap is current, run `./script/publish_site_release.py --dry-run` and then
+`./script/publish_site_release.py`. It reads GitHub's current release again and can be rerun after a successful update.
 
 `NOTARY_PROFILE=… ./script/package_dmg.sh` alone builds the DMG and does not publish it. Without `NOTARY_PROFILE`, it builds a signed DMG
 that is not notarized. With `SECURE_TIMESTAMP=0` as well, it needs no network once `uv` has dmgbuild: a dry run of the packaging.
