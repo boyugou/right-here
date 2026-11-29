@@ -4,7 +4,7 @@
  * Each row is a button. A row with a submenu opens and closes it (aria-expanded); one submenu at a time is open at
  * each level, as in a real menu. A row with an action fills the panel next to the menu from its data attributes,
  * which tools/render_pages.py writes from the output of `rh run <action> --dry-run --json`. The page starts with
- * Claude Code Here chosen, so it says the same without this script. Escape closes the innermost open submenu.
+ * Claude Code Here chosen. Native buttons keep their Tab order; arrow keys also navigate the current level.
  */
 (function () {
   'use strict';
@@ -18,6 +18,10 @@
   var text = panel.querySelector('.try-text');
   var kinds = panel.querySelectorAll('.try-kind');
   var labels = panel.querySelectorAll('.try-detail-label');
+  var menu = root.querySelector('.try-menu');
+  var back = panel.querySelector('.try-back');
+  var selected = menu.querySelector('.m-row[aria-pressed="true"]');
+  var stacked = window.matchMedia('(max-width: 999px)');
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
@@ -47,28 +51,53 @@
     });
   }
 
+  function showTitle() {
+    title.textContent = selected.querySelector('.m-title').textContent;
+  }
+
+  function fitMenu() {
+    var height = 0;
+    if (!stacked.matches) {
+      var top = menu.getBoundingClientRect().top;
+      each(menu.querySelectorAll('.m-sub:not([hidden])'), function (sub) {
+        height = Math.max(height, Math.ceil(sub.getBoundingClientRect().bottom - top));
+      });
+    }
+    // Flyouts are taken out of the flow. Only visible ones reserve room below their parent menu.
+    menu.style.minHeight = height ? height + 'px' : '';
+    back.hidden = !stacked.matches;
+  }
+
   function choose(button) {
-    each(root.querySelectorAll('.m-row[aria-pressed="true"]'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+    selected.setAttribute('aria-pressed', 'false');
+    selected = button;
     button.setAttribute('aria-pressed', 'true');
     var kind = button.getAttribute('data-kind');
     var detail = button.getAttribute('data-detail');
-    title.textContent = button.querySelector('.m-title').textContent;
+    showTitle();
     each(kinds, function (p) { p.hidden = p.getAttribute('data-kind') !== kind; });
     command.textContent = 'rh run ' + button.getAttribute('data-action') + ' main.swift';
     summary.textContent = button.getAttribute('data-summary');
     each(labels, function (l) { l.hidden = l.getAttribute('data-detail') !== detail; });
     text.textContent = button.getAttribute('data-text');
     text.hidden = !button.getAttribute('data-text');
-    // On a phone the panel is under the menu: bring it up when the answer would be out of sight.
-    if (panel.getBoundingClientRect().top > window.innerHeight - 96) {
-      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      panel.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    if (stacked.matches) {
+      panel.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: 'nearest' });
     }
   }
 
-  root.addEventListener('click', function (event) {
+  back.addEventListener('click', function () {
+    for (var sub = selected.closest('.m-sub'); sub; sub = sub.parentElement.closest('.m-sub')) {
+      closeOthers(sub.parentElement);
+      setOpen(sub.parentElement, true);
+    }
+    selected.focus();
+  });
+
+  menu.addEventListener('click', function (event) {
     var button = event.target.closest('.m-row');
-    if (!button || !root.contains(button)) return;
+    if (!button) return;
     var item = button.parentElement;
     closeOthers(item);
     if (button.hasAttribute('aria-expanded')) {
@@ -78,13 +107,54 @@
     }
   });
 
-  root.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return;
-    var open = root.querySelectorAll('.m-item.m-open');
-    if (!open.length) return;
-    var innermost = open[open.length - 1];
-    setOpen(innermost, false);
-    ownButton(innermost).focus();
+  menu.addEventListener('keydown', function (event) {
+    var button = event.target.closest('.m-row');
+    if (!button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    var item = button.parentElement;
+    var level = item.parentElement;
+    var rtl = document.documentElement.dir === 'rtl';
+    var forward = rtl ? 'ArrowLeft' : 'ArrowRight';
+    var backward = rtl ? 'ArrowRight' : 'ArrowLeft';
+    var key = event.key;
+    if (key === forward) {
+      var sub = ownSubmenu(item);
+      if (!sub) return;
+      closeOthers(item);
+      setOpen(item, true);
+      sub.querySelector('.m-row').focus();
+    } else if (key === backward || key === 'Escape') {
+      var parent = level.parentElement.closest('.m-item');
+      var branch = item.classList.contains('m-open') ? item : parent;
+      if (branch) {
+        setOpen(branch, false);
+        ownButton(branch).focus();
+      } else if (key === 'Escape' && level.querySelector('.m-open')) {
+        closeOthers(item);
+      } else {
+        return;
+      }
+    } else if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) {
+      var rows = Array.from(level.children).map(ownButton).filter(Boolean);
+      var index = rows.indexOf(button);
+      if (key === 'Home') index = 0;
+      if (key === 'End') index = rows.length - 1;
+      if (key === 'ArrowUp') index = (index + rows.length - 1) % rows.length;
+      if (key === 'ArrowDown') index = (index + 1) % rows.length;
+      closeOthers(rows[index].parentElement);
+      rows[index].focus();
+    } else {
+      return;
+    }
     event.preventDefault();
   });
+
+  document.addEventListener('rh-languagechange', function () {
+    showTitle();
+    fitMenu();
+  });
+  var observer = new ResizeObserver(fitMenu);
+  each(menu.querySelectorAll('.fmenu, .m-sub'), function (box) { observer.observe(box); });
+  stacked.addEventListener('change', fitMenu);
+  showTitle();
+  fitMenu();
 })();

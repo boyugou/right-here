@@ -18,10 +18,10 @@
     ],
     "icon" : {
       "kind" : "app",
-      "value" : "com.microsoft.VSCode"
+      "value" : "com.jetbrains.pycharm"
     },
     "kind" : "action",
-    "title" : "Open in Visual Studio Code"
+    "title" : "Open in PyCharm"
   },
   {
     "children" : [
@@ -260,7 +260,7 @@
               "value" : "com.anthropic.claudefordesktop"
             },
             "kind" : "action",
-            "title" : "Review"
+            "title" : "Claude Code: Review"
           },
           {
             "actionID" : "preset.explain",
@@ -272,7 +272,7 @@
               "value" : "com.anthropic.claudefordesktop"
             },
             "kind" : "action",
-            "title" : "Explain"
+            "title" : "Claude Code: Explain"
           },
           {
             "actionID" : "preset.tests",
@@ -284,7 +284,7 @@
               "value" : "com.anthropic.claudefordesktop"
             },
             "kind" : "action",
-            "title" : "Write Tests"
+            "title" : "Claude Code: Write Tests"
           }
         ],
         "icon" : {
@@ -334,6 +334,42 @@
         },
         "kind" : "action",
         "title" : "Markdown Document"
+      },
+      {
+        "actionID" : "new-file.docx",
+        "children" : [
+
+        ],
+        "icon" : {
+          "kind" : "fileType",
+          "value" : "docx"
+        },
+        "kind" : "action",
+        "title" : "Word Document"
+      },
+      {
+        "actionID" : "new-file.xlsx",
+        "children" : [
+
+        ],
+        "icon" : {
+          "kind" : "fileType",
+          "value" : "xlsx"
+        },
+        "kind" : "action",
+        "title" : "Excel Workbook"
+      },
+      {
+        "actionID" : "new-file.pptx",
+        "children" : [
+
+        ],
+        "icon" : {
+          "kind" : "fileType",
+          "value" : "pptx"
+        },
+        "kind" : "action",
+        "title" : "PowerPoint Presentation"
       }
     ],
     "icon" : {

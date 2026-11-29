@@ -11,7 +11,7 @@
     ]
   },
   "open.editor": {
-    "summary": "Open main.swift in Visual Studio Code",
+    "summary": "Open main.swift in PyCharm",
     "steps": [
       {
         "kind": "open",
@@ -236,6 +236,45 @@
       {
         "kind": "reveal",
         "file": "untitled.md"
+      }
+    ]
+  },
+  "new-file.docx": {
+    "summary": "Create untitled.docx",
+    "steps": [
+      {
+        "kind": "createFile",
+        "file": "untitled.docx"
+      },
+      {
+        "kind": "reveal",
+        "file": "untitled.docx"
+      }
+    ]
+  },
+  "new-file.xlsx": {
+    "summary": "Create untitled.xlsx",
+    "steps": [
+      {
+        "kind": "createFile",
+        "file": "untitled.xlsx"
+      },
+      {
+        "kind": "reveal",
+        "file": "untitled.xlsx"
+      }
+    ]
+  },
+  "new-file.pptx": {
+    "summary": "Create untitled.pptx",
+    "steps": [
+      {
+        "kind": "createFile",
+        "file": "untitled.pptx"
+      },
+      {
+        "kind": "reveal",
+        "file": "untitled.pptx"
       }
     ]
   },

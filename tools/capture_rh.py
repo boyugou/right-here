@@ -3,12 +3,13 @@
 
     python3 tools/capture_rh.py <path to rh>
 
-It makes a throwaway home with a git repository `code/My App` and the file `Sources/main.swift`, sets Right Here up there
-with Ghostty, Visual Studio Code, Claude Code and Codex, and writes three files:
+It makes a throwaway home with a git repository `code/My App` and the file `Sources/main.swift`, requests Ghostty,
+VS Code, Claude Code and Codex, and records the apps resolved on the capture Mac:
 
 - tools/rh-menu-output.json   `rh menu --json` for the selected file
 - tools/rh-menu-output.txt    `rh menu` for the same file
 - tools/rh-run-output.json    for every action of that menu, what `rh run <action> --dry-run --json` would do
+- i18n/<language>.json       finder.* labels from `rh menu --language <language> --json`
 
 `rh` runs with RH_HOME and HOME set to the throwaway home, RH_NO_UI set and a minimal PATH, so it reads no real config
 and starts nothing. Only the parts of a plan that hold no path are kept: the summary, the kind of each step, the app it
@@ -100,12 +101,42 @@ def main():
             if needle and needle in text + menu_json + menu_text:
                 sys.exit(f"a path of this Mac is left in the output: {needle}")
 
+        translations = {}
+        for path in sorted((ROOT / "i18n").glob("*.json")):
+            localized = menu if path.stem == "en" else json.loads(run(rh, home, "menu", "--json", "--language", path.stem, str(selected)))
+            labels = dict(menu_labels(menu, localized))
+            if any(needle and needle in value for needle in private for value in labels.values()):
+                sys.exit(f"a path of this Mac is left in the {path.stem} menu")
+            previous = json.loads(path.read_text(encoding="utf-8"))
+            translations[path] = {k: v for k, v in previous.items() if not k.startswith("finder.")}
+            translations[path].update(labels)
+
+        for path, values in translations.items():
+            path.write_text(json.dumps(values, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (ROOT / "tools/rh-menu-output.json").write_text(menu_json, encoding="utf-8")
         (ROOT / "tools/rh-menu-output.txt").write_text(menu_text, encoding="utf-8")
         (ROOT / "tools/rh-run-output.json").write_text(json.dumps(plans, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"{len(plans)} actions recorded")
     finally:
         shutil.rmtree(work, ignore_errors=True)
+
+
+def menu_key(node):
+    if node["kind"] == "submenu":
+        return "finder.group." + node["title"].lower().replace(" ", "-")
+    return "finder.action." + node["actionID"]
+
+
+def menu_labels(english, localized):
+    """Match the same captured menu in two languages before associating any title with an action."""
+    if len(english) != len(localized):
+        sys.exit("the number of menu entries changed between language captures")
+    for node, other in zip(english, localized):
+        if (node["kind"], node.get("actionID"), node.get("icon")) != (other["kind"], other.get("actionID"), other.get("icon")):
+            sys.exit("the menu's structure changed between language captures")
+        if node["kind"] != "separator":
+            yield menu_key(node), other["title"]
+        yield from menu_labels(node["children"], other["children"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 Menu for 1 selected item (items): main.swift:
 Open in Ghostty    (open.terminal)
-Open in Visual Studio Code    (open.editor)
+Open in PyCharm    (open.editor)
 Open With >
   Terminal    (open.terminal@terminal)
   -----
@@ -23,13 +23,16 @@ More Agent Options >
   Codex in Terminal    (agent.codex@terminal)
   -----
   Agent Presets >
-    Review    (preset.review)
-    Explain    (preset.explain)
-    Write Tests    (preset.tests)
+    Claude Code: Review    (preset.review)
+    Claude Code: Explain    (preset.explain)
+    Claude Code: Write Tests    (preset.tests)
 -----
 New File >
   Text Document    (new-file.txt)
   Markdown Document    (new-file.md)
+  Word Document    (new-file.docx)
+  Excel Workbook    (new-file.xlsx)
+  PowerPoint Presentation    (new-file.pptx)
 Copy Path >
   Full Path    (copy-path.absolute)
   Path from Home (~)    (copy-path.tilde)

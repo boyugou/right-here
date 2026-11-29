@@ -8,6 +8,7 @@ and the English source cannot drift (tools/check_i18n.py verifies that). Other l
 the browser by assets/site.js. Edit a sentence in i18n/en.json, re-run this, translate the key.
 """
 import html, json, re, sys, pathlib
+from capture_rh import menu_key
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 EN = json.loads((ROOT / "i18n/en.json").read_text(encoding="utf-8"))
@@ -237,26 +238,6 @@ OPEN_CHAIN = []
 CHOSEN = "agent.claude"
 SELECTED_FILE = "main.swift"
 
-ROW, SEPARATOR, PAD = 24, 9, 6  # px: one row, one separator, a menu box's padding and border (see .try-menu in site.css)
-
-
-def menu_height():
-    """How tall the menu can get, in px: the bottom of the lowest submenu that a visitor can open. Submenus are positioned
-    absolutely, so the box is told, and it keeps that height, so the page does not move when one opens."""
-    def height(nodes):
-        return sum(SEPARATOR if n["kind"] == "separator" else ROW for n in nodes)
-
-    def lowest(nodes, top):
-        bottom = top + height(nodes) + 2 * PAD
-        for index, node in enumerate(nodes):
-            if node["kind"] == "submenu":
-                # a submenu's box starts level with its row, less its own padding
-                bottom = max(bottom, lowest(node["children"], top + height(nodes[:index])))
-        return bottom
-
-    return lowest(MENU, 0) + 8
-
-
 def app_names(nodes, found=None):
     """The name of each app of the menu, by bundle identifier: "Open in Ghostty" and "Claude Code Here" name theirs, an
     item of Open With is one."""
@@ -297,21 +278,24 @@ def menu_node(node, chain):
     """One menu row. `chain` is the part of OPEN_CHAIN that is still to open below this level."""
     if node["kind"] == "separator":
         return '<li class="m-sep" role="presentation"></li>'
-    title = html.escape(node["title"], quote=False)
+    key = menu_key(node)
+    assert EN[key] == node["title"], f"recapture {key} with its Finder menu"
+    title = f'<span class="m-title" data-i18n="{html.escape(key)}"></span>'
     if node["kind"] != "submenu":
         action = node["actionID"]
         detail, text = detail_of(action)
         attrs = (f'data-action="{html.escape(action)}" data-kind="{kind_of(action)}" '
                  f'data-summary="{html.escape(PLANS[action]["summary"])}" data-detail="{detail}" data-text="{html.escape(text)}"')
         pressed = "true" if action == CHOSEN else "false"
-        return (f'<li class="m-item"><button type="button" class="m-row" {attrs} aria-pressed="{pressed}">'
-                f'{icon_html(node)}<span class="m-title">{title}</span></button></li>')
+        return (f'<li class="m-item"><button type="button" class="m-row" {attrs} aria-pressed="{pressed}" aria-controls="try-panel">'
+                f'{icon_html(node)}{title}</button></li>')
     opened = bool(chain) and chain[0] == node["title"]
     sub_id = f"m-sub-{next(SUBMENU_IDS)}"
     rows = "".join(menu_node(c, chain[1:] if opened else []) for c in node["children"])
     return (f'<li class="m-item{" m-open" if opened else ""}"><button type="button" class="m-row" aria-expanded="{"true" if opened else "false"}" '
-            f'aria-controls="{sub_id}">{icon_html(node)}<span class="m-title">{title}</span>'
-            f'<span class="m-chev" aria-hidden="true">&#x203A;</span></button>'
+            f'aria-controls="{sub_id}">{icon_html(node)}{title}'
+            '<svg class="m-chev" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">'
+            '<path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
             f'<ul class="m-sub" id="{sub_id}"{"" if opened else " hidden"}>{rows}</ul></li>')
 
 
@@ -338,25 +322,26 @@ def try_section():
 <h2 id="try-h" data-i18n="home.try.title"></h2>
 <p class="section-lead" data-i18n="home.try.lead"></p>
 <div class="try">
-<div class="try-menu" role="group" data-i18n-aria-label="home.try.label" lang="en" dir="ltr" style="--tall: {menu_height()}px">
+<div class="try-menu" role="group" data-i18n-aria-label="home.try.label">
 <div class="fmenu"><ul class="m-list">
 {rows}
 </ul></div>
 </div>
-<div class="try-panel" id="try-panel">
+<section class="try-panel" id="try-panel" aria-labelledby="try-action-title" tabindex="-1">
 <h3 class="try-kicker" data-i18n="home.try.does"></h3>
-<p class="try-title" lang="en" dir="ltr" aria-live="polite">{html.escape(chosen["title"], quote=False)}</p>
+<p class="try-title" id="try-action-title" aria-live="polite">{html.escape(chosen["title"], quote=False)}</p>
 {kinds}
 <p class="try-label" data-i18n="home.try.command"></p>
 <pre class="try-command"><code>rh run {html.escape(CHOSEN)} {SELECTED_FILE}</code></pre>
 <p class="try-label" data-i18n="home.try.plan"></p>
 <div class="try-plan">
 <p class="try-summary" lang="en" dir="ltr">{html.escape(PLANS[CHOSEN]["summary"], quote=False)}</p>
-<p class="try-detail">{labels} <code class="try-text">{html.escape(text, quote=False)}</code></p>
+<p class="try-detail">{labels} <code class="try-text" dir="ltr">{html.escape(text, quote=False)}</code></p>
 </div>
+<button class="try-back" type="button" hidden data-i18n="home.try.back"></button>
+</section>
 </div>
-</div>
-<p class="note" data-i18n="home.try.note2"></p>
+<p class="note" data-i18n="home.try.note3"></p>
 <details class="raw">
 <summary data-i18n="home.try.raw"></summary>
 <pre lang="en" dir="ltr"><code>{html.escape(RHMENU, quote=False)}</code></pre>

@@ -80,18 +80,19 @@ macOS's (the names of buttons, pages and menu items are the app's); a review by 
   are translated). `tools/render_pages.py` writes `assets/demo-static.svg` from it, with the animation off, and the page
   shows that one when the visitor asks for reduced motion (a browser does not pass that preference into an SVG shown
   as an image). Its titles are the English ones of `tools/rh-menu-output.json`.
-- The menu that a visitor can try (section "Try the menu") is generated from three files that
-  `tools/capture_rh.py` writes from a build of `rh` on `main`:
+- The menu that a visitor can try (section "Try the menu") uses menu labels and action plans captured
+  by `tools/capture_rh.py` from the released `rh`:
 
   ```sh
   python3 tools/capture_rh.py <path to rh>
   ```
 
-  It sets Right Here up in a throwaway home (a git repository `code/My App` with `Sources/main.swift`, Ghostty, Visual
-  Studio Code, Claude Code and Codex), records `rh menu --json` and `rh menu` for the file, and for every action of that
+  It sets Right Here up in a throwaway home (a git repository `code/My App` with `Sources/main.swift`, Claude Code and
+  Codex), records `rh menu --json` and `rh menu` for the file, and for every action of that
   menu what `rh run <action> --dry-run --json` would do. It keeps only what holds no path of the Mac that runs it, and
   writes a copied path as if the home were `/Users/you`. `tools/render_pages.py` stops when the menu and the plans do
-  not cover the same actions. The "Open With" list is whatever that Mac has installed. The glyphs in `assets/menu/` are
+  not cover the same actions. Terminal and editor names reflect the apps resolved on the capture Mac. The helper also
+  runs `rh menu --language` for each site language and updates the `finder.*` labels in its translation file. The glyphs in `assets/menu/` are
   exported from the Finder extension's asset catalog; any other icon is drawn as a plain tile. `assets/menu.js` opens
   the submenus and fills the panel; the page says the same without it (a preset is chosen).
 

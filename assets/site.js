@@ -118,6 +118,7 @@
       href = href.replace(/[?&]lang=[^&]*/, '');
       l.el.setAttribute('href', href + (href.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + encodeURIComponent(code) + hash);
     });
+    document.dispatchEvent(new Event('rh-languagechange'));
   }
 
   function say(message) {
