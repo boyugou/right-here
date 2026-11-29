@@ -180,7 +180,7 @@
   "doc.lead": "نحوه‌ی نصب، راه‌اندازی، پیکربندی و رفع مشکل Right Here.",
   "doc.status4": "‏Right Here از نسخه‌ی 1.0 عمومی است. به یک مک با تراشه‌ی Apple و macOS 26 یا جدیدتر نیاز دارید.",
   "doc.install.title": "نصب",
-  "doc.install.1b": "فایل DMG را از صفحه‌ی Releases پروژه در GitHub دانلود کنید.",
+  "release.notes": "یادداشت‌های انتشار",
   "doc.install.2": "‏DMG را باز کنید و Right Here را به Applications بکشید.",
   "doc.install.3": "‏Right Here را از Applications باز کنید.",
   "doc.install.brew": "یا آن را با Homebrew از مخزن اختصاصی پروژه (tap) نصب کنید:",

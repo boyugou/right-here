@@ -180,7 +180,7 @@
   "doc.lead": "Як інсталювати, налаштувати, сконфігурувати та полагодити Right Here.",
   "doc.status4": "Right Here доступний публічно з версії 1.0. Вам потрібен Mac з Apple silicon і macOS 26 або новішою версією.",
   "doc.install.title": "Інсталяція",
-  "doc.install.1b": "Завантажте DMG зі сторінки Releases проєкту на GitHub.",
+  "release.notes": "Примітки до випуску",
   "doc.install.2": "Відкрийте DMG і перетягніть Right Here до папки «Програми».",
   "doc.install.3": "Відкрийте Right Here з папки «Програми».",
   "doc.install.brew": "Або інсталюйте його за допомогою Homebrew з власного tap проєкту:",

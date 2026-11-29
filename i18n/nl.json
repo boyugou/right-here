@@ -180,7 +180,7 @@
   "doc.lead": "Hoe je Right Here installeert, instelt, configureert en problemen ermee oplost.",
   "doc.status4": "Right Here is openbaar sinds versie 1.0. Je hebt een Mac met Apple silicon en macOS 26 of nieuwer nodig.",
   "doc.install.title": "Installeren",
-  "doc.install.1b": "Download de DMG van de pagina Releases van het project op GitHub.",
+  "release.notes": "Versienotities",
   "doc.install.2": "Open de DMG en sleep Right Here naar Apps.",
   "doc.install.3": "Open Right Here vanuit Apps.",
   "doc.install.brew": "Of installeer het met Homebrew, uit de eigen tap van het project:",

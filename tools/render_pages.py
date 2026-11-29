@@ -400,6 +400,9 @@ def tile(name, glyph, title="title", body="body"):
             f'<h3 data-i18n="home.what.{name}.{title}"></h3><p data-i18n="home.what.{name}.{body}"></p></article>')
 
 
+DOWNLOAD_URL = "https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg"
+DOWNLOAD_LABEL = '<span data-i18n="home.hero.download"></span> <bdi>(.dmg)</bdi>'
+
 INDEX = f"""<main id="main">
 <section class="hero">
 <div class="wrap">
@@ -413,7 +416,7 @@ INDEX = f"""<main id="main">
 <h1 data-i18n="home.hero.title"></h1>
 <p class="lead" data-i18n="home.hero.lead2"></p>
 <div class="actions">
-<a class="btn primary" href="https://github.com/boyugou/right-here/releases/latest" rel="noopener" data-i18n="home.hero.download"></a>
+<a class="btn primary" href="{DOWNLOAD_URL}" rel="noopener">{DOWNLOAD_LABEL}</a>
 <a class="btn secondary" href="#try" data-i18n="home.hero.try"></a>
 <a class="btn secondary" href="docs.html" data-keep-lang data-i18n="home.hero.docs"></a>
 </div>
@@ -720,7 +723,7 @@ DOCS = f"""<main id="main" class="wrap docs">
 <section id="install" aria-labelledby="install-h">
 <h2 id="install-h" data-i18n="doc.install.title"></h2>
 <ol class="numbered">
-<li><a href="https://github.com/boyugou/right-here/releases/latest" rel="noopener" data-i18n="doc.install.1b"></a></li>
+<li><a href="{DOWNLOAD_URL}" rel="noopener">{DOWNLOAD_LABEL}</a> · <a href="https://github.com/boyugou/right-here/releases/latest" rel="noopener" data-i18n="release.notes"></a></li>
 <li data-i18n="doc.install.2"></li>
 <li data-i18n="doc.install.3"></li>
 </ol>

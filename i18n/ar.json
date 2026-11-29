@@ -180,7 +180,7 @@
   "doc.lead": "كيف تثبّت Right Here وتعدّه وتضبط إعداداته وتصلح أعطاله.",
   "doc.status4": "Right Here متاح للعموم منذ الإصدار 1.0. تحتاج إلى جهاز Mac بمعالج Apple silicon وإلى macOS 26 أو أحدث.",
   "doc.install.title": "التثبيت",
-  "doc.install.1b": "نزّل ملف DMG من صفحة Releases الخاصة بالمشروع على GitHub.",
+  "release.notes": "ملاحظات الإصدار",
   "doc.install.2": "افتح ملف DMG واسحب Right Here إلى مجلد التطبيقات.",
   "doc.install.3": "افتح Right Here من مجلد التطبيقات.",
   "doc.install.brew": "أو ثبّته باستخدام Homebrew من المستودع الخاص بالمشروع (tap):",

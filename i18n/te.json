@@ -180,7 +180,7 @@
   "doc.lead": "Right Here ను ఎలా ఇన్‌స్టాల్ చేయాలి, సెటప్ చేయాలి, కాన్ఫిగర్ చేయాలి, సరిచేయాలి.",
   "doc.status4": "Right Here వెర్షన్ 1.0 నుండి పబ్లిక్‌గా ఉంది. మీకు Apple silicon ఉన్న Mac మరియు macOS 26 లేదా ఆ తర్వాతి వెర్షన్ అవసరం.",
   "doc.install.title": "ఇన్‌స్టాల్ చేయండి",
-  "doc.install.1b": "GitHub లో ప్రాజెక్ట్ యొక్క Releases పేజీ నుండి DMG ను డౌన్‌లోడ్ చేయండి.",
+  "release.notes": "విడుదల గమనికలు",
   "doc.install.2": "DMG ను తెరిచి, Right Here ను Applications కు లాగండి.",
   "doc.install.3": "Applications నుండి Right Here ను తెరవండి.",
   "doc.install.brew": "లేదా ప్రాజెక్ట్ సొంత tap నుండి Homebrew తో దీన్ని ఇన్‌స్టాల్ చేయండి:",

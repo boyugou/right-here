@@ -180,7 +180,7 @@
   "doc.lead": "Πώς να εγκαταστήσετε, να ρυθμίσετε, να διαμορφώσετε και να επιδιορθώσετε το Right Here.",
   "doc.status4": "Το Right Here είναι δημόσιο από την έκδοση 1.0. Χρειάζεστε ένα Mac με Apple silicon και macOS 26 ή νεότερο.",
   "doc.install.title": "Εγκατάσταση",
-  "doc.install.1b": "Κατεβάστε το DMG από τη σελίδα Releases του έργου στο GitHub.",
+  "release.notes": "Σημειώσεις έκδοσης",
   "doc.install.2": "Ανοίξτε το DMG και σύρετε το Right Here στις Εφαρμογές.",
   "doc.install.3": "Ανοίξτε το Right Here από τις Εφαρμογές.",
   "doc.install.brew": "Ή εγκαταστήστε το με το Homebrew, από το tap του ίδιου του έργου:",

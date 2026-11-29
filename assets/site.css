@@ -69,18 +69,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Header */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
   border-bottom: 1px solid var(--border);
-  background: rgba(251, 251, 253, 0.85);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-}
-@media (prefers-color-scheme: dark) {
-  .site-header {
-    background: rgba(16, 16, 20, 0.85);
-  }
+  background: var(--bg);
 }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding-block: 0.75rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
@@ -120,12 +110,10 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.2rem); line-height: 1.12; margin: 0 0 1rem;
 .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 2px 8px rgba(10, 98, 201, 0.22);
 }
 .btn.primary:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(10, 98, 201, 0.32);
   text-decoration: none;
 }
 .btn.secondary {
@@ -207,7 +195,7 @@ pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: norm
 .docs { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem 3rem; }
 @media (min-width: 900px) { .docs { grid-template-columns: 220px minmax(0, 1fr); gap: 3rem; } }
 .toc { font-size: 0.95rem; }
-@media (min-width: 900px) { .toc { position: sticky; top: 1rem; align-self: start; } }
+@media (min-width: 900px) { .toc { position: sticky; top: 1rem; align-self: start; max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 4px; } }
 .toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 0.5rem; }
 .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 @media (min-width: 900px) { .toc ol { flex-direction: column; flex-wrap: nowrap; gap: 0.15rem; } }
@@ -392,8 +380,6 @@ ol.chain li + li::after { content: ""; position: absolute; top: 50%; inset-inlin
 .status-col.next li::before { content: "\2192"; color: var(--accent); }
 [dir="rtl"] .status-col.next li::before { content: "\2190"; }
 
-/* A phone keeps the whole screen for the page: the header scrolls away */
-@media (max-width: 719px) { .site-header { position: static; } }
 [dir="rtl"] .try-title, [dir="rtl"] .try-summary { text-align: right; }
 .doc-body ol { padding-inline-start: 1.5rem; margin: 0 0 1rem; }
 .doc-body ol li { margin-bottom: 0.35rem; }

@@ -180,7 +180,7 @@
   "doc.lead": "Como instalar, configurar, ajustar e reparar o Right Here.",
   "doc.status4": "O Right Here é público desde a versão 1.0. Você precisa de um Mac com Apple silicon e macOS 26 ou posterior.",
   "doc.install.title": "Instalar",
-  "doc.install.1b": "Baixe o DMG na página Releases do projeto no GitHub.",
+  "release.notes": "Notas da versão",
   "doc.install.2": "Abra o DMG e arraste o Right Here para a pasta Aplicativos.",
   "doc.install.3": "Abra o Right Here a partir da pasta Aplicativos.",
   "doc.install.brew": "Ou instale com o Homebrew, a partir do tap do próprio projeto:",

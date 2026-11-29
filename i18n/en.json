@@ -180,7 +180,7 @@
   "doc.lead": "How to install, set up, configure and fix Right Here.",
   "doc.status4": "Right Here has been public since version 1.0. You need a Mac with Apple silicon and macOS 26 or later.",
   "doc.install.title": "Install",
-  "doc.install.1b": "Download the DMG from the Releases page of the project on GitHub.",
+  "release.notes": "Release notes",
   "doc.install.2": "Open the DMG and drag Right Here to Applications.",
   "doc.install.3": "Open Right Here from Applications.",
   "doc.install.brew": "Or install it with Homebrew, from the project's own tap:",

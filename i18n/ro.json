@@ -180,7 +180,7 @@
   "doc.lead": "Cum instalezi, configurezi, personalizezi și depanezi Right Here.",
   "doc.status4": "Right Here este public de la versiunea 1.0. Ai nevoie de un Mac cu Apple silicon și macOS 26 sau mai nou.",
   "doc.install.title": "Instalare",
-  "doc.install.1b": "Descarcă fișierul DMG de pe pagina Releases a proiectului de pe GitHub.",
+  "release.notes": "Note de versiune",
   "doc.install.2": "Deschide fișierul DMG și trage Right Here în Aplicații.",
   "doc.install.3": "Deschide Right Here din Aplicații.",
   "doc.install.brew": "Sau instalează-l cu Homebrew, din tap-ul propriu al proiectului:",

@@ -180,7 +180,7 @@
   "doc.lead": "Cách cài đặt, thiết lập, cấu hình và sửa lỗi Right Here.",
   "doc.status4": "Right Here được phát hành công khai từ phiên bản 1.0. Bạn cần một máy Mac dùng Apple silicon và macOS 26 trở lên.",
   "doc.install.title": "Cài đặt",
-  "doc.install.1b": "Tải DMG từ trang Releases của dự án trên GitHub.",
+  "release.notes": "Ghi chú phát hành",
   "doc.install.2": "Mở DMG rồi kéo Right Here vào Ứng dụng.",
   "doc.install.3": "Mở Right Here từ Ứng dụng.",
   "doc.install.brew": "Hoặc cài đặt bằng Homebrew, từ tap riêng của dự án:",

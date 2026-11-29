@@ -180,7 +180,7 @@
   "doc.lead": "如何安装、设置、配置和修复 Right Here。",
   "doc.status4": "Right Here 从 1.0 版起公开发布。你需要一台搭载 Apple 芯片并运行 macOS 26 或更高版本的 Mac。",
   "doc.install.title": "安装",
-  "doc.install.1b": "从该项目在 GitHub 上的 Releases 页面下载 DMG。",
+  "release.notes": "版本更新说明",
   "doc.install.2": "打开 DMG，把 Right Here 拖到“应用程序”中。",
   "doc.install.3": "从“应用程序”中打开 Right Here。",
   "doc.install.brew": "或者用 Homebrew 从项目自己的 tap 安装：",

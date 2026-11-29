@@ -180,7 +180,7 @@
   "doc.lead": "Right Here কীভাবে ইনস্টল, সেটআপ, কনফিগার ও ঠিক করবেন।",
   "doc.status4": "Right Here সংস্করণ 1.0 থেকে পাবলিক। আপনার দরকার Apple silicon-যুক্ত একটি Mac এবং macOS 26 বা তার পরের সংস্করণ।",
   "doc.install.title": "ইনস্টল",
-  "doc.install.1b": "GitHub-এ প্রজেক্টের Releases পৃষ্ঠা থেকে DMG ডাউনলোড করুন।",
+  "release.notes": "রিলিজ নোট",
   "doc.install.2": "DMG খুলুন এবং Right Here-কে Applications-এ টেনে আনুন।",
   "doc.install.3": "Applications থেকে Right Here খুলুন।",
   "doc.install.brew": "অথবা প্রজেক্টের নিজস্ব tap থেকে Homebrew দিয়ে এটি ইনস্টল করুন:",

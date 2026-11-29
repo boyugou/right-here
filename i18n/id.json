@@ -180,7 +180,7 @@
   "doc.lead": "Cara memasang, menyiapkan, mengonfigurasi, dan memperbaiki Right Here.",
   "doc.status4": "Right Here sudah publik sejak versi 1.0. Anda memerlukan Mac dengan Apple silicon dan macOS 26 atau yang lebih baru.",
   "doc.install.title": "Pasang",
-  "doc.install.1b": "Unduh DMG dari halaman Releases proyek di GitHub.",
+  "release.notes": "Catatan rilis",
   "doc.install.2": "Buka DMG lalu seret Right Here ke Aplikasi.",
   "doc.install.3": "Buka Right Here dari Aplikasi.",
   "doc.install.brew": "Atau instal dengan Homebrew, dari tap milik proyek sendiri:",

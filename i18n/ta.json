@@ -180,7 +180,7 @@
   "doc.lead": "Right Here-ஐ எப்படி நிறுவுவது, அமைப்பது, உள்ளமைப்பது, சரிசெய்வது.",
   "doc.status4": "Right Here பதிப்பு 1.0 முதல் பொதுவில் கிடைக்கிறது. உங்களுக்கு Apple silicon உள்ள Mac-உம், macOS 26 அல்லது அதற்குப் பிந்தைய பதிப்பும் தேவை.",
   "doc.install.title": "நிறுவவும்",
-  "doc.install.1b": "GitHub-இல் உள்ள திட்டத்தின் Releases பக்கத்திலிருந்து DMG-ஐப் பதிவிறக்கவும்.",
+  "release.notes": "வெளியீட்டுக் குறிப்புகள்",
   "doc.install.2": "DMG-ஐத் திறந்து, Right Here-ஐ Applications-க்கு இழுக்கவும்.",
   "doc.install.3": "Applications-இலிருந்து Right Here-ஐத் திறக்கவும்.",
   "doc.install.brew": "அல்லது, திட்டத்தின் சொந்த tap-இலிருந்து Homebrew மூலம் இதை நிறுவவும்:",

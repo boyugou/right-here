@@ -180,7 +180,7 @@
   "doc.lead": "Right Here를 설치하고, 설정하고, 구성하고, 문제를 해결하는 방법입니다.",
   "doc.status4": "Right Here는 버전 1.0부터 공개되어 있습니다. Apple 실리콘이 탑재된 Mac과 macOS 26 이상이 필요합니다.",
   "doc.install.title": "설치",
-  "doc.install.1b": "GitHub에 있는 프로젝트의 Releases 페이지에서 DMG를 다운로드하세요.",
+  "release.notes": "릴리스 노트",
   "doc.install.2": "DMG를 열고 Right Here를 “응용 프로그램”으로 드래그하세요.",
   "doc.install.3": "“응용 프로그램”에서 Right Here를 여세요.",
   "doc.install.brew": "또는 프로젝트 자체 tap에서 Homebrew로 설치하세요:",

@@ -180,7 +180,7 @@
   "doc.lead": "Right Here nasıl yüklenir, kurulur, yapılandırılır ve onarılır.",
   "doc.status4": "Right Here, 1.0 sürümünden beri herkese açık. Apple silicon’lı bir Mac ve macOS 26 veya üzeri gerekir.",
   "doc.install.title": "Yükleme",
-  "doc.install.1b": "DMG dosyasını projenin GitHub’daki Releases sayfasından indirin.",
+  "release.notes": "Sürüm notları",
   "doc.install.2": "DMG dosyasını açın ve Right Here’i Uygulamalar klasörüne sürükleyin.",
   "doc.install.3": "Right Here’i Uygulamalar klasöründen açın.",
   "doc.install.brew": "Ya da projenin kendi tap’inden Homebrew ile yükleyin:",
