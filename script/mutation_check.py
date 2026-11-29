@@ -676,7 +676,7 @@ MUTANTS = [
     ("a test restarts the Finder extension for the whole Mac", "Sources/RightHereKit/ExtensionProbe.swift",
      "        guard (try? RealHomeGuard.checkSystemWide(environment: environment)) != nil else { return nil }\n", ""),
     ("the window starts a setup that is on a disk image", "Apps/RightHere/SetupModel.swift",
-     "guard !isWorking, canSetUp, let offer else { return }", "guard !isWorking, let offer else { return }"),
+     "offer != nil && canSetUp && !isWorking && !isRefreshing", "offer != nil && !isWorking && !isRefreshing"),
     ("the window starts a repair that is on a disk image", "Apps/RightHere/SetupModel.swift",
      "        guard !isWorking, canSetUp else { return }\n        isWorking = true\n        isRepairing = true", "        guard !isWorking else { return }\n        isWorking = true\n        isRepairing = true"),
     ("the window's buttons come on before the state has been read again after a setup", "Apps/RightHere/SetupModel.swift",

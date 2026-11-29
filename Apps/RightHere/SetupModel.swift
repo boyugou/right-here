@@ -188,12 +188,13 @@ final class SetupModel {
     private(set) var configTarget: ConfigTarget = .shared
     /// The text in the Config page's editor: what the person typed, or the file's text until they type.
     var draftText = ""
-    /// What a person with no config file can choose from, and what they have chosen so far. The choices start from what the Mac
-    /// has (`SetupOffer.detected`) once, and are the person's from then on: a refresh does not put them back.
+    /// What a person with no config file can choose before writing it.
     private(set) var offer: SetupOffer?
     var selectedTerminal: String?
     var selectedEditor: String?
-    var selectedAgents: Set<String> = []
+    private(set) var selectedAgents: Set<String> = []
+    @ObservationIgnored private var manuallyChosenAgents: Set<String> = []
+    var canSubmitFirstRun: Bool { offer != nil && canSetUp && !isWorking && !isRefreshing }
     /// Setting up (the first-run button) is running.
     private(set) var isSettingUp = false
     /// What a setup or a repair that is running does now; `nil` when none runs. It takes seconds, and a button that only greys out for that long looks stuck.
@@ -224,7 +225,6 @@ final class SetupModel {
     private(set) var setupReport: SetupReport?
     /// How many times a setup or a repair has come back with an answer: the page scrolls to the answer when this changes.
     private(set) var setupAttempt = 0
-    @ObservationIgnored private var choicesSeeded = false
     /// The answer of the last launch test: it is kept through refreshes, which read the checks and do not run the probe.
     @ObservationIgnored private var launchResult: DoctorCheck?
     /// Each listing of the worktrees gets a number; only the newest one is shown, so a listing that ends late cannot overwrite it.
@@ -497,7 +497,7 @@ final class SetupModel {
     /// none), the runner script, the command link, the Quick Actions and the Finder extension's registration. The same code as the
     /// command line, called here. Then the state is read again, and the first-run card waits for the extension to be switched on.
     func setUp() async {
-        guard !isWorking, canSetUp, let offer else { return }
+        guard canSubmitFirstRun, let offer else { return }
         isWorking = true
         isSettingUp = true
         say(nil)
@@ -1287,18 +1287,29 @@ final class SetupModel {
         if selectedTab == .config { Task { await openConfigPage(keepingDraft: true) } }
     }
 
-    /// An installed-app refresh can remove a Picker's selected option. Keep available choices, then use an available default.
+    func chooseAgent(_ id: String, selected: Bool) {
+        manuallyChosenAgents.insert(id)
+        if selected { selectedAgents.insert(id) } else { selectedAgents.remove(id) }
+    }
+
+    /// An incomplete shell answer can establish that a command was found, but never that a previously found command is gone.
     private func updateChoices(from offer: SetupOffer?) {
-        guard let offer else { return }
+        guard let offer else {
+            selectedTerminal = nil
+            selectedEditor = nil
+            selectedAgents.removeAll()
+            manuallyChosenAgents.removeAll()
+            return
+        }
         func available(_ selected: String?, detected: String?, among options: [SetupOffer.Option]) -> String? {
             if let selected, options.contains(where: { $0.id == selected }) { return selected }
             if let detected, options.contains(where: { $0.id == detected }) { return detected }
             return options.first?.id
         }
-        selectedTerminal = available(choicesSeeded ? selectedTerminal : nil, detected: offer.detected.terminal, among: offer.terminals)
-        selectedEditor = available(choicesSeeded ? selectedEditor : nil, detected: offer.detected.editor, among: offer.editors)
-        if !choicesSeeded { selectedAgents = Set(offer.detected.agents) }
-        choicesSeeded = true
+        selectedTerminal = available(selectedTerminal, detected: offer.detected.terminal, among: offer.terminals)
+        selectedEditor = available(selectedEditor, detected: offer.detected.editor, among: offer.editors)
+        if offer.loginShellAnswered { selectedAgents.formIntersection(manuallyChosenAgents) }
+        selectedAgents.formUnion(Set(offer.detected.agents).subtracting(manuallyChosenAgents))
     }
 
     private func refreshFolders() async {

@@ -100,16 +100,29 @@ struct FirstRunChooser: View {
                 choice(.appCheckEditor) {
                     applicationPicker(.appCheckEditor, options: offer.editors, selection: $model.selectedEditor)
                 }
-                choice(.appSetupAgents, hint: offer.loginShellAnswered ? .appSetupAgentsHint : .appSetupShellSilent) {
+                choice(.appSetupAgents, hint: offer.loginShellAnswered ? .appSetupAgentsHint : nil) {
                     VStack(alignment: .leading, spacing: 10) {
                         let found = offer.agents.filter(\.available)
                         let missing = offer.agents.filter { !$0.available }
-                        if found.isEmpty {
+                        if !offer.loginShellAnswered {
+                            Text(l10n.string(.appSetupShellSilent))
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if model.isRefreshing {
+                                ProgressRow(message: .appChecking)
+                            } else {
+                                Button(l10n.string(.appTryAgain)) { Task { await model.refresh() } }
+                                    .buttonStyle(.bordered)
+                            }
+                        }
+                        if !offer.loginShellAnswered || found.isEmpty {
                             agentChoices(offer.agents)
                         } else {
                             agentChoices(found)
-                            if !showMoreAgents {
-                                agentChoices(missing.filter { model.selectedAgents.contains($0.id) })
+                            let selectedMissing = missing.filter { model.selectedAgents.contains($0.id) }
+                            if !showMoreAgents && !selectedMissing.isEmpty {
+                                agentChoices(selectedMissing)
                             }
                             if !missing.isEmpty {
                                 DisclosureGroup(isExpanded: $showMoreAgents) {
@@ -140,7 +153,7 @@ struct FirstRunChooser: View {
                 Button(l10n.string(.appSetupButton)) { Task { await model.setUp() } }
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
-                    .modifier(DefaultButton(enabled: !model.isWorking && model.offer != nil && model.canSetUp))
+                    .modifier(DefaultButton(enabled: model.canSubmitFirstRun))
             }
         }
         .padding(18)
@@ -179,9 +192,7 @@ struct FirstRunChooser: View {
             ForEach(agents) { agent in
                 Toggle(isOn: Binding(
                     get: { model.selectedAgents.contains(agent.id) },
-                    set: { selected in
-                        if selected { model.selectedAgents.insert(agent.id) } else { model.selectedAgents.remove(agent.id) }
-                    })) {
+                    set: { model.chooseAgent(agent.id, selected: $0) })) {
                     Text(verbatim: agent.name)
                         .font(.callout)
                         .foregroundStyle(quiet && !model.selectedAgents.contains(agent.id) ? Color.secondary : Color.primary)

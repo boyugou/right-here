@@ -609,7 +609,7 @@ extension LocalizedMessage {
     public static var appSettingsNeedValidConfig: LocalizedMessage { LocalizedMessage(.appSettingsNeedValidConfig) }
     /// AI agents
     public static var appSetupAgents: LocalizedMessage { LocalizedMessage(.appSetupAgents) }
-    /// Agents that Right Here finds on this Mac are checked.
+    /// Agents found on this Mac are selected by default.
     public static var appSetupAgentsHint: LocalizedMessage { LocalizedMessage(.appSetupAgentsHint) }
     /// Choose what you use. Right Here writes your config file from it and connects Finder. You can change all of it later in this window.
     public static var appSetupBody: LocalizedMessage { LocalizedMessage(.appSetupBody) }
@@ -639,7 +639,7 @@ extension LocalizedMessage {
     public static var appSetupPhaseServices: LocalizedMessage { LocalizedMessage(.appSetupPhaseServices) }
     /// Waiting for another setup to finish…
     public static var appSetupPhaseWaiting: LocalizedMessage { LocalizedMessage(.appSetupPhaseWaiting) }
-    /// Your login shell did not say which AI agents are installed, so none is checked. Check the ones you use.
+    /// The check for installed AI agents didn’t finish. You can select agents manually.
     public static var appSetupShellSilent: LocalizedMessage { LocalizedMessage(.appSetupShellSilent) }
     /// Skipped
     public static var appSetupSkipped: LocalizedMessage { LocalizedMessage(.appSetupSkipped) }

@@ -158,7 +158,7 @@ struct SetupModelFirstRunTests {
         let mac = try Mac(); defer { mac.cleanUp() }
         await mac.model.refresh()
         mac.model.selectedTerminal = "terminal"
-        mac.model.selectedAgents = ["codex"]
+        mac.model.chooseAgent("codex", selected: true)
         await mac.model.refresh()
         #expect(mac.model.selectedTerminal == "terminal" && mac.model.selectedAgents == ["codex"])
     }
@@ -168,7 +168,7 @@ struct SetupModelFirstRunTests {
         await mac.model.refresh()
         mac.model.selectedTerminal = "terminal"
         mac.model.selectedEditor = "vscode"
-        mac.model.selectedAgents = ["amp"]
+        mac.model.chooseAgent("amp", selected: true)
         var snapshot = try #require(mac.model.snapshot)
         snapshot.offer?.terminals.removeAll { $0.id == "terminal" }
         snapshot.offer?.editors.removeAll()
@@ -183,13 +183,62 @@ struct SetupModelFirstRunTests {
         var snapshot = SetupSnapshot(configFile: mac.paths.configFile, configExists: false, offer: SetupOffer(), home: mac.home)
         mac.model.apply(snapshot)
         #expect(mac.model.selectedTerminal == nil && mac.model.selectedEditor == nil)
-        mac.model.selectedAgents = ["opencode"]
+        mac.model.chooseAgent("opencode", selected: true)
         snapshot.offer = SetupOffer(
             terminals: [.init(id: "terminal", name: "Terminal", available: true)],
             editors: [.init(id: "textedit", name: "TextEdit", available: true)])
         mac.model.apply(snapshot)
         #expect(mac.model.selectedTerminal == "terminal" && mac.model.selectedEditor == "textedit")
         #expect(mac.model.selectedAgents == ["opencode"])
+    }
+
+    @Test func retryingAgentDetectionKeepsManualChoicesAndSavesNewlyFoundAgents() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        await mac.model.refresh()
+        #expect(mac.model.offer?.loginShellAnswered == false)
+        mac.model.chooseAgent("amp", selected: true)
+        mac.model.chooseAgent("claude", selected: true)
+        mac.model.chooseAgent("claude", selected: false)
+
+        mac.runner.answerShell("\ncodex\u{01}/bin/codex\nclaude\u{01}/bin/claude\n\u{01}rh-done\u{01}\n")
+        await mac.model.refresh()
+        #expect(mac.model.offer?.loginShellAnswered == true)
+        #expect(mac.model.selectedAgents == ["amp", "codex"])
+
+        mac.runner.answerShell("")
+        await mac.model.refresh()
+        #expect(mac.model.selectedAgents == ["amp", "codex"], "an unanswered check cannot establish that an agent disappeared")
+        await mac.model.setUp()
+        #expect(ConfigStore.load(paths: mac.paths).config.enabledAgents == ["codex", "amp"])
+    }
+
+    @Test func aPartialAnswerAddsConfirmedAgentsAndOnlyACompleteAnswerCanRemoveOne() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        mac.runner.answerShell("codex\u{01}/bin/codex\n\u{01}rh-done\u{01}\n")
+        await mac.model.refresh()
+        mac.runner.answerShell("claude\u{01}/bin/claude\n")
+        await mac.model.refresh()
+        #expect(mac.model.offer?.loginShellAnswered == false)
+        #expect(mac.model.selectedAgents == ["codex", "claude"])
+        mac.runner.answerShell("claude\u{01}/bin/claude\n\u{01}rh-done\u{01}\n")
+        await mac.model.refresh()
+        #expect(mac.model.selectedAgents == ["claude"])
+    }
+
+    @Test func choicesCanBeEditedDuringARetryAndSubmittedWhenItFinishes() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        await mac.model.refresh()
+        mac.runner.answerSlowly(.milliseconds(70))
+        mac.runner.answerShell("codex\u{01}/bin/codex\n\u{01}rh-done\u{01}\n")
+        let retry = Task { await mac.model.refresh() }
+        let started = await mac.eventually { mac.model.isRefreshing }
+        #expect(started)
+        mac.model.chooseAgent("amp", selected: true)
+        #expect(!mac.model.canSubmitFirstRun)
+        await mac.model.setUp()
+        #expect(!mac.configExists)
+        await retry.value
+        #expect(mac.model.canSubmitFirstRun && mac.model.selectedAgents == ["codex", "amp"])
     }
 
     @Test func installOrRepairAndOpenConfigNeverMakeTheConfigBeforeOrDuringTheFirstRun() async throws {
@@ -211,7 +260,7 @@ struct SetupModelFirstRunTests {
         await mac.model.refresh()
         mac.model.selectedTerminal = "terminal"
         mac.model.selectedEditor = "vscode"
-        mac.model.selectedAgents = ["claude"]
+        mac.model.chooseAgent("claude", selected: true)
         await mac.model.setUp()
         let config = ConfigStore.load(paths: mac.paths).config
         #expect(mac.configExists && config.terminal == "terminal" && config.editor == "vscode" && config.enabledAgents == ["claude"])
