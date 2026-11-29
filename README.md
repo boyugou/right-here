@@ -111,9 +111,16 @@ brew install xcodegen
 3. Right-click a folder in Finder. The first time an agent starts in your terminal, macOS asks whether Right Here may control it: choose
    **Allow**.
 
-You can also run setup in a terminal. Before setup, the command is inside the app: `"/Applications/Right Here.app/Contents/Helpers/rh" setup`.
-Setup links it as `~/.local/bin/rh` and says the line to add to your shell's startup file when that folder is not on your `PATH`. Or let an
-AI assistant do it: press **Copy Setup Prompt for AI** in the app, and paste the prompt.
+To set up from a terminal, use the command for your installation.
+
+| Where you installed Right Here | First setup command |
+| --- | --- |
+| DMG → `/Applications` | `"/Applications/Right Here.app/Contents/Helpers/rh" setup` |
+| DMG → `~/Applications` | `"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup` |
+| Homebrew cask | `rh setup` |
+
+Append `--dry-run` to preview the changes. Setup links the command as `~/.local/bin/rh` and shows how to add that directory to your
+shell's `PATH` if needed. To use an AI assistant, press **Copy Setup Prompt for AI** in the app and paste the prompt into your assistant.
 
 **To update,** download the new DMG and drag the app over the old one. Choose **Replace**. With Homebrew, run `brew upgrade --cask right-here`
 instead. Then open Right Here and press **Install or Repair**. Your config file stays as it is.
