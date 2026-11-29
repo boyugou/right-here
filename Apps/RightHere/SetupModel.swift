@@ -146,7 +146,7 @@ final class SetupModel {
     /// Choices in this window remain available without adding them to pinned or recent folders.
     private var chosenRepositories: [URL] = []
     private var isRemovingWorktree = false
-    private(set) var menuSample: MenuPreviewSample = .folder
+    private var selectedMenuSample: MenuPreviewSample = .folder
     /// Positions are local to one example. An empty set remembers that the person closed every branch.
     private var openSubmenus: [MenuPreviewSample: Set<String>] = [:]
     /// The menu page shows rows to drag, remove and add to instead of the preview.
@@ -321,11 +321,14 @@ final class SetupModel {
     private var menuExample: MenuExample? { snapshot?.menuExamples[menuSample] }
     var canPreviewMenuSamples: Bool { menuExample != nil }
 
-    func selectMenuSample(_ sample: MenuPreviewSample) {
-        guard sample != menuSample, let example = snapshot?.menuExamples[sample] else { return }
-        menuSample = sample
-        if sample != .folder, openSubmenus[sample] == nil {
-            openSubmenus[sample] = MenuPreview.presetSubmenus(example.nodes)
+    var menuSample: MenuPreviewSample {
+        get { selectedMenuSample }
+        set {
+            guard newValue != selectedMenuSample, let example = snapshot?.menuExamples[newValue] else { return }
+            selectedMenuSample = newValue
+            if newValue != .folder, openSubmenus[newValue] == nil {
+                openSubmenus[newValue] = MenuPreview.presetSubmenus(example.nodes)
+            }
         }
     }
 

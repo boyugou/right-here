@@ -666,7 +666,7 @@ struct MenuPage: View {
 }
 
 private struct MenuSamplePicker: View {
-    let model: SetupModel
+    @Bindable var model: SetupModel
     @Environment(\.localizer) private var l10n
     @Environment(\.colorScheme) private var scheme
 
@@ -679,7 +679,7 @@ private struct MenuSamplePicker: View {
     }
 
     private var picker: some View {
-        Picker(l10n.string(.appMenuSampleLabel), selection: Binding(get: { model.menuSample }, set: model.selectMenuSample)) {
+        Picker(l10n.string(.appMenuSampleLabel), selection: $model.menuSample) {
             ForEach(MenuPreviewSample.allCases, id: \.self) { sample in Text(verbatim: title(sample)).tag(sample) }
         }
     }

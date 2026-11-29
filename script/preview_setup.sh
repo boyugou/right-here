@@ -727,7 +727,7 @@ func render(to path: String) async {
     if flag("--repairing") { model.simulate(phase: .piece(.finderExtension)) }
     if flag("--repaired") { model.simulate(repaired: SetupReport(steps: [
         SetupStep(.config, .unchanged), SetupStep(.runnerScript, .updated), SetupStep(.cliLink, .unchanged), SetupStep(.services, .updated), SetupStep(.finderExtension, .unchanged)])) }
-    if let name = value(of: "--sample"), let sample = MenuPreviewSample(rawValue: name) { model.selectMenuSample(sample) }
+    if let name = value(of: "--sample"), let sample = MenuPreviewSample(rawValue: name) { model.menuSample = sample }
     if flag("--submenus") { model.simulateAllSubmenusOpen() }
     if flag("--demo") && tab == .config {
         model.simulate(configPage: flag("--config-unreadable")
