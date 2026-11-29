@@ -59,6 +59,24 @@ struct RowCheck: View {
     }
 }
 
+/// An unchecked choice in “Not in the Menu”. Its label fills the available row up to any separate controls.
+struct AddToListToggle<Label: View>: View {
+    var height: CGFloat = editorLineHeight
+    let add: () -> Void
+    @ViewBuilder let label: () -> Label
+
+    var body: some View {
+        Toggle(isOn: Binding(get: { false }, set: { if $0 { add() } })) {
+            label()
+                // Match the label column of the separate 18-point checkbox in draggable rows.
+                .padding(.leading, 7)
+                .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .toggleStyle(.checkbox)
+    }
+}
+
 /// An app's, an agent's or a file type's icon, as the Finder menu draws it.
 struct RowIcon: View {
     let image: NSImage?

@@ -790,6 +790,23 @@ struct SetupModelMenuEditingTests {
 
     private func entries(_ mac: Mac) -> [String] { mac.model.menuEditor?.rows.map(\.entry) ?? [] }
 
+    @Test func overviewOpensTheEditorWhereAChoiceCanBeAddedAndUndone() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        await mac.model.refresh()
+        mac.model.openMenuEditor()
+        #expect(mac.model.selectedTab == .overview && !mac.model.isEditingMenu)
+
+        try mac.writeConfig(Self.listed)
+        await mac.model.refresh()
+        mac.model.openMenuEditor()
+        #expect(mac.model.selectedTab == .menu && mac.model.isEditingMenu)
+        #expect(text(mac) == Self.listed)
+        await mac.model.addMenuItem("reveal")
+        #expect(entries(mac).last == "reveal")
+        await mac.model.undoEdit()
+        #expect(text(mac) == Self.listed)
+    }
+
     @Test func aMacWithAConfigHasAMenuToEditAndOneWithoutDoesNot() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         await mac.model.refresh()

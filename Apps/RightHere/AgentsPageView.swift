@@ -116,7 +116,7 @@ struct AgentsPage: View {
                     if shown {
                         LinedRows {
                             ForEach(missing) { agent in
-                                MissingAgentRow(model: model, agent: agent, locked: locked)
+                                OtherAgentRow(model: model, agent: agent, locked: locked)
                             }
                         }
                     }
@@ -305,7 +305,7 @@ private struct OptionsButton: View {
     }
 }
 
-/// An agent the menu does not offer, as a line with an empty check: checking it puts it at the end of the list.
+/// An agent outside the menu. The checkbox adds it; its install link and options remain independent controls.
 private struct OtherAgentRow: View {
     let model: SetupModel
     let agent: GeneralSettingsState.Agent
@@ -313,77 +313,44 @@ private struct OtherAgentRow: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
+        let state = model.commandState(of: agent)
         HStack(spacing: 10) {
-            HStack(spacing: 10) {
-                // The grip's place, so that the checks and the icons of these lines stand under those of the lines above.
-                RowGripSpace()
-                RowCheck(isOn: false, label: agent.name) { Task { await model.setAgent(agent.id, enabled: true) } }
-                RowIcon(image: model.image(for: agent.icon))
-                    .frame(width: 20, height: 20)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
-                    // In the text's colour: a grey name looked switched off, and a tick puts the agent in the menu.
-                    Text(verbatim: agent.name)
-                        .font(.body)
-                    AgentCommandLine(command: agent.command, state: model.commandState(of: agent), dimmed: true)
-                }
-                Spacer(minLength: 8)
-                if model.commandState(of: agent) == .missing, let page = agent.installPage {
-                    InstallLink(page: page)
+            RowGripSpace()
+            AddToListToggle(height: state == .missing ? 36 : agentLineHeight, add: {
+                Task { await model.setAgent(agent.id, enabled: true) }
+            }) {
+                if state == .missing {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(verbatim: agent.name)
+                            .font(.body)
+                        Text(verbatim: agent.command)
+                            .font(.system(.caption, design: .monospaced))
+                            .foregroundStyle(.tertiary)
+                    }
+                    .lineLimit(1)
+                } else {
+                    HStack(spacing: 10) {
+                        RowIcon(image: model.image(for: agent.icon))
+                            .frame(width: 20, height: 20)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(verbatim: agent.name)
+                                .font(.body)
+                            AgentCommandLine(command: agent.command, state: state, dimmed: true)
+                        }
+                    }
                 }
             }
+            .accessibilityLabel(agent.name)
+            .accessibilityHint([agent.command, AgentCommandLine.describe(state, l10n)].compactMap { $0 }.joined(separator: ", "))
             .disabled(locked)
+            if state == .missing, let page = agent.installPage {
+                InstallLink(page: page)
+            }
             OptionsButton(model: model, agent: agent)
         }
         .padding(.horizontal, 14)
-        .frame(height: agentLineHeight)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { if !locked { Task { await model.setAgent(agent.id, enabled: true) } } }
-        .accessibilityAction(named: Text(l10n.render(.appAgentOptionsFor(agent.name)))) { model.openAgentOptions(agent.id) }
-        .modifier(InstallAction(page: model.commandState(of: agent) == .missing ? agent.installPage : nil))
-    }
-}
-
-/// An agent the login shell does not have, as one line: its name and its command, and where to get it. The list says once that they were not found,
-/// and they have no icon, which would be the same on every line.
-private struct MissingAgentRow: View {
-    let model: SetupModel
-    let agent: GeneralSettingsState.Agent
-    let locked: Bool
-    @Environment(\.localizer) private var l10n
-
-    var body: some View {
-        HStack(spacing: 10) {
-            HStack(spacing: 10) {
-                RowGripSpace()
-                RowCheck(isOn: false, label: agent.name) { Task { await model.setAgent(agent.id, enabled: true) } }
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(verbatim: agent.name)
-                        .font(.body)
-                    Text(verbatim: agent.command)
-                        .font(.system(.caption, design: .monospaced))
-                        .foregroundStyle(.tertiary)
-                }
-                .lineLimit(1)
-                Spacer(minLength: 8)
-                if let page = agent.installPage {
-                    InstallLink(page: page)
-                }
-            }
-            .disabled(locked)
-            OptionsButton(model: model, agent: agent)
-        }
-        .padding(.horizontal, 14)
-        .frame(minHeight: 36)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(l10n.string(.appAgentNotFound))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { if !locked { Task { await model.setAgent(agent.id, enabled: true) } } }
-        .accessibilityAction(named: Text(l10n.render(.appAgentOptionsFor(agent.name)))) { model.openAgentOptions(agent.id) }
-        .modifier(InstallAction(page: agent.installPage))
+        .accessibilityElement(children: .contain)
     }
 }
 

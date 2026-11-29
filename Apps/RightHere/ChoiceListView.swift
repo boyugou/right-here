@@ -123,24 +123,22 @@ private struct OtherLine: View {
     var body: some View {
         HStack(spacing: 10) {
             RowGripSpace()
-            RowCheck(isOn: false, label: row.title) { Task { await model.addChoice(owner, row.id) } }
-            if owner.showsIcons {
-                RowIcon(image: model.listImage(for: row.icon))
-                    .frame(width: 20, height: 20)
-                    .accessibilityHidden(true)
+            AddToListToggle(add: { Task { await model.addChoice(owner, row.id) } }) {
+                HStack(spacing: 10) {
+                    if owner.showsIcons {
+                        RowIcon(image: model.listImage(for: row.icon))
+                            .frame(width: 20, height: 20)
+                            .accessibilityHidden(true)
+                    }
+                    Text(verbatim: row.title)
+                        .font(.body)
+                }
             }
-            // In the text's colour, as the agents not in the menu are: a grey name looked switched off, and a tick puts it in the menu.
-            Text(verbatim: row.title)
-                .font(.body)
-            Spacer(minLength: 8)
+            .accessibilityLabel(row.title)
         }
         .disabled(locked)
         .padding(.horizontal, 14)
         .frame(height: editorLineHeight)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { if !locked { Task { await model.addChoice(owner, row.id) } } }
     }
 }
 

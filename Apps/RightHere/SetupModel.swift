@@ -747,6 +747,12 @@ final class SetupModel {
 
     // MARK: Editing the Finder menu
 
+    func openMenuEditor() {
+        guard !isWorking, menuEditor?.isExact == true else { return }
+        select(.menu)
+        setEditingMenu(true)
+    }
+
     func setEditingMenu(_ on: Bool) {
         isEditingMenu = on && menuEditor != nil
         // The note of a change of the menu goes; the note of a change of the other editors of the page (the New File templates, Copy Path, the Quick Actions), which is under them, stays.

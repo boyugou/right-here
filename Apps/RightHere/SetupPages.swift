@@ -420,6 +420,13 @@ struct StatusCard: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                    if model.menuEditor?.isExact == true {
+                        Button(l10n.string(.appMenuEdit)) { model.openMenuEditor() }
+                            .buttonStyle(.bordered)
+                            .controlSize(.small)
+                            .padding(.top, 4)
+                            .disabled(model.isWorking)
+                    }
                 } else if state == .needsAttention {
                     Text(l10n.list(model.summary.openTitles(in: l10n)))
                         .font(.callout)

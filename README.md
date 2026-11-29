@@ -41,10 +41,9 @@ Right Here adds a menu to Finder. Right-click a folder, a file or the empty part
 
 To change the menu:
 
-1. Open Right Here and go to the **Finder Menu** page.
-2. Press **Edit Menu**.
-3. Drag a line to move it. Uncheck a line to take it out.
-4. Under **Not in the Menu**, check an item to put it in: Reveal in Finder, Copy Repository Link, Open Repository Page or a group.
+1. Open Right Here. Once setup is ready, choose **Edit Menu** on **Overview**. You can also reach it from **Finder Menu**.
+2. Drag a line to move it. Uncheck a line to take it out.
+3. Under **Not in the Menu**, click an item’s name or checkbox to add it. Choices include Reveal in Finder, Copy Repository Link, Open Repository Page and menu groups.
 
 From a terminal: `rh config add menu.items repository.copy-link`.
 

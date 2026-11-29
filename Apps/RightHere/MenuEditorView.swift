@@ -30,6 +30,7 @@ struct MenuEditorView: View {
                 // What the menu could have and does not: a check puts it in, as a check on a line above takes it out.
                 Text(l10n.string(.appMenuHiddenHeading))
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 VStack(spacing: 0) {
                     ForEach(hidden) { choice in
                         HiddenChoiceRow(model: model, choice: choice)
@@ -175,27 +176,24 @@ private struct MenuEditorRowView: View {
 private struct HiddenChoiceRow: View {
     let model: SetupModel
     let choice: MenuEditorChoice
-    @Environment(\.localizer) private var l10n
 
     var body: some View {
         HStack(spacing: 10) {
             // The grip's place, so that the checks and the icons of these lines stand under those of the lines above.
             RowGripSpace()
-            RowCheck(isOn: false, label: choice.title) { Task { await model.addMenuItem(choice.entry) } }
-            RowIcon(image: model.listImage(for: choice.icon))
-                .frame(width: 18, height: 18)
-                .accessibilityHidden(true)
-            Text(choice.title)
-                .font(.body)
-                .foregroundStyle(.secondary)
-            Spacer(minLength: 8)
+            AddToListToggle(add: { Task { await model.addMenuItem(choice.entry) } }) {
+                HStack(spacing: 10) {
+                    RowIcon(image: model.listImage(for: choice.icon))
+                        .frame(width: 18, height: 18)
+                        .accessibilityHidden(true)
+                    Text(verbatim: choice.title)
+                        .font(.body)
+                }
+            }
+            .accessibilityLabel(choice.title)
         }
         .padding(.horizontal, 14)
         .frame(height: editorLineHeight)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { Task { await model.addMenuItem(choice.entry) } }
     }
 }
 

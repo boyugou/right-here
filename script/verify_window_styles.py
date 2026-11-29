@@ -5,7 +5,7 @@ label was extracted as the leading image by AppKit (0029); removing the native c
 fail to open in the combined native review (0034). Real-control previews verify AppKit geometry.
 
 Borderless plain buttons still draw whole-row labels grey (0029). The plain-button Menu combination is also refused: .buttonStyle(.plain)
-alone is fine for a Button, but not following .menuStyle(.button). self_test checks both patterns before scanning production files.
+alone is fine for a Button, but not following .menuStyle(.button). An unchecked choice uses a labeled Toggle so its name is clickable.
 
     uv run script/verify_window_styles.py            the window's files
     uv run script/verify_window_styles.py <folder>   the Swift files of another folder (to try it against an older tree)
@@ -22,6 +22,7 @@ WINDOW = ROOT / "Apps" / "RightHere"
 REFUSED = [
     (re.compile(r"\.menuStyle\(\s*\.button\s*\)\s*\.buttonStyle\(\s*\.plain\s*\)"), "a plain-button menu that did not open in native review (ADR 0034); use ChoiceMenu"),
     (re.compile(r"\.buttonStyle\(\s*\.borderless\s*\)"), "an AppKit button: it drew the words of a whole row grey (ADR 0029, 11); use PlainButton or .plain"),
+    (re.compile(r"\bRowCheck\(\s*isOn:\s*false\s*,"), "a detached checkbox for adding a choice: clicking its name did nothing; put the label in AddToListToggle"),
 ]
 
 COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
@@ -45,9 +46,11 @@ def self_test() -> None:
     Button(action: action, label: label)
         .buttonStyle( .borderless )
     Button(action: action, label: label).buttonStyle(.plain)
+    RowCheck(isOn: false, label: name) { add() }
+    RowCheck(isOn: row.shown, label: name) { changeVisibility() }
     """
     lines = [line for line, _reason in findings(sample)]
-    assert lines == [3, 6], f"self test: the check found lines {lines}, not [3, 6]"
+    assert lines == [3, 6, 8], f"self test: the check found lines {lines}, not [3, 6, 8]"
     assert findings("Menu {}.menuStyle(.borderlessButton)") == []
 
 

@@ -68,3 +68,12 @@ Current-base tests and targeted mutation runs are recorded in [the reconciliatio
 The 1.3.0 website render found that ImageRenderer draws the native borderless menu as a prohibited sign. A `--set-up --real-controls`
 render on macOS 27.2 confirms the value, app icon and small trailing indicator. Only the `STANDINS` build draws that label itself;
 the app and the native review keep the actual menu.
+
+On macOS 27.2.1, clicking a name or trailing space in a 360-point available-item row did nothing. Only the 18-point checkbox
+added it. The Finder menu, Copy Path and Agents editors now put the full label inside the native checkbox. Install and Options
+beside an agent are separate controls. A tap gesture on the parent row would also receive clicks meant for those controls.
+
+An isolated native fixture delivered clicks to the name, box and trailing space of each of the four row layouts. Each added the
+item once. Locked rows ignored all three clicks. Accessibility exposed one named checkbox, and pressing it added the item once.
+The agent’s install link and options button each received its own action while the checkbox was enabled or disabled.
+The ready Overview also links directly to Edit Menu. A model test opens that path, adds an item and undoes the saved change.
