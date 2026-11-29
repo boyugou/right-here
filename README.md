@@ -45,7 +45,7 @@ To change the menu:
 2. Drag a line to move it. Uncheck a line to take it out.
 3. Under **Not in the Menu**, click an item’s name or checkbox to add it. Choices include Reveal in Finder, Copy Repository Link, Open Repository Page and menu groups.
 
-In **Finder Menu**, switch between a folder background, one file and two files to see where each entry appears. A preset can require files or limit how many it accepts.
+In **Finder Menu**, switch between a folder background, one file and two files to see where each entry appears. A preset can require files or limit how many it accepts. After editing, press **Done** to preview the result. You can undo the last menu edit there.
 
 From a terminal: `rh config add menu.items repository.copy-link`.
 

@@ -838,6 +838,26 @@ struct SetupModelMenuEditingTests {
         #expect(mac.model.canPreviewMenuSamples && mac.model.menuSample == .twoFiles && !mac.model.menuRows.isEmpty)
     }
 
+    @Test func undoFromThePreviewPreservesExternalChangesAndEndsWhenLeavingTheMenuPage() async throws {
+        let mac = try Mac(); defer { mac.cleanUp() }
+        try mac.writeConfig(Self.listed)
+        await mac.model.refresh()
+        mac.model.openMenuEditor()
+        await mac.model.removeMenuRow(1)
+        mac.model.setEditingMenu(false)
+        #expect(mac.model.configEdit?.key == MenuEditorState.key)
+        let intervening = text(mac) + "# Written by another editor\n"
+        try mac.writeConfig(intervening)
+        await mac.model.undoEdit()
+        #expect(text(mac) == intervening && mac.model.editRefusal?.key == MenuEditorState.key)
+        mac.model.setEditingMenu(true)
+        await mac.model.removeMenuRow(1)
+        mac.model.setEditingMenu(false)
+        #expect(mac.model.configEdit?.key == MenuEditorState.key)
+        mac.model.select(.overview)
+        #expect(mac.model.configEdit == nil && mac.model.editRefusal == nil)
+    }
+
     @Test func overviewOpensTheEditorWhereAChoiceCanBeAddedAndUndone() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         await mac.model.refresh()
@@ -2334,16 +2354,22 @@ struct SetupModelReviewTests {
         #expect(mac.model.editRefusal?.tab == .menu && mac.model.editRefusal?.key.hasPrefix("new_file.") == true, "the templates say it, and the banner of the menu rows does not")
     }
 
-    @Test func theNoteOfATemplateSurvivesEditMenuAndTheNoteOfARowDoesNot() async throws {
+    @Test func theMenuPageKeepsEachChangeWhenSwitchingBetweenEditingAndPreview() async throws {
         let mac = try await started(); defer { mac.cleanUp() }
         mac.model.select(.menu)
         await mac.model.setNewFileThen(.open)
         mac.model.setEditingMenu(true)
         #expect(mac.model.configEdit?.key == "new_file.then", "the templates panel's note, with its Undo, is not the menu editor's to end")
+        let before = try Data(contentsOf: mac.paths.configFile)
         await mac.model.moveMenuRow(1, by: 1)
-        #expect(mac.model.configEdit?.key == MenuEditorState.key)
+        let edit = try #require(mac.model.configEdit)
+        #expect(edit.key == MenuEditorState.key)
         mac.model.setEditingMenu(false)
-        #expect(mac.model.configEdit == nil)
+        #expect(mac.model.configEdit == edit)
+        mac.model.menuSample = .oneFile
+        await mac.model.undoEdit()
+        #expect(try Data(contentsOf: mac.paths.configFile) == before)
+        #expect(mac.model.configEdit == nil && mac.model.editRefusal == nil)
     }
 
     // MARK: The built-in templates and the other Macs

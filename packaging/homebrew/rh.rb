@@ -8,7 +8,7 @@
 class Rh < Formula
   desc "Send a folder or Finder selection to terminals, editors and AI agents"
   homepage "https://github.com/boyugou/right-here"
-  url "https://github.com/boyugou/right-here/archive/refs/tags/v1.4.0.tar.gz"
+  url "https://github.com/boyugou/right-here/archive/refs/tags/v1.4.1.tar.gz"
   sha256 "1c5bbc32a1bdeff31c5fd4e87a66cd3ddca9fbd5a462cb579375bf91f41b7321"
   license "Apache-2.0"
 

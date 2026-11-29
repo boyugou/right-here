@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (2026-11-29)
+
+- **Undo after pressing Done.** The Finder menu preview keeps the latest menu edit and its Undo button above the sample. Open the menu again in Finder to see the saved change.
+- **Build the setup window with Xcode 26.** The selection picker uses a native binding that also compiles with the supported toolchain. Releases now wait for the macOS 26 CI build of the tagged source.
+
 ## 1.4.0 (2026-11-29)
 
 - **Preview the menu for a Finder selection.** Choose a folder background, one file or two files. See which actions appear for each selection, including presets that take only one file. Switching examples leaves your files and settings alone.

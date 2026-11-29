@@ -371,6 +371,8 @@ extension LocalizedMessage {
     public static var appMenuAdd: LocalizedMessage { LocalizedMessage(.appMenuAdd) }
     /// Expand submenus in the preview. Run actions in Finder.
     public static var appMenuCaption: LocalizedMessage { LocalizedMessage(.appMenuCaption) }
+    /// Finder uses your changes the next time you open its menu.
+    public static var appMenuChangeInFinder: LocalizedMessage { LocalizedMessage(.appMenuChangeInFinder) }
     /// The menu preview is unavailable until the configuration errors are fixed.
     public static var appMenuConfigError: LocalizedMessage { LocalizedMessage(.appMenuConfigError) }
     /// This is the default menu. Your first change writes the list of lines to your config file, and from then on the file decides.

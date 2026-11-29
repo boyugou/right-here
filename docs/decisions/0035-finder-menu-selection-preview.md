@@ -22,3 +22,8 @@ changed from the folder background to two files and back, and the checked menu i
 control exposed one accessibility group label and three named radio buttons.
 The window's menu data matched `rh menu` for the default layout and a one-file preset limit across three selections
 and four languages. The tests compare every example with the Finder builder and cover editor rows, separators, refresh and undo.
+
+After editing, Done returns to the preview. It keeps the last change to the menu and the same digest-checked Undo above
+the sample selector. Opening Finder’s menu again requests the current config. With separate windows editing the file,
+Undo can change it only while it still matches the saved edit. In a minimum-size window the former editing banner fell
+below the first screen and Done discarded it. An offscreen native preview placed Undo 106 points from the top.

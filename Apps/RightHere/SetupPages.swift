@@ -567,6 +567,10 @@ struct MenuPage: View {
     let model: SetupModel
     @Environment(\.localizer) private var l10n
 
+    private var previewingMenuEdit: Bool {
+        !model.isEditingMenu && model.configEdit?.tab == .menu && model.configEdit?.key == MenuEditorState.key
+    }
+
     var body: some View {
         if case .template(let open)? = model.openDetailPage {
             TemplatePage(model: model, id: open)
@@ -579,8 +583,12 @@ struct MenuPage: View {
         VStack(alignment: .leading, spacing: PageRhythm.section) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(l10n.string(model.isEditingMenu ? .appMenuEditCaption : .appMenuCaption))
-                    if !model.isEditingMenu, model.menuEditor != nil { Text(l10n.string(.appMenuEditHint)) }
+                    if previewingMenuEdit {
+                        Text(l10n.string(.appMenuChangeInFinder))
+                    } else {
+                        Text(l10n.string(model.isEditingMenu ? .appMenuEditCaption : .appMenuCaption))
+                        if !model.isEditingMenu, model.menuEditor != nil { Text(l10n.string(.appMenuEditHint)) }
+                    }
                 }
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -599,6 +607,9 @@ struct MenuPage: View {
             }
 
             VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+                if !model.isEditingMenu {
+                    ConfigEditBanner(model: model, tab: .menu, concerning: { $0 == MenuEditorState.key })
+                }
                 if model.canPreviewMenuSamples { MenuSamplePicker(model: model) }
                 menuContent
             }

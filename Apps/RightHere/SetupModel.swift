@@ -770,8 +770,8 @@ final class SetupModel {
 
     func setEditingMenu(_ on: Bool) {
         isEditingMenu = on && menuEditor != nil
-        // The note of a change of the menu goes; the note of a change of the other editors of the page (the New File templates, Copy Path, the Quick Actions), which is under them, stays.
-        if let edit = configEdit, !(edit.tab == .menu && edit.key != MenuEditorState.key) { configEdit = nil }
+        // Done changes how this page draws the saved menu. Its most recent change can still be undone in the preview.
+        if configEdit?.tab != .menu { configEdit = nil }
         drag = nil
     }
 

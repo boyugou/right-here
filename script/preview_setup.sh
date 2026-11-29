@@ -22,6 +22,7 @@
 #   ./script/preview_setup.sh out.png en --demo --tab folders
 #   ./script/preview_setup.sh out.png en --demo --tab menu --sample oneFile  the preview with one file selected (also folder and twoFiles)
 #   ./script/preview_setup.sh out.png en --demo --submenus  the Finder menu with every submenu open
+#   ./script/preview_setup.sh out.png en --demo --tab menu --edited  the menu after removing Copy Path and pressing Done
 #   ./script/preview_setup.sh out.png en --demo --editing   the Finder menu page while it is edited: rows to drag, and the note of a change just made
 #   ./script/preview_setup.sh out.png en --demo --tab config  the Config page: the text, a change an assistant proposed, the recent changes
 #   ./script/preview_setup.sh out.png en --demo --proposals   the Overview with the line that says a change an assistant proposed is waiting
@@ -217,7 +218,10 @@ func demoFacts() -> FakeSystemFacts {
 /// The Finder menu of the demo Mac: the default layout, for the terminal, editor and agents of the demo's checks. With --long-titles it is the
 /// menu of the demo's config, whose start option has a title longer than the page, to look at a menu line that does not fit.
 func demoMenuExamples(_ facts: FakeSystemFacts) -> [MenuPreviewSample: MenuExample] {
-    let config = flag("--long-titles") ? demoConfig(bypass: false) : Config(terminal: "ghostty", editor: "vscode", enabledAgents: ["claude", "codex"])
+    var config = flag("--long-titles") ? demoConfig(bypass: false) : Config(terminal: "ghostty", editor: "vscode", enabledAgents: ["claude", "codex"])
+    if flag("--edited"), value(of: "--tab") == "menu" {
+        config.menuItems = (config.menuItems ?? MenuBuilder.defaultItems).filter { $0 != "copy-path" }
+    }
     let examples = MenuPreview.examples(ConfigLoadResult(config: config, diagnostics: []), facts: facts, localizer: .system,
                                         separators: FinderMenuPresentation.showsSeparators(), editable: true, inFile: config.menuItems)
     for example in examples.values {
@@ -755,6 +759,7 @@ func render(to path: String) async {
     if flag("--edited") {
         let edit: ConfigEdit = tab == .agents && value(of: "--agent") != nil ? ConfigEdit(message: .appAgentEdited("Claude Code"), key: "agent.claude.args", tab: .agents, digest: nil)
             : tab == .agents ? ConfigEdit(message: .appMenuEditedMoved("Codex"), key: "general.agents", tab: .agents, digest: nil)
+            : tab == .menu ? ConfigEdit(message: .appMenuEditedRemoved(Localizer.system.string(.groupCopyPath)), key: MenuEditorState.key, tab: .menu, digest: nil)
             : ConfigEdit(message: .appEditSaved, key: "general.terminal", tab: .overview, digest: nil)
         model.simulate(edit: edit)
     }

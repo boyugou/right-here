@@ -188,6 +188,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appMcpCopied = "app.mcpCopied"
     case appMenuAdd = "app.menuAdd"
     case appMenuCaption = "app.menuCaption"
+    case appMenuChangeInFinder = "app.menuChangeInFinder"
     case appMenuConfigError = "app.menuConfigError"
     case appMenuDefaultNote = "app.menuDefaultNote"
     case appMenuEdit = "app.menuEdit"
