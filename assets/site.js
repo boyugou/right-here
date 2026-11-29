@@ -177,3 +177,39 @@
   if (start !== 'en') show(start, false);
   else setDocument('en');
 })();
+
+(function () {
+  'use strict';
+
+  var commands = document.querySelectorAll('.setup-command');
+  if (!commands.length || !navigator.clipboard || !navigator.clipboard.writeText) return;
+
+  var revision = 0;
+  function clearFeedback() {
+    revision++;
+    commands.forEach(function (row) { row.querySelector('[role="status"]').textContent = ''; });
+  }
+  document.addEventListener('rh-languagechange', clearFeedback);
+  commands.forEach(function (row) {
+    var button = row.querySelector('button');
+    var code = row.querySelector('code');
+    var feedback = row.querySelector('[role="status"]');
+    button.hidden = false;
+    button.addEventListener('click', async function () {
+      clearFeedback();
+      var request = revision;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        if (request === revision) feedback.textContent = button.dataset.copied;
+      } catch (error) {
+        if (request !== revision) return;
+        var range = document.createRange();
+        range.selectNodeContents(code);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = button.dataset.manual;
+      }
+    });
+  });
+})();

@@ -268,13 +268,17 @@ Copy Path &gt;
 <figcaption data-i18n="home.setup.caption">The setup window with sample values, before Set Up and after it.</figcaption>
 </figure>
 <div class="grid two">
-<article class="card"><h3 data-i18n="home.setup.cli.title">From a terminal</h3><p data-i18n="home.setup.cli.body2"><code>rh setup</code> does the same steps, and <code>--dry-run</code> shows them first. Before the first setup, <code>rh</code> is only inside the app. Setup links it into <code>~/.local/bin</code>.</p>
-<pre><code>rh setup --dry-run
-rh setup</code></pre></article>
-<article class="card"><h3 data-i18n="home.setup.ai.title">With an AI assistant</h3><p data-i18n="home.setup.ai.body">Press Copy Setup Prompt for AI in the app. Paste the prompt into your assistant. The assistant asks you three questions before it changes anything.</p>
-<pre><code>rh docs agent-setup</code></pre></article>
+<article class="card"><h3 data-i18n="home.setup.cli.title">From a terminal</h3><p data-i18n="setup.preview">Use the command for your installation. Add <code>--dry-run</code> to preview the changes.</p>
+<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-system">DMG · /Applications</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-system" data-i18n-data-copied="setup.copied" data-copied="Copied" data-i18n-data-manual="setup.manualCopy" data-manual="Copy manually" data-i18n="setup.copy">Copy</button></figcaption>
+<pre><code>"/Applications/Right Here.app/Contents/Helpers/rh" setup</code></pre>
+</figure>
+<a href="docs.html#terminal-setup" data-keep-lang data-i18n="setup.allCommands">All setup commands</a></article>
+<article class="card"><h3 data-i18n="home.setup.ai.title">With an AI assistant</h3><p data-i18n="setup.aiPrompt">In the app, open AI Assistants and press Copy Setup Prompt for AI. Paste the prompt into your assistant.</p>
+<a href="docs.html#ai-setup" data-keep-lang data-i18n="doc.ai.title">Set up with an AI assistant</a></article>
 </div>
-<p class="more-link"><a href="docs.html#install" data-keep-lang data-i18n="home.setup.link">Setup in the docs</a></p>
 </div>
 </section>
 
@@ -331,11 +335,11 @@ rh setup</code></pre></article>
 <p class="section-lead" data-i18n="home.ai.lead2">AI assistants are apps that use tools through MCP, the Model Context Protocol: Claude Desktop, Cursor, Claude Code and others. They use the same actions as you.</p>
 <div class="grid">
 <article class="card"><h3 data-i18n="home.ai.mcp.title">MCP server</h3><p data-i18n="home.ai.mcp.body"><code>rh mcp</code> gives an assistant 12 tools. With them, the assistant lists and runs actions, reads the Finder selection, checks the setup and changes the config.</p>
-<pre><code>claude mcp add right-here -- rh mcp</code></pre></article>
+<a href="docs.html#mcp" data-keep-lang data-i18n="doc.mcp.title">AI assistants and MCP</a></article>
 <article class="card"><h3 data-i18n="home.ai.plugin.title">Claude Code plugin</h3><p data-i18n="home.ai.plugin.body">The plugin adds three skills. They set Right Here up, open a folder, and show in Finder the files that Claude Code changed.</p>
 <pre><code>/plugin marketplace add boyugou/right-here
 /plugin install right-here@right-here</code></pre></article>
-<article class="card"><h3 data-i18n="home.ai.playbook.title2">Setup guide for assistants</h3><p data-i18n="home.ai.playbook.body"><code>rh docs agent-setup</code> tells an assistant how to set Right Here up for you. The assistant asks you first, runs <code>rh setup</code>, and tells you what only you can do.</p></article>
+<article class="card"><h3><a href="https://github.com/boyugou/right-here/blob/main/docs/AGENT_SETUP.md" rel="noopener" data-i18n="home.ai.playbook.title2">Setup guide for assistants</a></h3><p data-i18n="setup.assistantSteps">The assistant asks you first, runs <code>rh setup</code>, and tells you what only you can do.</p></article>
 </div>
 <div class="approve">
 <h3 data-i18n="home.ai.flow.title">You approve what a click starts</h3>

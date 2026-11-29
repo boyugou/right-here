@@ -387,6 +387,24 @@ def tile(name, glyph, title="title", body="body"):
 
 DOWNLOAD_URL = "https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg"
 DOWNLOAD_LABEL = '<span data-i18n="home.hero.download"></span> <bdi>(.dmg)</bdi>'
+AGENT_GUIDE = "https://github.com/boyugou/right-here/blob/main/docs/AGENT_SETUP.md"
+INSTALLATIONS = [
+    ("system", "DMG · /Applications", '"/Applications/Right Here.app/Contents/Helpers/rh" setup'),
+    ("user", "DMG · ~/Applications", '"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup'),
+    ("brew", "Homebrew Cask", "rh setup"),
+]
+
+
+def setup_command(key, label, command):
+    return f"""<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-{key}">{label}</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-{key}" data-i18n-data-copied="setup.copied" data-i18n-data-manual="setup.manualCopy" data-i18n="setup.copy"></button></figcaption>
+<pre><code>{html.escape(command, quote=False)}</code></pre>
+</figure>"""
+
+
+SETUP_COMMANDS = "\n".join(setup_command(*source) for source in INSTALLATIONS)
 
 INDEX = f"""<main id="main">
 <section class="hero">
@@ -458,13 +476,12 @@ __TRY__
 <figcaption data-i18n="home.setup.caption"></figcaption>
 </figure>
 <div class="grid two">
-<article class="card"><h3 data-i18n="home.setup.cli.title"></h3><p data-i18n="home.setup.cli.body2"></p>
-<pre><code>rh setup --dry-run
-rh setup</code></pre></article>
-<article class="card"><h3 data-i18n="home.setup.ai.title"></h3><p data-i18n="home.setup.ai.body"></p>
-<pre><code>rh docs agent-setup</code></pre></article>
+<article class="card"><h3 data-i18n="home.setup.cli.title"></h3><p data-i18n="setup.preview"></p>
+{setup_command(*INSTALLATIONS[0])}
+<a href="docs.html#terminal-setup" data-keep-lang data-i18n="setup.allCommands"></a></article>
+<article class="card"><h3 data-i18n="home.setup.ai.title"></h3><p data-i18n="setup.aiPrompt"></p>
+<a href="docs.html#ai-setup" data-keep-lang data-i18n="doc.ai.title"></a></article>
 </div>
-<p class="more-link"><a href="docs.html#install" data-keep-lang data-i18n="home.setup.link"></a></p>
 </div>
 </section>
 
@@ -506,11 +523,11 @@ rh setup</code></pre></article>
 <p class="section-lead" data-i18n="home.ai.lead2"></p>
 <div class="grid">
 <article class="card"><h3 data-i18n="home.ai.mcp.title"></h3><p data-i18n="home.ai.mcp.body"></p>
-<pre><code>claude mcp add right-here -- rh mcp</code></pre></article>
+<a href="docs.html#mcp" data-keep-lang data-i18n="doc.mcp.title"></a></article>
 <article class="card"><h3 data-i18n="home.ai.plugin.title"></h3><p data-i18n="home.ai.plugin.body"></p>
 <pre><code>/plugin marketplace add boyugou/right-here
 /plugin install right-here@right-here</code></pre></article>
-<article class="card"><h3 data-i18n="home.ai.playbook.title2"></h3><p data-i18n="home.ai.playbook.body"></p></article>
+<article class="card"><h3><a href="{AGENT_GUIDE}" rel="noopener" data-i18n="home.ai.playbook.title2"></a></h3><p data-i18n="setup.assistantSteps"></p></article>
 </div>
 <div class="approve">
 <h3 data-i18n="home.ai.flow.title"></h3>
@@ -638,11 +655,6 @@ role = "terminal"
 open_args = ["/usr/bin/open", "-n", "-b", "org.alacritty", "--args", "--working-directory", "{dir}"]
 run_args = ["/usr/bin/open", "-n", "-b", "org.alacritty", "--args", "--working-directory", "{dir}", "-e", "{shell}", "-lic", "{command}; exec {shell} -l"]"""
 
-SETUP_USE = """rh setup                      # set everything up
-rh setup --terminal ghostty --editor zed --agents claude,codex
-rh setup --dry-run            # show what it would do, and change nothing
-rh setup --json               # the report, for a script or an AI assistant"""
-
 USE = """rh menu                       # the Finder menu for this folder
 rh actions                    # the actions that you can run here
 rh run agent.claude           # start Claude Code in this folder, in your terminal
@@ -724,10 +736,13 @@ DOCS = f"""<main id="main" class="wrap docs">
 <section id="setup" aria-labelledby="setup-h">
 <h2 id="setup-h" data-i18n="doc.setup.title"></h2>
 <p data-i18n="doc.setup.p1"></p>
-{items("doc.setup.way1", "doc.setup.way2", "doc.setup.way3")}
+<ul>
+<li data-i18n="doc.setup.way1"></li>
+<li><a href="#terminal-setup" data-i18n="home.setup.cli.title"></a></li>
+<li><a href="#ai-setup" data-i18n="doc.ai.title"></a></li>
+</ul>
 <p data-i18n="doc.setup.order"></p>
 {items("doc.setup.s1", "doc.setup.s2", "doc.setup.s3", "doc.setup.s4", "doc.setup.s5", "doc.setup.s6", tag="ol", cls="numbered")}
-<pre><code>{SETUP_USE}</code></pre>
 <p data-i18n="doc.setup.again"></p>
 <p data-i18n="doc.setup.config"></p>
 <p data-i18n="doc.setup.you"></p>
@@ -738,8 +753,12 @@ DOCS = f"""<main id="main" class="wrap docs">
 <p data-i18n="doc.first.p3"></p>
 <p data-i18n="doc.first.p4"></p>
 <p class="beta" data-i18n="doc.first.tried"></p>
+<h3 id="terminal-setup" data-i18n="home.setup.cli.title"></h3>
+<p data-i18n="setup.preview"></p>
+{SETUP_COMMANDS}
 <h3 id="ai-setup" data-i18n="doc.ai.title"></h3>
-<p data-i18n="doc.ai.p1"></p>
+<p data-i18n="setup.aiPrompt"></p>
+<p><a href="{AGENT_GUIDE}" rel="noopener" data-i18n="home.ai.playbook.title2"></a></p>
 <p data-i18n="doc.ai.steps"></p>
 {items("doc.ai.s1", "doc.ai.s2", "doc.ai.s3", "doc.ai.s4", "doc.ai.s5", "doc.ai.s6", tag="ol", cls="numbered")}
 <p data-i18n="doc.ai.never"></p>
@@ -870,9 +889,9 @@ DOCS = f"""<main id="main" class="wrap docs">
 <section id="mcp" aria-labelledby="mcp-h">
 <h2 id="mcp-h" data-i18n="doc.mcp.title"></h2>
 <p data-i18n="doc.mcp.p0"></p>
-<p data-i18n="doc.mcp.p1"></p>
-<pre><code>claude mcp add right-here -- rh mcp</code></pre>
 <p data-i18n="doc.mcp.p2"></p>
+<p data-i18n="doc.mcp.afterSetup"></p>
+<pre><code>claude mcp add right-here -- "$HOME/.local/bin/rh" mcp</code></pre>
 <p data-i18n="doc.mcp.p3"></p>
 <pre><code>/plugin marketplace add boyugou/right-here
 /plugin install right-here@right-here</code></pre>

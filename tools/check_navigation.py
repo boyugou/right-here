@@ -33,6 +33,78 @@ HIT_TEST = """element => {
     return element.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
 }"""
 
+FIRST_SETUP = [
+    '"/Applications/Right Here.app/Contents/Helpers/rh" setup',
+    '"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup',
+    "rh setup",
+]
+
+
+def check_first_setup(browser, base, language, width):
+    page = browser.new_page(viewport={"width": width, "height": 800}, reduced_motion="reduce")
+    page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {value: {
+        async writeText(text) {
+            if (window.refuseCopy) throw new Error('Clipboard unavailable');
+            window.copiedCommand = text;
+        }
+    }})""")
+    strings = json.loads((ROOT / "i18n" / f"{language}.json").read_text())
+    try:
+        page.goto(f"{base}/index.html?lang={language}")
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        home = page.locator("#setup .setup-command")
+        expect(home.locator("code")).to_have_text(FIRST_SETUP[0])
+        home.get_by_role("button").click()
+        assert page.evaluate("window.copiedCommand") == FIRST_SETUP[0]
+        ai_link = page.locator('#setup a[href*="#ai-setup"]')
+        expect(ai_link).to_have_attribute("href", f"docs.html?lang={language}#ai-setup")
+        expect(page.locator('#ai a[href*="#mcp"]')).to_have_attribute("href", f"docs.html?lang={language}#mcp")
+        page.locator('#setup a[href*="#terminal-setup"]').click()
+        expect(page).to_have_url(f"{base}/docs.html?lang={language}#terminal-setup")
+        expect(page.locator("html")).to_have_attribute("lang", language)
+        expect(page.locator("#terminal-setup")).to_be_in_viewport()
+        expect(page.locator("#mcp pre code").first).to_have_text('claude mcp add right-here -- "$HOME/.local/bin/rh" mcp')
+        commands = page.locator("#setup .setup-command")
+        expect(commands).to_have_count(len(FIRST_SETUP))
+        for row, command in zip(commands.all(), FIRST_SETUP):
+            code = row.locator("code")
+            expect(code).to_have_text(command)
+            assert code.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+            button = row.get_by_role("button", name=strings["setup.copy"])
+            button.focus()
+            button.press("Enter")
+            expect(button).to_be_focused()
+            expect(row.get_by_role("status")).to_have_text(strings["setup.copied"])
+            assert page.evaluate("window.copiedCommand") == command
+        page.evaluate("window.refuseCopy = true")
+        last = commands.last
+        last.get_by_role("button").click()
+        expect(last.get_by_role("status")).to_have_text(strings["setup.manualCopy"])
+        assert page.evaluate("getSelection().toString()") == FIRST_SETUP[-1]
+        page.locator("#lang").select_option("de")
+        expect(page.locator("html")).to_have_attribute("lang", "de")
+        expect(last.get_by_role("status")).to_be_empty()
+        assert commands.locator("code").all_text_contents() == FIRST_SETUP
+        print(f"{width}px, {language}: first setup commands, copy and manual selection OK")
+    finally:
+        page.close()
+
+
+def check_setup_without_clipboard(browser, base):
+    for scripting in (False, True):
+        page = browser.new_page(java_script_enabled=scripting)
+        try:
+            if scripting:
+                page.add_init_script("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
+            page.goto(f"{base}/docs.html#terminal-setup")
+            rows = page.locator("#setup .setup-command")
+            assert rows.locator("code").all_text_contents() == FIRST_SETUP
+            for row in rows.all():
+                expect(row.locator("code")).to_be_visible()
+                expect(row.locator("button")).to_be_hidden()
+        finally:
+            page.close()
+
 def check_menu(page, language, width, next_control):
     strings = json.loads((ROOT / "i18n" / f"{language}.json").read_text())
     rtl = page.locator("html").get_attribute("dir") == "rtl"
@@ -163,6 +235,9 @@ if __name__ == "__main__":
                 base = f"http://127.0.0.1:{server.server_port}"
                 for viewport in [(390, 844, "zh-Hans"), (768, 800, "de"), (1024, 480, "ar"), (1440, 900, "en")]:
                     check(browser, base, *viewport)
+                for width, lang in [(320, "ar"), (390, "zh-Hans"), (1100, "en")]:
+                    check_first_setup(browser, base, lang, width)
+                check_setup_without_clipboard(browser, base)
                 if browser_name == "chrome":
                     check_forced_colors(browser, base)
                 browser.close()

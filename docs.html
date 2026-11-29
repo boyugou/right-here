@@ -152,8 +152,8 @@
 <p data-i18n="doc.setup.p1">There are three ways to set up. All three run the same steps.</p>
 <ul>
 <li data-i18n="doc.setup.way1">In the app: choose your terminal, your editor and your agents, and press Set Up.</li>
-<li data-i18n="doc.setup.way2">In a terminal: run <code>rh setup</code>.</li>
-<li data-i18n="doc.setup.way3">With an AI assistant: see below.</li>
+<li><a href="#terminal-setup" data-i18n="home.setup.cli.title">From a terminal</a></li>
+<li><a href="#ai-setup" data-i18n="doc.ai.title">Set up with an AI assistant</a></li>
 </ul>
 <p data-i18n="doc.setup.order">Setup does these steps, in this order:</p>
 <ol class="numbered">
@@ -164,10 +164,6 @@
 <li data-i18n="doc.setup.s5">It registers the Finder extension.</li>
 <li data-i18n="doc.setup.s6">It runs the checks of <code>rh doctor</code>.</li>
 </ol>
-<pre><code>rh setup                      # set everything up
-rh setup --terminal ghostty --editor zed --agents claude,codex
-rh setup --dry-run            # show what it would do, and change nothing
-rh setup --json               # the report, for a script or an AI assistant</code></pre>
 <p data-i18n="doc.setup.again">You can run setup again at any time. It makes what is missing and updates what is out of date.</p>
 <p data-i18n="doc.setup.config">Setup never rewrites a config file that exists. If the file does not say what you asked for, setup lists the line to change, and you make the edit. <code>--force</code> replaces the file, and saves the old one next to it first.</p>
 <p data-i18n="doc.setup.you">Setup opens no window and never changes System Settings. At the end, it lists what only you can do:</p>
@@ -182,8 +178,29 @@ rh setup --json               # the report, for a script or an AI assistant</cod
 <p data-i18n="doc.first.p3">Then a card shows three steps. Its button opens System Settings for the Finder extension. The window checks every two seconds, so the card changes when you turn the extension on.</p>
 <p data-i18n="doc.first.p4">After the first setup, the app changes your config file only when you change a setting. Open Config opens the file. Install or Repair runs the other steps of setup again, and leaves the config as it is. Use it after you replace the app with a newer copy.</p>
 <p class="beta" data-i18n="doc.first.tried">Tests cover the setup with temporary folders and fake runners. Not tried on a real Mac yet: the first run in a real window, and the card when you turn the extension on.</p>
+<h3 id="terminal-setup" data-i18n="home.setup.cli.title">From a terminal</h3>
+<p data-i18n="setup.preview">Use the command for your installation. Add <code>--dry-run</code> to preview the changes.</p>
+<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-system">DMG · /Applications</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-system" data-i18n-data-copied="setup.copied" data-copied="Copied" data-i18n-data-manual="setup.manualCopy" data-manual="Copy manually" data-i18n="setup.copy">Copy</button></figcaption>
+<pre><code>"/Applications/Right Here.app/Contents/Helpers/rh" setup</code></pre>
+</figure>
+<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-user">DMG · ~/Applications</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-user" data-i18n-data-copied="setup.copied" data-copied="Copied" data-i18n-data-manual="setup.manualCopy" data-manual="Copy manually" data-i18n="setup.copy">Copy</button></figcaption>
+<pre><code>"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup</code></pre>
+</figure>
+<figure class="setup-command">
+<figcaption><bdi dir="ltr" id="source-brew">Homebrew Cask</bdi>
+<span role="status"></span>
+<button type="button" hidden aria-describedby="source-brew" data-i18n-data-copied="setup.copied" data-copied="Copied" data-i18n-data-manual="setup.manualCopy" data-manual="Copy manually" data-i18n="setup.copy">Copy</button></figcaption>
+<pre><code>rh setup</code></pre>
+</figure>
 <h3 id="ai-setup" data-i18n="doc.ai.title">Set up with an AI assistant</h3>
-<p data-i18n="doc.ai.p1">In the app, open AI Assistants and press Copy Setup Prompt for AI. Paste the prompt into your assistant. An assistant that can run commands can also read the playbook with <code>rh docs agent-setup</code>.</p>
+<p data-i18n="setup.aiPrompt">In the app, open AI Assistants and press Copy Setup Prompt for AI. Paste the prompt into your assistant.</p>
+<p><a href="https://github.com/boyugou/right-here/blob/main/docs/AGENT_SETUP.md" rel="noopener" data-i18n="home.ai.playbook.title2">Setup guide for assistants</a></p>
 <p data-i18n="doc.ai.steps">The assistant follows these steps:</p>
 <ol class="numbered">
 <li data-i18n="doc.ai.s1">It asks you which terminal, editor and agents you use.</li>
@@ -415,9 +432,9 @@ run_args = ["/usr/bin/open", "-n", "-b", "org.alacritty", "--args", "--working-d
 <section id="mcp" aria-labelledby="mcp-h">
 <h2 id="mcp-h" data-i18n="doc.mcp.title">AI assistants and MCP</h2>
 <p data-i18n="doc.mcp.p0">MCP, the Model Context Protocol, is the way that AI apps use tools. <code>rh mcp</code> is an MCP server.</p>
-<p data-i18n="doc.mcp.p1">Add the MCP server to Claude Code:</p>
-<pre><code>claude mcp add right-here -- rh mcp</code></pre>
 <p data-i18n="doc.mcp.p2"><code>rh</code> must be on the <code>PATH</code> of the client. An app that starts from the Dock does not get your <code>PATH</code>, so give it the full path of <code>rh</code>. Copy MCP Configuration, on the AI Assistants page of the app, writes it for you.</p>
+<p data-i18n="doc.mcp.afterSetup">After setup, you can add the server to Claude Code with this command.</p>
+<pre><code>claude mcp add right-here -- "$HOME/.local/bin/rh" mcp</code></pre>
 <p data-i18n="doc.mcp.p3">Or install the Claude Code plugin, and start a new session:</p>
 <pre><code>/plugin marketplace add boyugou/right-here
 /plugin install right-here@right-here</code></pre>

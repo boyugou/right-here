@@ -182,6 +182,19 @@ code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 5px; fo
 pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; overflow-x: auto; margin: 0 0 1rem; font-size: 0.88rem; line-height: 1.5; text-align: left; }
 pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
 
+.setup-command { margin: 0.75rem 0; min-width: 0; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; }
+.setup-command figcaption { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.6rem; padding-inline: 1rem 0.5rem; min-height: 44px; font-size: 0.85rem; }
+.setup-command bdi { font-weight: 600; }
+.setup-command [role="status"] { margin-inline-start: auto; color: var(--muted); }
+.setup-command button { font: inherit; color: var(--accent); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.2rem 0.7rem; min-height: 32px; cursor: pointer; }
+.setup-command button:hover { border-color: currentColor; }
+.setup-command pre { padding: 0.15rem 1rem 0.75rem; background: transparent; border: 0; }
+.setup-command pre, .card .setup-command pre { margin: 0; white-space: pre-wrap; }
+.setup-command pre code { display: block; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.card > a[data-keep-lang] { align-self: start; margin-top: 0.75rem; }
+@media (pointer: coarse) { .setup-command button { min-height: 44px; } }
+
 .cta { text-align: center; }
 .cta .section-lead { margin-inline: auto; }
 .cta .actions { justify-content: center; }
