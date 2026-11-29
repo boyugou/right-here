@@ -1,21 +1,14 @@
 <div align="center">
 
-<img src="docs/images/icon.png" alt="Right Here icon" width="128" height="128">
+<a href="https://boyugou.github.io/right-here/"><img src="docs/images/icon.png" alt="Right Here website" width="76" height="76"></a>
 
 # Right Here
 
-**Right-click a folder. Open it in your terminal, your editor or an AI agent.**
+Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
-[![CI](https://github.com/boyugou/right-here/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/boyugou/right-here/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](Package.swift)
-[![Platform](https://img.shields.io/badge/platform-macOS%2026%2B-black?style=flat-square&logo=apple&logoColor=white)](#install)
-[![MCP Server](https://img.shields.io/badge/MCP-server-6B57D2?style=flat-square)](#use-with-ai-assistants)
-[![Languages](https://img.shields.io/badge/languages-30-orange?style=flat-square)](#languages)
+**[Download for Mac](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg)**<br>Apple silicon · macOS 26 or later
 
-[Website](https://boyugou.github.io/right-here/) · [Download for Mac](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg) · [Set up](#set-up) · [Command line](#use-the-command-line) · [AI assistants](#use-with-ai-assistants) · [Documentation](docs/INDEX.md) · [Changelog](CHANGELOG.md)
-
-<br>
+[Try the Finder menu](https://boyugou.github.io/right-here/#try) · [Install and set up](#install)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/demo-static.svg">
@@ -23,6 +16,36 @@
 </picture>
 
 </div>
+
+## Install
+
+1. [Download the signed and notarized DMG](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg).
+2. Open the DMG and drag **Right Here** into **Applications**.
+3. Open **Right Here** from **Applications**.
+
+<details>
+<summary>Install with Homebrew</summary>
+
+```sh
+brew install --cask boyugou/tap/right-here
+```
+
+Open **Right Here** from **Applications**.
+
+</details>
+
+## Set up
+
+1. Choose your terminal, editor and AI agents. Click **Set Up**.
+2. If Right Here asks you to turn on its Finder extension, click **Finder Extension Settings**. Turn on **Right Here**.
+3. In Finder, right-click a local folder. Choose the item for your terminal, such as **Open in Terminal** or **Open in Ghostty**.
+
+Your terminal opens in that folder. When you first start an agent in your terminal, macOS may ask for permission. Choose **Allow**.
+
+**If the menu is missing**, open **Checks** in Right Here. In iCloud Drive, right-click a folder and use **Quick Actions**.
+This includes Desktop and Documents if they sync with iCloud. [Troubleshoot the Finder menu](docs/TROUBLESHOOTING.md#the-finder-menu-does-not-show).
+
+You can also [set up from a terminal](#use-the-command-line) or [set up with an AI assistant](docs/AGENT_SETUP.md).
 
 ## What Right Here does
 
@@ -39,7 +62,7 @@ Right Here adds a menu to Finder. Right-click a folder, a file or the empty part
 | **Reveal in Finder** | Selects the items in a Finder window. Not in the menu at first. |
 | **Repository link** | Copies or opens the page of the file on GitHub, GitLab, Codeberg or Bitbucket, at the commit that you have checked out. Not in the menu at first: see below. |
 
-To change the menu:
+### Change the Finder menu
 
 1. Open Right Here. Once setup is ready, choose **Edit Menu** on **Overview**. You can also reach it from **Finder Menu**.
 2. Drag a line to move it. Uncheck a line to take it out.
@@ -62,79 +85,40 @@ The same actions also run from:
 - the Shortcuts app, Siri and Spotlight, where a shortcut can also pick one of your pinned or recent folders;
 - AI assistants.
 
-## How it works
+## Update or uninstall
 
-```mermaid
-flowchart LR
-    you(["You"]) -- "right-click" --> menu["Finder menu<br/>(Finder extension)"]
-    menu -- "a small script" --> rh["rh run (an action)"]
-    terminal(["Your shell"]) -- "rh run" --> rh
-    assistant(["AI assistant"]) -- "MCP" --> mcp["rh mcp"] --> rh
-    config[("config.toml")] -.-> menu
-    config -.-> rh
-    rh --> apps["Terminal · Editor · Agent"]
-```
+To update, choose **Right Here → View Latest Release**. Compare the published version with the number in the app’s sidebar.
+For a DMG installation, quit Right Here and replace the app in its original Applications folder.
+For a Homebrew cask, run `brew upgrade --cask right-here`. Reopen Right Here. If prompted, choose **Install or Repair**.
+Your configuration stays in place. [Update guide](https://boyugou.github.io/right-here/docs.html#update) · [Release notes](https://github.com/boyugou/right-here/releases/latest)
 
-- The Finder extension reads your config file and builds the menu. It is sandboxed and has no network access.
-- A click runs `rh` through a small script that the Finder extension is allowed to start (`rh setup` writes it to
-  `~/Library/Application Scripts/com.boyugou.righthere.FinderExtension/`). The script runs as you, outside the sandbox. `rh` opens the
-  app, or types the agent's command into your terminal.
-- Apart from the Finder extension, which macOS keeps loaded while Finder runs, Right Here runs nothing in the background. `rh` runs only
-  when something calls it.
+To uninstall, run `rh uninstall` to remove the Finder integration and keep your config file.
+Then move the app to the Trash. For a Homebrew cask, run `brew uninstall --cask right-here` after `rh uninstall`.
 
-## Install
+## Use the command line
 
-You need a Mac with Apple silicon and macOS 26 or later.
+For first setup, run the command for your installation.
 
-1. [Download the DMG](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg). Right Here is signed with Developer ID and notarized by Apple. See the [release notes](https://github.com/boyugou/right-here/releases/latest) for changes.
-2. Open the DMG and drag **Right Here** to **Applications**.
-3. Open Right Here from **Applications**.
-
-Or install it with Homebrew, from the project's own tap:
+**DMG in `/Applications`**
 
 ```sh
-brew install --cask boyugou/tap/right-here
+"/Applications/Right Here.app/Contents/Helpers/rh" setup
 ```
 
-To build from source, you need Xcode 26 or later and `xcodegen`:
+**DMG in `~/Applications`**
 
 ```sh
-brew install xcodegen
-./script/install_local.sh     # builds the app, copies it to ~/Applications and runs `rh setup`
+"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup
 ```
 
-## Set up
+**Homebrew cask**
 
-1. Open Right Here. Choose your terminal, your editor and your agents. Press **Set Up**.
-2. Turn on the Finder extension in System Settings › General › Login Items & Extensions › Finder. The setup window has a button that opens
-   this page.
-3. Right-click a folder in Finder. The first time an agent starts in your terminal, macOS asks whether Right Here may control it: choose
-   **Allow**.
-
-To set up from a terminal, use the command for your installation.
-
-| Where you installed Right Here | First setup command |
-| --- | --- |
-| DMG → `/Applications` | `"/Applications/Right Here.app/Contents/Helpers/rh" setup` |
-| DMG → `~/Applications` | `"$HOME/Applications/Right Here.app/Contents/Helpers/rh" setup` |
-| Homebrew cask | `rh setup` |
+```sh
+rh setup
+```
 
 Append `--dry-run` to preview the changes. Setup links the command as `~/.local/bin/rh` and shows how to add that directory to your
 shell's `PATH` if needed. To use an AI assistant, press **Copy Setup Prompt for AI** in the app and paste the prompt into your assistant.
-
-**To update,** choose **Right Here → View Latest Release**, or open the [update guide](https://boyugou.github.io/right-here/docs.html#update).
-Compare its version with the number in the app’s sidebar. For a DMG installation, quit Right Here and replace the app in its original
-Applications folder. For a Homebrew cask, run `brew upgrade --cask right-here`. Reopen Right Here and check the version. If the checks
-ask for a repair, choose **Install or Repair**. Your configuration stays in place.
-
-**If the menu is missing,** run `rh doctor`: it checks each part and says what to fix. In a folder in iCloud Drive (Desktop and
-Documents too, when they are in iCloud), Finder shows no menus of extensions: use right-click › **Quick Actions** there.
-`rh docs troubleshooting` has the rest.
-
-**To uninstall,** run `rh uninstall`, which takes out what setup made and keeps your config file, then move the app to the Trash. With
-Homebrew, run `brew uninstall --cask right-here` after `rh uninstall`.
-
-## Use the command line
 
 | Command | What it does |
 | --- | --- |
@@ -214,10 +198,32 @@ To let an assistant set Right Here up, give it [`docs/AGENT_SETUP.md`](docs/AGEN
 
 [`docs/DESIGN.md`](docs/DESIGN.md) (section 9) has the full list. [`SECURITY.md`](SECURITY.md) says how to report a problem.
 
+## How it works
+
+```mermaid
+flowchart LR
+    you(["You"]) -- "right-click" --> menu["Finder menu<br/>(Finder extension)"]
+    menu -- "a small script" --> rh["rh run (an action)"]
+    terminal(["Your shell"]) -- "rh run" --> rh
+    assistant(["AI assistant"]) -- "MCP" --> mcp["rh mcp"] --> rh
+    config[("config.toml")] -.-> menu
+    config -.-> rh
+    rh --> apps["Terminal · Editor · Agent"]
+```
+
+- The Finder extension reads your config file and builds the menu. It is sandboxed and has no network access.
+- A click runs `rh` through a small script that the Finder extension is allowed to start (`rh setup` writes it to
+  `~/Library/Application Scripts/com.boyugou.righthere.FinderExtension/`). The script runs as you, outside the sandbox. `rh` opens the
+  app, or types the agent's command into your terminal.
+- Apart from the Finder extension, which macOS keeps loaded while Finder runs, Right Here runs nothing in the background. `rh` runs only
+  when something calls it.
+
 ## Status
 
 Right Here has been public since 1.0 (2026-10-29). Config keys and the command line's output can still change from one version to the next, and the [CHANGELOG](CHANGELOG.md) says what changed. Tests cover the planning code, the command line, the Quick Actions, the MCP server and the plugin. They use temporary folders and real shells. Some parts need a real Finder and real terminals, and [`docs/development/MANUAL_CHECKS.md`](docs/development/MANUAL_CHECKS.md) lists them. Ghostty and Terminal were tried on a real Mac. Not tried on a real Mac yet: the other terminals, a preset in a real terminal, the
 actions in Shortcuts and Spotlight, and config sync through real iCloud Drive.
+
+[Build Right Here from source](docs/development/SETUP.md#build-and-install) · [Contributor documentation](docs/INDEX.md) · [Changelog](CHANGELOG.md)
 
 ## Languages
 
