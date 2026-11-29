@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import Testing
 import RightHereCore
 import RightHereKit
@@ -12,6 +13,7 @@ private actor WorktreeRunner: ProcessRunner {
     }
 
     private var held: [Int: Read] = [:]
+    private let startedReads = AsyncStream<Int>.makeStream()
     private var nextRead = 0
     private var holdReads = false
     private var holdAfterRemoval = false
@@ -28,6 +30,10 @@ private actor WorktreeRunner: ProcessRunner {
     func failListing(_ fail: Bool) { listingFails = fail }
     func ignoredFiles(_ files: [String]) { ignored = files }
 
+    func waitForRead(_ id: Int) async -> Bool {
+        await startedReads.stream.first { $0 == id } != nil
+    }
+
     func finishRead(_ id: Int) {
         guard let read = held.removeValue(forKey: id) else { return }
         read.continuation.resume(returning: read.answer)
@@ -35,6 +41,7 @@ private actor WorktreeRunner: ProcessRunner {
 
     func finishAll() {
         holdReads = false
+        holdAfterRemoval = false
         for id in pendingIDs { finishRead(id) }
     }
 
@@ -48,7 +55,10 @@ private actor WorktreeRunner: ProcessRunner {
             guard holdReads else { return answer }
             let id = nextRead
             nextRead += 1
-            return await withCheckedContinuation { held[id] = Read(answer: answer, continuation: $0) }
+            return await withCheckedContinuation { continuation in
+                held[id] = Read(answer: answer, continuation: continuation)
+                startedReads.continuation.yield(id)
+            }
         }
         if step.arguments.contains("remove") {
             removedFrom.append(root)
@@ -99,26 +109,19 @@ private struct WorktreeMac {
 
     private enum NotLoaded: Error { case list }
 
-    func waitForReads(_ count: Int) async -> Bool {
-        let deadline = ContinuousClock.now + .seconds(10)
-        while ContinuousClock.now < deadline {
-            if await runner.pendingIDs.count == count { return true }
-            try? await Task.sleep(for: .milliseconds(10))
-        }
-        return false
-    }
-
     func waitForList() async -> Bool {
-        let deadline = ContinuousClock.now + .seconds(10)
-        while ContinuousClock.now < deadline {
-            if case .loaded = model.worktrees { return true }
-            try? await Task.sleep(for: .milliseconds(10))
+        for await listing in Observations({ model.worktrees }) {
+            switch listing {
+            case .loaded: return true
+            case .loading: continue
+            case .idle, .failed: return false
+            }
         }
         return false
     }
 }
 
-@Suite("The setup window's worktree context")
+@Suite("The setup window's worktree context", .timeLimit(.minutes(1)))
 @MainActor
 struct SetupModelWorktreeTests {
     @Test func manuallyChosenRepositoriesRemainAvailableWithoutPinningThem() async throws {
@@ -167,9 +170,9 @@ struct SetupModelWorktreeTests {
         mac.seed([mac.first, mac.second])
         await mac.runner.holdReads(true)
         let older = Task { await mac.model.refreshWorktrees() }
-        guard await mac.waitForReads(1) else { await mac.runner.finishAll(); await older.value; Issue.record("first read did not start"); return }
+        guard await mac.runner.waitForRead(0) else { await mac.runner.finishAll(); await older.value; Issue.record("first read did not start"); return }
         mac.model.selectRepository(mac.second)
-        guard await mac.waitForReads(2) else { await mac.runner.finishAll(); await older.value; Issue.record("second read did not start"); return }
+        guard await mac.runner.waitForRead(1) else { await mac.runner.finishAll(); await older.value; Issue.record("second read did not start"); return }
         await mac.runner.finishRead(1)
         #expect(await mac.waitForList())
         await mac.runner.finishRead(0)
@@ -200,7 +203,7 @@ struct SetupModelWorktreeTests {
         let request = try #require(mac.model.removalRequest(for: row))
         await mac.runner.holdAfterRemoval(failing: failing)
         let removing = Task { await mac.model.remove(request) }
-        guard await mac.waitForReads(1) else { await mac.runner.finishAll(); await removing.value; Issue.record("final read did not start"); return }
+        guard await mac.runner.waitForRead(0) else { await mac.runner.finishAll(); await removing.value; Issue.record("final read did not start"); return }
         guard mac.model.isWorking else {
             await mac.runner.finishAll(); await removing.value
             Issue.record("controls became available before the updated list arrived"); return
