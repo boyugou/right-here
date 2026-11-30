@@ -23,7 +23,7 @@ Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
 **Right Here for Finder** is the sandboxed edition in internal testing. Choose or drop files in its window, open a project in a supported app, or copy paths. With its Finder extension enabled, right-click a folder and choose **New File** to start a text, Markdown or Office document. The system Save dialog starts in the chosen folder. You can also create documents from the app window. The apps have independent identities and can be installed together. [Edition features and verification](docs/decisions/0037-two-macos-editions.md).
 
-In its window, choose a path format once and press **Option-Command-C** to copy the selection in that format. Choose **Markdown Link** to paste clickable links to the original files into a local note.
+In its window, scroll through the paths you selected. **Copy Path** and the format picker stay in reach, even at the last path. Press **Option-Command-C** to copy the whole selection in the chosen format. Choose **Markdown Link** to paste clickable links to the original files into a local note.
 
 ## Install
 

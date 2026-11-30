@@ -28,15 +28,10 @@ struct StoreWorkspace: View {
                     emptySelection
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 22) {
-                            selectionHeader
-                            Divider()
-                            actions
-                            pathPreview
-                        }
-                        .padding(26)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    StorePathPreview(urls: urls, format: $format, copied: $copied, localizer: l10n) {
+                        selectionHeader
+                        Divider()
+                        actions
                     }
                 }
             }
@@ -62,7 +57,10 @@ struct StoreWorkspace: View {
         }
         .frame(minWidth: 500, minHeight: 410)
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItemGroup(placement: .primaryAction) {
+                if !urls.isEmpty {
+                    chooseButton.help(l10n.string(.storeChooseItems))
+                }
                 Menu {
                     ForEach(NewFileTemplate.builtIn) { template in
                         Button(template.localizedTitle(l10n)) {
@@ -158,8 +156,7 @@ struct StoreWorkspace: View {
                         .truncationMode(.middle)
                 }
             }
-            Spacer(minLength: 8)
-            chooseButton
+            Spacer(minLength: 0)
         }
     }
 
@@ -208,50 +205,6 @@ struct StoreWorkspace: View {
                 Image(nsImage: NSWorkspace.shared.icon(forFile: destination.application.path))
                     .resizable().interpolation(.high).frame(width: 18, height: 18)
             }
-        }
-    }
-
-    private var pathPreview: some View {
-        let text = format.text(for: urls)
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Button {
-                    guard let text else { return }
-                    NSPasteboard.general.clearContents()
-                    copied = NSPasteboard.general.setString(text, forType: .string)
-                    if !copied { NSSound.beep() }
-                } label: {
-                    Label(l10n.string(copied ? .intentCopied : .groupCopyPath), systemImage: copied ? "checkmark" : "doc.on.doc")
-                }
-                .disabled(text == nil)
-                .keyboardShortcut("c", modifiers: [.option, .command])
-                Spacer()
-                Picker(l10n.string(.groupCopyPath), selection: $format) {
-                    ForEach(StorePathFormat.allCases, id: \.self) { style in
-                        Text(style.title(in: l10n)).tag(style)
-                    }
-                }
-                .pickerStyle(.menu)
-                .labelsHidden()
-                .fixedSize()
-                .onChange(of: format) { copied = false }
-            }
-            VStack(alignment: .leading, spacing: 12) {
-                if let text {
-                    Text(verbatim: text)
-                        .font(.system(.body, design: .monospaced))
-                        .textSelection(.enabled)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                } else if let invalid = urls.first(where: { ShellQuoting.containsControlCharacter($0.path) }) {
-                    Text(l10n.render(.refusalCopyPathControlCharacter(invalid.lastPathComponent.withControlCharactersEscaped)))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 9))
         }
     }
 

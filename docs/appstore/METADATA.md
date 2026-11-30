@@ -17,6 +17,8 @@ Create a text, Markdown, Word, Excel or PowerPoint document from the window. Ena
 
 ## Internal testing
 
+Choose enough files to fill the window. Scroll to the last path, switch between File Name and Markdown Link, and copy. Paste into a text document and check the first and last items. Choose another file from the toolbar without scrolling back.
+
 Check the window with one folder and multiple files. Verify the copied text in each format. Try a project name with spaces, turn on the Finder extension, and compare a local folder with one in iCloud Drive. Check that a terminal receives a folder and each editor or agent opens the intended project. A CLI agent's URL handler and its desktop application can offer different behaviors.
 
 Try New File from a folder background and from one selected file, both with the app quit and with its window open. Confirm the suggested location, type a name, and save. Repeat and cancel. When one file is selected, the suggested location should be its enclosing folder.
