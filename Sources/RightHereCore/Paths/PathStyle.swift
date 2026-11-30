@@ -61,7 +61,7 @@ public struct PathRenderer: Sendable {
     public func render(_ url: URL, style: PathStyle, relativeTo base: URL? = nil) -> String {
         let url = url.lexicallyNormalized
         let path = facts.onDiskPath(url)
-        let name = path.split(separator: "/", omittingEmptySubsequences: true).last.map(String.init) ?? "/"
+        let name = (path as NSString).lastPathComponent
         switch style {
         case .absolute:
             return path
@@ -72,7 +72,7 @@ public struct PathRenderer: Sendable {
         case .name:
             return name
         case .parent:
-            return Self.parent(of: path)
+            return (path as NSString).deletingLastPathComponent
         case .shellEscaped:
             return ShellQuoting.backslashEscape(path)
         case .shellQuoted:
@@ -86,12 +86,6 @@ public struct PathRenderer: Sendable {
         }
     }
 
-    private static func parent(of path: String) -> String {
-        var parts = path.split(separator: "/", omittingEmptySubsequences: true)
-        if !parts.isEmpty { parts.removeLast() }
-        return "/" + parts.joined(separator: "/")
-    }
-
     /// A `file://` URL spelled from the on-disk path, percent-encoded the way `URL` does it.
     static func fileURLString(_ path: String) -> String {
         var allowed = CharacterSet.urlPathAllowed
@@ -103,8 +97,8 @@ public struct PathRenderer: Sendable {
     /// full on-disk `path`, as many as the relative path has. A path that climbs out (`..`) is left as it is.
     private static func onDiskRelative(_ relative: String?, path: String) -> String? {
         guard let relative else { return nil }
-        let parts = relative.split(separator: "/", omittingEmptySubsequences: true)
-        let stored = path.split(separator: "/", omittingEmptySubsequences: true)
+        let parts = (relative as NSString).pathComponents
+        let stored = (path as NSString).pathComponents.dropFirst()
         guard !parts.isEmpty, !parts.contains(".."), !parts.contains("."), parts.count <= stored.count else { return relative }
         return stored.suffix(parts.count).joined(separator: "/")
     }

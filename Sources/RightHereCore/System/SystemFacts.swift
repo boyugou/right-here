@@ -145,10 +145,9 @@ public struct FakeSystemFacts: SystemFacts {
     }
 
     public func gitRoot(containing url: URL) -> URL? {
-        let path = url.lexicallyNormalized.path
         let home = homeDirectory.lexicallyNormalized.path
         let match = gitRoots
-            .filter { $0 != home && (path == $0 || path.hasPrefix($0 + "/")) }
+            .filter { $0 != home && PathMath.relativePath(from: URL(filePath: $0, directoryHint: .isDirectory), to: url) != nil }
             .max { $0.count < $1.count }
         return match.map { URL(fileURLWithPath: $0) }
     }

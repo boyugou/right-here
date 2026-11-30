@@ -62,6 +62,17 @@ struct PathRendererTests {
         #expect(renderer.render(spaced, style: .parent) == "/Users/tester/code/app")
     }
 
+    @Test func combiningMarkAtStartOfFilenameKeepsItsDirectoryBoundary() {
+        let root = "/Users/tester/code/app"
+        let name = "\u{301}notes.md"
+        let item = URL(fileURLWithPath: root + "/" + name, isDirectory: false)
+        let renderer = PathRenderer(facts: facts())
+        #expect(renderer.render(item, style: .name) == name)
+        #expect(renderer.render(item, style: .parent) == root)
+        #expect(renderer.render(item, style: .gitRelative) == name)
+        #expect(renderer.render(item, style: .markdownLink) == "[\(name)](\(name))")
+    }
+
     @Test func shellStyles() {
         let renderer = PathRenderer(facts: facts())
         #expect(renderer.render(spaced, style: .shellEscaped) == "/Users/tester/code/app/My\\ Notes.md")
