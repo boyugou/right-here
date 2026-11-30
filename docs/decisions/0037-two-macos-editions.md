@@ -43,8 +43,15 @@ For build 3, two disposable apps signed with the production entitlements tested 
 macOS 27.2.1 without displaying a window. A minimal sender opened the receiver with the custom URL. For all
 five templates the receiver's actual StoreDocument panel reported the expected filename, content type and
 starting folder, including spaces, Unicode, an ampersand and a number sign. No file appeared in that folder.
-This verifies request delivery and panel configuration; actual Finder context menus, cold-start window
-presentation and iCloud provider behavior are internal testing cases.
+
+Further runs used the production SwiftUI scene, workspace and Save panel code in a disposable
+sandboxed host on the same Mac. Launch Services started the host with a Markdown request. A second
+request arrived while its panel was open. The edited Markdown name survived the Excel request, and
+cancelling the first panel opened the Excel panel in a different requested folder. The probe then
+closed the workspace window. A PowerPoint request reached the same running process and presented
+its panel for the original folder. All three cancellations left both folders empty.
+The sender kept the host hidden. Visible window focus, real Finder context menus and iCloud provider
+behavior still need a desktop check (see [Manual checks](../development/MANUAL_CHECKS.md#13-store-edition-new-file)).
 
 ## Sources
 

@@ -612,3 +612,19 @@ Tests build the menu from what the extension is told; whether Finder tells it th
 2. Connect to a server (Go › Connect to Server), right-click it in the sidebar, and right-click the background of a window that shows it.
    - No Right Here menu is offered: there is nothing of this Mac to act on. (A share mounted under `/Volumes` is a folder of this Mac,
      and gets the menu.)
+
+## 13. Store edition New File
+
+Use the TestFlight app and its Finder extension. Prepare an empty local test folder and a separate
+test folder in iCloud Drive. Use disposable documents throughout.
+
+1. Quit the app. In the local folder, right-click the Finder background and choose New File → Markdown
+   Document. The Save panel should come forward with the local folder selected. Type a distinctive name.
+2. Leave that panel open. In Finder, right-click the iCloud test folder and choose New File → Excel
+   Workbook. The first panel should still show the typed Markdown name. Cancel it. The Excel panel
+   should now suggest the iCloud folder and an Excel filename. Save there and open the workbook.
+3. Close the workspace window. Right-click the saved workbook and choose New File → Text Document.
+   The panel should come forward and suggest the workbook's enclosing folder. Cancel and confirm
+   that Finder shows only the workbook.
+4. Check that the local folder is still empty. For a failure, record the macOS version, the location
+   clicked in Finder, which window came forward, and the folder and name the panel displayed.
