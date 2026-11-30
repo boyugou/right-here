@@ -19,7 +19,7 @@ Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
 ## Editions
 
-**Right Here** is the direct download above. Use it to run a CLI agent in your chosen terminal, configure the Finder menu, or automate actions through `rh`, Quick Actions and MCP.
+**Right Here** is the direct download above. Right-click a project in Finder to open your editor or start a coding agent in your preferred terminal. You can set this up entirely in the app. The same actions are available to scripts and AI assistants.
 
 **Right Here for Finder** is the sandboxed edition in internal testing. Choose or drop files in its window, open a project in a supported app, or copy paths. With its Finder extension enabled, right-click a folder and choose **New File** to start a text, Markdown or Office document. The system Save dialog starts in the chosen folder. You can also create documents from the app window. The apps have independent identities and can be installed together. [Edition features and verification](docs/decisions/0037-two-macos-editions.md).
 
@@ -105,7 +105,9 @@ Then move the app to the Trash. For a Homebrew cask, run `brew uninstall --cask 
 
 ## Use the command line
 
-For first setup, run the command for your installation.
+When you choose **Claude Code Here** in Finder, the direct edition passes the project folder to its bundled command, `rh`. You can also call it from a shell or script. For example, `rh run agent.codex --worktree` starts Codex in a separate working copy of the current Git project.
+
+To do the initial setup from a terminal, use the command for your installation.
 
 **DMG in `/Applications`**
 
@@ -162,6 +164,8 @@ command = "claude --model opus"
   that you choose: iCloud Drive, Dropbox or a git checkout.
 
 ## Use with AI assistants
+
+Connect an assistant when you want to use Right Here from an existing conversation. For example, select two files in Finder and ask “Which files have I selected?” macOS may ask you to allow the connection to Finder. You can also ask “Show the files you just changed in Finder.”
 
 **Claude Code.** Install the plugin ([`plugins/right-here`](plugins/right-here/README.md)):
 
