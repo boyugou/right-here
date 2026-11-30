@@ -16,7 +16,7 @@ an executable in the user's home. The signed store package contains no command-l
 | Open in an editor or Terminal | A sandboxed sender delivered a folder it could access to an explicitly named sandboxed receiver through NSWorkspace. The receiver read a marker inside it. We use the document-open API with installed editors and send Terminal only a revalidated ordinary folder. This experiment does not establish that every editor accepts every kind of document, or that every Finder location conveys the same grant. The main window also accepts items selected in the system panel. |
 | Start an agent | The same sandbox-to-sandbox experiment delivered an application URL with escaped spaces and an ampersand intact. The actual machine had registered handlers for the Claude Code CLI link, Claude Desktop and Codex Desktop. The store builds reuse the direct edition's directory URL templates and explicitly target the corresponding handler. Individual app versions still determine the behavior after delivery. These routes do not select a CLI binary, pass arbitrary flags or select a terminal. |
 | Run the full shell workflow | On this Mac the direct process could open the existing Finder runner for writing. With the store sandbox entitlements the same open returned EPERM. No bytes were changed. Apple documents this directory as read-only for a sandboxed application. Using a built-in script there as an unrestricted shell is incompatible with this model. A user-supplied script attachment is a different workflow. Specific vendor integrations and prompt-prefill APIs remain candidates. |
-| Create documents | The user can choose a destination through NSSavePanel. The first store app uses the direct edition's five built-in templates and exclusive creation. Creating silently in any right-clicked folder has a different permission requirement. |
+| Create documents | The window and Finder use the direct edition's five built-in templates. From a Finder click, the extension opens its own containing app with a template ID and suggested folder. The person confirms the destination through NSSavePanel. Only the panel result reaches exclusive file creation. |
 | Repository links, worktrees and templates | A user-selected project folder can convey recursive access. A Git worktree may also need its shared Git directory and a destination outside the selection. Reads of Git metadata, Git operations and user-selected template folders need scoped implementations and separate real-world tests. No blanket sandbox prohibition has been established. |
 | Configuration, Services, Shortcuts, CLI and MCP | Container preferences, an App Group, declared Services, App Intents and sandboxed helpers are possible designs. They have different storage and installation contracts from the direct edition's shared TOML, generated workflows, shell PATH and external MCP clients. They are outside the first store build. |
 
@@ -38,6 +38,13 @@ in a separate receiver with NSWorkspace. The receiver, signed with the store app
 marker and created a new file in the transferred folder. The two files matched byte for byte. This gives
 a Finder-initiated New File action a candidate implementation. It still needs a test with a folder selected
 by Finder itself, on a local volume and in iCloud Drive, since that folder's grant originates in Finder.
+
+For build 3, two disposable apps signed with the production entitlements tested the Save dialog route on
+macOS 27.2.1 without displaying a window. A minimal sender opened the receiver with the custom URL. For all
+five templates the receiver's actual StoreDocument panel reported the expected filename, content type and
+starting folder, including spaces, Unicode, an ampersand and a number sign. No file appeared in that folder.
+This verifies request delivery and panel configuration; actual Finder context menus, cold-start window
+presentation and iCloud provider behavior are internal testing cases.
 
 ## Sources
 

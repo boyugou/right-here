@@ -9,6 +9,7 @@ struct StoreApp: App {
     var body: some Scene {
         Window(Self.displayName, id: "main") {
             StoreWorkspace()
+                .handlesExternalEvents(preferring: [StoreNewFileRequest.scheme], allowing: [])
         }
         .defaultSize(width: 640, height: 475)
         .windowResizability(.contentMinSize)

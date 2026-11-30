@@ -39,6 +39,6 @@ public enum StorePathFormat: String, CaseIterable, Sendable {
 
 extension URL {
     public var isLocalStoreItem: Bool {
-        isFileURL && (host == nil || host == "" || host?.lowercased() == "localhost") && path.hasPrefix("/")
+        isFileURL && (host == nil || host == "" || host?.lowercased() == "localhost") && path.utf8.first == UInt8(ascii: "/")
     }
 }

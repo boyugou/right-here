@@ -3,7 +3,7 @@ import RightHereCore
 import UniformTypeIdentifiers
 
 enum StoreDocument {
-    @MainActor static func savePanel(for template: NewFileTemplate, near selection: URL?, localizer: Localizer) throws -> NSSavePanel {
+    @MainActor static func savePanel(for template: NewFileTemplate, in directory: URL?, localizer: Localizer) throws -> NSSavePanel {
         guard let type = UTType(filenameExtension: template.fileExtension) else { throw CocoaError(.fileWriteUnknown) }
         let panel = NSSavePanel()
         panel.title = template.localizedNewTitle(localizer)
@@ -11,10 +11,7 @@ enum StoreDocument {
         panel.allowedContentTypes = [type]
         panel.allowsOtherFileTypes = false
         panel.isExtensionHidden = false
-        if let selection {
-            let info = try? selection.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey])
-            panel.directoryURL = info?.isDirectory == true && info?.isPackage != true ? selection : selection.deletingLastPathComponent()
-        }
+        if let directory { panel.directoryURL = directory }
         return panel
     }
 

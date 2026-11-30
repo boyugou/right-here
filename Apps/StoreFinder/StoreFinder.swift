@@ -65,6 +65,16 @@ final class StoreFinder: FIFinderSync {
         }
         copy.submenu = formats
         menu.addItem(copy)
+        if urls.count == 1 {
+            let create = NSMenuItem(title: localizer.string(.groupNewFile), action: nil, keyEquivalent: "")
+            create.image = NSImage(systemSymbolName: "document.badge.plus", accessibilityDescription: nil)
+            let templates = NSMenu()
+            for template in NewFileTemplate.builtIn {
+                templates.addItem(item(template.localizedTitle(localizer), symbol: "document", id: "new-file." + template.id))
+            }
+            create.submenu = templates
+            menu.addItem(create)
+        }
         let available = Self.destinations.withLock { $0.filter { $0.accepts(urls) } }
         if !available.isEmpty {
             let open = NSMenuItem(title: localizer.string(.groupOpenWith), action: nil, keyEquivalent: "")
@@ -86,6 +96,16 @@ final class StoreFinder: FIFinderSync {
             guard let text = format.text(for: urls) else { NSSound.beep(); return }
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
+        } else if let template = NewFileTemplate.builtIn.first(where: { entry.actionID == "new-file." + $0.id }) {
+            guard urls.count == 1, let item = urls.first else { NSSound.beep(); return }
+            let folder = entry.kind == .container ? item : StoreNewFileRequest.directory(near: item)
+            guard let link = StoreNewFileRequest(templateID: template.id, directory: folder)?.url else { NSSound.beep(); return }
+            // Address the host containing this extension, even when another copy handles the same URL scheme.
+            let host = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            Task { @MainActor in
+                do { _ = try await NSWorkspace.shared.open([link], withApplicationAt: host, configuration: .init()) }
+                catch { NSSound.beep() }
+            }
         } else {
             Task { @MainActor in
                 guard let app = Self.destinations.withLock({ $0.first { $0.id == entry.actionID } }) else { NSSound.beep(); return }

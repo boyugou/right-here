@@ -21,7 +21,7 @@ Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
 **Right Here** is the direct download above. Use it to run a CLI agent in your chosen terminal, configure the Finder menu, or automate actions through `rh`, Quick Actions and MCP.
 
-**Right Here for Finder** is the sandboxed edition in internal testing. Choose or drop files in its window, open a project in a supported app, copy paths, or save a new text, Markdown or Office document. Its Finder extension offers opening and copying in eligible Finder locations. The apps have independent identities and can be installed together. [Edition features and verification](docs/decisions/0037-two-macos-editions.md).
+**Right Here for Finder** is the sandboxed edition in internal testing. Choose or drop files in its window, open a project in a supported app, or copy paths. With its Finder extension enabled, right-click a folder and choose **New File** to start a text, Markdown or Office document. The system Save dialog starts in the chosen folder. You can also create documents from the app window. The apps have independent identities and can be installed together. [Edition features and verification](docs/decisions/0037-two-macos-editions.md).
 
 In its window, choose a path format once and press **Option-Command-C** to copy the selection in that format. Choose **Markdown Link** to paste clickable links to the original files into a local note.
 
