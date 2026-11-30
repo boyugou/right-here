@@ -2,14 +2,16 @@ import Foundation
 
 /// Formats available without inspecting the selected file or its enclosing repository.
 public enum StorePathFormat: String, CaseIterable, Sendable {
-    case absolute, name, shell, fileURL
+    case absolute, name, parent, shell, fileURL, markdown
 
     private var style: PathStyle {
         switch self {
         case .absolute: .absolute
         case .name: .name
+        case .parent: .parent
         case .shell: .shellQuoted
         case .fileURL: .fileURL
+        case .markdown: .markdownLink
         }
     }
 
@@ -21,10 +23,15 @@ public enum StorePathFormat: String, CaseIterable, Sendable {
         if self == .shell && paths.contains(where: ShellQuoting.containsControlCharacter) { return nil }
         return paths.map { path in
             switch self {
-            case .absolute: path
-            case .name: (path as NSString).lastPathComponent
-            case .shell: PathRenderer.shellQuotedForAnyShell(path)
-            case .fileURL: PathRenderer.fileURLString(path)
+            case .absolute: return path
+            case .name: return (path as NSString).lastPathComponent
+            case .parent: return (path as NSString).deletingLastPathComponent
+            case .shell: return PathRenderer.shellQuotedForAnyShell(path)
+            case .fileURL: return PathRenderer.fileURLString(path)
+            case .markdown:
+                // The note may live anywhere. An absolute file URL keeps its destination after pasting.
+                let label = PathRenderer.markdownText((path as NSString).lastPathComponent.withControlCharactersEscaped)
+                return "[\(label)](<\(PathRenderer.fileURLString(path))>)"
             }
         }.joined(separator: style.separator)
     }

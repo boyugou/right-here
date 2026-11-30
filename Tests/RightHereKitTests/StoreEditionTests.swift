@@ -39,6 +39,22 @@ struct StoreEditionTests {
         #expect(!destination(.editor).accepts([]))
     }
 
+    @Test func copiedMarkdownLinksKeepLocalDestinationsAndSelectionOrder() throws {
+        let files = ["/tmp/Review [2] #1).md", "/work/a\nb%.md"].map { URL(filePath: $0, directoryHint: .notDirectory) }
+        let markdown = try #require(StorePathFormat.markdown.text(for: files))
+        let links = markdown.components(separatedBy: "\n")
+        #expect(links.count == files.count)
+        #expect(links.first?.hasPrefix(#"[Review \[2\] #1).md](<"#) == true)
+        #expect(links.last?.hasPrefix(#"[a\\nb%.md](<"#) == true)
+        for (link, file) in zip(links, files) {
+            let parsed = try AttributedString(markdown: link)
+            let url = try #require(parsed.link)
+            #expect(url.isFileURL && url.path == file.path)
+        }
+        #expect(StorePathFormat.parent.text(for: files) == "/tmp\n/work")
+        #expect(StorePathFormat.parent.text(for: [URL(filePath: "/")]) == "/")
+    }
+
     @Test func agentReceivesOneDirectoryQueryValue() throws {
         let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         defer { try? FileManager.default.removeItem(at: root) }

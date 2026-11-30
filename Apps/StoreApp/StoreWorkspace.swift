@@ -12,7 +12,7 @@ struct StoreWorkspace: View {
     @State private var scoped: [URL] = []
     @State private var destinations: [StoreDestination] = []
     @State private var finderEnabled = false
-    @State private var format = StorePathFormat.absolute
+    @AppStorage("copyPathFormat") private var format = StorePathFormat.absolute
     @State private var copied = false
     @State private var failure: String?
     @State private var isOpening = false
@@ -200,9 +200,19 @@ struct StoreWorkspace: View {
     }
 
     private var pathPreview: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let text = format.text(for: urls)
+        return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                sectionTitle(.groupCopyPath)
+                Button {
+                    guard let text else { return }
+                    NSPasteboard.general.clearContents()
+                    copied = NSPasteboard.general.setString(text, forType: .string)
+                    if !copied { NSSound.beep() }
+                } label: {
+                    Label(l10n.string(copied ? .intentCopied : .groupCopyPath), systemImage: copied ? "checkmark" : "doc.on.doc")
+                }
+                .disabled(text == nil)
+                .keyboardShortcut("c", modifiers: [.option, .command])
                 Spacer()
                 Picker(l10n.string(.groupCopyPath), selection: $format) {
                     ForEach(StorePathFormat.allCases, id: \.self) { style in
@@ -215,20 +225,12 @@ struct StoreWorkspace: View {
                 .onChange(of: format) { copied = false }
             }
             VStack(alignment: .leading, spacing: 12) {
-                if let text = format.text(for: urls) {
+                if let text {
                     Text(verbatim: text)
                         .font(.system(.body, design: .monospaced))
                         .textSelection(.enabled)
-                        .lineLimit(8)
-                        .truncationMode(.middle)
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Button {
-                        NSPasteboard.general.clearContents()
-                        copied = NSPasteboard.general.setString(text, forType: .string)
-                        if !copied { NSSound.beep() }
-                    } label: {
-                        Label(l10n.string(copied ? .intentCopied : .groupCopyPath), systemImage: copied ? "checkmark" : "doc.on.doc")
-                    }
                 } else if let invalid = urls.first(where: { ShellQuoting.containsControlCharacter($0.path) }) {
                     Text(l10n.render(.refusalCopyPathControlCharacter(invalid.lastPathComponent.withControlCharactersEscaped)))
                         .foregroundStyle(.secondary)
