@@ -26,6 +26,12 @@ readable fixture and checked what it actually received, separately for a folder 
 Finder right-clicks on iCloud Drive, Desktop and Documents, individual editor behavior and actual vendor UI
 after link delivery belong in internal testing. A successful upload or opening request does not verify them.
 
+On macOS 27.2.1, invoking `/usr/bin/git init` with NSTask inside a signed store sandbox failed at the
+Xcode command-line shim: `xcrun: error: cannot be used within an App Sandbox.` In a separate test, Foundation
+read HEAD and the loose branch ref from an accessible synthetic repository and recovered the exact commit that
+Git reported outside the sandbox. This gives repository links a viable native starting point. Packed refs,
+linked worktrees, remote resolution and access to repositories selected in Finder require additional coverage.
+
 ## Sources
 
 - [Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)
