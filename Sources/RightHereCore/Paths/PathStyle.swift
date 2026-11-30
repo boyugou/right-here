@@ -93,7 +93,7 @@ public struct PathRenderer: Sendable {
     }
 
     /// A `file://` URL spelled from the on-disk path, percent-encoded the way `URL` does it.
-    private static func fileURLString(_ path: String) -> String {
+    static func fileURLString(_ path: String) -> String {
         var allowed = CharacterSet.urlPathAllowed
         allowed.remove(charactersIn: ";?#")
         return "file://" + (path.addingPercentEncoding(withAllowedCharacters: allowed) ?? path)

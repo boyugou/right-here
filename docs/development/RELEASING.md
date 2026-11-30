@@ -90,3 +90,23 @@ that fails after its tag was pushed is fixed with the next patch version, not by
 
 Before pushing anything that was written outside this repository, scan it for what must not be public, as `script/verify_public_safety.sh`
 does for the working tree: a file committed once stays in every clone even after it is removed.
+
+## Right Here for Finder (TestFlight)
+
+The store edition uses the RightHereStore Xcode scheme and its own StoreFinderExtension.
+Increment STORE_BUILD_NUMBER in project.yml for each upload. STORE_MARKETING_VERSION is independent of the direct release.
+Run `./script/archive_mas.sh --check` to build and verify an ad hoc signed pair.
+
+For distribution, supply MAS_APP_SIGN_IDENTITY, MAS_INSTALLER_SIGN_IDENTITY, MAS_APP_PROVISIONING_PROFILE and
+MAS_EXT_PROVISIONING_PROFILE in the release shell. Use a Mac App Store profile for each store identifier.
+Set ASC_API_KEY_ID and ASC_API_ISSUER_ID for validation and upload; ASC_KEY_PATH selects a key outside altool's usual locations.
+
+```sh
+./script/archive_mas.sh --package
+./script/archive_mas.sh --validate
+./script/archive_mas.sh --upload
+```
+
+The signed installer is written under dist/store. After processing, verify the internal build state and that the
+build appears in the automatic internal group's build list. New builds from this upload route are delivered to
+that group. Public App Review is a separate release decision.

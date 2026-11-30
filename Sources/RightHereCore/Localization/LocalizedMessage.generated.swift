@@ -1265,6 +1265,14 @@ extension LocalizedMessage {
     public static func setupServicesConfigUnusable(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.setupServicesConfigUnusable, [argument1, argument2]) }
     /// they are made from the config, which cannot be used (see the config file above); the ones that are there were left as they are
     public static var setupServicesSkipped: LocalizedMessage { LocalizedMessage(.setupServicesSkipped) }
+    /// Choose Files or Folders…
+    public static var storeChooseItems: LocalizedMessage { LocalizedMessage(.storeChooseItems) }
+    /// Drop files or folders here
+    public static var storeDropItems: LocalizedMessage { LocalizedMessage(.storeDropItems) }
+    /// Choose files or a folder to open, or copy their paths.
+    public static var storeIntro: LocalizedMessage { LocalizedMessage(.storeIntro) }
+    /// Selection
+    public static var storeSelection: LocalizedMessage { LocalizedMessage(.storeSelection) }
     /// Excel Workbook
     public static var templateExcel: LocalizedMessage { LocalizedMessage(.templateExcel) }
     /// Markdown Document

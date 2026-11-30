@@ -1,0 +1,35 @@
+# 0037. Two macOS editions share action logic and have independent app identities
+
+Date: 2026-11-30. Status: accepted. Supersedes the proposal in [0007](0007-app-store-edition.md).
+
+Right Here (direct download) keeps its terminal and shell integrations. Right Here for Finder (store distribution)
+has separate app and Finder extension targets, bundle identifiers and version numbers. Both can be installed.
+The store app uses the system item picker, drag and drop and a save panel. Its extension uses the current Finder
+selection. Both call the same store destinations, URL templates, quoting and document generators. Neither installs
+an executable in the user's home. The signed store package contains no command-line helper or generated Services.
+
+## What the evidence supports
+
+| Action | Evidence and first store build |
+| --- | --- |
+| Copy paths | The Finder extension can write selected names to the pasteboard itself. Four formats are available in the window and Finder. The shell format uses the same quoting and control-character refusal as the direct edition. Additional text formats can follow. |
+| Open in an editor or Terminal | A sandboxed sender delivered a folder it could access to an explicitly named sandboxed receiver through NSWorkspace. The receiver read a marker inside it. We use the document-open API with installed editors and send Terminal only a revalidated ordinary folder. This experiment does not establish that every editor accepts every kind of document, or that every Finder location conveys the same grant. The main window also accepts items selected in the system panel. |
+| Start an agent | The same sandbox-to-sandbox experiment delivered an application URL with escaped spaces and an ampersand intact. The actual machine had registered handlers for the Claude Code CLI link, Claude Desktop and Codex Desktop. The store builds reuse the direct edition's directory URL templates and explicitly target the corresponding handler. Individual app versions still determine the behavior after delivery. These routes do not select a CLI binary, pass arbitrary flags or select a terminal. |
+| Run the full shell workflow | On this Mac the direct process could open the existing Finder runner for writing. With the store sandbox entitlements the same open returned EPERM. No bytes were changed. Apple documents this directory as read-only for a sandboxed application. Using a built-in script there as an unrestricted shell is incompatible with this model. A user-supplied script attachment is a different workflow. Specific vendor integrations and prompt-prefill APIs remain candidates. |
+| Create documents | The user can choose a destination through NSSavePanel. The first store app uses the direct edition's five built-in templates and exclusive creation. Creating silently in any right-clicked folder has a different permission requirement. |
+| Repository links, worktrees and templates | A user-selected project folder can convey recursive access. A Git worktree may also need its shared Git directory and a destination outside the selection. Reads of Git metadata, Git operations and user-selected template folders need scoped implementations and separate real-world tests. No blanket sandbox prohibition has been established. |
+| Configuration, Services, Shortcuts, CLI and MCP | Container preferences, an App Group, declared Services, App Intents and sandboxed helpers are possible designs. They have different storage and installation contracts from the direct edition's shared TOML, generated workflows, shell PATH and external MCP clients. They are outside the first store build. |
+
+The routing experiment used two disposable, separately sandboxed apps and a synthetic project. A receiver hidden
+inside an inaccessible private build directory produced a Launch Services permission error. We registered the
+readable fixture and checked what it actually received, separately for a folder and for a vendor-style URL.
+Finder right-clicks on iCloud Drive, Desktop and Documents, individual editor behavior and actual vendor UI
+after link delivery belong in internal testing. A successful upload or opening request does not verify them.
+
+## Sources
+
+- [Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)
+- [NSUserUnixTask](https://developer.apple.com/documentation/foundation/nsuserunixtask)
+- [Apple DTS on user-attached scripts and Terminal exceptions](https://developer.apple.com/forums/thread/794326)
+- [Finder Sync extension guide](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Finder.html)
+- [Agent launch contracts in Right Here](0003-agent-launch.md)

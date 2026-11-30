@@ -41,11 +41,11 @@ jobs:
       - name: App and Finder extension build
         # Not part of the package: ad hoc signed, as script/verify_all.sh does it.
         run: |
-          brew install xcodegen
+          brew install xcodegen uv
           ./script/build_app.sh
+          ./script/archive_mas.sh --check
       - name: Localization catalog
         run: |
-          brew install uv
           uv run script/verify_localizations.py
           uv run script/verify_window_styles.py
       - name: Config schema

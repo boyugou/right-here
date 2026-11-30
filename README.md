@@ -17,6 +17,12 @@ Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
 </div>
 
+## Editions
+
+**Right Here** is the direct download above. Use it to run a CLI agent in your chosen terminal, configure the Finder menu, or automate actions through `rh`, Quick Actions and MCP.
+
+**Right Here for Finder** is the sandboxed edition in internal testing. Choose or drop files in its window, open a project in a supported app, copy paths, or save a new text, Markdown or Office document. Its Finder extension offers opening and copying in eligible Finder locations. The apps have independent identities and can be installed together. [Edition features and verification](docs/decisions/0037-two-macos-editions.md).
+
 ## Install
 
 1. [Download the signed and notarized DMG](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg).

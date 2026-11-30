@@ -368,7 +368,7 @@ public struct Planner: Sendable {
         return mentions.joined(separator: PathStyle.aiMention.separator) + " "
     }
 
-    static func expand(_ link: AgentDescriptor.Link, directory: URL, prompt: String) -> String {
+    public static func expand(_ link: AgentDescriptor.Link, directory: URL, prompt: String) -> String {
         var url = link.template.replacingOccurrences(of: "{dir}", with: percentEncode(directory.path))
         if let parameter = link.promptParameter, !prompt.isEmpty {
             url += (url.contains("?") ? "&" : "?") + "\(parameter)=\(percentEncode(prompt))"

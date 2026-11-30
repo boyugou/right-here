@@ -78,7 +78,7 @@ Short records with the full reasoning are in [`decisions/`](decisions/).
 | 7 | Direct distribution first (notarized DMG, Homebrew cask and formula); an App Store "menu only" build later. | [0001](decisions/0001-form-factor.md) |
 | 8 | The MCP server is written against the protocol, with fenced file names and a folder-only working directory. | [0005](decisions/0005-mcp-server.md) |
 | 9 | Thirty languages from a String Catalog compiled into Swift; human-facing surfaces follow the system language, the CLI and MCP stay English. | [0006](decisions/0006-localization.md) |
-| 10 | A Mac App Store edition, if any, is a reduced menu-only app, built only after a one-day sandbox spike. | [0007](decisions/0007-app-store-edition.md) |
+| 10 | The store app and Finder extension share sandbox-native actions and use independent identities alongside the direct edition. | [0037](decisions/0037-two-macos-editions.md) |
 | 11 | Independent review and a cold-start usability test follow large changes; findings are reproduced first and each fix has a test that fails without it. | [0008](decisions/0008-independent-review.md) |
 | 12 | Prompt presets (`[[preset]]`, `preset.<id>`) type the agent command with a quoted, validated prompt; they are sent when the agent starts, not left in the prompt box. | [0012](decisions/0012-agent-presets.md) |
 | 13 | The config can be shared between Macs by copying it through a plain folder (`rh config sync`), with a never-synced per-machine overlay `config.local.toml`; no symlink, no CloudKit. | [0013](decisions/0013-config-sync.md) |

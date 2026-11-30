@@ -5,6 +5,15 @@ Effective date: 2026-10-16
 Right Here sends the folder you picked in Finder to a terminal, an editor or an AI agent on your Mac. It works
 on your Mac and makes no network connections of its own.
 
+## Right Here for Finder
+
+The store edition works with files and folders you choose, drop or select in Finder. It looks up installed apps
+locally, hands the selected items or a project link to the destination you choose and copies a path only when you
+ask. The window holds its selection until you replace it or close the window. New documents are saved at the
+location you choose. The sections below on shell setup, TOML configuration, command history, MCP and terminal
+automation describe the direct edition. TestFlight is operated by Apple and has its own beta feedback and
+diagnostic reporting.
+
 ## What Right Here collects
 
 Nothing. Right Here has no accounts, no analytics, no advertising, no crash reporting and no tracking. It makes no

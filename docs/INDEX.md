@@ -77,3 +77,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0034 Reconcile the window on current main](decisions/0034-reconcile-the-window-on-current-main.md)
 - [0035 Preview the Finder selection](decisions/0035-finder-menu-selection-preview.md)
 - [0036 Find and download a published update](decisions/0036-find-a-published-update.md)
+- [0037 Two macOS editions](decisions/0037-two-macos-editions.md)

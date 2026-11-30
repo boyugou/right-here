@@ -1,6 +1,6 @@
 # 0007: A Mac App Store edition, if any, is a reduced menu-only app
 
-Date: 2026-10-12. Status: proposed (needs a one-day spike before any build work).
+Date: 2026-10-12. Status: superseded by [0037](0037-two-macos-editions.md), which records the experiments and shipping scope.
 
 ## Decision
 

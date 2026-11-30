@@ -66,7 +66,7 @@ terminals.
   submits once the repository is 30 days old (from 2026-11-28) and has 225 stars, 90 forks or 90 watchers (75, 30 or 30 when someone
   else submits it). The tap's CI runs the audit of a new package to show what is left.
 - Review of the translations by native speakers.
-- A menu-only edition for the App Store (the design notes give its scope and risks).
+- Validate store-edition Finder grants across local and cloud folders, and exercise each installed vendor URL handler with internal testers ([edition scope](docs/decisions/0037-two-macos-editions.md)).
 
 ## Ideas, ranked
 

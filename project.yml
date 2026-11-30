@@ -29,6 +29,8 @@ settings:
     CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
     MARKETING_VERSION: 1.4.3
     CURRENT_PROJECT_VERSION: 38
+    STORE_MARKETING_VERSION: "1.0"
+    STORE_BUILD_NUMBER: 1
 
 targets:
   RightHere:
@@ -113,3 +115,71 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.boyugou.righthere.FinderExtension
         CODE_SIGN_ENTITLEMENTS: Apps/FinderExtension/FinderExtension.entitlements
+
+  RightHereStore:
+    type: application
+    platform: macOS
+    sources:
+      - path: Apps/StoreApp
+        excludes: [Generated-Info.plist]
+      - path: Apps/RightHere/AppIcon.icon
+      - path: Apps/RightHere/Assets.xcassets
+      - path: Apps/RightHere/PrivacyInfo.xcprivacy
+      - path: Localization/Localizable.xcstrings
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
+      - path: NOTICE
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+    info:
+      path: Apps/StoreApp/Generated-Info.plist
+      properties:
+        CFBundleDisplayName: Right Here for Finder
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: Licensed under the Apache License 2.0.
+        ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - target: StoreFinderExtension
+      - package: RightHerePackage
+        product: RightHereKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.boyugou.righthere.store
+        PRODUCT_NAME: Right Here for Finder
+        MARKETING_VERSION: $(STORE_MARKETING_VERSION)
+        CURRENT_PROJECT_VERSION: $(STORE_BUILD_NUMBER)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Apps/RightHere/RightHereAppStore.entitlements
+
+  StoreFinderExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Apps/StoreFinder
+        excludes: [Generated-Info.plist]
+      - path: Apps/FinderExtension/Assets.xcassets
+        buildPhase: resources
+      - path: Apps/FinderExtension/PrivacyInfo.xcprivacy
+    info:
+      path: Apps/StoreFinder/Generated-Info.plist
+      properties:
+        CFBundleDisplayName: Right Here for Finder
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.FinderSync
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).StoreFinder
+    dependencies:
+      - package: RightHerePackage
+        product: RightHereKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.boyugou.righthere.store.FinderExtension
+        MARKETING_VERSION: $(STORE_MARKETING_VERSION)
+        CURRENT_PROJECT_VERSION: $(STORE_BUILD_NUMBER)
+        CODE_SIGN_ENTITLEMENTS: Apps/FinderExtension/FinderExtensionAppStore.entitlements
