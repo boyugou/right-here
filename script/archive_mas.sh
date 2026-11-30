@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 work="$PWD/.build/xcode-store"
-if [[ "${1:-}" == --check ]]; then work="$work-check"; fi
+if [[ "${1:-}" == --check ]]; then work="${MAS_CHECK_DERIVED_DATA:-$work-check}"; fi
 log="$work/store-build.log"
 app="$work/Build/Products/Release/Right Here for Finder.app"
 extension="$app/Contents/PlugIns/StoreFinderExtension.appex"
@@ -29,6 +29,20 @@ build() {
     return 1
   fi
   [[ -d "$extension" && ! -e "$app/Contents/Helpers/rh" ]]
+  # Xcode registers the build product even when code signing is disabled. Leave the installed
+  # app available to Finder without advertising additional copies in DerivedData.
+  local lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+  "$lsregister" -u "$app" >/dev/null 2>&1 || true
+  swift - "$app_id" "$app" <<'SWIFT'
+import AppKit
+
+let product = URL(fileURLWithPath: CommandLine.arguments[2]).resolvingSymlinksInPath()
+let matches = NSWorkspace.shared.urlsForApplications(withBundleIdentifier: CommandLine.arguments[1])
+if matches.contains(where: { $0.resolvingSymlinksInPath().path == product.path }) {
+    FileHandle.standardError.write(Data("Store build product is still registered with Launch Services.\n".utf8))
+    exit(1)
+}
+SWIFT
 }
 
 sign_component() {

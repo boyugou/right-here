@@ -44,7 +44,7 @@ jobs:
         run: |
           brew install xcodegen uv
           ./script/build_app.sh
-          ./script/archive_mas.sh --check
+          MAS_CHECK_DERIVED_DATA="$PWD/.build/xcode" ./script/archive_mas.sh --check
       - name: Localization catalog
         run: |
           uv run script/verify_localizations.py

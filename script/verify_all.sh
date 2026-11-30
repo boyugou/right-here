@@ -21,7 +21,7 @@ swift test --filter SyncCopyCostTests
 # broken target, project setting or entitlement file fails here and not at the next local install.
 if command -v xcodegen >/dev/null && [[ "$have_xcode" == 1 ]]; then
     ./script/build_app.sh >/dev/null
-    ./script/archive_mas.sh --check
+    MAS_CHECK_DERIVED_DATA="$PWD/.build/xcode" ./script/archive_mas.sh --check
     # CI builds with the oldest supported Xcode; build with it here too when it is installed.
     ./script/build_floor.sh
     # The pictures of a release (README, website) are rendered by this harness, which links the window's views and the catalog's
