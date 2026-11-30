@@ -32,6 +32,13 @@ read HEAD and the loose branch ref from an accessible synthetic repository and r
 Git reported outside the sandbox. This gives repository links a viable native starting point. Packed refs,
 linked worktrees, remote resolution and access to repositories selected in Finder require additional coverage.
 
+A second folder handoff on macOS 27.2.1 tested writing as well as reading. A disposable sender signed with
+the store Finder extension's entitlements created a fixture folder inside its own container and opened it
+in a separate receiver with NSWorkspace. The receiver, signed with the store app's entitlements, read the
+marker and created a new file in the transferred folder. The two files matched byte for byte. This gives
+a Finder-initiated New File action a candidate implementation. It still needs a test with a folder selected
+by Finder itself, on a local volume and in iCloud Drive, since that folder's grant originates in Finder.
+
 ## Sources
 
 - [Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)
