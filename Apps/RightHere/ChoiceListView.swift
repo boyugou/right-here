@@ -11,6 +11,7 @@ private struct ChoiceRow: Identifiable {
     var id: String
     var title: String
     var icon: Icon?
+    var sample: String?
     var isAvailable = true
 }
 
@@ -90,6 +91,7 @@ private struct OfferedLine: View {
                 .font(.body)
                 .foregroundStyle(row.isAvailable ? Color.primary : Color.secondary)
             Spacer(minLength: 8)
+            if let sample = row.sample { samplePath(sample) }
         }
         .disabled(locked)
         .padding(.horizontal, 14)
@@ -108,6 +110,7 @@ private struct OfferedLine: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(shownTitle)
+        .accessibilityValue(row.sample ?? "")
         .accessibilityAction(named: Text(l10n.string(.appMenuMoveUp))) { if index > 0, !locked { Task { await model.moveChoice(owner, position, by: -1) } } }
         .accessibilityAction(named: Text(l10n.string(.appMenuMoveDown))) { if index < count - 1, !locked { Task { await model.moveChoice(owner, position, by: 1) } } }
         .accessibilityAction(named: Text(removeText)) { if !locked { Task { await model.removeChoice(owner, at: position) } } }
@@ -132,9 +135,11 @@ private struct OtherLine: View {
                     }
                     Text(verbatim: row.title)
                         .font(.body)
+                    if let sample = row.sample { Spacer(minLength: 8); samplePath(sample) }
                 }
             }
             .accessibilityLabel(row.title)
+            .accessibilityValue(row.sample ?? "")
         }
         .disabled(locked)
         .padding(.horizontal, 14)
@@ -142,11 +147,27 @@ private struct OtherLine: View {
     }
 }
 
+private func samplePath(_ text: String) -> some View {
+    Text(verbatim: text)
+        .font(.system(.caption, design: .monospaced))
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .truncationMode(.middle)
+        .help(text)
+}
+
 /// The forms of Copy Path, and the title of its entry, under the New File templates of the Finder menu page.
 struct CopyPathPanel: View {
     let model: SetupModel
     let state: CopyPathState
     @Environment(\.localizer) private var l10n
+
+    private func row(_ form: CopyPathState.Form) -> ChoiceRow {
+        let project = "/Users/me/Notes"
+        let renderer = PathRenderer(facts: FakeSystemFacts(homeDirectory: URL(fileURLWithPath: "/Users/me"), gitRoots: [project]))
+        let example = URL(fileURLWithPath: project + "/Field Notes.md")
+        return ChoiceRow(id: form.id, title: form.title, icon: nil, sample: renderer.render(example, style: form.style))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: PageRhythm.inSection) {
@@ -165,8 +186,8 @@ struct CopyPathPanel: View {
             }
             .panel()
             if !state.list.isExact { Text(l10n.string(.appCopyPathInexactNote)).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
-            ChoiceListPanel(model: model, owner: .copyPath, rows: state.offered.map { ChoiceRow(id: $0.id, title: $0.title, icon: nil) },
-                            others: state.others.map { ChoiceRow(id: $0.id, title: $0.title, icon: nil) })
+            ChoiceListPanel(model: model, owner: .copyPath, rows: state.offered.map(row),
+                            others: state.others.map(row))
             ConfigEditBanner(model: model, tab: .menu, concerning: { $0.hasPrefix("copy_path.") })
         }
     }
