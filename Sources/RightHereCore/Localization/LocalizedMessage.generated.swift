@@ -103,7 +103,7 @@ extension LocalizedMessage {
     public static var appAgentsInexactNote: LocalizedMessage { LocalizedMessage(.appAgentsInexactNote) }
     /// This Mac's own config file, config.local.toml, lists the agents, so changes are made there.
     public static var appAgentsMachineNote: LocalizedMessage { LocalizedMessage(.appAgentsMachineNote) }
-    /// Add this to the MCP settings of an AI assistant, such as Claude Desktop or Cursor. Then the assistant can use Right Here.
+    /// Paste this configuration into your assistant’s MCP settings. Then select a folder in Finder and ask “Open the selected folder in my editor.”
     public static var appAiMCPBody: LocalizedMessage { LocalizedMessage(.appAiMCPBody) }
     /// Connect an MCP Client
     public static var appAiMCPTitle: LocalizedMessage { LocalizedMessage(.appAiMCPTitle) }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.4 (2026-11-30)
+
+- **Preview what Copy Path puts on the clipboard.** Each path format in the Finder menu editor shows the same sample file rendered in that format. VoiceOver reads the example too.
+- **Copy the correct folder and file names.** Names that begin with a combining mark now keep their directory boundary when copied as a name, parent folder, repository-relative path or Markdown link.
+- **Try the Finder selection from a chat.** The AI Assistants page gives a request you can try after connecting an MCP client.
+
 ## 1.4.3 (2026-11-29)
 
 - **Try your first Finder action.** After setup, Overview shows the name of your terminal action as it appears in Finder. The hint follows your menu if you remove that action. For folders in iCloud Drive, including a synced Desktop or Documents folder, Overview explains when to use Quick Actions and where to try the regular menu.

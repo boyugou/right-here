@@ -9488,187 +9488,187 @@
       }
     },
     "app.aiMCPBody": {
-      "comment": "Text under the heading app.aiMCPTitle, above a JSON snippet. Claude Desktop and Cursor are app names and stay as they are; 'MCP' stays as it is.",
+      "comment": "Shown above the MCP client configuration. The quoted request is an example of what the person can ask after connecting their assistant.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "أضِف هذا إلى إعدادات MCP لمساعد ذكاء اصطناعي، مثل Claude Desktop أو Cursor. بعدها يستطيع المساعد استخدام Right Here."
+            "state": "needs_review",
+            "value": "الصق هذا الإعداد في إعدادات MCP لمساعدك. ثم حدّد مجلدًا في فايندر واطلب من المساعد: «افتح المجلد المحدد في محرر النصوص الذي أستخدمه»."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop বা Cursor-এর মতো কোনো AI সহকারীর MCP সেটিংসে এটি যোগ করুন। তখন সহকারীটি Right Here ব্যবহার করতে পারবে।"
+            "state": "needs_review",
+            "value": "আপনার সহকারীর MCP সেটিংসে এই কনফিগারেশন পেস্ট করুন। তারপর Finder-এ একটি ফোল্ডার নির্বাচন করে বলুন, “নির্বাচিত ফোল্ডারটি আমার এডিটরে খোলো।”"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Füge dies zu den MCP-Einstellungen eines KI-Assistenten hinzu, etwa Claude Desktop oder Cursor. Dann kann der Assistent Right Here verwenden."
+            "state": "needs_review",
+            "value": "Füge diese Konfiguration in die MCP-Einstellungen deines Assistenten ein. Wähle dann im Finder einen Ordner aus und bitte den Assistenten: „Öffne den ausgewählten Ordner in meinem Editor.“"
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Προσθέστε αυτό στις ρυθμίσεις MCP ενός βοηθού AI, όπως το Claude Desktop ή το Cursor. Τότε ο βοηθός μπορεί να χρησιμοποιεί το Right Here."
+            "state": "needs_review",
+            "value": "Επικολλήστε αυτή τη διαμόρφωση στις ρυθμίσεις MCP του βοηθού σας. Έπειτα επιλέξτε έναν φάκελο στο Finder και ζητήστε του «Άνοιξε τον επιλεγμένο φάκελο στον επεξεργαστή κειμένου μου»."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add this to the MCP settings of an AI assistant, such as Claude Desktop or Cursor. Then the assistant can use Right Here."
+            "value": "Paste this configuration into your assistant’s MCP settings. Then select a folder in Finder and ask “Open the selected folder in my editor.”"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Añade esto a los ajustes de MCP de un asistente de IA, como Claude Desktop o Cursor. Entonces el asistente podrá usar Right Here."
+            "state": "needs_review",
+            "value": "Pega esta configuración en los ajustes de MCP de tu asistente. Después, selecciona una carpeta en el Finder y pídele «Abre la carpeta seleccionada en mi editor»."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "این را به تنظیمات MCP یک دستیار هوش مصنوعی اضافه کنید، مانند Claude Desktop یا Cursor. آن وقت دستیار می‌تواند از Right Here استفاده کند."
+            "state": "needs_review",
+            "value": "این پیکربندی را در تنظیمات MCP دستیار خود درج کنید. سپس پوشه‌ای را در Finder انتخاب کنید و از دستیار بخواهید «پوشهٔ انتخاب‌شده را در ویرایشگر من باز کن»."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ajoutez ceci aux réglages MCP d’un assistant IA, comme Claude Desktop ou Cursor. L’assistant pourra alors utiliser Right Here."
+            "state": "needs_review",
+            "value": "Collez cette configuration dans les réglages MCP de votre assistant. Sélectionnez ensuite un dossier dans le Finder et demandez-lui « Ouvre le dossier sélectionné dans mon éditeur »."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "יש להוסיף את הקטע הזה להגדרות ה-MCP של עוזר AI, כמו Claude Desktop או Cursor. כך העוזר יוכל להשתמש ב-Right Here."
+            "state": "needs_review",
+            "value": "יש להדביק את התצורה הזו בהגדרות MCP של העוזר. לאחר מכן אפשר לבחור תיקייה ב‑Finder ולבקש מהעוזר ״פתח את התיקייה שנבחרה בעורך שלי״."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "इसे किसी AI असिस्टेंट, जैसे Claude Desktop या Cursor, की MCP सेटिंग में जोड़ें। तब वह असिस्टेंट Right Here का उपयोग कर सकता है।"
+            "state": "needs_review",
+            "value": "यह कॉन्फ़िगरेशन अपने सहायक की MCP सेटिंग्स में पेस्ट करें। फिर Finder में कोई फ़ोल्डर चुनें और कहें, “चुना हुआ फ़ोल्डर मेरे एडिटर में खोलो।”"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Tambahkan ini ke pengaturan MCP asisten AI, seperti Claude Desktop atau Cursor. Setelah itu, asisten tersebut dapat menggunakan Right Here."
+            "state": "needs_review",
+            "value": "Tempel konfigurasi ini ke pengaturan MCP asisten Anda. Lalu pilih folder di Finder dan minta asisten untuk membuka folder yang dipilih di editor Anda."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungilo alle impostazioni MCP di un assistente IA, come Claude Desktop o Cursor. Poi l’assistente potrà usare Right Here."
+            "state": "needs_review",
+            "value": "Incolla questa configurazione nelle impostazioni MCP del tuo assistente. Poi seleziona una cartella nel Finder e chiedi «Apri la cartella selezionata nel mio editor»."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop や Cursor などの AIアシスタントの MCP 設定にこれを追加してください。そうすると、アシスタントが Right Here を使えるようになります。"
+            "state": "needs_review",
+            "value": "この構成をアシスタントの MCP 設定に貼り付けます。次に Finder でフォルダを選び、「選択したフォルダをいつものエディタで開いて」と頼んでみてください。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop이나 Cursor 같은 AI 어시스턴트의 MCP 설정에 이것을 추가하십시오. 그러면 어시스턴트가 Right Here를 사용할 수 있습니다."
+            "state": "needs_review",
+            "value": "이 구성을 어시스턴트의 MCP 설정에 붙여넣으세요. 그런 다음 Finder에서 폴더를 선택하고 “선택한 폴더를 내 편집기에서 열어 줘”라고 요청하세요."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop किंवा Cursor सारख्या AI असिस्टंटच्या MCP सेटिंग्जमध्ये हे जोडा. मग असिस्टंट Right Here वापरू शकतो."
+            "state": "needs_review",
+            "value": "ही संरचना तुमच्या सहाय्यकाच्या MCP सेटिंग्जमध्ये पेस्ट करा. नंतर Finder मध्ये एखादे फोल्डर निवडा आणि सांगा, “निवडलेले फोल्डर माझ्या एडिटरमध्ये उघड.”"
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Tambahkan ini pada seting MCP pembantu AI seperti Claude Desktop atau Cursor. Kemudian pembantu itu boleh menggunakan Right Here."
+            "state": "needs_review",
+            "value": "Tampalkan konfigurasi ini dalam tetapan MCP pembantu anda. Kemudian pilih folder dalam Finder dan minta pembantu membuka folder yang dipilih dalam editor anda."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Voeg dit toe aan de MCP-instellingen van een AI-assistent, zoals Claude Desktop of Cursor. Dan kan de assistent Right Here gebruiken."
+            "state": "needs_review",
+            "value": "Plak deze configuratie in de MCP-instellingen van je assistent. Selecteer daarna een map in de Finder en vraag de assistent ‘Open de geselecteerde map in mijn editor’."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Dodaj to do ustawień MCP asystenta AI, na przykład Claude Desktop lub Cursor. Wtedy asystent będzie mógł korzystać z Right Here."
+            "state": "needs_review",
+            "value": "Wklej tę konfigurację w ustawieniach MCP asystenta. Następnie zaznacz folder w Finderze i poproś: „Otwórz zaznaczony folder w moim edytorze”."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Adicione isto às configurações MCP de um assistente de IA, como o Claude Desktop ou o Cursor. Assim, o assistente poderá usar o Right Here."
+            "state": "needs_review",
+            "value": "Cole esta configuração nos ajustes de MCP do seu assistente. Depois, selecione uma pasta no Finder e peça “Abra a pasta selecionada no meu editor”."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Adăugați aceasta în configurările MCP ale unui asistent AI, precum Claude Desktop sau Cursor. Apoi asistentul poate folosi Right Here."
+            "state": "needs_review",
+            "value": "Lipește această configurație în configurările MCP ale asistentului. Apoi selectează un dosar în Finder și cere-i „Deschide dosarul selectat în editorul meu”."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Добавьте это в настройки MCP ИИ-ассистента, например Claude Desktop или Cursor. Тогда ассистент сможет использовать Right Here."
+            "state": "needs_review",
+            "value": "Вставьте эту конфигурацию в настройки MCP вашего ассистента. Затем выберите папку в Finder и попросите: «Открой выбранную папку в моём редакторе»."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop அல்லது Cursor போன்ற AI உதவியாளரின் MCP அமைப்புகளில் இதைச் சேர்க்கவும். அதன் பிறகு அந்த உதவியாளர் Right Here-ஐப் பயன்படுத்த முடியும்."
+            "state": "needs_review",
+            "value": "இந்த உள்ளமைவை உங்கள் உதவியாளரின் MCP அமைப்புகளில் ஒட்டவும். பிறகு Finder இல் ஒரு கோப்புறையைத் தேர்ந்தெடுத்து, “தேர்ந்தெடுத்த கோப்புறையை எனது எடிட்டரில் திற” என்று கேட்கவும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop లేదా Cursor వంటి AI సహాయకుడి MCP సెట్టింగ్లకు దీన్ని జోడించండి. అప్పుడు ఆ సహాయకుడు Right Here ను ఉపయోగించగలడు."
+            "state": "needs_review",
+            "value": "ఈ కాన్ఫిగరేషన్‌ను మీ అసిస్టెంట్ MCP సెట్టింగ్‌లలో అతికించండి. తర్వాత Finderలో ఒక ఫోల్డర్‌ను ఎంచుకుని, “ఎంచుకున్న ఫోల్డర్‌ను నా ఎడిటర్‌లో తెరువు” అని అడగండి."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "เพิ่มข้อความนี้ในการตั้งค่า MCP ของผู้ช่วย AI เช่น Claude Desktop หรือ Cursor จากนั้นผู้ช่วยจะใช้ Right Here ได้"
+            "state": "needs_review",
+            "value": "วางการกำหนดค่านี้ในการตั้งค่า MCP ของผู้ช่วย จากนั้นเลือกโฟลเดอร์ใน Finder แล้วบอกผู้ช่วยว่า “เปิดโฟลเดอร์ที่เลือกในตัวแก้ไขของฉัน”"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Bunu, Claude Desktop veya Cursor gibi bir YZ asistanının MCP ayarlarına ekleyin. Ardından asistan Right Here’i kullanabilir."
+            "state": "needs_review",
+            "value": "Bu yapılandırmayı asistanınızın MCP ayarlarına yapıştırın. Ardından Finder’da bir klasör seçip asistandan “Seçili klasörü editörümde aç” diye isteyin."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Додайте це в налаштування MCP ШІ-асистента, наприклад Claude Desktop або Cursor. Тоді асистент зможе використовувати Right Here."
+            "state": "needs_review",
+            "value": "Вставте цю конфігурацію в параметри MCP свого асистента. Потім виберіть папку у Finder і попросіть: «Відкрий вибрану папку в моєму редакторі»."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "اسے Claude Desktop یا Cursor جیسے AI اسسٹنٹ کی MCP سیٹنگز میں شامل کریں۔ پھر وہ اسسٹنٹ Right Here استعمال کر سکتا ہے۔"
+            "state": "needs_review",
+            "value": "یہ کنفیگریشن اپنے معاون کی MCP سیٹنگز میں پیسٹ کریں۔ پھر Finder میں کوئی فولڈر منتخب کریں اور کہیں، ”منتخب فولڈر میرے ایڈیٹر میں کھولو۔“"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Thêm nội dung này vào phần cài đặt MCP của một trợ lý AI, chẳng hạn Claude Desktop hoặc Cursor. Khi đó trợ lý có thể dùng Right Here."
+            "state": "needs_review",
+            "value": "Dán cấu hình này vào phần cài đặt MCP của trợ lý. Sau đó, chọn một thư mục trong Finder rồi yêu cầu “Mở thư mục đã chọn trong trình soạn thảo của tôi”."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "将此内容添加到 Claude Desktop 或 Cursor 等 AI 助手的 MCP 设置中。之后该助手就能使用 Right Here。"
+            "state": "needs_review",
+            "value": "把这段配置粘贴到助手的 MCP 设置里，然后在访达中选中一个文件夹，对助手说「用我的编辑器打开刚选的文件夹」。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "將此內容加入 Claude Desktop 或 Cursor 等 AI 助理的 MCP 設定中。之後該助理就能使用 Right Here。"
+            "state": "needs_review",
+            "value": "將這段設定貼到助理的 MCP 設定中，然後在 Finder 中選取一個檔案夾，對助理說「用我的編輯器打開剛選的檔案夾」。"
           }
         }
       }
@@ -117546,12 +117546,6 @@
       "comment": "Button that opens the system item picker.",
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose Files or Folders…"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -117574,6 +117568,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Επιλογή αρχείων ή φακέλων…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Files or Folders…"
           }
         },
         "es": {
@@ -117732,12 +117732,6 @@
       "comment": "Drop target in the store window.",
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drop files or folders here"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -117760,6 +117754,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Αποθέστε αρχεία ή φακέλους εδώ"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop files or folders here"
           }
         },
         "es": {
@@ -117918,12 +117918,6 @@
       "comment": "What the store window lets you do with selected items.",
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose files or a folder to open, or copy their paths."
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -117946,6 +117940,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Επιλέξτε αρχεία ή έναν φάκελο για άνοιγμα ή για αντιγραφή των διαδρομών τους."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose files or a folder to open, or copy their paths."
           }
         },
         "es": {
@@ -118104,12 +118104,6 @@
       "comment": "Heading above the currently selected files and folders.",
       "extractionState": "manual",
       "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selection"
-          }
-        },
         "ar": {
           "stringUnit": {
             "state": "translated",
@@ -118132,6 +118126,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Επιλογή"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selection"
           }
         },
         "es": {
