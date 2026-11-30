@@ -13,7 +13,10 @@ command -v uv >/dev/null || { echo "error: uv is not installed, and the checks a
 xcodebuild -version >/dev/null 2>&1 && have_xcode=1 || have_xcode=0
 
 swift build
-swift test
+# The sync latency benchmark measures wall time. Keep its original workload and deadline,
+# and give it a separate run so other test suites do not consume the same CPU time.
+swift test --skip SyncCopyCostTests
+swift test --filter SyncCopyCostTests
 # The app and the Finder extension are not part of the package: build them too (ad hoc signed, into dist/), so a
 # broken target, project setting or entitlement file fails here and not at the next local install.
 if command -v xcodegen >/dev/null && [[ "$have_xcode" == 1 ]]; then
@@ -39,5 +42,6 @@ uv run script/verify_docs.py
 uv run script/setup_evaluation.py check
 uv run script/verify_version.py
 uv run script/test_publish_site_release.py
+uv run script/test_verify_testflight.py
 uv run script/mutation_check.py --check
 ./script/verify_public_safety.sh

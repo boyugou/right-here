@@ -107,6 +107,16 @@ Set ASC_API_KEY_ID and ASC_API_ISSUER_ID for validation and upload; ASC_KEY_PATH
 ./script/archive_mas.sh --upload
 ```
 
-The signed installer is written under dist/store. After processing, verify the internal build state and that the
-build appears in the automatic internal group's build list. New builds from this upload route are delivered to
-that group. Public App Review is a separate release decision.
+The signed installer is written under dist/store. To verify distribution, set `ASC_BETA_GROUP_ID` to the
+group ID from its TestFlight page URL, and `ASC_KEY_PATH` to the team API key file. To verify specific
+testers too, supply their addresses as a comma-separated `ASC_TESTER_EMAILS` in the release environment.
+
+```sh
+./script/archive_mas.sh --verify-testflight --wait 900
+```
+
+The check reads the macOS version and build number from project.yml, checks that Apple has enabled internal
+testing, and looks up the build in the specified automatic group's list. It checks all requested accounts for
+group membership. A successful result confirms availability through TestFlight. Installation and automatic
+updates on each Mac are controlled by its tester. Omit `--wait` to check once. Exit 3 means processing or a
+temporary API interruption is still pending. Other failures need attention.

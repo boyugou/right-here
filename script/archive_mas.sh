@@ -90,5 +90,9 @@ case "${1:-}" in
     if [[ -n "${ASC_KEY_PATH:-}" ]]; then auth+=(--p8-file-path "$ASC_KEY_PATH"); fi
     xcrun altool "${1}-app" -f "$pkg" --type osx "${auth[@]}"
     ;;
-  *) echo "Usage: $0 --preflight | --check | --package | --validate | --upload" >&2; exit 2 ;;
+  --verify-testflight)
+    shift
+    exec uv run --script script/verify_testflight.py "$app_id" "$version" "$number" "$@"
+    ;;
+  *) echo "Usage: $0 --preflight | --check | --package | --validate | --upload | --verify-testflight [--wait SECONDS]" >&2; exit 2 ;;
 esac
