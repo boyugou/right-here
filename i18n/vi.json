@@ -345,6 +345,7 @@
   "priv.title": "Chính sách quyền riêng tư",
   "priv.effective": "Ngày có hiệu lực:",
   "priv.intro": "Right Here gửi thư mục bạn chọn trong Finder đến terminal, trình soạn thảo hoặc tác tử AI trên Mac của bạn. Right Here hoạt động trên Mac của bạn và không tự tạo kết nối mạng nào.",
+  "priv.store.body": "Right Here for Finder dùng các mục bạn chọn trong Finder, kéo vào ứng dụng hoặc chọn trong hộp thoại hệ thống. Ứng dụng gửi đường dẫn đến ứng dụng bạn chọn, sao chép khi bạn yêu cầu và lưu tệp mới tại vị trí bạn xác nhận. Các mục bên dưới về thiết lập shell, tệp cấu hình, lịch sử lệnh và MCP áp dụng cho bản tải xuống trực tiếp.",
   "priv.collect.title": "Right Here thu thập gì",
   "priv.collect.body": "Không gì cả. Right Here không có tài khoản, phân tích dữ liệu, quảng cáo, báo cáo sự cố hay theo dõi. Ứng dụng không thực hiện kết nối mạng nào và không chứa mã nào có thể làm việc đó. Nhà phát triển không nhận được dữ liệu nào từ ứng dụng.",
   "priv.reads.title": "Right Here đọc gì trên Mac của bạn",

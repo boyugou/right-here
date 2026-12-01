@@ -345,6 +345,7 @@
   "priv.title": "プライバシーポリシー",
   "priv.effective": "施行日：",
   "priv.intro": "Right Here は、Finder で選んだフォルダを Mac 上のターミナル、エディタ、または AI エージェントに渡します。Right Here は Mac 上で動作し、それ自体はネットワーク接続を行いません。",
+  "priv.store.body": "Right Here for Finder は、Finder で選択した項目、アプリにドロップした項目、またはシステムのダイアログで指定した項目を扱います。パスを指定したアプリに渡し、操作に応じてコピーし、確認した場所に新規ファイルを保存します。以下のシェル設定、設定ファイル、コマンド履歴、MCP に関する説明は直接ダウンロード版に適用されます。",
   "priv.collect.title": "Right Here が収集する情報",
   "priv.collect.body": "なし。Right Here にはアカウント、アクセス解析、広告、クラッシュレポート、トラッキングがありません。ネットワーク接続は行わず、接続を行うコードも含まれていません。開発者はアプリから一切のデータを受け取りません。",
   "priv.reads.title": "Right Here が Mac 上で読み取る情報",

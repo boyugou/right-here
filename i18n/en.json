@@ -345,6 +345,7 @@
   "priv.title": "Privacy policy",
   "priv.effective": "Effective date:",
   "priv.intro": "Right Here sends the folder you picked in Finder to a terminal, an editor or an AI agent on your Mac. It works on your Mac and makes no network connections of its own.",
+  "priv.store.body": "Right Here for Finder works with items you select in Finder, drop into the app, or choose in a system panel. It sends paths only to the app you choose, copies them only when asked, and saves new files only where you confirm. The sections below about shell setup, configuration files, command history and MCP apply to the direct-download edition.",
   "priv.collect.title": "What Right Here collects",
   "priv.collect.body": "Nothing. Right Here has no accounts, no analytics, no advertising, no crash reporting and no tracking. It makes no network connections, and it does not contain any code that could. The developer receives no data from the app.",
   "priv.reads.title": "What Right Here reads on your Mac",

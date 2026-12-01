@@ -345,6 +345,7 @@
   "priv.title": "隱私權政策",
   "priv.effective": "生效日期：",
   "priv.intro": "Right Here 會把您在 Finder 中選取的檔案夾傳送到您的 Mac 上的終端機、編輯器或 AI 代理程式。它在您的 Mac 上運作，本身不建立網路連線。",
+  "priv.store.body": "Right Here for Finder 處理你在 Finder 選取、拖入 App 或透過系統面板選擇的項目。它會將路徑交給你指定的 App，依你的操作拷貝路徑，並將新檔案儲存到你確認的位置。下文關於 shell 設定、設定檔、指令記錄和 MCP 的內容適用於直接下載版。",
   "priv.collect.title": "Right Here 收集什麼",
   "priv.collect.body": "什麼都不收集。Right Here 沒有帳號、分析、廣告、當機回報或追蹤功能。它不進行任何網路連線，也不包含可以進行網路連線的程式碼。開發者不會從此 App 收到任何資料。",
   "priv.reads.title": "Right Here 在您的 Mac 上讀取哪些內容",

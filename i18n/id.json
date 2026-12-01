@@ -345,6 +345,7 @@
   "priv.title": "Kebijakan privasi",
   "priv.effective": "Tanggal berlaku:",
   "priv.intro": "Right Here mengirim folder yang Anda pilih di Finder ke terminal, editor, atau agen AI di Mac Anda. Right Here berjalan di Mac Anda, dan Right Here sendiri tidak membuat koneksi jaringan apa pun.",
+  "priv.store.body": "Right Here for Finder memakai item yang Anda pilih di Finder, seret ke aplikasi, atau pilih di dialog sistem. Aplikasi mengirim jalur ke aplikasi pilihan Anda, menyalinnya atas permintaan, dan menyimpan file baru di lokasi yang Anda konfirmasi. Bagian tentang pengaturan shell, berkas konfigurasi, riwayat perintah, dan MCP di bawah berlaku untuk edisi unduhan langsung.",
   "priv.collect.title": "Apa yang dikumpulkan Right Here",
   "priv.collect.body": "Tidak ada. Right Here tidak memiliki akun, analitik, iklan, pelaporan crash, atau pelacakan. Right Here tidak membuat koneksi jaringan, dan tidak berisi kode yang bisa melakukannya. Pengembang tidak menerima data apa pun dari aplikasi.",
   "priv.reads.title": "Apa yang dibaca Right Here di Mac Anda",

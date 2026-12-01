@@ -345,6 +345,7 @@
   "priv.title": "Gizlilik politikası",
   "priv.effective": "Yürürlük tarihi:",
   "priv.intro": "Right Here, Finder’da seçtiğiniz klasörü Mac’inizdeki bir terminale, düzenleyiciye veya yapay zekâ ajanına gönderir. Mac’inizde çalışır ve kendine ait hiçbir ağ bağlantısı kurmaz.",
+  "priv.store.body": "Right Here for Finder, Finder’da seçtiğiniz, uygulamaya sürüklediğiniz veya sistem penceresinde belirlediğiniz öğelerle çalışır. Yolları seçtiğiniz uygulamaya gönderir, istediğinizde kopyalar ve yeni dosyaları onayladığınız konuma kaydeder. Kabuk kurulumu, yapılandırma dosyaları, komut geçmişi ve MCP hakkındaki aşağıdaki bölümler doğrudan indirilen sürüm için geçerlidir.",
   "priv.collect.title": "Right Here neyi toplar",
   "priv.collect.body": "Hiçbir şey. Right Here’in hesapları, analitiği, reklamı, çökme raporlaması veya izleme özelliği yoktur. Ağ bağlantısı kurmaz ve bunu yapabilecek hiçbir kod içermez. Geliştirici uygulamadan hiçbir veri almaz.",
   "priv.reads.title": "Right Here Mac’inizde neyi okur",

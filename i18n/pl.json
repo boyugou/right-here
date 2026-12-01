@@ -345,6 +345,7 @@
   "priv.title": "Polityka prywatności",
   "priv.effective": "Data wejścia w życie:",
   "priv.intro": "Right Here wysyła folder wybrany w Finderze do terminala, edytora lub agenta AI na Twoim Macu. Działa na Twoim Macu i nie nawiązuje żadnych własnych połączeń sieciowych.",
+  "priv.store.body": "Right Here for Finder działa na elementach wybranych w Finderze, przeciągniętych do aplikacji lub wskazanych w oknie systemowym. Przekazuje ścieżki do wybranej aplikacji, kopiuje je na żądanie i zapisuje nowe pliki w potwierdzonym miejscu. Poniższe sekcje o konfiguracji powłoki, plikach konfiguracji, historii poleceń i MCP dotyczą wersji pobieranej bezpośrednio.",
   "priv.collect.title": "Co zbiera Right Here",
   "priv.collect.body": "Nic. Right Here nie ma kont, analityki, reklam, raportowania awarii ani śledzenia. Nie nawiązuje połączeń sieciowych i nie zawiera kodu, który mógłby je nawiązywać. Deweloper nie otrzymuje od aplikacji żadnych danych.",
   "priv.reads.title": "Co Right Here odczytuje na Twoim Macu",

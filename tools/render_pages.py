@@ -942,6 +942,9 @@ PRIVACY = f"""<main id="main" class="wrap docs privacy">
 <p class="note"><span data-i18n="priv.effective"></span> <time datetime="{POLICY_DATE}">{POLICY_DATE}</time></p>
 <p class="lead" data-i18n="priv.intro"></p>
 
+<section aria-labelledby="p-store"><h2 id="p-store">Right Here for Finder</h2>
+<p data-i18n="priv.store.body"></p></section>
+
 <section aria-labelledby="p-collect"><h2 id="p-collect" data-i18n="priv.collect.title"></h2>
 <p data-i18n="priv.collect.body"></p></section>
 

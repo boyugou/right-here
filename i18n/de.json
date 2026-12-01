@@ -345,6 +345,7 @@
   "priv.title": "Datenschutzerklärung",
   "priv.effective": "Gültig ab:",
   "priv.intro": "Right Here sendet den Ordner, den Sie im Finder auswählen, an ein Terminal, einen Editor oder einen KI-Agenten auf Ihrem Mac. Es funktioniert auf Ihrem Mac und stellt keine eigenen Netzwerkverbindungen her.",
+  "priv.store.body": "Right Here for Finder verwendet Objekte, die du im Finder markierst, in die App ziehst oder in einem Systemdialog auswählst. Es übergibt Pfade an die von dir gewählte App, kopiert sie auf Wunsch und sichert neue Dateien am bestätigten Ort. Die Abschnitte zu Shell-Einrichtung, Konfigurationsdateien, Befehlsverlauf und MCP gelten für die direkt heruntergeladene Version.",
   "priv.collect.title": "Was Right Here erfasst",
   "priv.collect.body": "Nichts. Right Here hat keine Konten, keine Analysedaten, keine Werbung, keine Absturzberichte und kein Tracking. Es stellt keine Netzwerkverbindungen her und enthält keinen Code, der dies könnte. Der Entwickler erhält keine Daten von der App.",
   "priv.reads.title": "Was Right Here auf Ihrem Mac liest",

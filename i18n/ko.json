@@ -345,6 +345,7 @@
   "priv.title": "개인정보 처리방침",
   "priv.effective": "시행일:",
   "priv.intro": "Right Here는 Finder에서 선택한 폴더를 Mac의 터미널, 편집기 또는 AI 에이전트로 보냅니다. 이 앱은 Mac에서 작동하며, 자체적으로 네트워크 연결을 하지 않습니다.",
+  "priv.store.body": "Right Here for Finder는 Finder에서 선택하거나 앱으로 끌어 놓거나 시스템 대화상자에서 고른 항목을 사용합니다. 선택한 앱으로 경로를 전달하고 요청할 때 복사하며 확인한 위치에 새 파일을 저장합니다. 아래의 셸 설정, 구성 파일, 명령 기록 및 MCP에 관한 설명은 직접 다운로드 버전에 적용됩니다.",
   "priv.collect.title": "Right Here가 수집하는 정보",
   "priv.collect.body": "없습니다. Right Here에는 계정, 분석 도구, 광고, 충돌 보고, 추적이 없습니다. 네트워크 연결을 하지 않으며, 그렇게 할 수 있는 코드도 포함하고 있지 않습니다. 개발자는 앱으로부터 어떤 데이터도 받지 않습니다.",
   "priv.reads.title": "Right Here가 Mac에서 읽는 정보",

@@ -345,6 +345,7 @@
   "priv.title": "Privacyverklaring",
   "priv.effective": "Ingangsdatum:",
   "priv.intro": "Right Here stuurt de map die je in Finder kiest naar een terminal, een editor of een AI-agent op je Mac. Het werkt op je Mac en maakt geen eigen netwerkverbindingen.",
+  "priv.store.body": "Right Here for Finder werkt met onderdelen die je in de Finder selecteert, naar de app sleept of in een systeemvenster kiest. Het geeft paden door aan de app die je kiest, kopieert ze op verzoek en bewaart nieuwe bestanden op de plek die je bevestigt. De onderdelen hieronder over shellinstellingen, configuratiebestanden, de opdrachtgeschiedenis en MCP gelden voor de versie die je rechtstreeks downloadt.",
   "priv.collect.title": "Wat Right Here verzamelt",
   "priv.collect.body": "Niets. Right Here heeft geen accounts, geen analyse, geen advertenties, geen crashrapportage en geen tracking. Het maakt geen netwerkverbindingen en bevat geen code die dat zou kunnen. De ontwikkelaar ontvangt geen gegevens van de app.",
   "priv.reads.title": "Wat Right Here op je Mac leest",

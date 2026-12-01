@@ -345,6 +345,7 @@
   "priv.title": "Dasar privasi",
   "priv.effective": "Tarikh berkuat kuasa:",
   "priv.intro": "Right Here menghantar folder yang anda pilih dalam Finder ke terminal, editor atau ejen AI pada Mac anda. Right Here berfungsi pada Mac anda, dan Right Here sendiri tidak membuat sebarang sambungan rangkaian.",
+  "priv.store.body": "Right Here for Finder menggunakan item yang anda pilih dalam Finder, seret ke aplikasi atau pilih dalam dialog sistem. Aplikasi menghantar laluan ke aplikasi pilihan anda, menyalinnya apabila diminta dan menyimpan fail baharu di lokasi yang anda sahkan. Bahagian tentang persediaan shell, fail konfigurasi, sejarah perintah dan MCP di bawah terpakai untuk edisi muat turun terus.",
   "priv.collect.title": "Apa yang dikumpul oleh Right Here",
   "priv.collect.body": "Tiada apa-apa. Right Here tidak mempunyai akaun, analitik, pengiklanan, pelaporan ranap atau penjejakan. Ia tidak membuat sebarang sambungan rangkaian dan tidak mengandungi sebarang kod yang boleh berbuat demikian. Pembangun tidak menerima sebarang data daripada aplikasi.",
   "priv.reads.title": "Apa yang dibaca oleh Right Here pada Mac anda",
