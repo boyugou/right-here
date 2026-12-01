@@ -53,6 +53,14 @@ its panel for the original folder. All three cancellations left both folders emp
 The sender kept the host hidden. Visible window focus, real Finder context menus and iCloud provider
 behavior still need a desktop check (see [Manual checks](../development/MANUAL_CHECKS.md#13-store-edition-new-file)).
 
+On macOS 27.2.1 with TestFlight build 4, a Finder click on a Markdown test file cold-launched
+the app. The standalone Save panel showed the enclosing folder, but the workspace window covered
+its lower half. Build 5 holds a request until its own SwiftUI window is available and presents all
+file panels as sheets on that window. In a signed disposable host with the same window code, AppKit
+reported a visible attached sheet after a cold launch, after cancelling a draft with another request
+waiting, and after closing the workspace and requesting another template. Cancelling all three
+left both fixture folders empty.
+
 ## Sources
 
 - [Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)

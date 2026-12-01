@@ -19,6 +19,7 @@ struct StoreWorkspace: View {
     @State private var dropHighlighted = false
     @State private var activePanel: NSSavePanel?
     @State private var pendingNewFile: StoreNewFileRequest?
+    @State private var workspaceWindow = StoreWindow.Reference()
     private let l10n = Localizer.system.isolatingNames()
 
     var body: some View {
@@ -56,6 +57,12 @@ struct StoreWorkspace: View {
             finderSettings
         }
         .frame(minWidth: 500, minHeight: 410)
+        .background {
+            StoreWindow { window in
+                workspaceWindow.value = window
+                showPendingNewFile()
+            }
+        }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 if !urls.isEmpty {
@@ -241,35 +248,28 @@ struct StoreWorkspace: View {
     }
 
     private func showPendingNewFile() {
-        guard !isOpening, let request = pendingNewFile else { return }
-        if let activePanel {
-            activePanel.orderFront(nil)
-            return
-        }
+        guard !isOpening, activePanel == nil, let request = pendingNewFile,
+              let window = workspaceWindow.value else { return }
         pendingNewFile = nil
+        window.makeKeyAndOrderFront(nil)
         newFile(request.template, in: request.directory)
     }
 
-    private func present(_ panel: NSSavePanel, completion: @escaping @MainActor (NSApplication.ModalResponse) -> Void) {
+    private func present(_ panel: NSSavePanel, in window: NSWindow,
+                         completion: @escaping @MainActor (NSApplication.ModalResponse) -> Void) {
         activePanel = panel
-        let finished: @MainActor (NSApplication.ModalResponse) -> Void = { response in
+        panel.beginSheetModal(for: window) { response in
             completion(response)
             activePanel = nil
             if pendingNewFile != nil { Task { @MainActor in showPendingNewFile() } }
         }
-        if let window = NSApp.mainWindow, window.attachedSheet == nil {
-            panel.beginSheetModal(for: window, completionHandler: finished)
-        } else {
-            // A Finder request can arrive before the host's window becomes main.
-            panel.begin(completionHandler: finished)
-        }
     }
 
     private func newFile(_ template: NewFileTemplate, in directory: URL?) {
-        guard activePanel == nil else { return }
+        guard activePanel == nil, let window = workspaceWindow.value else { return }
         do {
             let panel = try StoreDocument.savePanel(for: template, in: directory, localizer: l10n)
-            present(panel) { result in
+            present(panel, in: window) { result in
                 guard result == .OK, let url = panel.url else { return }
                 do {
                     try StoreDocument.create(template, at: url)
@@ -285,13 +285,13 @@ struct StoreWorkspace: View {
     }
 
     private func choose() {
-        guard activePanel == nil else { return }
+        guard activePanel == nil, let window = workspaceWindow.value else { return }
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
         panel.prompt = l10n.string(.appChooseFolderPrompt)
-        present(panel) { result in
+        present(panel, in: window) { result in
             guard result == .OK, !panel.urls.isEmpty else { return }
             // AppKit starts one scope for each URL chosen in either system panel.
             _ = replaceSelection(panel.urls, holding: panel.urls)
