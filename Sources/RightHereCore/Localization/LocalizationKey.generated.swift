@@ -638,6 +638,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case storeChooseItems = "store.chooseItems"
     case storeDropItems = "store.dropItems"
     case storeIntro = "store.intro"
+    case storePrivacyPolicy = "store.privacyPolicy"
     case storeSelection = "store.selection"
     case templateExcel = "template.excel"
     case templateMarkdown = "template.markdown"

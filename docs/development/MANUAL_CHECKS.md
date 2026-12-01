@@ -615,16 +615,18 @@ Tests build the menu from what the extension is told; whether Finder tells it th
 
 ## 13. Store edition New File
 
-Use the TestFlight app and its Finder extension. Prepare an empty local test folder and a separate
+Use the TestFlight app and its Finder extension. Prepare two empty local test folders and a separate
 test folder in iCloud Drive. Use disposable documents throughout.
 
 1. Quit the app. In the local folder, right-click the Finder background and choose New File → Markdown
    Document. The Save panel should come forward with the local folder selected. Type a distinctive name.
-2. Leave that panel open. In Finder, right-click the iCloud test folder and choose New File → Excel
+2. Leave that panel open. In Finder, right-click the second local test folder and choose New File → Excel
    Workbook. The first panel should still show the typed Markdown name. Cancel it. The Excel panel
-   should now suggest the iCloud folder and an Excel filename. Save there and open the workbook.
+   should now suggest the second folder and an Excel filename. Save there and open the workbook.
 3. Close the workspace window. Right-click the saved workbook and choose New File → Text Document.
    The panel should come forward and suggest the workbook's enclosing folder. Cancel and confirm
    that Finder shows only the workbook.
-4. Check that the local folder is still empty. For a failure, record the macOS version, the location
+4. Check that the first local folder is still empty. For a failure, record the macOS version, the location
    clicked in Finder, which window came forward, and the folder and name the panel displayed.
+5. Use Choose Files or Folders in the app to select the iCloud test folder. Start a new workbook
+   from the app's toolbar. Save it and check the file in iCloud Drive.

@@ -61,6 +61,12 @@ reported a visible attached sheet after a cold launch, after cancelling a draft 
 waiting, and after closing the workspace and requesting another template. Cancelling all three
 left both fixture folders empty.
 
+On the same Mac, the installed TestFlight build 5 opened the attached Save sheet from a real
+Finder click with the app quit. Saving wrote the named Markdown document in the selected file's
+parent folder. The extension actions did not appear when right-clicking a file in iCloud Drive.
+Choosing the iCloud directory in the app opened the Save sheet at that location and wrote a valid
+Excel workbook there. Cancelling another template left the folder unchanged.
+
 ## Sources
 
 - [Accessing files from the macOS App Sandbox](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox)

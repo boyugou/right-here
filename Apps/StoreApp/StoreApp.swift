@@ -15,5 +15,15 @@ struct StoreApp: App {
         .windowResizability(.contentMinSize)
         .defaultLaunchBehavior(.presented)
         .windowToolbarStyle(.unifiedCompact)
+        .commands {
+            CommandGroup(replacing: .help) {
+                Button(Localizer.system.string(.storePrivacyPolicy)) {
+                    var url = URLComponents(string: "https://boyugou.github.io/right-here/privacy.html")
+                    url?.queryItems = [URLQueryItem(name: "lang", value: Localizer.system.resolvedLanguage)]
+                    url?.fragment = "p-store"
+                    if let policy = url?.url { NSWorkspace.shared.open(policy) }
+                }
+            }
+        }
     }
 }

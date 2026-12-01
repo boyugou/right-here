@@ -1271,6 +1271,8 @@ extension LocalizedMessage {
     public static var storeDropItems: LocalizedMessage { LocalizedMessage(.storeDropItems) }
     /// Choose files or a folder to open, or copy their paths.
     public static var storeIntro: LocalizedMessage { LocalizedMessage(.storeIntro) }
+    /// Privacy policy
+    public static var storePrivacyPolicy: LocalizedMessage { LocalizedMessage(.storePrivacyPolicy) }
     /// Selection
     public static var storeSelection: LocalizedMessage { LocalizedMessage(.storeSelection) }
     /// Excel Workbook
