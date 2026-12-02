@@ -3,7 +3,7 @@
 ## What you need
 
 - A Mac with Apple silicon and `git`. Right Here runs on macOS 15.0 and later.
-- Xcode 26 or later: the full app, not only the Command Line Tools. On Sequoia, Xcode 26.3 runs on macOS 15.6 or later.
+- Xcode 26 or later: the full app, not only the Command Line Tools. The Swift package and tests build with Xcode 26.3 on Sequoia. CI builds the desktop apps on Tahoe to compile the Icon Composer assets.
 - `xcodegen` (`brew install xcodegen`).
 - `uv` (`brew install uv`). It runs the checks of `./script/verify_all.sh`.
 - Optional: `fish`, `dash` and `ksh`. The quoting tests also try them when they are installed.

@@ -35,9 +35,9 @@ jobs:
           sw_vers
           xcodebuild -version
           swift --version
-      - name: Shells for the quoting tests
+      - name: Shells and check tools
         # fish reads quoting differently from sh, bash and zsh, and nushell takes no escape inside single quotes; their tests are skipped where they are missing.
-        run: brew install fish nushell
+        run: brew install fish nushell uv
       - name: Build
         run: swift build
       - name: Test
@@ -59,10 +59,23 @@ jobs:
           fi
       - name: App and Finder extension build
         # Not part of the package: ad hoc signed, as script/verify_all.sh does it.
+        # Sequoia's Xcode fails to compile the Icon Composer asset.
+        if: matrix.runner == 'macos-26'
         run: |
-          brew install xcodegen uv
+          brew install xcodegen
           ./script/build_app.sh
           MAS_CHECK_DERIVED_DATA="$PWD/.build/xcode" ./script/archive_mas.sh --check
+          mkdir -p "$RUNNER_TEMP/right-here-deployment"
+          ditto -c -k --keepParent "dist/Right Here.app" "$RUNNER_TEMP/right-here-deployment/direct.zip"
+          ditto -c -k --keepParent ".build/xcode/Build/Products/Release/Right Here for Finder.app" "$RUNNER_TEMP/right-here-deployment/store.zip"
+      - name: Store deployment test bundles
+        if: matrix.runner == 'macos-26'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: macos-deployment-bundles
+          path: ${{ runner.temp }}/right-here-deployment/
+          if-no-files-found: error
+          retention-days: 2
       - name: Localization catalog
         run: |
           uv run script/verify_localizations.py
@@ -90,3 +103,32 @@ jobs:
         run: ./script/verify_macos_wording.py --layout
       - name: Public safety
         run: ./script/verify_public_safety.sh
+
+  sequoia-deployment:
+    needs: test
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: macos-deployment-bundles
+          path: ${{ runner.temp }}/right-here-deployment
+      - name: Check the Tahoe-built apps on Sequoia
+        run: |
+          sw_vers
+          bundles="$RUNNER_TEMP/right-here-deployment"
+          ditto -x -k "$bundles/direct.zip" "$bundles"
+          ditto -x -k "$bundles/store.zip" "$bundles"
+          direct="$bundles/Right Here.app"
+          store="$bundles/Right Here for Finder.app"
+          rh="$direct/Contents/Helpers/rh"
+          codesign --verify --deep --strict "$direct"
+          codesign --verify --deep --strict "$store"
+          bash script/verify_macos_target.sh "$direct" "$direct/Contents/PlugIns/FinderExtension.appex" "$rh" \
+            "$store" "$store/Contents/PlugIns/StoreFinderExtension.appex"
+          "$rh" --version
+          probe="$(mktemp -d "$RUNNER_TEMP/right-here-path.XXXXXX")"
+          mkdir "$probe/home"
+          touch "$probe/probe.txt"
+          RH_HOME="$probe/home" RH_NO_UI=1 "$rh" run copy-path.git-relative --dry-run --json -- "$probe/probe.txt" |
+            jq -e '.steps[0].text | endswith("/probe.txt")'

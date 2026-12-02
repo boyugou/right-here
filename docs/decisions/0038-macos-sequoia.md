@@ -14,6 +14,7 @@ On the Sequoia runner, the two CLI tests that looked for a Git parent all the wa
 Foundation's [URL parent behavior](https://developer.apple.com/documentation/foundation/url/deletinglastpathcomponent())
 allows appending `/..`. The Git root search now checks `/` once and finishes without requesting its parent.
 
-The build scripts check the deployment version and architecture of the actual release executables. CI
-builds both editions and runs the tests on macOS 15 and 26. Launch Services, Finder extension activation and
-interactive actions still need the signed-app checks in the [release procedure](../development/RELEASING.md).
+The build scripts check the deployment version and architecture of the release executables. CI runs the tests
+on macOS 15 and 26. The Sequoia runner failed at asset catalog compilation with the Icon Composer document,
+so CI builds both editions on Tahoe and checks the resulting bundles and the bundled CLI on Sequoia.
+Interactive actions still need the signed-app checks in the [release procedure](../development/RELEASING.md).
