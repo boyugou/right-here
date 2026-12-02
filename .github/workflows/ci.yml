@@ -46,8 +46,17 @@ jobs:
           swift test --filter RightHereKitTests. --skip SyncCopyCostTests
           swift test --filter SyncCopyCostTests
           swift test --filter RightHereMCPTests.
-          swift test --filter RightHereCLITests.
           swift test --filter AppModelTests.
+      - name: CLI tests
+        timeout-minutes: 12
+        # The process-heavy suite stalled after building under Sequoia's Swift 6.2.
+        # All tests use Swift Testing. Run that suite serially on the older runner.
+        run: |
+          if [[ "${{ matrix.runner }}" == macos-15 ]]; then
+            NSUnbufferedIO=YES swift test --disable-xctest --no-parallel --filter RightHereCLITests.
+          else
+            swift test --filter RightHereCLITests.
+          fi
       - name: App and Finder extension build
         # Not part of the package: ad hoc signed, as script/verify_all.sh does it.
         run: |
