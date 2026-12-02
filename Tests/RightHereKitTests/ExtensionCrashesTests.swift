@@ -46,7 +46,7 @@ struct ExtensionCrashesTests {
     }
 
     @Test func aReportOlderThanAWeekSaysNothingAboutTheExtensionAsItIsNow() throws {
-        let folder = try reports(["FinderExtension-week-old.ips": 24 * 8])
+        let folder = try reports(["FinderExtension-week-old.ips": 24.0 * 8.0])
         defer { try? FileManager.default.removeItem(at: folder) }
         #expect(ExtensionCrashes.scan(in: folder, installedAfter: nil, now: now) == nil)
     }
