@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.4.5 (2026-12-01)
 
-- **Run Right Here on macOS Sequoia.** Both Mac editions support macOS 15.0 and later on Apple silicon.
+- **Run Right Here on macOS Sequoia.** The Mac app, Finder extension and `rh` now support macOS 15.0 and later on Apple silicon.
 
 ## 1.4.4 (2026-11-30)
 

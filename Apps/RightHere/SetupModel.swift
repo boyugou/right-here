@@ -1408,10 +1408,25 @@ final class SetupModel {
     /// Every icon a page of the window can draw from what was read: the menu, its editor, the Overview's apps and agents, the apps of the config, and the
     /// first run's terminals and editors.
     nonisolated static func iconsToWarm(_ menu: [MenuNode], editor: MenuEditorState? = nil, general: GeneralSettingsState? = nil, apps: AppsState? = nil, offer: SetupOffer? = nil) -> [Icon] {
-        icons(in: menu) + (editor.map { icons(in: $0.rows.flatMap(\.nodes)) + $0.choices.compactMap(\.icon) } ?? [])
-            + (general.map { $0.agents.compactMap(\.icon) + ($0.terminals + $0.editors).compactMap(\.icon) } ?? [])
-            + (apps.map { $0.rows.compactMap(\.icon) } ?? [])
-            + (offer.map { ($0.terminals + $0.editors).compactMap(\.icon) } ?? [])
+        var wanted = icons(in: menu)
+        if let editor {
+            let rowNodes = editor.rows.flatMap(\.nodes)
+            wanted.append(contentsOf: icons(in: rowNodes))
+            wanted.append(contentsOf: editor.choices.compactMap(\.icon))
+        }
+        if let general {
+            wanted.append(contentsOf: general.agents.compactMap(\.icon))
+            wanted.append(contentsOf: general.terminals.compactMap(\.icon))
+            wanted.append(contentsOf: general.editors.compactMap(\.icon))
+        }
+        if let apps {
+            wanted.append(contentsOf: apps.rows.compactMap(\.icon))
+        }
+        if let offer {
+            wanted.append(contentsOf: offer.terminals.compactMap(\.icon))
+            wanted.append(contentsOf: offer.editors.compactMap(\.icon))
+        }
+        return wanted
     }
 
     private nonisolated static func icons(in nodes: [MenuNode]) -> [Icon] {

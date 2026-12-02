@@ -116,12 +116,13 @@ esac
 PKG="$(basename "$ROOT")"
 
 mkdir -p "$PREVIEW/Sources/preview"
+# The off-screen renderer needs the newer SwiftUI control rendering. The shipped products still target Sequoia.
 cat > "$PREVIEW/Package.swift" <<PACKAGE
 // swift-tools-version: 6.2
 import PackageDescription
 let package = Package(
     name: "Preview",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS(.v26)],
     dependencies: [.package(path: "$ROOT")],
     targets: [
         .executableTarget(

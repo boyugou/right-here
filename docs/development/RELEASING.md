@@ -53,11 +53,12 @@ It refuses to run unless all of these are true:
 - the active GitHub account has push access to this repository and the tap.
 
 Before signing, a real release waits for the CI workflow on the exact source commit to pass on both Sequoia and Tahoe.
-Before the first Sequoia release, test both signed editions in Finder on macOS 15.0. Check extension activation, Copy Path,
-New File, Open With, and the direct edition's Quick Actions, Shortcuts and terminal launch. See [Manual checks](MANUAL_CHECKS.md).
-When the first compatible DMG is public, update the minimum macOS in the website's translated download and setup copy.
 This catches optimizer failures in the supported Xcode version when a newer Xcode builds the app locally.
 The script rechecks the checkout and remote main before building and tagging.
+
+For desktop verification on Sequoia, use signed builds and check Finder extension activation, Copy Path, New File,
+Open With, and the direct edition's Quick Actions, Shortcuts and terminal launch. Use macOS 15.0 when available.
+See [Manual checks](MANUAL_CHECKS.md).
 
 Then it does these steps, and stops if a notarization fails or is not accepted:
 
