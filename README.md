@@ -6,7 +6,7 @@
 
 Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
-**[Download for Mac](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg)**<br>Apple silicon · [macOS requirements](https://github.com/boyugou/right-here/releases/latest)
+**[Download for Mac](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg)**<br>Apple silicon · macOS 15.0 (Sequoia) or later
 
 [Try the Finder menu](https://boyugou.github.io/right-here/#try) · [Install and set up](#install)
 
