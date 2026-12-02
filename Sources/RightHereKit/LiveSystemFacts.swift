@@ -100,16 +100,19 @@ public struct LiveSystemFacts: SystemFacts {
         let home = homeDirectory.lexicallyNormalized.path
         var directory = url.lexicallyNormalized
         if isDirectory(directory) != true { directory.deleteLastPathComponent() }
-        while true {
+        while !directory.path.isEmpty {
             let marker = directory.appendingPathComponent(".git").path
             // The home folder in another case is the home folder on a disk that ignores case (a path typed as `/users/ann`): its dotfiles repository
             // must not claim it either.
             let isHome = directory.path.compare(home, options: .caseInsensitive) == .orderedSame
             if !isHome, FileManager.default.fileExists(atPath: marker) { return directory }
+            // Foundation can append ".." when asked for the parent of a root URL.
+            if directory.path == "/" { return nil }
             let parent = directory.deletingLastPathComponent()
             if parent.path == directory.path { return nil }
             directory = parent
         }
+        return nil
     }
 
     public func applicationURL(bundleID: String) -> URL? {

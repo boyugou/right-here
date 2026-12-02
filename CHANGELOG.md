@@ -3,6 +3,7 @@
 ## 1.4.5 (2026-12-01)
 
 - **Run Right Here on macOS Sequoia.** The Mac app, Finder extension and `rh` now support macOS 15.0 and later on Apple silicon.
+- **Copy paths outside Git repositories.** The search for a repository stops at the filesystem root on Sequoia.
 
 ## 1.4.4 (2026-11-30)
 
