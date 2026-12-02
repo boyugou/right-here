@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Run Right Here on macOS Sequoia.** Both Mac editions support macOS 15.0 and later on Apple silicon.
+
 ## 1.4.4 (2026-11-30)
 
 - **Preview what Copy Path puts on the clipboard.** Each path format in the Finder menu editor shows the same sample file rendered in that format. VoiceOver reads the example too.

@@ -3,7 +3,7 @@ name: RightHere
 options:
   bundleIdPrefix: com.boyugou.righthere
   deploymentTarget:
-    macOS: "26.0"
+    macOS: "15.0"
   createIntermediateGroups: true
 
 # The logic lives in the SwiftPM package at the repository root; the app and the extension link
@@ -15,7 +15,7 @@ packages:
 
 settings:
   base:
-    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
     ARCHS: arm64
     ONLY_ACTIVE_ARCH: NO
     # The app and the extension build in Swift 6 language mode, like the package: a data race is a compile error.
@@ -66,7 +66,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
-        LSMinimumSystemVersion: "26.0"
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSHumanReadableCopyright: Licensed under the Apache License 2.0.
         NSAppleEventsUsageDescription: "Right Here asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
     dependencies:
@@ -101,7 +101,7 @@ targets:
         CFBundleDisplayName: Right Here
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        LSMinimumSystemVersion: "26.0"
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSAppleEventsUsageDescription: "Right Here asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
         NSExtension:
           NSExtensionPointIdentifier: com.apple.FinderSync

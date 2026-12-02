@@ -21,7 +21,7 @@ Contributions are welcome. Right Here uses the Apache-2.0 license.
 
 | Tool | Why |
 | --- | --- |
-| A Mac with Apple silicon and macOS 26 or later | Right Here runs only there. |
+| A Mac with Apple silicon and a macOS version supported by Xcode 26 or later | Right Here itself runs on macOS 15.0 and later. The build host must also be able to run Xcode. |
 | Xcode 26 or later (the full app) | `swift test` and the app build need it. The Command Line Tools alone run only `swift build`. |
 | `xcodegen` (`brew install xcodegen`) | It makes the Xcode project. The repository does not keep the `.xcodeproj`. |
 | `uv` (`brew install uv`) | The gate runs its Python checks with it. |

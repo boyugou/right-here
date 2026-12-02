@@ -77,7 +77,7 @@ sed -i '' -E "s#\]\(([^):\#][^):]*)\)#](${REPO_URL}/blob/${TAG}/\1)#g" "$NOTES"
 [[ -s "$NOTES" ]] || fail "the CHANGELOG section of $VERSION is empty or missing"
 TITLE="${RELEASE_TITLE:-Right Here $VERSION}"
 # What every release says beside its own changes: who can run it and how to update.
-printf '\n%s\n' "Needs a Mac with Apple silicon and macOS 26 or later. To update, quit Right Here and replace your existing app with the one in the DMG, or run \`brew upgrade --cask right-here\` for a Homebrew installation. Reopen Right Here. If the checks ask for a repair, choose Install or Repair." >> "$NOTES"
+printf '\n%s\n' "Needs a Mac with Apple silicon and macOS 15.0 (Sequoia) or later. To update, quit Right Here and replace your existing app with the one in the DMG, or run \`brew upgrade --cask right-here\` for a Homebrew installation. Reopen Right Here. If the checks ask for a repair, choose Install or Repair." >> "$NOTES"
 
 if [[ "$DRY_RUN" == 1 ]]; then
   echo "title: $TITLE"

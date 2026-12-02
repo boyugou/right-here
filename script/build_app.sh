@@ -34,7 +34,7 @@ need swift "Install Xcode 26 or later (the App Store or developer.apple.com)."
 xcodebuild -version >/dev/null 2>&1 || { echo "error: a full Xcode is needed; xcodebuild does not work with only the Command Line Tools. Install Xcode 26 or later, then: sudo xcode-select -s /Applications/Xcode.app" >&2; exit 1; }
 need xcodegen "Install it with: brew install xcodegen"
 [[ "$(uname -m)" == "arm64" ]] || { echo "error: Right Here is built for Apple silicon (arm64) only." >&2; exit 1; }
-[[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]] || { echo "error: macOS 26 or later is required (this is $(sw_vers -productVersion))." >&2; exit 1; }
+[[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 15 ]] || { echo "error: macOS 15 or later is required (this is $(sw_vers -productVersion))." >&2; exit 1; }
 
 resolve_identity() {
   if [[ -n "${SIGN_IDENTITY:-}" ]]; then
@@ -97,6 +97,7 @@ codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" --entitlements Apps/RightHere/Rig
 
 log "Verifying"
 codesign --verify --deep --strict "$APP"
+bash script/verify_macos_target.sh "$APP" "$APP/Contents/PlugIns/FinderExtension.appex" "$APP/Contents/Helpers/rh"
 # rh's alerts read the app's icon from this file (FailureAlert.iconFile): without it they show the icon of the Helpers folder.
 [[ -f "$APP/Contents/Resources/AppIcon.icns" ]] || { echo "error: $APP has no Contents/Resources/AppIcon.icns" >&2; exit 1; }
 codesign -d --entitlements - --xml "$APP/Contents/PlugIns/FinderExtension.appex" 2>/dev/null | plutil -p - | sed 's/^/    /'

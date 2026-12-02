@@ -17,7 +17,7 @@ cask "right-here" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: :tahoe
+  depends_on macos: :sequoia
 
   app "Right Here.app"
   binary "#{appdir}/Right Here.app/Contents/Helpers/rh"

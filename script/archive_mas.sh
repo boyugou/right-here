@@ -29,6 +29,7 @@ build() {
     return 1
   fi
   [[ -d "$extension" && ! -e "$app/Contents/Helpers/rh" ]]
+  bash script/verify_macos_target.sh "$app" "$extension"
   # Xcode registers the build product even when code signing is disabled. Leave the installed
   # app available to Finder without advertising additional copies in DerivedData.
   local lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister

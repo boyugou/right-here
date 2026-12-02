@@ -110,11 +110,19 @@ private struct WorktreeMac {
     private enum NotLoaded: Error { case list }
 
     func waitForList() async -> Bool {
-        for await listing in Observations({ model.worktrees }) {
+        while !Task.isCancelled {
+            let (changes, continuation) = AsyncStream<Void>.makeStream()
+            let listing = withObservationTracking {
+                model.worktrees
+            } onChange: {
+                continuation.finish()
+            }
             switch listing {
             case .loaded: return true
-            case .loading: continue
             case .idle, .failed: return false
+            case .loading:
+                var change = changes.makeAsyncIterator()
+                _ = await change.next()
             }
         }
         return false

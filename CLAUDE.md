@@ -46,8 +46,8 @@ docs/                    DESIGN.md, decisions/, development/
 6. **Repository hygiene.** Tracked files contain no email addresses, no
    developer-machine paths, no keys or credentials, and no personal name inside a
    signing identity. Commit with your GitHub noreply address.
-7. **Platform.** macOS 26 or later, Apple silicon, Swift 6 with strict
-   concurrency. No older-OS fallbacks.
+7. **Platform.** macOS 15.0 or later, Apple silicon, Swift 6 with strict
+   concurrency. Keep both editions usable on Sequoia.
 8. **No backward compatibility.** The project has no existing users. Change or delete on-disk formats, JSON
    output, config keys, action ids and command-line output when a cleaner design calls for it; do not add
    deprecated aliases, migration code or tests that keep an old shape working. The safety rules and the tests that

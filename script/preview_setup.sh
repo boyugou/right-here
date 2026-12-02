@@ -121,7 +121,7 @@ cat > "$PREVIEW/Package.swift" <<PACKAGE
 import PackageDescription
 let package = Package(
     name: "Preview",
-    platforms: [.macOS(.v26)],
+    platforms: [.macOS(.v15)],
     dependencies: [.package(path: "$ROOT")],
     targets: [
         .executableTarget(

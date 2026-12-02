@@ -6,7 +6,7 @@ let package = Package(
     name: "RightHere",
     defaultLocalization: "en",
     platforms: [
-        .macOS(.v26)
+        .macOS(.v15)
     ],
     products: [
         // Pure logic: context, path styles, quoting, launch plans, config, menu model.

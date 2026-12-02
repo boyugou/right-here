@@ -1,6 +1,6 @@
 # Releasing
 
-Releases are for Apple silicon only, macOS 26 and later.
+New releases require Apple silicon and macOS 15.0 (Sequoia) or later.
 
 ## Steps
 
@@ -8,7 +8,7 @@ Releases are for Apple silicon only, macOS 26 and later.
    - After a change to the MCP server, also run `./script/verify_mcp_protocol.py`. It checks the server's answers against the schemas of
      every protocol version that it claims. It needs `swift build` and, the first time, the network.
    - `./script/verify_macos_wording.py` checks our names for the System Settings panes and the Finder menu items against the macOS that it
-     runs on. CI runs it on the macOS 26 image.
+     runs on. CI runs it on the Sequoia and Tahoe images.
 2. **Raise the version** in all of these places:
    - `Sources/RightHereCore/AppIdentity.swift` (`AppIdentity.version`),
    - `MARKETING_VERSION` in `project.yml`,
@@ -52,7 +52,10 @@ It refuses to run unless all of these are true:
 - `xcrun notarytool history --keychain-profile <profile>` works. So a profile that is gone is found before the build;
 - the active GitHub account has push access to this repository and the tap.
 
-Before signing, a real release waits for the CI workflow on the exact source commit to pass its macOS 26 build.
+Before signing, a real release waits for the CI workflow on the exact source commit to pass on both Sequoia and Tahoe.
+Before the first Sequoia release, test both signed editions in Finder on macOS 15.0. Check extension activation, Copy Path,
+New File, Open With, and the direct edition's Quick Actions, Shortcuts and terminal launch. See [Manual checks](MANUAL_CHECKS.md).
+When the first compatible DMG is public, update the minimum macOS in the website's translated download and setup copy.
 This catches optimizer failures in the supported Xcode version when a newer Xcode builds the app locally.
 The script rechecks the checkout and remote main before building and tagging.
 

@@ -13,7 +13,7 @@ class Rh < Formula
   license "Apache-2.0"
 
   depends_on xcode: ["26.0", :build]
-  depends_on macos: :tahoe
+  depends_on macos: :sequoia
 
   def install
     args = ["--disable-sandbox", "-c", "release", "--product", "rh", "--arch", "arm64"]

@@ -1,6 +1,6 @@
 # Right Here: design
 
-Status: working draft. The platform floor is macOS 26 (Apple silicon). Verified claims were tested on macOS 26.x
+Status: working draft. The platform floor is macOS 15.0 (Apple silicon). The original platform experiments ran on macOS 26.x
 (build as reported by `sw_vers`) with Xcode 26 or later (see [`development/SETUP.md`](development/SETUP.md)) and
 Ghostty 1.3.1.
 Each platform claim is marked **verified** (tested on a real Mac), **sourced** (from Apple documentation, a
@@ -74,7 +74,7 @@ Short records with the full reasoning are in [`decisions/`](decisions/).
 | 3 | The extension reaches `rh` through a runner script run by `NSUserUnixTask`. | [0002](decisions/0002-finder-extension.md) |
 | 4 | Agents start by typing the command into the user's own login shell. | [0003](decisions/0003-agent-launch.md) |
 | 5 | The config is TOML, described by a schema; the app does not rewrite it. | [0004](decisions/0004-config.md) |
-| 6 | macOS 26 and later, Apple silicon only. | The project's decision; keeps the code free of fallbacks. |
+| 6 | macOS 15.0 and later, Apple silicon only. | Both editions ship with the same deployment floor. [0038](decisions/0038-macos-sequoia.md) |
 | 7 | Direct distribution first (notarized DMG, Homebrew cask and formula); an App Store "menu only" build later. | [0001](decisions/0001-form-factor.md) |
 | 8 | The MCP server is written against the protocol, with fenced file names and a folder-only working directory. | [0005](decisions/0005-mcp-server.md) |
 | 9 | Thirty languages from a String Catalog compiled into Swift; human-facing surfaces follow the system language, the CLI and MCP stay English. | [0006](decisions/0006-localization.md) |

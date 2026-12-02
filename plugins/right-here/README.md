@@ -8,7 +8,7 @@ This plugin connects Claude Code to [Right Here](https://github.com/boyugou/righ
 
 ## What you need
 
-- A Mac with Apple silicon and macOS 26 or later.
+- A Mac with Apple silicon running a macOS version supported by your [Right Here release](https://github.com/boyugou/right-here/releases).
 - Right Here, installed.
 - Claude Code.
 
