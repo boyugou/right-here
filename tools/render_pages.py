@@ -477,7 +477,7 @@ __TRY__
 </picture>
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/setup-done-dark.png">
-<img src="assets/setup-done-light.png" width="800" height="693" loading="lazy" data-i18n-alt="home.setup.done.alt2">
+<img src="assets/setup-done-light.png" width="800" height="691" loading="lazy" data-i18n-alt="home.setup.done.alt2">
 </picture>
 </div>
 <figcaption data-i18n="home.setup.caption"></figcaption>
