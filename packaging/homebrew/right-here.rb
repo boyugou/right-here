@@ -4,7 +4,7 @@
 # boyugou/homebrew-tap: script/publish_release.sh fills the version and the DMG's checksum and copies the file there.
 cask "right-here" do
   version "1.4.6"
-  sha256 "0536acf3e46f438334d4944db4d86dc6890886b1435bb2dc50cfedf339bc7921"
+  sha256 "f3a1d75f2b27205ca6e1f73bb58ee2764a2943ea20f9e682839682b12931166a"
 
   url "https://github.com/boyugou/right-here/releases/download/v#{version}/Right-Here-#{version}.dmg"
   name "Right Here"

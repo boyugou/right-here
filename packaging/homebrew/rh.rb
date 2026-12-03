@@ -9,7 +9,7 @@ class Rh < Formula
   desc "Send a folder or Finder selection to terminals, editors and AI agents"
   homepage "https://github.com/boyugou/right-here"
   url "https://github.com/boyugou/right-here/archive/refs/tags/v1.4.6.tar.gz"
-  sha256 "8813434a106b4abd447e0a33c2f4f7f1600f35628604efddf54ec2ff29003fe1"
+  sha256 "e51acbb6f3745c55260d71903de1cdc2dfd60efd3700184d9d90225458fc00e0"
   license "Apache-2.0"
 
   depends_on xcode: ["26.0", :build]
