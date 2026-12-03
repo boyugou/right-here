@@ -12,9 +12,9 @@ struct SidebarNotice: View {
 
     var body: some View {
         Button { showingDetails.toggle() } label: {
-            HStack(alignment: .top, spacing: 6) {
+            HStack(alignment: .top, spacing: WindowSpacing.small) {
                 Image(systemName: notice.isProblem ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
-                    .foregroundStyle(notice.isProblem ? Color.orange : Color.green)
+                    .foregroundStyle(notice.isProblem ? WindowPalette.warning : WindowPalette.success)
                     .accessibilityHidden(true)
                 Text(notice.text(in: l10n))
                     .font(.caption)
@@ -33,7 +33,7 @@ struct SidebarNotice: View {
         .help(notice.text(in: l10n))
         .onChange(of: notice) { showingDetails = false }
         .popover(isPresented: $showingDetails) {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: WindowSpacing.group) {
                 MessageViewportLayout(maximumHeight: 200) {
                     ViewThatFits(in: .vertical) {
                         message
@@ -48,13 +48,13 @@ struct SidebarNotice: View {
                     } label: {
                         Label(l10n.string(copied == notice ? .appMessageCopied : .appCopyMessage), systemImage: copied == notice ? "checkmark" : "doc.on.doc")
                     }
-                    Spacer(minLength: 8)
+                    Spacer(minLength: WindowSpacing.related)
                     Button(l10n.string(.appDismissNotice)) { model.dismissNotice(notice) }
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
             }
-            .padding(14)
+            .padding(WindowSpacing.card)
             .frame(width: 380)
             .environment(\.localizer, l10n)
             .environment(\.layoutDirection, l10n.isRightToLeft ? .rightToLeft : .leftToRight)

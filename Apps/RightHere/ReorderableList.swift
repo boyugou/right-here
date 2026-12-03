@@ -69,7 +69,7 @@ struct AddToListToggle<Label: View>: View {
         Toggle(isOn: Binding(get: { false }, set: { if $0 { add() } })) {
             label()
                 // Match the label column of the separate 18-point checkbox in draggable rows.
-                .padding(.leading, 7)
+                .padding(.leading, WindowSpacing.related)
                 .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
                 .contentShape(Rectangle())
         }
@@ -101,7 +101,7 @@ struct DropLine: View {
         Rectangle()
             .fill(Color.accentColor)
             .frame(height: 2)
-            .padding(.horizontal, 6)
+            .padding(.horizontal, WindowSpacing.small)
             .accessibilityHidden(true)
     }
 }
@@ -227,28 +227,28 @@ struct ConfigEditBanner: View {
     }
 
     private var content: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: WindowSpacing.row) {
             if let edit {
-                HStack(spacing: 10) {
+                HStack(spacing: WindowSpacing.row) {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                        .foregroundStyle(WindowPalette.success)
                         .accessibilityHidden(true)
                     Text(l10n.render(edit.message, isolatingValues: true))
                         .font(.callout)
-                    Spacer(minLength: 8)
+                    Spacer(minLength: WindowSpacing.related)
                     Button(l10n.string(.appMenuUndo)) { Task { await model.undoEdit() } }
                         .disabled(model.isWorking)
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.horizontal, WindowSpacing.card)
+                .padding(.vertical, WindowSpacing.row)
                 .panel()
                 .accessibilityElement(children: .combine)
                 // What the change left wrong, which the person did not ask for: an item of the menu that names what was taken out.
                 ForEach(Array(edit.warnings.prefix(3).enumerated()), id: \.offset) { _, warning in
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.compact) {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .font(.caption2)
-                            .foregroundStyle(Color.orange)
+                            .foregroundStyle(WindowPalette.warning)
                             .accessibilityHidden(true)
                         Text(verbatim: warning)
                             .font(.caption)

@@ -4,7 +4,8 @@ Date: 2026-11-16. Status: accepted.
 
 ## Choice
 
-The combined app builds on current main's editable product. Its eight sections, drafts, proposals, Undo and per-machine
+The combined app builds on current main's editable product. The eight sections, in sidebar order, are Overview,
+Finder Menu, Agents, Config, Checks, AI Assistants, Worktrees, and Folders. Drafts, proposals, Undo, and per-machine
 configuration remain. The earlier line contributes a quieter current-directory identity, native first-run choices and
 specific interaction improvements. Each behavior is adapted and verified on the new base.
 

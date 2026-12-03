@@ -35,7 +35,8 @@ a cached remote-tracking ref does not establish the current baseline.
 - [`development/UPSTREAM_REPORTS.md`](development/UPSTREAM_REPORTS.md): problems that we found in dependencies.
 - [`../ROADMAP.md`](../ROADMAP.md): what works and what comes next.
 - [`../CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md): community standards.
-- [`appstore/`](appstore/): drafts of the App Store privacy statement and listing.
+- [App Store listing and review metadata](appstore/METADATA.md).
+- [App Store privacy statement](appstore/PRIVACY.md).
 
 ## Decisions
 
@@ -79,3 +80,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0036 Find and download a published update](decisions/0036-find-a-published-update.md)
 - [0037 Two macOS editions](decisions/0037-two-macos-editions.md)
 - [0038 Support macOS Sequoia](decisions/0038-macos-sequoia.md)
+- [0039 Shared design tokens for the setup window](decisions/0039-setup-window-design-tokens.md)

@@ -23,14 +23,14 @@ struct SettingRow<Value: View, Notes: View>: View {
     static var tileSize: CGFloat { 22 }
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: WindowSpacing.group) {
             if let symbol {
                 SectionSymbol(symbol: symbol, size: Self.tileSize)
             } else {
                 Color.clear
                     .frame(width: Self.tileSize, height: 1)
             }
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: WindowSpacing.tight) {
                 Text(verbatim: title)
                     .font(.body)
                 notes()
@@ -39,8 +39,8 @@ struct SettingRow<Value: View, Notes: View>: View {
             value()
                 .layoutPriority(1)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.horizontal, WindowSpacing.card)
+        .padding(.vertical, WindowSpacing.related)
         .frame(minHeight: 46)
         .accessibilityElement(children: .contain)
     }
@@ -177,10 +177,10 @@ struct DefaultAppRow: View {
     }
 
     private func note(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
+        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.compact) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.caption2)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(WindowPalette.warning)
                 .accessibilityHidden(true)
             Text(text)
                 .font(.subheadline)
@@ -237,7 +237,7 @@ struct ChoiceMenu<Choices: View>: View {
     @ViewBuilder let choices: () -> Choices
 
     private var label: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: WindowSpacing.small) {
             if let icon {
                 Image(nsImage: icon)
                     .accessibilityHidden(true)
@@ -252,10 +252,10 @@ struct ChoiceMenu<Choices: View>: View {
         Group {
             #if STANDINS
             // ImageRenderer cannot draw AppKit's borderless menu. Match its label and indicator, measured with --real-controls.
-            HStack(spacing: 4) {
+            HStack(spacing: WindowSpacing.compact) {
                 label
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .semibold))
+                    .font(WindowType.badge)
                     .accessibilityHidden(true)
             }
             #else

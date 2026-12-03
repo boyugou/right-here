@@ -25,7 +25,7 @@ struct AppsPanel: View {
     static func concerns(_ key: String) -> Bool { key == "app" || key.hasPrefix("app.") }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.appAppsHeading))
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
@@ -58,11 +58,11 @@ private struct AppRowLine: View {
 
     var body: some View {
         PlainButton(action: { model.openApp(row.id) }) {
-            HStack(spacing: 10) {
+            HStack(spacing: WindowSpacing.row) {
                 RowIcon(image: model.image(for: row.icon))
                     .frame(width: 22, height: 22)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
                     Text(verbatim: row.name)
                         .font(.body)
                         .lineLimit(2)
@@ -72,15 +72,15 @@ private struct AppRowLine: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
-                Spacer(minLength: 8)
+                Spacer(minLength: WindowSpacing.related)
                 Image(systemName: "chevron.forward")
                     .font(.callout.weight(.semibold))
                     .foregroundStyle(.tertiary)
                     .frame(width: 24, height: 24)
                     .accessibilityHidden(true)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 5)
+            .padding(.horizontal, WindowSpacing.card)
+            .padding(.vertical, WindowSpacing.small)
             .frame(minHeight: 46)
             .contentShape(Rectangle())
         }
@@ -97,7 +97,7 @@ struct AppPage: View {
 
     var body: some View {
         // The way back and the app's name stand in the window's header (`SetupModel.detailHeader`).
-        VStack(alignment: .leading, spacing: PageRhythm.section) {
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
             if let row = model.app(id) {
                 if row.entry == nil {
                     // The config writes it in a form that has no place to change it by (an inline array): it is shown, and said so.
@@ -121,7 +121,7 @@ struct AppPage: View {
         let current = row.role == .terminal ? model.general?.terminal : model.general?.editor
         let canBeDefault = row.installed && (row.role == .terminal || row.role == .editor) && current != row.id
         if canAdd || canBeDefault {
-            HStack(spacing: 8) {
+            HStack(spacing: WindowSpacing.related) {
                 if canBeDefault {
                     Button(l10n.string(.appAppMakeDefault)) {
                         Task { if row.role == .terminal { await model.setTerminal(row.id) } else { await model.setEditor(row.id) } }
@@ -153,7 +153,7 @@ struct AppPage: View {
     }
 
     @ViewBuilder private func readOnly(_ row: AppRowState) -> some View {
-        VStack(spacing: 0) {
+        VStack(spacing: .zero) {
             OptionRow(label: l10n.string(.appAgentName)) { Text(verbatim: row.name) }
             RowDivider()
             OptionRow(label: l10n.string(.appAppUseAs)) { Text(verbatim: roleTitle(row.role, l10n)) }
@@ -164,7 +164,7 @@ struct AppPage: View {
     }
 
     @ViewBuilder private func editor(_ row: AppRowState) -> some View {
-        VStack(spacing: 0) {
+        VStack(spacing: .zero) {
             OptionRow(label: l10n.string(.appAgentName)) {
                 EditableText(label: l10n.string(.appAgentName), prompt: l10n.string(.appAgentName), current: { model.app(id)?.name ?? "" },
                              commit: { typed, _ in await model.setAppName(id, typed) })
@@ -227,8 +227,8 @@ struct NewAppForm: View {
 
     var body: some View {
         if let picked {
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: WindowSpacing.row) {
+                VStack(spacing: .zero) {
                     OptionRow(label: l10n.string(.appAgentName)) {
                         DraftField(label: l10n.string(.appAgentName), prompt: l10n.string(.appAgentName), text: $name)
                     }
@@ -238,8 +238,8 @@ struct NewAppForm: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
-                            .padding(.horizontal, 14)
-                            .padding(.bottom, 8)
+                            .padding(.horizontal, WindowSpacing.card)
+                            .padding(.bottom, WindowSpacing.related)
                     }
                     RowDivider()
                     OptionRow(label: l10n.string(.appAppUseAs)) {
@@ -260,8 +260,8 @@ struct NewAppForm: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
-                            .padding(.horizontal, 14)
-                            .padding(.bottom, 8)
+                            .padding(.horizontal, WindowSpacing.card)
+                            .padding(.bottom, WindowSpacing.related)
                     }
                     RowDivider()
                     OptionRow(label: l10n.string(.appAppBundleID)) {

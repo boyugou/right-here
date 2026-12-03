@@ -14,11 +14,11 @@ struct MenuEditorView: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: WindowSpacing.group) {
             if editor.usesDefaults { note(.appMenuDefaultNote) }
             if model.menuIsMachineOwn { note(.appMenuMachineNote) }
             if !editor.isExact { note(.appMenuInexactNote) }
-            VStack(spacing: 0) {
+            VStack(spacing: .zero) {
                 ForEach(Array(editor.rows.enumerated()), id: \.element.id) { index, row in
                     MenuEditorRowView(model: model, row: row, index: index, count: editor.rows.count, dropTarget: $dropTarget)
                 }
@@ -31,7 +31,7 @@ struct MenuEditorView: View {
                 Text(l10n.string(.appMenuHiddenHeading))
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
-                VStack(spacing: 0) {
+                VStack(spacing: .zero) {
                     ForEach(hidden) { choice in
                         HiddenChoiceRow(model: model, choice: choice)
                     }
@@ -71,7 +71,7 @@ private struct MenuEditorRowView: View {
     var body: some View {
         // An item that makes several lines (the agents) has its grip, its check and its link on its first line, where a person looks for them; centred,
         // they stood on its middle line and the lines above and below it looked like items that could not be checked.
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: WindowSpacing.row) {
             RowGrip()
                 .frame(height: editorLineHeight)
             if !row.isSeparator {
@@ -79,11 +79,11 @@ private struct MenuEditorRowView: View {
                     .frame(height: editorLineHeight)
             }
             content
-            Spacer(minLength: 8)
+            Spacer(minLength: WindowSpacing.related)
             // One row is every agent of the menu: which agents, and in what order, is the Agents page's, a click away.
             if row.entry == "agents" {
                 PlainButton(action: { model.select(.agents) }) {
-                    Label(l10n.string(.appTabAgents), systemImage: "arrow.right.circle")
+                    Label(l10n.string(.appTabAgents), systemImage: "arrow.forward.circle")
                         .font(.caption)
                         .foregroundStyle(Color.accentColor)
                 }
@@ -103,7 +103,7 @@ private struct MenuEditorRowView: View {
                 .frame(height: editorLineHeight)
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: height)
         .overlay(alignment: .top) { if dropTarget == index { DropLine() } }
         .overlay(alignment: .bottom) { if dropTarget == index + 1, index == count - 1 { DropLine() } }
@@ -135,7 +135,7 @@ private struct MenuEditorRowView: View {
                 .frame(height: 1)
                 .accessibilityHidden(true)
         } else if shown.isEmpty {
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
                 Text(verbatim: row.fallbackTitle)
                     .font(.system(.body, design: .monospaced))
                 Text(l10n.string(.appMenuNothingHere))
@@ -143,15 +143,15 @@ private struct MenuEditorRowView: View {
                     .foregroundStyle(.secondary)
             }
         } else {
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: .zero) {
                 ForEach(Array(shown.enumerated()), id: \.offset) { _, node in
-                    HStack(spacing: 10) {
+                    HStack(spacing: WindowSpacing.row) {
                         RowIcon(image: model.image(for: node.icon))
                             .frame(width: 18, height: 18)
                             .accessibilityHidden(true)
                         Text(node.title)
                             .font(.body)
-                        Spacer(minLength: 8)
+                        Spacer(minLength: WindowSpacing.related)
                         if node.kind == .submenu {
                             Image(systemName: "chevron.forward")
                                 .font(.caption.weight(.semibold))
@@ -163,11 +163,11 @@ private struct MenuEditorRowView: View {
                 }
             }
             // The lines of one item on one ground, so that they read as the one item the check and the grip move.
-            .padding(.horizontal, shown.count > 1 ? 8 : 0)
+            .padding(.horizontal, shown.count > 1 ? WindowSpacing.related : .zero)
             .background {
-                if shown.count > 1 { RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.primary.opacity(0.045)) }
+                if shown.count > 1 { RoundedRectangle(cornerRadius: WindowRadius.control, style: .continuous).fill(Color.primary.opacity(0.045)) }
             }
-            .padding(.leading, shown.count > 1 ? -8 : 0)
+            .padding(.leading, shown.count > 1 ? -WindowSpacing.related : .zero)
         }
     }
 }
@@ -178,11 +178,11 @@ private struct HiddenChoiceRow: View {
     let choice: MenuEditorChoice
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             // The grip's place, so that the checks and the icons of these lines stand under those of the lines above.
             RowGripSpace()
             AddToListToggle(add: { Task { await model.addMenuItem(choice.entry) } }) {
-                HStack(spacing: 10) {
+                HStack(spacing: WindowSpacing.row) {
                     RowIcon(image: model.listImage(for: choice.icon))
                         .frame(width: 18, height: 18)
                         .accessibilityHidden(true)
@@ -192,7 +192,7 @@ private struct HiddenChoiceRow: View {
             }
             .accessibilityLabel(choice.title)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: editorLineHeight)
     }
 }

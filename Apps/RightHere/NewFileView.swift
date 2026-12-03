@@ -25,7 +25,7 @@ struct NewFilePanel: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.groupNewFile))
                 .font(.headline)
             Text(l10n.string(.appNewFileCaption))
@@ -50,7 +50,7 @@ struct NewFilePanel: View {
                         .disabled(model.isWorking)
                 }
             }
-            VStack(spacing: 0) {
+            VStack(spacing: .zero) {
                 OptionRow(label: l10n.string(.appNewFileThen)) {
                     ChoiceMenu(shown: thenTitle(state.then), font: .body, accessibilityLabel: l10n.string(.appNewFileThen)) {
                         Picker(selection: Binding(get: { state.then }, set: { then in Task { await model.setNewFileThen(then) } })) {
@@ -66,7 +66,7 @@ struct NewFilePanel: View {
             }
             .panel()
             // A setting of its own, apart from the buttons of the list above.
-            .padding(.top, 8)
+            .padding(.top, WindowSpacing.related)
             ConfigEditBanner(model: model, tab: .menu, concerning: Self.concerns)
         }
     }
@@ -80,7 +80,7 @@ private struct TemplateRowLine: View {
     @Environment(\.localizer) private var l10n
 
     private var content: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             Image(systemName: "doc.badge.plus")
                 .foregroundStyle(.secondary)
                 .frame(width: 20, height: 20)
@@ -90,7 +90,7 @@ private struct TemplateRowLine: View {
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
             // No "Built in" on each line: the templates are all built in or all the config's own, and the note under the list says which.
-            Spacer(minLength: 8)
+            Spacer(minLength: WindowSpacing.related)
             Text(verbatim: ".\(row.fileExtension)")
                 .font(.system(.caption, design: .monospaced))
                 .foregroundStyle(.secondary)
@@ -102,14 +102,14 @@ private struct TemplateRowLine: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.vertical, 5)
+        .padding(.vertical, WindowSpacing.small)
         .frame(minHeight: 40)
         .contentShape(Rectangle())
     }
 
     var body: some View {
         // The check says whether the New File submenu offers it (`new_file.hidden`); it stands outside the line's button, which opens the template.
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             RowCheck(isOn: row.shown, label: l10n.render(.appNewFileShowTemplate(row.title))) {
                 Task { await model.setTemplateShown(row, shown: !row.shown) }
             }
@@ -123,7 +123,7 @@ private struct TemplateRowLine: View {
                     .accessibilityValue(".\(row.fileExtension)")
             }
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .opacity(row.shown ? 1 : 0.6)
     }
 }
@@ -136,7 +136,7 @@ struct TemplatePage: View {
 
     var body: some View {
         // The way back and the template's title stand in the window's header (`SetupModel.detailHeader`).
-        VStack(alignment: .leading, spacing: PageRhythm.section) {
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
             if let row = model.template(id), let state = model.newFile {
                 if row.entry == nil {
                     // The config writes it in a form that has no place to change it by (an inline array): it is shown, and said so.
@@ -162,7 +162,7 @@ struct TemplatePage: View {
     }
 
     @ViewBuilder private func readOnly(_ row: TemplateRowState, _ state: NewFileState) -> some View {
-        VStack(spacing: 0) {
+        VStack(spacing: .zero) {
             OptionRow(label: l10n.string(.appPresetTitle)) { Text(verbatim: row.title) }
             RowDivider()
             OptionRow(label: l10n.string(.appTemplateName)) { Text(verbatim: row.baseName) }
@@ -182,7 +182,7 @@ struct TemplatePage: View {
 
     @ViewBuilder private func editor(_ row: TemplateRowState, _ state: NewFileState) -> some View {
         let unlisted = row.openWith.flatMap { id in state.apps.contains { $0.id == id } ? nil : id }
-        VStack(spacing: 0) {
+        VStack(spacing: .zero) {
             OptionRow(label: l10n.string(.appPresetTitle)) {
                 EditableText(label: l10n.string(.appPresetTitle), prompt: l10n.string(.appPresetTitle), current: { model.template(id)?.title ?? "" },
                              commit: { typed, _ in await model.setTemplateTitle(id, typed) })
@@ -257,8 +257,8 @@ struct NewTemplateForm<Beside: View>: View {
 
     var body: some View {
         if isOpen {
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: WindowSpacing.row) {
+                VStack(spacing: .zero) {
                     OptionRow(label: l10n.string(.appPresetTitle)) {
                         DraftField(label: l10n.string(.appPresetTitle), prompt: l10n.string(.appPresetTitle), text: $title)
                     }
@@ -282,7 +282,7 @@ struct NewTemplateForm<Beside: View>: View {
                 }
             }
         } else {
-            HStack(spacing: 8) {
+            HStack(spacing: WindowSpacing.related) {
                 beside
                 Button(l10n.string(.appNewFileNew)) { isOpen = true }
                     .disabled(model.isWorking)

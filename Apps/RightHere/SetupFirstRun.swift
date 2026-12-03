@@ -8,7 +8,7 @@ import SwiftUI
 
 /// Lays its children out in rows that wrap, starting at the leading edge: from the right in a right-to-left language.
 struct FlowLayout: Layout {
-    var spacing: CGFloat = 8
+    var spacing: CGFloat = WindowSpacing.related
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
@@ -50,12 +50,12 @@ struct LocationCard: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: WindowSpacing.group) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.title3)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(WindowPalette.warning)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                 Text(l10n.string(.appLocationTitle))
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
@@ -64,11 +64,11 @@ struct LocationCard: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: .zero)
         }
-        .padding(18)
+        .padding(WindowSpacing.editor)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .callout(.orange)
+        .callout(WindowPalette.warning)
         .accessibilityElement(children: .combine)
     }
 }
@@ -82,8 +82,8 @@ struct FirstRunChooser: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: WindowSpacing.editor) {
+            VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                 Text(l10n.string(.appSetupTitle))
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
@@ -101,7 +101,7 @@ struct FirstRunChooser: View {
                     applicationPicker(.appCheckEditor, options: offer.editors, selection: $model.selectedEditor)
                 }
                 choice(.appSetupAgents, hint: offer.loginShellAnswered ? .appSetupAgentsHint : nil) {
-                    VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: WindowSpacing.row) {
                         let found = offer.agents.filter(\.available)
                         let missing = offer.agents.filter { !$0.available }
                         if !offer.loginShellAnswered {
@@ -126,13 +126,13 @@ struct FirstRunChooser: View {
                             }
                             if !missing.isEmpty {
                                 DisclosureGroup(isExpanded: $showMoreAgents) {
-                                    VStack(alignment: .leading, spacing: 8) {
+                                    VStack(alignment: .leading, spacing: WindowSpacing.related) {
                                         Text(l10n.string(.appSetupNotFound))
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                         agentChoices(missing, quiet: true)
                                     }
-                                    .padding(.top, 8)
+                                    .padding(.top, WindowSpacing.related)
                                 } label: {
                                     Text(l10n.string(.appMoreAgents)).font(.callout)
                                 }
@@ -145,18 +145,18 @@ struct FirstRunChooser: View {
             }
 
             // The default button at the trailing edge, as a sheet of macOS has it; what it is doing stands before it.
-            HStack(spacing: 12) {
+            HStack(spacing: WindowSpacing.group) {
                 if model.isSettingUp {
                     ProgressRow(message: model.setupPhase?.messageKey ?? .appSettingUp)
                 }
-                Spacer(minLength: 0)
+                Spacer(minLength: .zero)
                 Button(l10n.string(.appSetupButton)) { Task { await model.setUp() } }
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
                     .modifier(DefaultButton(enabled: model.canSubmitFirstRun))
             }
         }
-        .padding(18)
+        .padding(WindowSpacing.editor)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel()
     }
@@ -179,7 +179,7 @@ struct FirstRunChooser: View {
             .labelsHidden()
             .fixedSize()
             .accessibilityLabel(l10n.string(title))
-            .padding(.vertical, 6)
+            .padding(.vertical, WindowSpacing.small)
         } else {
             Text(l10n.string(.appNoneFound))
                 .font(.callout)
@@ -188,7 +188,7 @@ struct FirstRunChooser: View {
     }
 
     private func agentChoices(_ agents: [SetupOffer.Option], quiet: Bool = false) -> some View {
-        FlowLayout(spacing: 12) {
+        FlowLayout(spacing: WindowSpacing.group) {
             ForEach(agents) { agent in
                 Toggle(isOn: Binding(
                     get: { model.selectedAgents.contains(agent.id) },
@@ -205,7 +205,7 @@ struct FirstRunChooser: View {
     }
 
     private func choice<Content: View>(_ title: LocalizationKey, hint: LocalizationKey? = nil, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(title))
                 .font(.callout.weight(.medium))
             content()
@@ -236,48 +236,48 @@ struct SetupDonePanel: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: WindowSpacing.row) {
             if showTitle {
                 Text(l10n.string(.appSetupDoneTitle))
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
             }
-            FlowLayout(spacing: 16) {
+            FlowLayout(spacing: WindowSpacing.content) {
                 ForEach(Array(report.steps.enumerated()), id: \.offset) { _, step in
                     SetupStepMark(step: step, home: home, extensionIsOn: extensionIsOn)
                 }
             }
             ForEach(Array(report.steps.enumerated()), id: \.offset) { _, step in
                 if let reason = SetupStepMark.reason(step) {
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.small) {
                         Text(DoctorText.styled(l10n.string(step.piece.titleKey), home: home))
                             .font(.callout.weight(.medium))
                         Text(DoctorText.styled(l10n.render(reason, isolatingValues: true), home: home))
                             .font(.callout)
-                            .foregroundStyle(step.outcome == .failed ? Color.red : Color.secondary)
+                            .foregroundStyle(step.outcome == .failed ? .primary : .secondary)
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
                     }
                 }
             }
             if !report.configEdits.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                     note(SetupReport.editsHeading, symbol: "pencil.line", color: .accentColor)
                     ForEach(Array(report.configEdits.enumerated()), id: \.offset) { _, edit in
                         Text(DoctorText.styled(l10n.render(.doctorVerbatim(Fence.withoutMarks(edit.instruction)), isolatingValues: true), home: home))
                             .font(.callout)
                             .fixedSize(horizontal: false, vertical: true)
                             .textSelection(.enabled)
-                            .padding(.leading, 22)
+                            .padding(.leading, WindowSpacing.nested)
                     }
                 }
             }
             ForEach(Array(report.warnings.enumerated()), id: \.offset) { _, warning in
-                note(warning, symbol: "exclamationmark.triangle.fill", color: .orange)
+                note(warning, symbol: "exclamationmark.triangle.fill", color: WindowPalette.warning)
             }
         }
         // The inset of the cards it stands above (the steps of a first run, the chooser), so their text lines up.
-        .padding(18)
+        .padding(WindowSpacing.editor)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel()
     }
@@ -286,7 +286,7 @@ struct SetupDonePanel: View {
 extension SetupDonePanel {
     /// A sentence of the report beside a mark, as it is: the report's own words, not the catalog's.
     private func note(_ text: String, symbol: String, color: Color) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
+        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.small) {
             Image(systemName: symbol)
                 .foregroundStyle(color)
                 .accessibilityHidden(true)
@@ -306,7 +306,7 @@ struct SetupStepMark: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: WindowSpacing.small) {
             Image(systemName: symbol)
                 .foregroundStyle(color)
                 .accessibilityHidden(true)
@@ -361,11 +361,11 @@ struct SetupStepMark: View {
     }
 
     private var color: Color {
-        if waitsForTheSwitch { return .orange }
+        if waitsForTheSwitch { return WindowPalette.warning }
         return switch step.outcome {
-        case .created, .updated, .unchanged: .green
+        case .created, .updated, .unchanged: WindowPalette.success
         case .skipped: .secondary
-        case .failed: .red
+        case .failed: WindowPalette.danger
         }
     }
 }

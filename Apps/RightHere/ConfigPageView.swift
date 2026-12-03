@@ -14,7 +14,7 @@ struct ConfigPage: View {
     #endif
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PageRhythm.section) {
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
             if model.notice == .explained([.appConfigSaveBeforeSwitch]) {
                 NoticeLine(notice: .explained([.appConfigSaveBeforeSwitch]), font: .callout)
             }
@@ -34,7 +34,7 @@ struct ConfigPage: View {
                     ProposalCard(model: model, preview: preview)
                 }
                 // The file, what is wrong in it and the buttons that save it: one section.
-                VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+                VStack(alignment: .leading, spacing: WindowSpacing.related) {
                     filePicker
                     // What the file shown is for, under both: the two names alone did not say which one to change.
                     Text(verbatim: l10n.string(page.target == .local ? .appConfigLocalNote : .appConfigSharedNote))
@@ -53,9 +53,9 @@ struct ConfigPage: View {
                         }
                         editor
                         // What the check of the text says at the leading edge, the buttons that save it at the trailing edge, on one row.
-                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.group) {
                             problems
-                            Spacer(minLength: 0)
+                            Spacer(minLength: .zero)
                             buttons
                         }
                     }
@@ -72,21 +72,21 @@ struct ConfigPage: View {
         #if STANDINS
         // A segmented control is drawn by AppKit, which `ImageRenderer` shows as a "not allowed" sign. The stand-in has the control's measures on macOS 27.2
         // (`preview_setup.sh --real-controls`): a capsule 24 points tall, the chosen segment a capsule of the track's height, raised.
-        HStack(spacing: 0) {
+        HStack(spacing: .zero) {
             ForEach([ConfigTarget.shared, .local], id: \.self) { target in
                 Text(verbatim: tabTitle(target))
                     .font(.callout)
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal, WindowSpacing.card)
                     .frame(height: 23)
                     .background {
                         if model.configTarget == target {
                             // Raised and light, as in a window in front: white, or in dark lighter than the track.
-                            Capsule().fill(colorScheme == .dark ? Color.white.opacity(0.16) : Color.white).shadow(color: Color.black.opacity(0.15), radius: 1.5, y: 0.5)
+                            Capsule().fill(colorScheme == .dark ? WindowPalette.darkSelection : WindowPalette.lightSelection).shadow(color: WindowPalette.shadow.opacity(0.15), radius: 1.5, y: 0.5)
                         }
                     }
             }
         }
-        .padding(0.5)
+        .padding(WindowSpacing.segmentEdge)
         .background(Color.primary.opacity(0.08), in: Capsule())
         #else
         Picker(l10n.string(.appConfigFileLabel), selection: Binding(get: { model.configTarget }, set: { target in Task { await model.chooseConfigFile(target) } })) {
@@ -115,7 +115,7 @@ struct ConfigPage: View {
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(WindowPalette.warning)
         }
     }
 
@@ -124,14 +124,14 @@ struct ConfigPage: View {
         // the snippets of the AI Assistants page are (a design review of 0.3.21).
         ConfigTextEditor(text: Binding(get: { model.draftText }, set: { model.draftText = $0 }), label: l10n.string(.appConfigEditorLabel))
             .frame(height: 320)
-            .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 5))
-            .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
+            .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: WindowRadius.field))
+            .overlay(RoundedRectangle(cornerRadius: WindowRadius.field).strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
     }
 
     /// What the config says about the text as it is, a line each; warnings are the person's to read and do not stop a save, and an error stops it when the draft brings it (`draftBringsErrors`).
     @ViewBuilder private var problems: some View {
         let found = model.draftProblems
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: WindowSpacing.compact) {
             if found.isEmpty {
                 Label(l10n.string(.appConfigNoProblems), systemImage: "checkmark.circle")
                     .font(.callout)
@@ -146,7 +146,7 @@ struct ConfigPage: View {
                             .fixedSize(horizontal: false, vertical: true)
                     } icon: {
                         Image(systemName: problem.severity == .error ? "xmark.octagon.fill" : "exclamationmark.triangle.fill")
-                            .foregroundStyle(problem.severity == .error ? Color.red : Color.orange)
+                            .foregroundStyle(problem.severity == .error ? WindowPalette.danger : WindowPalette.warning)
                     }
                 }
                 if found.count > 12 {
@@ -166,7 +166,7 @@ struct ConfigPage: View {
     /// The buttons at the trailing edge, the one that saves last, as a sheet of macOS has them and as every other page of the window does; what is not saved
     /// yet is said before them.
     private var buttons: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             if model.textHasChanges {
                 Text(l10n.string(.appConfigUnsaved))
                     .font(.callout)
@@ -188,13 +188,13 @@ private struct ProposalCard: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: WindowSpacing.row) {
             // The card says it is a warning by its colour and the symbol's; orange words on it were hard to read.
             Label {
                 Text(l10n.string(.appConfigProposalHeading))
             } icon: {
                 Image(systemName: "exclamationmark.shield")
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(WindowPalette.warning)
             }
             .font(.headline)
             Text(l10n.string(.appConfigProposalExplain))
@@ -218,17 +218,17 @@ private struct ProposalCard: View {
                     .font(.callout)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(spacing: 10) {
-                Spacer(minLength: 0)
+            HStack(spacing: WindowSpacing.row) {
+                Spacer(minLength: .zero)
                 Button(l10n.string(.appConfigDismiss)) { Task { await model.dismissProposal(preview.id) } }
                     .disabled(model.isWorking)
                 Button(l10n.string(.appConfigApply)) { Task { await model.approveProposal(preview.id) } }
                     .modifier(DefaultButton(enabled: preview.change != nil && !model.isWorking))
             }
         }
-        .padding(14)
+        .padding(WindowSpacing.card)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .callout(.orange)
+        .callout(WindowPalette.warning)
         .accessibilityElement(children: .contain)
     }
 }
@@ -236,9 +236,10 @@ private struct ProposalCard: View {
 /// A unified diff: removed lines red, added lines green, the rest as it is. The lines are the config's own, as it holds them.
 private struct DiffLines: View {
     let lines: [String]
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 1) {
+        VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                 Text(verbatim: line.isEmpty ? " " : line)
                     .font(.system(.caption, design: .monospaced))
@@ -246,17 +247,17 @@ private struct DiffLines: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(8)
+        .padding(WindowSpacing.related)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6))
+        .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: WindowRadius.control))
         // Code reads from the left in every language.
         .environment(\.layoutDirection, .leftToRight)
     }
 
     private func color(of line: String) -> Color {
         switch line.first {
-        case "+": return .green
-        case "-": return .red
+        case "+": return WindowPalette.addedText(colorScheme)
+        case "-": return WindowPalette.removedText(colorScheme)
         case "@": return .secondary
         default: return .primary
         }
@@ -270,17 +271,17 @@ private struct HistoryList: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.appConfigHistoryHeading))
                 .font(.headline)
             if history.isEmpty {
                 EmptyList { Text(l10n.string(.appConfigNoHistory)) }
             } else {
-                VStack(spacing: 0) {
+                VStack(spacing: .zero) {
                     ForEach(Array(history.prefix(8).enumerated()), id: \.offset) { index, item in
                         if index > 0 { RowDivider() }
-                        HStack(alignment: .firstTextBaseline, spacing: 10) {
-                            VStack(alignment: .leading, spacing: 2) {
+                        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.row) {
+                            VStack(alignment: .leading, spacing: WindowSpacing.tight) {
                                 Text(verbatim: item.summary)
                                     .font(.system(.callout, design: .monospaced))
                                     .lineLimit(2)
@@ -289,14 +290,14 @@ private struct HistoryList: View {
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
-                            Spacer(minLength: 8)
+                            Spacer(minLength: WindowSpacing.related)
                             if index == 0 {
                                 Button(l10n.string(.appMenuUndo)) { Task { await model.undoConfigChange() } }
                                     .disabled(model.isWorking)
                             }
                         }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
+                        .padding(.horizontal, WindowSpacing.card)
+                        .padding(.vertical, WindowSpacing.related)
                     }
                 }
                 .panel()
@@ -331,8 +332,8 @@ private struct ConfigTextEditor: View {
     var body: some View {
         #if STANDINS
         Text(verbatim: text)
-            .font(.system(size: 12, design: .monospaced))
-            .padding(8)
+            .font(WindowType.editor)
+            .padding(WindowSpacing.related)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .environment(\.layoutDirection, .leftToRight)
         #else
@@ -348,19 +349,19 @@ struct ProposalsNotice: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: WindowSpacing.group) {
             Image(systemName: "exclamationmark.shield")
                 .font(.title3)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(WindowPalette.warning)
                 .accessibilityHidden(true)
             Text(l10n.string(.appProposalsWaiting))
                 .font(.callout)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 8)
+            Spacer(minLength: WindowSpacing.related)
             Button(l10n.string(.appProposalsReview)) { model.select(.config) }
         }
-        .padding(14)
-        .callout(.orange)
+        .padding(WindowSpacing.card)
+        .callout(WindowPalette.warning)
         .accessibilityElement(children: .combine)
     }
 }

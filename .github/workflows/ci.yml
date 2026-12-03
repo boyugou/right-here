@@ -77,11 +77,15 @@ jobs:
           if-no-files-found: error
           retention-days: 2
       - name: Localization catalog
+        run: uv run script/verify_localizations.py
+      - name: Window style and source size
         run: |
-          uv run script/verify_localizations.py
           uv run script/verify_window_styles.py
+          uv run script/verify_file_sizes.py
       - name: Config schema
         run: uv run script/verify_config_schema.py
+      - name: Mutation patterns
+        run: uv run script/mutation_check.py --check
       - name: Embedded guides
         run: uv run script/compile_docs.py --check
       - name: "Documentation: commands and links"

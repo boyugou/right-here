@@ -13,7 +13,7 @@ struct AgentOptionsPage: View {
 
     var body: some View {
         // The way back and the agent's name stand in the window's header (`SetupModel.detailHeader`).
-        VStack(alignment: .leading, spacing: PageRhythm.section) {
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
             if let options = model.agentOptions(id), let general = model.general {
                 // Off while something that is not a change of the config runs (an install): a change would wait for it, and a field that went off for every change would lose the focus.
                 Group {
@@ -40,10 +40,10 @@ struct AgentOptionsPage: View {
     }
 
     private func warning(_ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 4) {
+        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.compact) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.caption2)
-                .foregroundStyle(Color.orange)
+                .foregroundStyle(WindowPalette.warning)
                 .accessibilityHidden(true)
             caption(text)
         }
@@ -64,9 +64,9 @@ struct AgentOptionsPage: View {
     }
 
     @ViewBuilder private func commandPanel(_ options: AgentOptionsState, _ general: GeneralSettingsState) -> some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             let chosen = options.terminal.flatMap { terminal in options.terminals.first { $0.id == terminal } }
-            VStack(spacing: 0) {
+            VStack(spacing: .zero) {
                 if !options.isBuiltIn {
                     OptionRow(label: l10n.string(.appAgentName)) {
                         EditableText(label: l10n.string(.appAgentName), prompt: l10n.string(.appAgentName), current: { model.agentOptions(id)?.name ?? "" },
@@ -75,7 +75,7 @@ struct AgentOptionsPage: View {
                     RowDivider()
                 }
                 OptionRow(label: l10n.string(.appAgentCommand), help: l10n.string(.appAgentCommandHelp)) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: WindowSpacing.small) {
                         EditableText(label: l10n.string(.appAgentCommand), prompt: options.builtInCommand ?? l10n.string(.appAgentCommand), monospaced: true,
                                      current: { model.agentOptions(id)?.command ?? "" }, commit: { typed, _ in await model.setAgentCommand(id, typed) })
                         if let builtIn = options.builtInCommand, builtIn != options.command {
@@ -159,12 +159,12 @@ struct AgentOptionsPage: View {
     }
 
     @ViewBuilder private func promptsPanel(_ options: AgentOptionsState, _ general: GeneralSettingsState) -> some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             let flag = skipFlag(options)
             // Whether a click starts this agent without its prompts now: its own setting, or the switch for all agents, and a flag that does it.
             let startsWithout = (options.bypassOverride ?? general.bypassPermissions) && flag != nil
             let wantsToStartWithout = options.bypassOverride ?? general.bypassPermissions
-            VStack(spacing: 0) {
+            VStack(spacing: .zero) {
                 OptionRow(label: l10n.string(.appAgentPrompts)) {
                     ChoiceMenu(shown: promptsTitle(options.bypassOverride), font: .body, accessibilityLabel: l10n.string(.appAgentPrompts)) {
                         Picker(selection: Binding<Bool?>(get: { options.bypassOverride }, set: { override in Task { await model.setAgentBypass(id, override) } })) {
@@ -198,7 +198,7 @@ struct AgentOptionsPage: View {
     // MARK: The arguments
 
     @ViewBuilder private func arguments(_ options: AgentOptionsState) -> some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.appAgentArguments))
                 .font(.headline)
             ArgumentListPanel(model: model, owner: .agent(id), list: options.argumentList)
@@ -211,7 +211,7 @@ struct AgentOptionsPage: View {
 
     /// The extra ways to start the agent: the ones it has built in, and the config's own, each a line that opens its page.
     @ViewBuilder private func startOptions(_ options: AgentOptionsState) -> some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.appAgentVariants))
                 .font(.headline)
             caption(l10n.string(.appAgentVariantsCaption))

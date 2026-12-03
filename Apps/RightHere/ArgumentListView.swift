@@ -15,7 +15,7 @@ struct ArgumentListPanel: View {
     @State private var dropTarget: Int?
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: .zero) {
             ForEach(Array(list.items.enumerated()), id: \.offset) { index, argument in
                 ArgumentRow(model: model, owner: owner, index: index, count: list.items.count, argument: argument, dropTarget: $dropTarget)
             }
@@ -40,7 +40,7 @@ private struct ArgumentRow: View {
     private var removeText: String { l10n.render(.appAgentRemoveArgument(argument)) }
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             RowGrip()
                 .pickedUp(model: model, token: "argument:\(owner.scope):\(position)", row: position, scope: "argument:\(owner.scope)")
             EditableText(label: l10n.string(.appAgentArguments), prompt: l10n.string(.appAgentAddArgument), monospaced: true,
@@ -52,7 +52,7 @@ private struct ArgumentRow: View {
             .help(removeText)
             .accessibilityLabel(removeText)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: editorLineHeight)
         .overlay(alignment: .top) { if dropTarget == index { DropLine() } }
         .overlay(alignment: .bottom) { if dropTarget == index + 1, index == count - 1 { DropLine() } }
@@ -77,7 +77,7 @@ private struct AddArgumentRow: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             Image(systemName: "plus")
                 .foregroundStyle(.tertiary)
                 .frame(width: 18)
@@ -85,7 +85,7 @@ private struct AddArgumentRow: View {
             EditableText(label: l10n.string(.appAgentAddArgument), prompt: l10n.string(.appAgentAddArgument), monospaced: true, current: { "" },
                          commit: { typed, _ in await model.addArgument(owner, typed) })
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: editorLineHeight)
     }
 }

@@ -26,7 +26,7 @@ private struct ChoiceListPanel: View {
 
     var body: some View {
         let locked = model.isWorking || model.choiceList(owner)?.isExact == false
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: WindowSpacing.row) {
             if !rows.isEmpty {
                 LinedRows {
                     ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
@@ -39,7 +39,7 @@ private struct ChoiceListPanel: View {
                 Text(l10n.string(.appMenuHiddenHeading))
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
-                    .padding(.top, 8)
+                    .padding(.top, WindowSpacing.related)
                 LinedRows {
                     ForEach(others) { row in
                         OtherLine(model: model, owner: owner, row: row, locked: locked)
@@ -79,7 +79,7 @@ private struct OfferedLine: View {
     private var shownTitle: String { row.isAvailable ? row.title : l10n.render(.appChooseNotInstalled(row.title)) }
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             RowGrip()
             RowCheck(isOn: true, label: removeText) { Task { await model.removeChoice(owner, at: position) } }
             if owner.showsIcons {
@@ -90,11 +90,11 @@ private struct OfferedLine: View {
             Text(verbatim: shownTitle)
                 .font(.body)
                 .foregroundStyle(row.isAvailable ? Color.primary : Color.secondary)
-            Spacer(minLength: 8)
+            Spacer(minLength: WindowSpacing.related)
             if let sample = row.sample { samplePath(sample) }
         }
         .disabled(locked)
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: editorLineHeight)
         .overlay(alignment: .top) { if dropTarget == index { DropLine() } }
         .overlay(alignment: .bottom) { if dropTarget == index + 1, index == count - 1 { DropLine() } }
@@ -124,10 +124,10 @@ private struct OtherLine: View {
     let locked: Bool
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             RowGripSpace()
             AddToListToggle(add: { Task { await model.addChoice(owner, row.id) } }) {
-                HStack(spacing: 10) {
+                HStack(spacing: WindowSpacing.row) {
                     if owner.showsIcons {
                         RowIcon(image: model.listImage(for: row.icon))
                             .frame(width: 20, height: 20)
@@ -135,14 +135,14 @@ private struct OtherLine: View {
                     }
                     Text(verbatim: row.title)
                         .font(.body)
-                    if let sample = row.sample { Spacer(minLength: 8); samplePath(sample) }
+                    if let sample = row.sample { Spacer(minLength: WindowSpacing.related); samplePath(sample) }
                 }
             }
             .accessibilityLabel(row.title)
             .accessibilityValue(row.sample ?? "")
         }
         .disabled(locked)
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: editorLineHeight)
     }
 }
@@ -170,7 +170,7 @@ struct CopyPathPanel: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.groupCopyPath))
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
@@ -178,7 +178,7 @@ struct CopyPathPanel: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(spacing: 0) {
+            VStack(spacing: .zero) {
                 OptionRow(label: l10n.string(.appPresetTitle)) {
                     EditableText(label: l10n.string(.appPresetTitle), prompt: l10n.string(.groupCopyPath), current: { model.copyPath?.title ?? "" },
                                  commit: { typed, _ in await model.setCopyPathTitle(typed) })
@@ -200,7 +200,7 @@ struct QuickActionsPanel: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             Text(l10n.string(.appQuickActionsHeading))
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)

@@ -18,14 +18,14 @@ struct VariantLine: View {
     @Environment(\.localizer) private var l10n
 
     private var content: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             // A start option is a way to start the agent; the branch symbol is the worktrees'.
             Image(systemName: "play.circle")
                 .foregroundStyle(.secondary)
                 .frame(width: 20, height: 20)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                HStack(spacing: 6) {
+            VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
+                HStack(spacing: WindowSpacing.small) {
                     Text(verbatim: title)
                         .font(.body)
                         .lineLimit(2)
@@ -41,7 +41,7 @@ struct VariantLine: View {
                         .lineLimit(1)
                 }
             }
-            Spacer(minLength: 8)
+            Spacer(minLength: WindowSpacing.related)
             if opens != nil {
                 Image(systemName: "chevron.forward")
                     .font(.callout.weight(.semibold))
@@ -50,8 +50,8 @@ struct VariantLine: View {
                     .accessibilityHidden(true)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 5)
+        .padding(.horizontal, WindowSpacing.card)
+        .padding(.vertical, WindowSpacing.small)
         .frame(minHeight: 46)
         .contentShape(Rectangle())
     }
@@ -84,16 +84,16 @@ struct VariantPage: View {
 
     var body: some View {
         // The way back and the start option's title stand in the window's header (`SetupModel.detailHeader`).
-        VStack(alignment: .leading, spacing: PageRhythm.section) {
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
             if let row = model.variant(agent, id) {
-                VStack(spacing: 0) {
+                VStack(spacing: .zero) {
                     OptionRow(label: l10n.string(.appPresetTitle)) {
                         EditableText(label: l10n.string(.appPresetTitle), prompt: l10n.string(.appPresetTitle), current: { model.variant(agent, id)?.title ?? "" },
                                      commit: { typed, _ in await model.setVariantTitle(agent, id, typed) })
                     }
                 }
                 .panel()
-                VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+                VStack(alignment: .leading, spacing: WindowSpacing.related) {
                     Text(l10n.string(.appAgentArguments))
                         .font(.headline)
                     ArgumentListPanel(model: model, owner: .variant(agent: agent, id: id), list: row.arguments)
@@ -124,8 +124,8 @@ struct NewVariantForm: View {
 
     var body: some View {
         if isOpen {
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: WindowSpacing.row) {
+                VStack(spacing: .zero) {
                     OptionRow(label: l10n.string(.appPresetTitle)) {
                         DraftField(label: l10n.string(.appPresetTitle), prompt: l10n.string(.appPresetTitle), text: $title)
                     }

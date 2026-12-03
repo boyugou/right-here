@@ -118,6 +118,17 @@ def broken_links() -> list[str]:
     return problems
 
 
+def unindexed_documents() -> list[str]:
+    index = ROOT / "docs" / "INDEX.md"
+    links = re.findall(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)", index.read_text(encoding="utf-8"))
+    indexed = {(index.parent / target).resolve() for target in links}
+    return [
+        f"{path.relative_to(ROOT)}: add a direct link in docs/INDEX.md"
+        for path in sorted(index.parent.rglob("*.md"))
+        if path != index and path not in indexed
+    ]
+
+
 def main() -> int:
     if not os.access(RH, os.X_OK):
         print(f"no rh at {RH}; run `swift build` first", file=sys.stderr)
@@ -127,7 +138,7 @@ def main() -> int:
         if source.exists():
             for command in commands(source.read_text(encoding="utf-8")):
                 seen.setdefault(command, set()).add(source.name)
-    problems = broken_links()
+    problems = broken_links() + unindexed_documents()
     for command, where in sorted(seen.items()):
         why = problem(command)
         if why:

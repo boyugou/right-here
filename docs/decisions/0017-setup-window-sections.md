@@ -1,10 +1,10 @@
-# 0017: The setup window has six sections
+# 0017: The initial six-section setup window
 
-Date: 2026-10-15. Status: decided.
+Date: 2026-10-15. Status: superseded by [0034](0034-reconcile-the-window-on-current-main.md).
 
 ## Decision
 
-The setup window (`Apps/RightHere`) has six sections in its sidebar, in this order:
+The initial setup window (`Apps/RightHere`) had six sections in its sidebar, in this order:
 
 1. **Overview**: how the setup stands, and the default terminal and editor. While the Finder extension is off, the three-step
    first run (ADR 0011) comes first on this page.

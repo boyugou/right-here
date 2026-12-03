@@ -7,7 +7,7 @@ import SwiftUI
 struct PlainTextView: NSViewRepresentable {
     @Binding var text: String
     let label: String
-    var fontSize: CGFloat = 12
+    var fontSize: CGFloat = WindowType.editorPointSize
     var insets = NSSize(width: 6, height: 8)
     /// The text view lost the keyboard: what was typed is to be kept.
     var onEndEditing: (() -> Void)?

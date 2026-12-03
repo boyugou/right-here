@@ -41,11 +41,11 @@ struct FieldLook: View {
             .foregroundStyle(text.isEmpty ? .tertiary : .primary)
             .lineLimit(lines)
             .fixedSize(horizontal: false, vertical: lines > 1)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 3)
+            .padding(.horizontal, WindowSpacing.small)
+            .padding(.vertical, WindowSpacing.compact)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 5))
-            .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
+            .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: WindowRadius.field))
+            .overlay(RoundedRectangle(cornerRadius: WindowRadius.field).strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
     }
 }
 
@@ -112,11 +112,11 @@ struct EditableText: View {
     #if !STANDINS
     @ViewBuilder private var input: some View {
         if block {
-            PlainTextView(text: $field.draft, label: label, fontSize: 13, insets: NSSize(width: 4, height: 6),
+            PlainTextView(text: $field.draft, label: label, fontSize: WindowType.fieldEditorPointSize, insets: NSSize(width: WindowSpacing.compact, height: WindowSpacing.small),
                           onEndEditing: { Task { await finish() } }, onCancel: { field.giveUp(now: current()) })
                 .frame(minHeight: 96, maxHeight: 220)
-                .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 5))
-                .overlay(RoundedRectangle(cornerRadius: 5).strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
+                .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: WindowRadius.field))
+                .overlay(RoundedRectangle(cornerRadius: WindowRadius.field).strokeBorder(Color.primary.opacity(0.18), lineWidth: 1))
         } else {
             TextField(label, text: $field.draft, prompt: Text(prompt).font(.body), axis: wraps ? .vertical : .horizontal)
                 .lineLimit(wraps ? 2...6 : 1...1)
@@ -203,7 +203,7 @@ struct DefaultButton: ViewModifier {
 struct RowDivider: View {
     var body: some View {
         GroupLine()
-            .padding(.horizontal, 14)
+            .padding(.horizontal, WindowSpacing.card)
     }
 }
 
@@ -232,13 +232,13 @@ struct OptionRow<Control: View>: View {
     @ViewBuilder let control: () -> Control
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: WindowSpacing.small) {
             if stacked {
                 Text(verbatim: label)
                     .font(.body)
                 control()
             } else {
-                HStack(alignment: .center, spacing: 16) {
+                HStack(alignment: .center, spacing: WindowSpacing.content) {
                     Text(verbatim: label)
                         .font(.body)
                         .fixedSize(horizontal: false, vertical: true)
@@ -258,8 +258,8 @@ struct OptionRow<Control: View>: View {
         }
         // The whole width of the group, so that a row of a block of text starts where the others do.
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 9)
+        .padding(.horizontal, WindowSpacing.card)
+        .padding(.vertical, WindowSpacing.related)
         .frame(minHeight: 40)
         .accessibilityElement(children: .contain)
     }

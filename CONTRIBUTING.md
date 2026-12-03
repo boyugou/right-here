@@ -41,9 +41,11 @@ swift test                     # the tests; none of them touches your home folde
 The gate builds `rh`, the app and the Finder extension. It runs the tests and checks:
 
 - the translations,
+- shared setup-window design tokens and directional symbols,
+- implementation file sizes (800 lines for source and scripts, 1,000 for tests, with explicit limits on existing large suites),
 - the config schema,
 - the guides that `rh docs` prints,
-- the commands and the links in the documents,
+- the commands and links in the documents and coverage of the documentation index,
 - that no file has an email address, a path of your Mac or a key.
 
 Run the gate before you open a pull request. Run `./script/mutation_check.py` after you change a protection. For example:

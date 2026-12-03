@@ -85,7 +85,7 @@ Short records with the full reasoning are in [`decisions/`](decisions/).
 | 14 | An agent launch is resolved once, by one function that the planner, the menu and `rh agents` share. | [0014](decisions/0014-agent-launch-resolution.md) |
 | 15 | The Finder extension stays loaded and holds no assertion that keeps the Mac awake. | [0015](decisions/0015-finder-extension-stays-loaded.md) |
 | 16 | An agent's permission prompts are skipped only by an explicit per-agent launch option, never by a preset; worktrees live under `.right-here/worktrees` and are never removed by force. | [0016](decisions/0016-agent-permissions-and-worktrees.md) |
-| 17 | The setup window has six sections (Overview, Finder menu, Checks, AI Assistants, Worktrees, Folders). | [0017](decisions/0017-setup-window-sections.md) |
+| 17 | The initial six-section window. The current eight-section window is described in decision 0034. | [0017](decisions/0017-setup-window-sections.md), [0034](decisions/0034-reconcile-the-window-on-current-main.md) |
 | 18 | One idempotent `rh setup`, flags instead of editing the config, and a playbook for AI agents measured with cold agents. | [0018](decisions/0018-setup.md) |
 | 19 | The Finder extension does not override the directory-observing methods, and the doctor reads its crash reports. | [0019](decisions/0019-no-swift-override-of-directory-observing.md) |
 | 20 | What the config names (an app, an agent) is data: fenced between ⟦user⟧ marks wherever `rh setup` and `rh doctor` quote it in a sentence an agent passes on. | [0020](decisions/0020-names-from-the-config-are-data.md) |

@@ -26,7 +26,7 @@ struct AgentsPage: View {
         } else if case .preset(let open)? = model.openDetailPage {
             PresetPage(model: model, id: open)
         } else {
-            VStack(alignment: .leading, spacing: PageRhythm.section) {
+            VStack(alignment: .leading, spacing: WindowSpacing.section) {
                 if model.snapshot == nil {
                     note(.appAgentsCaption)
                     ProgressRow(message: .appChecking)
@@ -47,7 +47,7 @@ struct AgentsPage: View {
         let (others, missing) = model.agentsOutOfMenu(general)
         let locked = model.isWorking || !general.agentsAreExact
         // The list of the menu with what is said of it, then what is not in the menu with the way to add one, each a section of the page.
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             note(.appAgentsCaption)
             if model.agentsAreMachineOwn { note(.appAgentsMachineNote) }
             if !general.agentsAreExact { note(.appAgentsInexactNote) }
@@ -63,12 +63,12 @@ struct AgentsPage: View {
             // A move, a check or a new agent is said under the list it changed: at the end of the page it was out of sight.
             ConfigEditBanner(model: model, tab: .agents, concerning: Self.concernsTheList)
         }
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             outOfMenu(others: others, missing: missing, listsMissingAtFirst: model.listsMissingAgentsAtFirst(general), locked: locked)
             NewAgentForm(model: model, general: general)
         }
         if let presets = model.presets { PresetsPanel(model: model, presets: presets) }
-        VStack(alignment: .leading, spacing: PageRhythm.inSection) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             BypassPanel(model: model, general: general)
             // The switch's change, and any other of this page, under the switch.
             ConfigEditBanner(model: model, tab: .agents, concerning: { !Self.concernsTheList($0) && !PresetsPanel.concerns($0) })
@@ -93,11 +93,11 @@ struct AgentsPage: View {
             }
             if !missing.isEmpty {
                 let shown = missingShown ?? listsMissingAtFirst
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: WindowSpacing.small) {
                     // Nearer the list it names than the group above it. Two symbols rather than one turned: a turned chevron.forward
                     // points up in a right-to-left language.
                     PlainButton(action: { withAnimation(.snappy(duration: 0.2)) { missingShown = !shown } }) {
-                        HStack(spacing: 6) {
+                        HStack(spacing: WindowSpacing.small) {
                             Image(systemName: shown ? "chevron.down" : "chevron.forward")
                                 .font(.caption.weight(.semibold))
                                 .frame(width: 12)
@@ -107,8 +107,8 @@ struct AgentsPage: View {
                         }
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .padding(.leading, 14)
-                        .padding(.top, 8)
+                        .padding(.leading, WindowSpacing.card)
+                        .padding(.top, WindowSpacing.related)
                         .contentShape(Rectangle())
                     }
                     .accessibilityLabel(l10n.string(.appAgentNotFound))
@@ -153,21 +153,21 @@ private struct AgentRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
-            HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
+            HStack(spacing: WindowSpacing.row) {
                 RowGrip()
                 RowCheck(isOn: true, label: removeText) { Task { await model.setAgent(agent.id, enabled: false) } }
                 RowIcon(image: model.image(for: agent.icon))
                     .frame(width: 20, height: 20)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 1) {
+                VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
                     Text(verbatim: agent.name)
                         .font(.body)
                     if let warning {
-                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.compact) {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .font(.caption2)
-                                .foregroundStyle(Color.orange)
+                                .foregroundStyle(WindowPalette.warning)
                                 .accessibilityHidden(true)
                             Text(DoctorText.styled(l10n.render(warning), home: model.homePath))
                                 .font(.caption)
@@ -178,7 +178,7 @@ private struct AgentRow: View {
                         AgentCommandLine(command: agent.command, state: model.commandState(of: agent), dimmed: false)
                     }
                 }
-                Spacer(minLength: 8)
+                Spacer(minLength: WindowSpacing.related)
                 if model.commandState(of: agent) == .missing, let page = agent.installPage {
                     InstallLink(page: page)
                 }
@@ -186,7 +186,7 @@ private struct AgentRow: View {
             .disabled(locked)
             OptionsButton(model: model, agent: agent)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .frame(height: agentLineHeight)
         .overlay(alignment: .top) { if dropTarget == index { DropLine() } }
         .overlay(alignment: .bottom) { if dropTarget == index + 1, index == count - 1 { DropLine() } }
@@ -220,12 +220,12 @@ struct AgentCommandLine: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.related) {
             Text(verbatim: command)
                 .font(.system(.caption, design: .monospaced))
                 .foregroundStyle(dimmed ? .tertiary : .secondary)
             if let state {
-                HStack(alignment: .firstTextBaseline, spacing: 3) {
+                HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.compact) {
                     Image(systemName: symbol(state))
                         .font(.caption2)
                         .foregroundStyle(color(state))
@@ -263,7 +263,7 @@ struct AgentCommandLine: View {
 
     private func color(_ state: AgentCommandState) -> Color {
         switch state {
-        case .found: .green
+        case .found: WindowPalette.success
         case .missing, .unknown: .secondary
         }
     }
@@ -314,13 +314,13 @@ private struct OtherAgentRow: View {
 
     var body: some View {
         let state = model.commandState(of: agent)
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             RowGripSpace()
             AddToListToggle(height: state == .missing ? 36 : agentLineHeight, add: {
                 Task { await model.setAgent(agent.id, enabled: true) }
             }) {
                 if state == .missing {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.related) {
                         Text(verbatim: agent.name)
                             .font(.body)
                         Text(verbatim: agent.command)
@@ -329,11 +329,11 @@ private struct OtherAgentRow: View {
                     }
                     .lineLimit(1)
                 } else {
-                    HStack(spacing: 10) {
+                    HStack(spacing: WindowSpacing.row) {
                         RowIcon(image: model.image(for: agent.icon))
                             .frame(width: 20, height: 20)
                             .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 1) {
+                        VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
                             Text(verbatim: agent.name)
                                 .font(.body)
                             AgentCommandLine(command: agent.command, state: state, dimmed: true)
@@ -349,7 +349,7 @@ private struct OtherAgentRow: View {
             }
             OptionsButton(model: model, agent: agent)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, WindowSpacing.card)
         .accessibilityElement(children: .contain)
     }
 }
@@ -389,8 +389,8 @@ private struct NewAgentForm: View {
 
     var body: some View {
         if isOpen {
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: WindowSpacing.row) {
+                VStack(spacing: .zero) {
                     OptionRow(label: l10n.string(.appAgentName)) {
                         DraftField(label: l10n.string(.appAgentName), prompt: l10n.string(.appAgentName), text: $name)
                     }
@@ -441,9 +441,9 @@ private struct BypassPanel: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 12) {
-                VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: WindowSpacing.row) {
+            HStack(alignment: .top, spacing: WindowSpacing.group) {
+                VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                     Text(l10n.string(.appBypassTitle))
                         .font(.body.weight(.semibold))
                     Text(l10n.string(.appBypassHelp))
@@ -451,14 +451,14 @@ private struct BypassPanel: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 12)
+                Spacer(minLength: WindowSpacing.group)
                 SwitchControl(isOn: general.bypassPermissions, label: l10n.string(.appBypassTitle)) { on in
                     Task { await model.setBypassPermissions(on) }
                 }
                 .disabled(model.isWorking)
             }
             if general.bypassPermissions {
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                     ForEach(Array(general.bypassLines.enumerated()), id: \.offset) { _, line in
                         Text(verbatim: sentence(line))
                             .font(.system(.caption, design: .monospaced))
@@ -470,7 +470,7 @@ private struct BypassPanel: View {
                 // The switch is off, and an agent whose own setting says "start without asking" still starts without its prompts.
                 let own = general.enabledAgents.filter { $0.bypassOverride == true && $0.bypassFlag != nil && byAlias[$0.id] == nil }
                 if !own.isEmpty {
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                         ForEach(own) { agent in
                             Text(l10n.render(.appBypassOwnSetting(agent.name)))
                                 .font(.callout)
@@ -483,7 +483,7 @@ private struct BypassPanel: View {
             // Whatever the switch says: an alias of the login shell that adds the flag switches the prompts off for every start, a preset's too.
             let opened = general.agents.filter { ($0.enabled || $0.offered) && byAlias[$0.id] != nil }
             if !opened.isEmpty {
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                     ForEach(opened) { agent in
                         Text(l10n.render(.appBypassByAlias(agent.name, (byAlias[agent.id] ?? "").keptWhole)))
                             .font(.callout)
@@ -493,7 +493,7 @@ private struct BypassPanel: View {
                 }
             }
         }
-        .padding(14)
+        .padding(WindowSpacing.card)
         .frame(maxWidth: .infinity, alignment: .leading)
         .panel()
     }
@@ -513,10 +513,10 @@ private struct SwitchControl: View {
             .frame(width: 54, height: 24)
             .overlay(alignment: isOn ? .trailing : .leading) {
                 Capsule()
-                    .fill(Color.white)
-                    .shadow(color: Color.black.opacity(0.18), radius: 1.5, y: 1)
+                    .fill(WindowPalette.lightSelection)
+                    .shadow(color: WindowPalette.shadow.opacity(0.18), radius: 1.5, y: 1)
                     .frame(width: 32, height: 20)
-                    .padding(2)
+                    .padding(WindowSpacing.tight)
             }
             .accessibilityLabel(label)
         #else

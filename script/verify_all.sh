@@ -36,6 +36,7 @@ else
 fi
 uv run script/verify_localizations.py
 uv run script/verify_window_styles.py
+uv run script/verify_file_sizes.py
 uv run script/verify_config_schema.py
 uv run script/compile_docs.py --check
 uv run script/verify_docs.py

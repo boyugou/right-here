@@ -64,14 +64,14 @@ struct SetupView: View {
     private var pageInset: CGFloat { SetupModel.pageInset(columnWidth: columnWidthNow, widestPage: Self.widestPage) }
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: .zero) {
             sidebar
                 .frame(width: Self.sidebarWidth)
                 .background(SidebarPanel())
 
-            VStack(spacing: 0) {
+            VStack(spacing: .zero) {
                 header
-                    .padding(.horizontal, 28)
+                    .padding(.horizontal, WindowSpacing.page)
                     .modifier(PageColumn(inset: pageInset))
                     // The band of a title bar moves the window, and a double-click in it does what one in a title bar does, across the whole width.
                     .background(alignment: .top) {
@@ -88,9 +88,9 @@ struct SetupView: View {
 
                 SetupPage(scrolled: $pageIsScrolled) {
                     page
-                        .padding(.horizontal, 28)
-                        .padding(.top, 12)
-                        .padding(.bottom, 28)
+                        .padding(.horizontal, WindowSpacing.page)
+                        .padding(.top, WindowSpacing.group)
+                        .padding(.bottom, WindowSpacing.page)
                         .modifier(PageColumn(inset: pageInset))
                 }
                 .id(model.pageIdentity)
@@ -148,7 +148,7 @@ struct SetupView: View {
     // MARK: Sidebar
 
     private var sidebar: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: .zero) {
             // The window's close, minimize and zoom buttons stand in this corner (14-point circles, centred 16 points from the top).
             Color.clear
                 .frame(height: 34)
@@ -156,16 +156,16 @@ struct SetupView: View {
                 .windowDrag()
 
             brand
-                .padding(.horizontal, 16)
-                .padding(.top, 6)
-                .padding(.bottom, 16)
+                .padding(.horizontal, WindowSpacing.content)
+                .padding(.top, WindowSpacing.small)
+                .padding(.bottom, WindowSpacing.content)
 
-            VStack(spacing: 1) {
+            VStack(spacing: WindowSpacing.hairline) {
                 ForEach(SetupTab.allCases) { tab in
                     if tab == .checks || tab == .worktrees {
                         Divider()
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 10)
+                            .padding(.horizontal, WindowSpacing.row)
+                            .padding(.vertical, WindowSpacing.row)
                     }
                     SidebarRow(tab: tab, selected: model.selectedTab == tab, badge: model.badge(for: tab)) {
                         model.select(tab)
@@ -174,26 +174,26 @@ struct SetupView: View {
                     .keyboardShortcut(Self.shortcut(for: tab))
                 }
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, WindowSpacing.related)
 
-            Spacer(minLength: 8)
+            Spacer(minLength: WindowSpacing.related)
 
             footer
-                .padding(.horizontal, 12)
-                .padding(.bottom, 12)
+                .padding(.horizontal, WindowSpacing.group)
+                .padding(.bottom, WindowSpacing.group)
         }
     }
 
     private var brand: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: WindowSpacing.row) {
             Image(nsImage: NSApplication.shared.applicationIconImage)
                 .resizable()
                 .frame(width: 34, height: 34)
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
                 Text(verbatim: AppIdentity.productName)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(WindowType.appName)
                 Text(verbatim: AppIdentity.version)
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
@@ -236,33 +236,33 @@ struct SetupView: View {
             }
             let highlighted = selected && windowIsActive
             return Button(action: select) {
-                HStack(spacing: 9) {
+                HStack(spacing: WindowSpacing.related) {
                     SectionSymbol(symbol: tab.symbol, color: highlighted ? .accentColor : .secondary)
 
                     Text(l10n.string(tab.titleKey))
-                        .font(.system(size: 13, weight: selected ? .semibold : .regular))
+                        .font(WindowType.navigation.weight(selected ? .semibold : .regular))
                         .foregroundStyle(.primary)
                         .lineLimit(1)
 
-                    Spacer(minLength: 4)
+                    Spacer(minLength: WindowSpacing.compact)
 
                     if case .attention(let count)? = badge {
                         Text(verbatim: String(count))
                             .font(.caption2.weight(.bold).monospacedDigit())
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 1.5)
-                            .background(Color.orange.opacity(colorScheme == .dark ? 0.25 : 0.18), in: Capsule())
+                            .padding(.horizontal, WindowSpacing.small)
+                            .padding(.vertical, WindowSpacing.badgeInset)
+                            .background(WindowPalette.warning.opacity(colorScheme == .dark ? 0.25 : 0.18), in: Capsule())
                             .foregroundStyle(.primary)
                             .accessibilityHidden(true)
                     }
                 }
-                .padding(.horizontal, 6)
-                .padding(.vertical, 5)
+                .padding(.horizontal, WindowSpacing.small)
+                .padding(.vertical, WindowSpacing.small)
                 .background(selected ? selection : hovering ? Color.primary.opacity(0.04) : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                            in: RoundedRectangle(cornerRadius: WindowRadius.selection, style: .continuous))
                 .overlay {
                     if selected && contrast == .increased {
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        RoundedRectangle(cornerRadius: WindowRadius.selection, style: .continuous)
                             .strokeBorder(Color.primary.opacity(0.5), lineWidth: 1)
                     }
                 }
@@ -281,8 +281,8 @@ struct SetupView: View {
     }
 
     private var footer: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 7) {
+        VStack(alignment: .leading, spacing: WindowSpacing.small) {
+            HStack(spacing: WindowSpacing.related) {
                 Circle()
                     .fill(statusColor)
                     .frame(width: 8, height: 8)
@@ -291,7 +291,7 @@ struct SetupView: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 4)
+                Spacer(minLength: WindowSpacing.compact)
                 Button {
                     Task { await model.refresh() }
                 } label: {
@@ -313,23 +313,23 @@ struct SetupView: View {
                 SidebarNotice(model: model, notice: notice)
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        .padding(.horizontal, WindowSpacing.related)
+        .padding(.vertical, WindowSpacing.small)
     }
 
     private var statusColor: Color {
         if model.needsFirstRunChoice { return .secondary }
         return switch model.summary.state {
         case .checking: .secondary
-        case .allSet: .green
-        case .needsAttention: .orange
+        case .allSet: WindowPalette.success
+        case .needsAttention: WindowPalette.warning
         }
     }
 
     // MARK: Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
             headerBar
                 .frame(height: Self.headerHeight)
                 .padding(.trailing, headerRoomForWindowButtons)
@@ -347,12 +347,12 @@ struct SetupView: View {
     }
 
     private var headerBar: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: WindowSpacing.group) {
             if let detail = model.detailHeader(l10n) {
                 // The page of one thing in place of a section's list: a button back to the list, and the thing's name, which a long name may cut.
                 Button(action: model.closeDetail) {
                     Image(systemName: "chevron.backward")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(WindowType.navigation.weight(.semibold))
                         .frame(width: 16, height: 16)
                 }
                 .buttonStyle(.bordered)
@@ -362,19 +362,19 @@ struct SetupView: View {
                 .help(detail.parent)
                 .accessibilityLabel(detail.parent)
                 Text(verbatim: detail.title)
-                    .font(.system(size: 15, weight: .bold))
+                    .font(WindowType.pageTitle)
                     .lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
             } else {
                 // A section's name is short and is never cut: when the window is narrow the buttons give up their words first.
                 Text(l10n.string(model.selectedTab.titleKey))
-                    .font(.system(size: 15, weight: .bold))
+                    .font(WindowType.pageTitle)
                     .lineLimit(1)
                     .fixedSize()
                     .accessibilityAddTraits(.isHeader)
             }
 
-            Spacer(minLength: 12)
+            Spacer(minLength: WindowSpacing.group)
 
             // On the first run the card of the first section is the way in: it makes the config file from what is chosen. These two act on a
             // config that is there, and are not offered before the first look has found out whether it is.
@@ -391,7 +391,7 @@ struct SetupView: View {
     /// The two buttons of the header. Open Config is its symbol, with its words as its tooltip and for VoiceOver; Install or Repair, which a
     /// person looks for when something is wrong, keeps its words unless the window is too narrow for them.
     private func headerButtons(repairInWords: Bool) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: WindowSpacing.related) {
             // On the Config page the file is already in front of the person; there the button says where it opens it.
             let open = l10n.string(model.selectedTab == .config ? .appOpenInTextEditor : .appOpenConfig)
             Button {
@@ -455,11 +455,11 @@ struct SetupView: View {
 
         var body: some View {
             let version = newer.version ?? "?"
-            HStack(alignment: .top, spacing: 10) {
+            HStack(alignment: .top, spacing: WindowSpacing.row) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(WindowPalette.warning)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: WindowSpacing.small) {
                     // An older copy, or one of the same version that is not the one to keep (outside the Mac's Applications folder).
                     let isOlder = AppCopies.newer(newer.version, than: running.version)
                     Text(isOlder ? l10n.render(.appOlderCopyTitle(running.version ?? "?")) : l10n.string(.appOtherCopyTitle))
@@ -469,7 +469,7 @@ struct SetupView: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    HStack(spacing: 8) {
+                    HStack(spacing: WindowSpacing.related) {
                         Button(l10n.render(.appOlderCopyOpen(version))) {
                             // Both copies have one bundle identifier. Without a new instance, macOS might bring this one to the front instead (not measured;
                             // MANUAL_CHECKS section 9), and quitting it would then leave none: it quits only when the copy that opened is the newer one.
@@ -489,10 +489,10 @@ struct SetupView: View {
                         .controlSize(.small)
                     }
                 }
-                Spacer(minLength: 0)
+                Spacer(minLength: .zero)
             }
-            .padding(12)
-            .callout(.orange)
+            .padding(WindowSpacing.group)
+            .callout(WindowPalette.warning)
             .accessibilityElement(children: .contain)
         }
     }
@@ -505,15 +505,15 @@ struct SetupView: View {
         let extensionIsOn: Bool
 
         var body: some View {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: WindowSpacing.compact) {
                 NoticeLine(notice: notice, font: .callout)
                 if !notice.isProblem, !changed.isEmpty {
-                    FlowLayout(spacing: 12) {
+                    FlowLayout(spacing: WindowSpacing.group) {
                         ForEach(changed, id: \.piece) { step in
                             SetupStepMark(step: step, home: home, extensionIsOn: extensionIsOn)
                         }
                     }
-                    .padding(.leading, 22)
+                    .padding(.leading, WindowSpacing.nested)
                 }
             }
         }
@@ -616,7 +616,7 @@ struct SectionSymbol: View {
 
     var body: some View {
         Image(systemName: symbol)
-            .font(.system(size: size * 0.78, weight: .regular))
+            .font(WindowType.symbol(fitting: size))
             .foregroundStyle(color)
             .frame(width: size, height: size)
             .accessibilityHidden(true)
@@ -628,7 +628,7 @@ struct WindowBackground: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        scheme == .dark ? Color(white: 0.11) : Color.white
+        scheme == .dark ? WindowPalette.darkBackground : WindowPalette.lightBackground
     }
 }
 
@@ -639,8 +639,8 @@ struct SidebarPanel: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        (scheme == .dark ? Color(.sRGB, red: 0.102, green: 0.118, blue: 0.110, opacity: 1)
-                        : Color(.sRGB, red: 0.941, green: 0.949, blue: 0.941, opacity: 1))
+        (scheme == .dark ? WindowPalette.darkSidebar
+                        : WindowPalette.lightSidebar)
             .overlay(alignment: .trailing) {
                 Rectangle()
                     .fill(Color.primary.opacity(scheme == .dark ? 0.12 : 0.07))
