@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.6 (2026-12-03)
+
+- **Go forward in right-to-left languages.** Navigation arrows in the Finder Menu editor and Checks point left in Arabic, Persian, Hebrew, and Urdu.
+- **Read settings and config changes more easily.** The setup window shares typography, spacing, and status styles. Added and removed config lines have stronger contrast in both appearances.
+
 ## 1.4.5 (2026-12-01)
 
 - **Run Right Here on macOS Sequoia.** The Mac app, Finder extension and `rh` now support macOS 15.0 and later on Apple silicon.
