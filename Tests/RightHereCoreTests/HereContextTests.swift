@@ -174,7 +174,6 @@ struct FinderContextTests {
     }
 }
 
-
 @Suite("Links that point nowhere, and paths cut like the kernel cuts them")
 struct HereContextEdgeTests {
     private let machine = FakeSystemFacts(
@@ -222,7 +221,6 @@ struct HereContextEdgeTests {
         #expect(URL(fileURLWithPath: "/d/..\u{301}/x").lexicallyNormalized.path == "/d/..\u{301}/x")
     }
 }
-
 
 @Suite("Paths the system will not let us look at")
 struct UnreadablePathTests {

@@ -331,7 +331,6 @@ struct LiveProcessRunnerTests {
     }
 }
 
-
 private final class LimitRecorder: ProcessRunner, @unchecked Sendable {
     private let lock = NSLock()
     private var seen: [Duration?] = []

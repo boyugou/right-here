@@ -7,7 +7,6 @@ import RightHereCore
 import RightHereKit
 @testable import AppModel
 
-
 /// Answers the questions the window asks of the Mac as a scripted Mac would: pluginkit says whether the Finder extension is switched on, the login shell finds no agent
 /// command, everything else succeeds with nothing to say. It notes what it was asked.
 final class ScriptedMac: ProcessRunner, Sendable {

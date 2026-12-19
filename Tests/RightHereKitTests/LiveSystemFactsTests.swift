@@ -139,7 +139,6 @@ struct LiveOnDiskPathTests {
     }
 }
 
-
 @Suite("LiveSystemFacts: apps that run shell scripts")
 struct LiveSystemFactsShellAppTests {
     /// What an app says of itself in its `Info.plist` (no code of it runs): Terminal says it runs shell scripts (`CFBundleTypeRole` `Shell`), TextEdit does not, and an app

@@ -345,7 +345,6 @@ struct SetupStepMark: View {
         step.outcome == .skipped || step.outcome == .failed ? step.detail : nil
     }
 
-
     /// The extension is put in place and still switched off: in place, and not done, so not the green mark of the others.
     private var waitsForTheSwitch: Bool {
         step.piece == .finderExtension && !extensionIsOn && [.created, .updated, .unchanged].contains(step.outcome)

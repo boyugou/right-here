@@ -234,5 +234,4 @@ struct FirstRunCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .callout(.accentColor)
     }
-
 }

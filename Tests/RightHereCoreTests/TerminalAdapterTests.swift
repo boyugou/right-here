@@ -574,8 +574,6 @@ struct TerminalAdapterTests {
     }
 }
 
-
-
 @Suite("WezTerm and kitty start through LaunchServices")
 struct ArgumentTerminalTests {
     private func facts() -> FakeSystemFacts {

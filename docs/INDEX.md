@@ -82,3 +82,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0038 Support macOS Sequoia](decisions/0038-macos-sequoia.md)
 - [0039 Shared design tokens for the setup window](decisions/0039-setup-window-design-tokens.md)
 - [0040 Shared agent instructions and early verification](decisions/0040-shared-agent-instructions.md)
+- [0041 Swift safety and formatting checks](decisions/0041-swift-style.md)

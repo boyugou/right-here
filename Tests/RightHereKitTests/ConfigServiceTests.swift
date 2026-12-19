@@ -231,7 +231,7 @@ struct ConfigServiceTests {
         #expect(work.text == Self.sample.replacingOccurrences(of: "terminal = \"ghostty\" # keep", with: "terminal = \"terminal\" # keep"))
         #expect(change.changed && change.written)
         #expect(change.summary == "set general.terminal = \"terminal\"")
-        #expect(change.diff == ["@@ -1,5 +1,5 @@", " # Mine.", " [general]", "-terminal = \"ghostty\" # keep", "+terminal = \"terminal\" # keep", " agents = [\"claude\", \"codex\"]", " ", ])
+        #expect(change.diff == ["@@ -1,5 +1,5 @@", " # Mine.", " [general]", "-terminal = \"ghostty\" # keep", "+terminal = \"terminal\" # keep", " agents = [\"claude\", \"codex\"]", " ",])
         #expect(change.file == work.paths.configFile.path && change.target == .shared)
     }
 

@@ -10,6 +10,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 }
 
 uv run script/verify_package_contract.py
+uv run script/swift_style.py
+uv run script/test_swift_style.py
 uv run script/verify_localizations.py
 uv run script/verify_window_styles.py
 uv run script/verify_file_sizes.py

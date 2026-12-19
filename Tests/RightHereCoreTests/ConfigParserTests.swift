@@ -453,7 +453,6 @@ struct TrappingTextTests {
     }
 }
 
-
 @Suite("Truncated configs")
 struct TruncatedConfigTests {
     /// A file cut off anywhere (a disk that filled up, a half-saved editor buffer) must be a diagnostic, never a crash:

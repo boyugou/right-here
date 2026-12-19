@@ -1,0 +1,8 @@
+# Whitespace only. Preserve multiline examples, test names and expression layout.
+--swiftversion 6.2
+--exclude .build,dist,**/*.generated.swift
+--rules blankLineAfterImports,blankLinesAtEndOfScope,blankLinesAtStartOfScope,consecutiveBlankLines
+--rules linebreakAtEndOfFile,linebreaks,trailingSpace
+--rules spaceAroundBraces,spaceAroundBrackets,spaceAroundGenerics,spaceAroundParens
+--rules spaceInsideBraces,spaceInsideBrackets,spaceInsideGenerics,spaceInsideParens
+--trimwhitespace nonblank-lines

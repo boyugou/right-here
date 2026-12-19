@@ -101,4 +101,3 @@ public final class InterruptGuard: Sendable {
         taken.forEach { $0.cancel() }
     }
 }
-

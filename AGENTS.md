@@ -17,5 +17,5 @@ Read [docs/INDEX.md](docs/INDEX.md) for the architecture, user-facing guides and
 - Use the product's own launch probe for desktop checks. See [manual checks](docs/development/MANUAL_CHECKS.md) before running it. Do not drive other applications with shell-level Apple events or UI scripting.
 - For new config settings, check ConfigTrust and ConfigParity. For user-visible app/menu text, use the string catalog, numbered placeholders, and typed LocalizedMessage constructors. Translate all shipped languages and regenerate with script/compile_localizations.py. CLI and MCP output remains English.
 - Use WindowDesign for setup window styles and semantic navigation symbols. Render changed screens from sample data using `script/preview_setup.sh out.png en --demo`. Use --real-controls when changing native controls, and check light and dark appearance.
-- No force unwraps outside tests. Use Sendable across actors. Add a regression test for each fix.
+- Use Sendable across actors. Add a regression test for each fix.
 - Run `script/verify_static.sh` before each commit and `script/verify_all.sh` before pushing. After changing a protection in [DESIGN.md, section 9](docs/DESIGN.md#9-security), run `script/mutation_check.py`. Add a mutation for each new protection. Use uv for Python. Commit in small verified steps.

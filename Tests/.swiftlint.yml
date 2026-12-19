@@ -1,0 +1,5 @@
+# A few tests intentionally call the same function twice to check determinism.
+disabled_rules:
+  - identical_operands
+  - force_unwrapping
+  - force_try

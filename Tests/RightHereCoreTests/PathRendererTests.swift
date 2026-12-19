@@ -367,4 +367,3 @@ struct OnDiskSpellingTests {
         #expect(PathRenderer(facts: facts()).render(URL(fileURLWithPath: Self.typed), style: style) == expected)
     }
 }
-

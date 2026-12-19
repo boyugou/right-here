@@ -531,7 +531,6 @@ struct SetupView: View {
         case .folders: FoldersPage(model: model)
         }
     }
-
 }
 
 extension View {
@@ -605,7 +604,6 @@ extension SetupTab {
         case .folders: "folder"
         }
     }
-
 }
 
 /// A shared optical size for navigation and settings symbols, without a second colored surface behind every one.

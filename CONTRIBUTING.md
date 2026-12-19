@@ -33,11 +33,18 @@ Contributions are welcome. Right Here uses the Apache-2.0 license.
 ```sh
 swift build                    # the libraries and rh
 swift test                     # the tests; none of them touches your home folder, Finder or your apps
-./script/verify_static.sh       # source checks without an app build
+./script/swift_style.py        # read-only SwiftFormat and SwiftLint checks
+./script/swift_style.py --format  # apply spacing changes, then check again
+./script/verify_static.sh      # source checks without an app build
 ./script/verify_all.sh         # the gate: what CI runs
 ./script/install_local.sh      # builds the app and installs it for you
 ./script/mutation_check.py     # removes each protection in a copy of HEAD and expects a test to fail (slow)
 ```
+
+The first style check downloads the pinned SwiftFormat and SwiftLint releases from GitHub (about 15 MB)
+and verifies their checksums. Later runs use `.build/swift-tools` offline. The same checks run in
+`verify_static.sh`, `verify_all.sh` and CI. Review the diff after formatting. Fix lint errors in code.
+See [the rule choices](docs/decisions/0041-swift-style.md).
 
 The gate builds `rh`, the app and the Finder extension. It runs the tests and checks:
 

@@ -204,7 +204,6 @@ struct ConfigStoreSizeTests {
     }
 }
 
-
 @Suite("ConfigStore: a file that is there and cannot be read")
 struct ConfigStoreUnreadableTests {
     private func locked(_ file: URL) throws {

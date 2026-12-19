@@ -188,4 +188,3 @@ extension String {
         "\"" + scalarReplacing(["\\": "\\\\", "\"": "\\\""]).withControlCharactersEscaped + "\""
     }
 }
-

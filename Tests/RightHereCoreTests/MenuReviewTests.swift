@@ -56,8 +56,6 @@ private func drawsInOnePiece(_ name: String, in text: String) -> Bool {
     return drawn.count == range.length && zip(drawn, drawn.dropFirst()).allSatisfy { $1 == $0 + 1 }
 }
 
-
-
 @Suite("The Finder menu, after an independent review")
 struct MenuReviewTests {
     /// Finder names a target that is no file URL and nothing is selected: a right-click on a server or a share in the sidebar, or in a
@@ -89,7 +87,6 @@ struct MenuReviewTests {
             #expect(refused.isEmpty, "\(kind.rawValue) menu with nothing to act on offers \(refused.count) entries that `rh run` refuses with \"There is no folder or selection to act on.\": \(refused)")
         }
     }
-
 
     /// The person keeps an app (`Foo.app`) or a package document (`Notes.rtfd`) in the Favorites of Finder's sidebar and right-clicks it
     /// there. Finder names the sidebar item as the menu's target, and `HereContext.finder` makes a sidebar target the container, the

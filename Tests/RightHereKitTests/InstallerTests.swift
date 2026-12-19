@@ -574,7 +574,6 @@ struct InstallerServicesTests {
     }
 }
 
-
 @Suite("FinderExtensionManager: a registration has to stay")
 struct ExtensionRegistrationTests {
     private let appex = "/Users/me/Applications/Right Here.app/Contents/PlugIns/FinderExtension.appex"
@@ -605,7 +604,6 @@ struct ExtensionRegistrationTests {
         #expect(try await FinderExtensionManager(runner: runner).registerAndConfirm(appexPath: appex, settle: .zero))
     }
 }
-
 
 @Suite("Installer.unquote")
 struct UnquoteTests {
@@ -729,4 +727,3 @@ struct InstallerAtomicityTests {
         #expect(names == ["rh"], "\(names)")
     }
 }
-

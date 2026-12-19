@@ -569,7 +569,6 @@ struct PlannerTests {
     }
 }
 
-
 @Suite("Planner: named paths must exist, and roles must match")
 struct PlannerNamedPathTests {
     private let existing = "/Users/tester/code/app/a.txt"
@@ -679,7 +678,6 @@ struct PlannerNamedPathTests {
     }
 }
 
-
 @Suite("Planner: paths the system will not let us look at")
 struct PlannerUnreadablePathTests {
     private func facts() -> FakeSystemFacts {
@@ -718,7 +716,6 @@ struct PlannerUnreadablePathTests {
     }
 }
 
-
 @Suite("Planner: new files in a folder that cannot be searched")
 struct PlannerNewFileUnreadableTests {
     @Test func aFolderWhoseNamesCannotBeLookedUpIsAPermissionErrorNotTenThousandLookups() {
@@ -737,7 +734,6 @@ struct PlannerNewFileUnreadableTests {
         #expect(NewFileNamer.firstFreeName(for: template, in: URL(fileURLWithPath: "/d"), facts: plain) == .free("untitled 2.txt"))
     }
 }
-
 
 @Suite("Planner: notices say when the result is not exactly what was selected")
 struct PlannerNoticeTests {
@@ -801,4 +797,3 @@ struct CurrentDirectoryTargetTests {
         #expect(plan.steps.first.map { "\($0)".contains("/Users/tester/code/app") } == true)
     }
 }
-

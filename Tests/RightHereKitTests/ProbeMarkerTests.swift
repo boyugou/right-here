@@ -169,4 +169,3 @@ private final class Recorder: @unchecked Sendable {
     func add(_ event: String) { lock.lock(); items.append(event); lock.unlock() }
     var events: [String] { lock.lock(); defer { lock.unlock() }; return items }
 }
-

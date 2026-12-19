@@ -102,7 +102,6 @@ public struct SetupActions: Sendable {
         return loaded.localFileExists && !loaded.fileExists ? paths.localConfigFile : paths.configFile
     }
 
-
     /// What a change of the config made in the window came to: what it did, so that it can be said and taken back, or why it was refused, or the agents it would make start without
     /// their permission prompts that the person did not agree to (nothing was written; the window asks).
     public struct ConfigEditResult: Sendable, Equatable {

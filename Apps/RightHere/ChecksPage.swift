@@ -67,7 +67,6 @@ struct CheckRow: View {
     var perform: (SetupFixAction) -> Void = { _ in }
     @Environment(\.localizer) private var l10n
 
-
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.group) {
             Image(systemName: symbol)

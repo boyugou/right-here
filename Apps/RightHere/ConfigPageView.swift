@@ -342,7 +342,6 @@ private struct ConfigTextEditor: View {
     }
 }
 
-
 /// On the Overview, a line that says changes wait for the person, with the way to the page where they are.
 struct ProposalsNotice: View {
     let model: SetupModel

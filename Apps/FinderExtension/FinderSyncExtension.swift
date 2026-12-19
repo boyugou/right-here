@@ -295,4 +295,3 @@ private final class MainThreadOwner: @unchecked Sendable {
     init(_ target: FinderSyncExtension) { self.target = target }
     var object: FinderSyncExtension? { target }
 }
-
