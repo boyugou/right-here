@@ -3,38 +3,6 @@ import Testing
 import RightHereCore
 @testable import RightHereKit
 
-/// What a third independent review of `rh config sync` found (2026-11-12): what the folder's copy costs every look at it, and a change of what a click starts
-/// that the assistant's gate waits for and a pull does not list.
-private struct Fixture {
-    let root: URL
-    let paths: RHPaths
-    let remote: URL
-    var local: URL { paths.configFile }
-    var remoteFile: URL { remote.appendingPathComponent("config.toml") }
-    var sync: ConfigSync { ConfigSync(paths: paths) }
-
-    init() throws {
-        root = try makeTemporaryDirectory()
-        let config = root.appendingPathComponent("config")
-        try FileManager.default.createDirectory(at: config, withIntermediateDirectories: true)
-        paths = RHPaths(environment: ["RH_CONFIG_DIR": config.path], home: root.appendingPathComponent("home"))
-        remote = root.appendingPathComponent("remote")
-        try FileManager.default.createDirectory(at: remote, withIntermediateDirectories: true)
-    }
-
-    /// A Mac that pushed `local`, after which the folder's copy became `folder`.
-    static func synced(local: String, folder: String) throws -> Fixture {
-        let f = try Fixture()
-        try local.write(to: f.local, atomically: true, encoding: .utf8)
-        try f.sync.enable(folder: f.remote.path)
-        try f.sync.push()
-        try folder.write(to: f.remoteFile, atomically: true, encoding: .utf8)
-        return f
-    }
-
-    func cleanUp() { try? FileManager.default.removeItem(at: root) }
-}
-
 private func seconds(_ body: () throws -> Void) rethrows -> Double {
     let start = ContinuousClock.now
     try body()
@@ -58,7 +26,7 @@ struct SyncCopyCostTests {
         }
         #expect(copy.utf8.count < ConfigParser.maxBytes / 10)
         #expect(!ConfigParser.parse(copy).hasErrors, "the copy is a valid config, which status and the doctor read as it is")
-        let f = try Fixture.synced(local: "[general]\nterminal = \"terminal\"\n", folder: copy); defer { f.cleanUp() }
+        let f = try SyncFixture.synced(local: "[general]\nterminal = \"terminal\"\n", folder: copy); defer { f.cleanUp() }
         var report: ConfigSync.Report?
         let status = try seconds { report = try f.sync.status() }
         #expect(report?.pendingCommands.isEmpty == false)
@@ -71,7 +39,7 @@ struct SyncCopyCostTests {
     /// joined into one detail line, which the setup window shows as a row, `rh doctor --json` and the MCP doctor tool hand to an assistant, and the row about the
     /// commands (`sync.commands`) keeps to three and a count. 20,000 such names (230 digits each) made one row of 5 MB in 1 s; 2,000 are enough to show it.
     @Test func theRowAboutConflictCopiesStaysARowHoweverManyTheFolderHolds() throws {
-        let f = try Fixture.synced(local: "[general]\nterminal = \"terminal\"\n", folder: "[general]\nterminal = \"terminal\"\n"); defer { f.cleanUp() }
+        let f = try SyncFixture.synced(local: "[general]\nterminal = \"terminal\"\n", folder: "[general]\nterminal = \"terminal\"\n"); defer { f.cleanUp() }
         let digits = String(repeating: "9", count: 230)
         for index in 0..<2_000 {
             FileManager.default.createFile(atPath: f.remote.appendingPathComponent("config \(digits)\(index).toml").path, contents: nil)
@@ -94,7 +62,7 @@ struct SyncLeftConfigTests {
         var copy = local
         for index in 0..<1_100 { copy += "k\(index).a = 1\n" }
         #expect(SyncValidation.check(Data(copy.utf8)).isEmpty, "the copy is one a pull takes")
-        let f = try Fixture.synced(local: local, folder: copy); defer { f.cleanUp() }
+        let f = try SyncFixture.synced(local: local, folder: copy); defer { f.cleanUp() }
         try "[general]\nlanguage = \"de\"\n".write(to: f.paths.localConfigFile, atomically: true, encoding: .utf8)
         // Either the pull refuses what this Mac could not read, or this Mac reads what it pulled.
         guard (try? f.sync.pull()) != nil else { return }
@@ -107,7 +75,7 @@ struct SyncLeftConfigTests {
 
 @Suite("Config sync, a third review: how a click starts an agent")
 struct SyncAgentRouteTests {
-    private func refusedChanges(_ f: Fixture) -> [LaunchCommands.Change]? {
+    private func refusedChanges(_ f: SyncFixture) -> [LaunchCommands.Change]? {
         do { try f.sync.pull() } catch ConfigSyncError.commandsNeedApproval(let changes, _, _) { return changes } catch { Issue.record("another error: \(error)") }
         return nil
     }
@@ -118,21 +86,21 @@ struct SyncAgentRouteTests {
     @Test func aCopyThatPutsAnAgentInTheMenuThroughItsDesktopAppIsListedAsTheSettingIs() throws {
         let local = "[general]\nterminal = \"terminal\"\nagents = [\"codex\"]\n\n[agent.codex]\nargs = [\"--sandbox\", \"read-only\"]\n"
         // Control: the setting is asked about.
-        let setting = try Fixture.synced(local: local, folder: local + "launcher = \"desktop\"\n"); defer { setting.cleanUp() }
+        let setting = try SyncFixture.synced(local: local, folder: local + "launcher = \"desktop\"\n"); defer { setting.cleanUp() }
         let listed = try #require(refusedChanges(setting))
         #expect(listed.map(\.place).contains { $0.hasPrefix("[agent.codex] launcher") }, "\(listed.map(\.line))")
         // The item: the same route for a click on it.
         for items in ["[menu]\nitems = [\"agent.codex@desktop\"]\n", "[services]\nitems = [\"agent.codex@desktop\"]\n"] {
             let copy = local + "\n" + items
             #expect(!ConfigParser.parse(copy).hasErrors, "\(ConfigParser.parse(copy).diagnostics.map(\.message))")
-            let f = try Fixture.synced(local: local, folder: copy); defer { f.cleanUp() }
+            let f = try SyncFixture.synced(local: local, folder: copy); defer { f.cleanUp() }
             #expect(refusedChanges(f) != nil, "the pull took \(items.debugDescription), which starts Codex without --sandbox read-only, without asking")
         }
         // Claude Code's terminal link does the same: `claude-cli://open?cwd=...` starts it without the plan mode its command keeps it in.
         let claude = "[general]\nterminal = \"terminal\"\nagents = [\"claude\"]\n\n[agent.claude]\ncommand = \"claude --permission-mode plan\"\n"
         let copy = claude + "\n[menu]\nitems = [\"agent.claude@link\"]\n"
         #expect(!ConfigParser.parse(copy).hasErrors, "\(ConfigParser.parse(copy).diagnostics.map(\.message))")
-        let f = try Fixture.synced(local: claude, folder: copy); defer { f.cleanUp() }
+        let f = try SyncFixture.synced(local: claude, folder: copy); defer { f.cleanUp() }
         #expect(refusedChanges(f) != nil, "the pull took agent.claude@link, which starts Claude Code without --permission-mode plan, without asking")
     }
 }
@@ -160,7 +128,7 @@ struct SyncDefaultTerminalTests {
         #expect((try? DefaultApps(config: parsed(local), facts: facts).commandTerminal())?.id == "terminal")
         #expect((try? DefaultApps(config: parsed(copy), facts: facts).commandTerminal())?.id == "ghostty")
         #expect(ConfigTrust.approvals(changingFrom: parsed(local), to: parsed(copy), facts: facts).map(\.key).contains("terminal.*.template"))
-        let f = try Fixture.synced(local: local, folder: copy); defer { f.cleanUp() }
+        let f = try SyncFixture.synced(local: local, folder: copy); defer { f.cleanUp() }
         var refused = false
         do { try f.sync.pull() } catch ConfigSyncError.commandsNeedApproval { refused = true }
         let now = (try? String(contentsOf: f.local, encoding: .utf8)) ?? ""

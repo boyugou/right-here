@@ -43,7 +43,7 @@ The gate builds `rh`, the app and the Finder extension. It runs the tests and ch
 
 - the translations,
 - shared setup-window design tokens and directional symbols,
-- implementation file sizes (800 lines for source and scripts, 1,000 for tests, with explicit limits on existing large suites),
+- implementation file sizes (800 lines for source and scripts, 1,000 for tests),
 - the config schema,
 - the guides that `rh docs` prints,
 - the commands and links in the documents and coverage of the documentation index,

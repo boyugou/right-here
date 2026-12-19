@@ -1,4 +1,4 @@
-"""Keep implementation files reviewable and limit growth in the remaining large test suites."""
+"""Check size limits for handwritten code and tests."""
 
 from pathlib import Path
 import subprocess
@@ -10,12 +10,6 @@ LIMITS = {
     "Sources": 800,
     "script": 800,
     "Tests": 1000,
-}
-EXISTING_TEST_SUITES = {
-    "Tests/RightHereCoreTests/ConfigParserTests.swift": (1287, "config syntax and diagnostics"),
-    "Tests/RightHereKitTests/ConfigSyncTests.swift": (1359, "sync and trust cases"),
-    "Tests/RightHereKitTests/GitGuardTests.swift": (1156, "Git boundary cases"),
-    "Tests/RightHereMCPTests/MCPServerTests.swift": (1330, "MCP transport and tool cases"),
 }
 GENERATED_SOURCES = {
     "Sources/RightHereCore/Localization/Localizations.generated.swift",
@@ -36,12 +30,11 @@ def main() -> int:
             continue
         if relative in GENERATED_SOURCES:
             continue
-        limit, reason = EXISTING_TEST_SUITES.get(relative, (LIMITS[Path(relative).parts[0]], ""))
+        limit = LIMITS[Path(relative).parts[0]]
         size = len(path.read_text(encoding="utf-8").splitlines())
         checked += 1
         if size > limit:
-            suffix = f" (existing limit for {reason})" if reason else ""
-            errors.append(f"{relative} has {size} lines, max {limit}{suffix}")
+            errors.append(f"{relative} has {size} lines, max {limit}")
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
