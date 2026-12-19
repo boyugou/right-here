@@ -10,11 +10,13 @@ that). This reads every `rh ...` command in the user-facing documentation, the p
 agent playbook, and asks the built `rh` whether the subcommand exists and its `--help` mentions each flag
 (nothing is run but `--help`); and it checks that every relative link in every Markdown file points at a file.
 
-Needs a built `rh`: `swift build` first.
+The command check needs a built `rh`: `swift build` first.
 
     ./script/verify_docs.py                       uses .build/debug/rh
+    ./script/verify_docs.py --links-only          check links and index coverage before building
     RH=/path/to/rh ./script/verify_docs.py
 """
+import argparse
 import os
 import re
 import shlex
@@ -106,8 +108,13 @@ def problem(command: str) -> str | None:
 
 def broken_links() -> list[str]:
     problems = []
-    for markdown in sorted(ROOT.rglob("*.md")):
-        if ".build" in markdown.parts or ".git" in markdown.parts:
+    files = subprocess.check_output(
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.md"],
+        cwd=ROOT,
+    ).decode().split("\0")
+    for name in sorted(set(files) - {""}):
+        markdown = ROOT / name
+        if not markdown.is_file():
             continue
         for match in re.finditer(r"\[[^\]]*\]\(([^)#\s]+)(?:#[^)]*)?\)", markdown.read_text(encoding="utf-8")):
             target = match.group(1)
@@ -130,6 +137,16 @@ def unindexed_documents() -> list[str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Check documentation against the repository.")
+    parser.add_argument("--links-only", action="store_true", help="check links and index coverage without rh")
+    args = parser.parse_args()
+    problems = broken_links() + unindexed_documents()
+    if args.links_only:
+        if problems:
+            print("\n".join(problems), file=sys.stderr)
+            return 1
+        print("ok: documentation links and index coverage")
+        return 0
     if not os.access(RH, os.X_OK):
         print(f"no rh at {RH}; run `swift build` first", file=sys.stderr)
         return 2
@@ -138,7 +155,6 @@ def main() -> int:
         if source.exists():
             for command in commands(source.read_text(encoding="utf-8")):
                 seen.setdefault(command, set()).add(source.name)
-    problems = broken_links() + unindexed_documents()
     for command, where in sorted(seen.items()):
         why = problem(command)
         if why:

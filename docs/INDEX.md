@@ -22,7 +22,7 @@ Start from the current main. Preserve work on an older line separately and compa
 a cached remote-tracking ref does not establish the current baseline.
 
 - [`../CONTRIBUTING.md`](../CONTRIBUTING.md): how to build, test and contribute.
-- [`../CLAUDE.md`](../CLAUDE.md): the rules for coding agents that work in this repository.
+- [`../AGENTS.md`](../AGENTS.md): the rules for coding agents that work in this repository.
 - [`DESIGN.md`](DESIGN.md): the architecture, the decisions, and the facts about the platform that we verified. Section 9 lists the
   safety rules.
 - [`development/SETUP.md`](development/SETUP.md): build, install and test.
@@ -81,3 +81,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0037 Two macOS editions](decisions/0037-two-macos-editions.md)
 - [0038 Support macOS Sequoia](decisions/0038-macos-sequoia.md)
 - [0039 Shared design tokens for the setup window](decisions/0039-setup-window-design-tokens.md)
+- [0040 Shared agent instructions and early verification](decisions/0040-shared-agent-instructions.md)

@@ -52,25 +52,29 @@ struct ContributorDocumentsTests {
 
     // MARK: the gate
 
-    /// A temporary copy of `script/verify_all.sh` and `script/build_app.sh`, with stand-ins that record that they were started.
+    /// Temporary copies of the verification and build scripts with stand-ins that record when they run.
     private struct Gate {
         let root: URL
         let stubs: URL
         var marker: URL { root.appendingPathComponent("started.log") }
 
-        init(stubbing names: [String]) throws {
+        init(stubbing names: [String], failing: Set<String> = []) throws {
             root = FileManager.default.temporaryDirectory.appendingPathComponent("rh-gate-\(UUID().uuidString)")
             stubs = root.appendingPathComponent("stubs")
             let scripts = root.appendingPathComponent("script")
             for folder in [stubs, scripts] { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
-            for name in ["verify_all.sh", "build_app.sh"] {
+            for name in ["verify_all.sh", "verify_static.sh", "build_app.sh"] {
                 try FileManager.default.copyItem(at: ContributorDocumentsTests.repository.appendingPathComponent("script/\(name)"),
                                                  to: scripts.appendingPathComponent(name))
             }
+            try Data().write(to: root.appendingPathComponent("AGENTS.md"))
+            try FileManager.default.createSymbolicLink(atPath: root.appendingPathComponent("CLAUDE.md").path,
+                                                        withDestinationPath: "AGENTS.md")
             // The public-safety check is not what is being tested.
             try write("#!/bin/bash\nexit 0\n", to: scripts.appendingPathComponent("verify_public_safety.sh"))
             for name in names {
-                try write("#!/bin/bash\necho \"\(name) $*\" >> \"\(marker.path)\"\nexit 0\n", to: stubs.appendingPathComponent(name))
+                let status = failing.contains(name) ? 1 : 0
+                try write("#!/bin/bash\necho \"\(name) $*\" >> \"\(marker.path)\"\nexit \(status)\n", to: stubs.appendingPathComponent(name))
             }
         }
 
@@ -125,6 +129,25 @@ struct ContributorDocumentsTests {
         #expect(result.status != 0)
         #expect(result.error.contains("uv"), "the failure does not name uv: \(result.error)")
         #expect(!gate.started.contains("swift build"), "the slow steps ran before the missing tool was noticed: \(gate.started)")
+    }
+
+    @Test func aFailedStaticCheckStopsTheGateBeforeTheBuild() throws {
+        let gate = try Gate(stubbing: ["swift", "uv"], failing: ["uv"]); defer { gate.cleanUp() }
+        let result = try gate.run()
+        #expect(result.status != 0)
+        #expect(gate.started.contains("uv run script/verify_package_contract.py"))
+        #expect(!gate.started.contains("swift build"))
+    }
+
+    @Test func aSeparateInstructionCopyIsRejectedBeforeTheBuild() throws {
+        let gate = try Gate(stubbing: ["swift", "uv"]); defer { gate.cleanUp() }
+        let copy = gate.root.appendingPathComponent("CLAUDE.md")
+        try FileManager.default.removeItem(at: copy)
+        try Data("A separate copy".utf8).write(to: copy)
+        let result = try gate.run()
+        #expect(result.status != 0)
+        #expect(result.error.contains("AGENTS.md"))
+        #expect(!gate.started.contains("swift build"))
     }
 
     /// `verify_public_safety.sh` read only `git ls-files`, so a new file passed until it was staged: run before `git add`, the check said

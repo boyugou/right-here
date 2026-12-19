@@ -5,7 +5,7 @@ Contributions are welcome. Right Here uses the Apache-2.0 license.
 - When you take part, you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Report a vulnerability in private. [`SECURITY.md`](SECURITY.md) says how.
 - [`docs/INDEX.md`](docs/INDEX.md) lists the design notes and the decision records.
-- [`CLAUDE.md`](CLAUDE.md) is for coding agents. This page has everything that a person needs.
+- [`AGENTS.md`](AGENTS.md) is for coding agents. This page has everything that a person needs.
 
 ## Your contribution's license
 
@@ -33,6 +33,7 @@ Contributions are welcome. Right Here uses the Apache-2.0 license.
 ```sh
 swift build                    # the libraries and rh
 swift test                     # the tests; none of them touches your home folder, Finder or your apps
+./script/verify_static.sh       # source checks without an app build
 ./script/verify_all.sh         # the gate: what CI runs
 ./script/install_local.sh      # builds the app and installs it for you
 ./script/mutation_check.py     # removes each protection in a copy of HEAD and expects a test to fail (slow)

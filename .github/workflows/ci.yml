@@ -38,8 +38,14 @@ jobs:
       - name: Shells and check tools
         # fish reads quoting differently from sh, bash and zsh, and nushell takes no escape inside single quotes; their tests are skipped where they are missing.
         run: brew install fish nushell uv
+      - name: Static checks
+        run: ./script/verify_static.sh
       - name: Build
         run: swift build
+      - name: Config schema and documented commands
+        run: |
+          uv run script/verify_config_schema.py
+          uv run script/verify_docs.py
       - name: Test
         run: |
           swift test --filter RightHereCoreTests.
@@ -76,27 +82,6 @@ jobs:
           path: ${{ runner.temp }}/right-here-deployment/
           if-no-files-found: error
           retention-days: 2
-      - name: Localization catalog
-        run: uv run script/verify_localizations.py
-      - name: Window style and source size
-        run: |
-          uv run script/verify_window_styles.py
-          uv run script/verify_file_sizes.py
-      - name: Config schema
-        run: uv run script/verify_config_schema.py
-      - name: Mutation patterns
-        run: uv run script/mutation_check.py --check
-      - name: Embedded guides
-        run: uv run script/compile_docs.py --check
-      - name: "Documentation: commands and links"
-        run: uv run script/verify_docs.py
-      - name: Setup evaluation document
-        run: uv run script/setup_evaluation.py check
-      - name: Version
-        run: |
-          uv run script/verify_version.py
-          uv run script/test_publish_site_release.py
-          uv run script/test_verify_testflight.py
       - name: Wording of macOS's own labels
         # Reads the names this runner's macOS ships for the Settings panes and two Finder menu items, and compares ours; it depends on the
         # macOS version, so it is not part of verify_all.sh. It does not fail the run: it says where a version differs.
@@ -105,8 +90,6 @@ jobs:
       - name: Where this macOS keeps the names of the Settings panes
         continue-on-error: true
         run: ./script/verify_macos_wording.py --layout
-      - name: Public safety
-        run: ./script/verify_public_safety.sh
 
   sequoia-deployment:
     needs: test

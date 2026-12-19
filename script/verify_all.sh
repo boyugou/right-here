@@ -12,7 +12,10 @@ command -v uv >/dev/null || { echo "error: uv is not installed, and the checks a
 # `xcodebuild` exists on every Mac, as a shim that fails unless a full Xcode is selected, so ask it for its version.
 xcodebuild -version >/dev/null 2>&1 && have_xcode=1 || have_xcode=0
 
+./script/verify_static.sh
 swift build
+uv run script/verify_config_schema.py
+uv run script/verify_docs.py
 # The sync latency benchmark measures wall time. Keep its original workload and deadline,
 # and give it a separate run so other test suites do not consume the same CPU time.
 swift test --skip SyncCopyCostTests
@@ -34,15 +37,3 @@ if command -v xcodegen >/dev/null && [[ "$have_xcode" == 1 ]]; then
 else
     echo "note: xcodegen or a full Xcode (not only the Command Line Tools) is missing, so the app and extension were not built" >&2
 fi
-uv run script/verify_localizations.py
-uv run script/verify_window_styles.py
-uv run script/verify_file_sizes.py
-uv run script/verify_config_schema.py
-uv run script/compile_docs.py --check
-uv run script/verify_docs.py
-uv run script/setup_evaluation.py check
-uv run script/verify_version.py
-uv run script/test_publish_site_release.py
-uv run script/test_verify_testflight.py
-uv run script/mutation_check.py --check
-./script/verify_public_safety.sh
