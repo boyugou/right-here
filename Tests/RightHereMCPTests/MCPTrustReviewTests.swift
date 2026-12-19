@@ -92,7 +92,8 @@ struct DefaultTerminalTrustTests {
         let result = try await harness.call("right_here_config_edit", ["operation": .string("set"), "key": .string("disabled"), "values": .array([.string("terminal")]), "local": .bool(true)])
         let after = try await harness.plan("open.terminal")
         let agent = try await harness.plan("agent.claude")
-        // What the click starts now, whether or not the change was waited for.
+        #expect(after == before)
+        #expect(!agent.contains("/usr/bin/ssh"), "\(agent)")
         #expect(result["structuredContent"]?["proposed"]?.boolValue == true, "a change that makes every click start through a command template waits for the person: \(TrustHarness.text(result))")
         #expect(harness.file("config.local.toml") == nil, "nothing is written by the tool call")
     }
@@ -106,6 +107,7 @@ struct DefaultTerminalTrustTests {
 
         let result = try await harness.call("right_here_config_edit", ["operation": .string("unset"), "key": .string("general.terminal")])
         let after = try await harness.plan("open.terminal")
+        #expect(!after.contains("/usr/bin/ssh"), "\(after)")
         #expect(result["structuredContent"]?["proposed"]?.boolValue == true, "\(TrustHarness.text(result))")
         #expect(harness.file("config.toml") == shared)
     }
@@ -117,6 +119,7 @@ struct DefaultTerminalTrustTests {
         let harness = try TrustHarness(config: shared, applications: terminalApp.merging(ghosttyApp) { a, _ in a }); defer { harness.cleanUp() }
         let result = try await harness.call("right_here_config_edit", ["operation": .string("set"), "key": .string("general.terminal"), "values": .array([.string("alacritty")])])
         let after = try await harness.plan("open.terminal")
+        #expect(!after.contains("/usr/bin/ssh"), "\(after)")
         #expect(result["structuredContent"]?["proposed"]?.boolValue == true, "\(TrustHarness.text(result))")
     }
 
@@ -140,7 +143,7 @@ struct ToolLimitTests {
         let harness = try TrustHarness(config: "[general]\nterminal = \"ghostty\"\n", applications: ghosttyApp, runner: runner, executionLimit: .seconds(1)); defer { harness.cleanUp() }
         let clock = ContinuousClock()
         let start = clock.now
-        let result = try await harness.call("right_here_worktree", ["operation": .string("create"), "path": .string("/Users/tester/code/app"), "branch": .string("review-probe")])
+        _ = try await harness.call("right_here_worktree", ["operation": .string("create"), "path": .string("/Users/tester/code/app"), "branch": .string("review-probe")])
         let took = clock.now - start
         #expect(runner.unboundedCalls.isEmpty, "every git the tool starts has a limit: \(runner.unboundedCalls)")
         #expect(took < .seconds(10), "the call came back after \(took)")

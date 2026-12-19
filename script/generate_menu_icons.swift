@@ -144,11 +144,20 @@ func configure(_ ctx: CGContext) {
     ctx.setFillColor(CGColor(gray: 0, alpha: 1))
 }
 
-func pdfData(_ glyph: Glyph) -> Data {
+enum RenderingError: Error {
+    case pdf(String)
+    case bitmap
+    case png
+}
+
+func pdfData(_ glyph: Glyph) throws -> Data {
     let data = NSMutableData()
     var box = CGRect(x: 0, y: 0, width: 16, height: 16)
     let info: [CFString: Any] = [kCGPDFContextCreator: "Right Here icon generator", kCGPDFContextTitle: glyph.name]
-    let ctx = CGContext(consumer: CGDataConsumer(data: data)!, mediaBox: &box, info as CFDictionary)!
+    guard let consumer = CGDataConsumer(data: data),
+          let ctx = CGContext(consumer: consumer, mediaBox: &box, info as CFDictionary) else {
+        throw RenderingError.pdf(glyph.name)
+    }
     ctx.beginPDFPage(nil)
     configure(ctx)
     glyph.draw(ctx)
@@ -157,7 +166,6 @@ func pdfData(_ glyph: Glyph) -> Data {
     return data as Data
 }
 
-try? FileManager.default.removeItem(at: catalog)
 try FileManager.default.createDirectory(at: catalog, withIntermediateDirectories: true)
 try Data(#"{ "info" : { "author" : "xcode", "version" : 1 } }"#.utf8).write(to: catalog.appendingPathComponent("Contents.json"))
 for glyph in glyphs {
@@ -179,13 +187,13 @@ if CommandLine.arguments.count > 1 {
     let width = margin * 2 + cell * glyphs.count
     let rowHeights = [112, 112, 112, 112, 40, 40]
     let height = margin * 2 + rowHeights.reduce(0, +)
-    let rep = NSBitmapImageRep(
+    guard let rep = NSBitmapImageRep(
         bitmapDataPlanes: nil, pixelsWide: width, pixelsHigh: height, bitsPerSample: 8, samplesPerPixel: 4,
         hasAlpha: true, isPlanar: false, colorSpaceName: .calibratedRGB, bytesPerRow: 0, bitsPerPixel: 0
-    )!
+    ), let graphics = NSGraphicsContext(bitmapImageRep: rep) else { throw RenderingError.bitmap }
     NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    let ctx = NSGraphicsContext.current!.cgContext
+    NSGraphicsContext.current = graphics
+    let ctx = graphics.cgContext
     ctx.setFillColor(CGColor(gray: 0.5, alpha: 1)); ctx.fill(CGRect(x: 0, y: 0, width: width, height: height))
     var top = height - margin
     // (ground, ink, scale, new?)
@@ -218,6 +226,7 @@ if CommandLine.arguments.count > 1 {
         top -= h
     }
     NSGraphicsContext.restoreGraphicsState()
-    try rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+    guard let png = rep.representation(using: .png, properties: [:]) else { throw RenderingError.png }
+    try png.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
 }
 print("wrote \(catalog.path)")

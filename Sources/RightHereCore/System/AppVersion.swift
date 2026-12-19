@@ -5,6 +5,10 @@ import Foundation
 public struct AppVersion: Sendable, Equatable, Comparable, CustomStringConvertible {
     public let components: [Int]
 
+    init(major: Int, minor: Int) {
+        components = [major, minor]
+    }
+
     public init?(_ text: String) {
         let numeric = text.prefix { $0.isASCII && ($0.isNumber || $0 == ".") }
         let parts = numeric.split(separator: ".", omittingEmptySubsequences: false).map { Int($0) }

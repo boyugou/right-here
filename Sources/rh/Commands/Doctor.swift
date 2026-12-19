@@ -80,8 +80,10 @@ struct Doctor: AsyncParsableCommand {
 
     static func architecture() -> String {
         var system = utsname()
-        uname(&system)
-        return withUnsafeBytes(of: system.machine) { raw in String(cString: raw.bindMemory(to: CChar.self).baseAddress!) }
+        guard uname(&system) == 0 else { return "unknown" }
+        return withUnsafeBytes(of: system.machine) { raw in
+            String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self)
+        }
     }
 
     /// The home folders that may appear in the report, and the account name: the real ones, and the trial home `RH_HOME` names.

@@ -5,6 +5,17 @@ import Testing
 /// The edits keep every byte they were not asked to change: comments, order, layout.
 @Suite("ConfigDocument: edits that leave the rest of the file alone")
 struct ConfigDocumentTests {
+    @Test func aReorderedListTakesCommentsFromMatchingOccurrencesInOrder() throws {
+        let count = 500
+        let items = (0..<count).map { "agent-\($0)" }
+        let source = "[\n    '-', # first\n" + items.map { "    '\($0)', # \($0)\n" }.joined() + "    '-', # second\n]"
+        let list = try #require(TOMLArrayText(source))
+        let reordered = items.reversed().map { "\"\($0)\"" }
+        let updated = list.replacingElements(with: reordered + ["\"-\"", "\"-\"", "\"-\""])
+        #expect(updated.elements.prefix(count).map(\.comment) == items.reversed().map { " # \($0)" })
+        #expect(updated.elements.suffix(3).map(\.comment) == [" # first", " # second", ""])
+    }
+
     /// `rh config set` of a list keeps the comments of the items that stay, wherever they go, as the help and the setup guide say (it dropped them all); an item that goes takes its
     /// comments with it, and a comment of the list itself, after its last item, stays (an independent review of `rh config`, 2026-11-13).
     @Test func setOfAListKeepsTheCommentsOfTheItemsThatStay() throws {

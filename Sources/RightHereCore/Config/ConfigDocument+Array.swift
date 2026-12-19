@@ -221,41 +221,41 @@ struct TOMLArrayText: Equatable {
             copy.tail = tail.contains("\n") ? "\n" : ""
             return copy
         }
+        if elements.isEmpty {
+            let oneLine = "[" + items.joined(separator: ", ") + "]"
+            if tail.contains("\n") || oneLine.count > 100 { return Self.multiline(items) }
+            return TOMLArrayText(elements: items.map { Element(before: Before(), text: $0, comment: "") },
+                                 trailingComma: false, tail: "")
+        }
+
         let places = positions
-        let isMultiline = rendered().contains("\n")
-        var unused = Array(elements.indices)
         func value(_ text: String) -> String { ConfigDocument.unquoted(text) ?? text }
+        // Pop the earliest occurrence first, including uncommented duplicates such as menu separators.
+        var matches: [String: [Int]] = [:]
+        if keepingComments {
+            for index in elements.indices.reversed() {
+                matches[value(elements[index].text), default: []].append(index)
+            }
+        }
         copy.elements = items.enumerated().map { index, item in
-            var element = Element(before: Self.place(at: index, in: places).position, text: item, comment: "")
-            if keepingComments, let match = unused.firstIndex(where: { value(elements[$0].text) == value(item) }) {
-                let kept = elements[unused.remove(at: match)]
-                element.before.lines = kept.before.lines
-                element.comment = kept.comment
+            var element = Element(before: Self.place(at: index, in: places), text: item, comment: "")
+            if keepingComments, let match = matches[value(item)]?.popLast() {
+                element.before.lines = elements[match].before.lines
+                element.comment = elements[match].comment
             }
             return element
         }
-        if elements.isEmpty {
-            // An empty array has no layout of its own: one line, unless it was written across lines.
-            let oneLine = "[" + items.joined(separator: ", ") + "]"
-            if tail.contains("\n") || oneLine.count > 100 {
-                copy.elements = items.map { Element(before: Before(head: "", lines: [], indent: "    ", hasNewline: true), text: $0, comment: "") }
-                copy.trailingComma = true
-                copy.tail = "\n"
-            } else {
-                copy.elements = items.enumerated().map { Element(before: Before(), text: $1, comment: "") }
-                copy.trailingComma = false
-                copy.tail = ""
-            }
-        } else if !isMultiline {
+        if !rendered().contains("\n") {
             copy.trailingComma = false
-            let oneLine = copy.rendered()
-            if oneLine.count > 100 {
-                copy.elements = items.map { Element(before: Before(head: "", lines: [], indent: "    ", hasNewline: true), text: $0, comment: "") }
-                copy.trailingComma = true
-                copy.tail = "\n"
-            }
+            if copy.rendered().count > 100 { return Self.multiline(items) }
         }
         return copy
+    }
+
+    private static func multiline(_ items: [String]) -> TOMLArrayText {
+        let before = Before(indent: "    ", hasNewline: true)
+        return TOMLArrayText(elements: items.map { Element(before: before, text: $0, comment: "") },
+                             trailingComma: true, tail: "\n")
     }
 
     private var positions: [Before] { elements.map { $0.before.position } }

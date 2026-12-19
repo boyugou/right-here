@@ -6,7 +6,7 @@ import RightHereCore
 /// window of its own, so `rh` shows the alert when it was started with `--alert`.
 public enum FailureAlert {
     /// System Settings › Privacy & Security › Automation.
-    public static let automationSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!
+    public static let automationSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")
 
     /// Whether a failure may put a window on the screen. Only a real run started on purpose from Finder asks for one:
     /// a dry run never shows an alert (it is a question, answered on the command line), and `RH_NO_UI` switches alerts
@@ -17,7 +17,7 @@ public enum FailureAlert {
     }
 
     /// System Settings › Privacy & Security › Files & Folders.
-    public static let filesAndFoldersSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders")!
+    public static let filesAndFoldersSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders")
 
     public struct Content: Sendable, Equatable {
         public var title: String

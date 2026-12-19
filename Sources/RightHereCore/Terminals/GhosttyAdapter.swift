@@ -13,7 +13,7 @@ public struct GhosttyAdapter: TerminalAdapter {
     public var supportedPlacements: [TerminalPlacement] { TerminalPlacement.allCases }
 
     /// The first release with an AppleScript dictionary.
-    static let firstScriptableVersion = AppVersion("1.3")!
+    static let firstScriptableVersion = AppVersion(major: 1, minor: 3)
 
     public init() {}
 

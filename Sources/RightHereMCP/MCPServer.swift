@@ -414,20 +414,25 @@ actor LineWriter {
     @discardableResult
     func write(_ line: String) -> Bool {
         let bytes = Array((line + "\n").utf8)
-        var offset = 0
-        while offset < bytes.count {
-            let written = bytes.withUnsafeBytes { Darwin.write(descriptor, $0.baseAddress! + offset, $0.count - offset) }
-            if written >= 0 {
-                offset += written
-            } else if errno == EINTR {
-                continue
-            } else if errno == EAGAIN {
-                usleep(1_000)
-            } else {
-                return false
+        return bytes.withUnsafeBytes { buffer in
+            guard let base = buffer.baseAddress else { return false }
+            var offset = 0
+            while offset < buffer.count {
+                let written = Darwin.write(descriptor, base + offset, buffer.count - offset)
+                if written > 0 {
+                    offset += written
+                } else if written == 0 {
+                    return false
+                } else if errno == EINTR {
+                    continue
+                } else if errno == EAGAIN {
+                    usleep(1_000)
+                } else {
+                    return false
+                }
             }
+            return true
         }
-        return true
     }
 }
 

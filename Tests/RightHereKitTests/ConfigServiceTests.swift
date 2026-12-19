@@ -406,17 +406,17 @@ struct ConfigServiceTests {
         let work = try Workspace(); defer { work.clean(); try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: work.paths.configDirectory.path) }
         for index in 0..<ConfigHistory.keep { _ = try work.service.apply(.set("general.terminal", .string(index.isMultiple(of: 2) ? "terminal" : "ghostty")), actor: .cli) }
         #expect(work.service.history().count == ConfigHistory.keep)
-        let oldest = try FileManager.default.contentsOfDirectory(atPath: work.paths.historyDirectory.path).sorted().first
+        let oldest = try FileManager.default.contentsOfDirectory(atPath: work.paths.historyDirectory.path).min()
         // The folder cannot be written to, so the new file cannot be made (the lock and the history are in places that can).
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: work.paths.configDirectory.path)
         #expect(throws: (any Error).self) { try work.service.apply(.set("general.terminal", .string("iterm")), actor: .cli) }
         #expect(work.service.history().count == ConfigHistory.keep, "the edit that failed did not push the oldest out")
-        #expect(try FileManager.default.contentsOfDirectory(atPath: work.paths.historyDirectory.path).sorted().first == oldest)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: work.paths.historyDirectory.path).min() == oldest)
     }
 
     @Test func aClockBehindTheNewestEntryDoesNotMakeAnEditSpin() throws {
         let work = try Workspace(); defer { work.clean() }
-        let ahead = try ConfigService(paths: work.paths, now: { Date().addingTimeInterval(3600) }, environment: [:])
+        let ahead = ConfigService(paths: work.paths, now: { Date().addingTimeInterval(3600) }, environment: [:])
         _ = try ahead.apply(.set("general.terminal", .string("terminal")), actor: .cli)
         let took = try ContinuousClock().measure { _ = try work.service.apply(.set("general.terminal", .string("iterm")), actor: .cli) }
         #expect(took < .seconds(1), "\(took)")
@@ -621,9 +621,9 @@ struct ConfigServiceTests {
         #expect(!FileManager.default.fileExists(atPath: work.paths.localConfigFile.path))
         // Nor is a folder made for the lock of a config that is not there.
         #expect(!FileManager.default.fileExists(atPath: work.paths.configLockFile.path) && !FileManager.default.fileExists(atPath: work.paths.configDirectory.path))
-        for call in [{ _ = try work.service.undo() }, { _ = try work.service.submit([.set("agent.claude.args", .strings(["x"]))], actor: .mcp) }, { _ = try work.service.pending() }] as [() throws -> Void] {
-            _ = try? call()
-        }
+        _ = try? work.service.undo()
+        _ = try? work.service.submit([.set("agent.claude.args", .strings(["x"]))], actor: .mcp)
+        _ = work.service.pending()
         #expect(!FileManager.default.fileExists(atPath: work.paths.configDirectory.path), "undo and a proposal leave the folder alone as well")
     }
 

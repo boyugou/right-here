@@ -248,7 +248,7 @@ public struct ConfigService: Sendable {
         }
         let added = ConfigDiagnostic.errorsAdded(problems(after), text: { $0 == nil ? after.shared : after.local ?? "" },
                                                  to: problems(before), text: { $0 == nil ? before.shared : before.local ?? "" })
-        return added.map { "\($0.file ?? paths.configFile.lastPathComponent): \($0.path.isEmpty ? "" : "[\($0.path)] ")\($0.message)" }.sorted().first
+        return added.map { "\($0.file ?? paths.configFile.lastPathComponent): \($0.path.isEmpty ? "" : "[\($0.path)] ")\($0.message)" }.min()
     }
 
     /// The digest of a text that is written, as a read of the file gives it back (`lineFeeds`): a file of mixed line endings that an edit leaves all CRLF is read with line feeds afterwards, and

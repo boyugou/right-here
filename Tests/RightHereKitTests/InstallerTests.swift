@@ -414,14 +414,13 @@ struct FailureAlertTests {
     @Test func aDeniedAutomationOffersTheSettingsPage() {
         let content = FailureAlert.content(for: ExecutionError.automationDenied(application: "Ghostty"), action: "agent.claude")
         #expect(content.message.contains("Ghostty"))
-        #expect(content.settingsURL == FailureAlert.automationSettingsURL)
+        #expect(content.settingsURL?.absoluteString == "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")
     }
 
     @Test func aPathMacOSWouldNotShowOffersTheFilesAndFoldersPage() {
         let content = FailureAlert.content(for: PlanError.unreadable("/Users/me/Documents/project"), action: "open.terminal")
         #expect(content.message.contains("/Users/me/Documents/project"))
-        #expect(content.settingsURL == FailureAlert.filesAndFoldersSettingsURL)
-        #expect(content.settingsURL?.absoluteString.hasSuffix("Privacy_FilesAndFolders") == true)
+        #expect(content.settingsURL?.absoluteString == "x-apple.systempreferences:com.apple.preference.security?Privacy_FilesAndFolders")
     }
 
     @Test("an alert is shown only for a real run that asked for one, and never when UI is switched off", arguments: [

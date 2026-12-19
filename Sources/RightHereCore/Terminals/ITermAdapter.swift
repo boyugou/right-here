@@ -11,7 +11,7 @@ public struct ITermAdapter: TerminalAdapter {
     public var supportedPlacements: [TerminalPlacement] { TerminalPlacement.allCases }
 
     /// iTerm2 3.0 introduced the modern AppleScript object model (windows, tabs, sessions, write text).
-    static let firstScriptableVersion = AppVersion("3.0")!
+    static let firstScriptableVersion = AppVersion(major: 3, minor: 0)
 
     public init() {}
 

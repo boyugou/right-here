@@ -100,12 +100,12 @@ struct RepositoryLinkTests {
     }
 
     /// The names the hosts give their SSH servers on port 443, for networks that close port 22.
-    @Test func theHostsOwnSSHServersOnPort443AreTheirHosts() {
-        #expect(remote("ssh://git" + Self.at + "ssh.github.com:443/owner/repo.git") == RepositoryRemote(host: .github, path: ["owner", "repo"]))
+    @Test func theHostsOwnSSHServersOnPort443AreTheirHosts() throws {
+        let parsed = try #require(remote("ssh://git" + Self.at + "ssh.github.com:443/owner/repo.git"))
+        #expect(parsed == RepositoryRemote(host: .github, path: ["owner", "repo"]))
         #expect(remote("ssh://git" + Self.at + "altssh.gitlab.com:443/group/sub/repo.git") == RepositoryRemote(host: .gitlab, path: ["group", "sub", "repo"]))
         #expect(remote("ssh://git" + Self.at + "altssh.bitbucket.org:443/owner/repo.git") == RepositoryRemote(host: .bitbucket, path: ["owner", "repo"]))
-        let parsed = try? #require(remote("ssh://git" + Self.at + "ssh.github.com:443/owner/repo.git"))
-        #expect(parsed.flatMap { RepositoryLink.url(remote: $0, commit: commit, itemPath: [], isDirectory: true) } == "https://github.com/owner/repo/tree/\(commit)")
+        #expect(RepositoryLink.url(remote: parsed, commit: commit, itemPath: [], isDirectory: true) == "https://github.com/owner/repo/tree/\(commit)")
     }
 
     /// The clone of a wiki: its pages are not files of a repository, and `<repo>.wiki/blob/...` is not found (GitHub answered 404, 2026-11-12).

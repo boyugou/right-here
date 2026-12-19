@@ -20,6 +20,9 @@ extension CLITests {
         #expect(!report.contains(home.path), "the trial home is shown as ~")
         #expect(!report.contains(NSUserName()), "the account name is in the report")
         #expect(report.contains("- macOS: "), Comment(rawValue: report))
+        #if arch(arm64)
+        #expect(report.contains("- Architecture: arm64\n"), Comment(rawValue: report))
+        #endif
         let both = try rh.run(["doctor", "--report", "--json"])
         #expect(both.status == 64 && both.standardError.contains("cannot be combined"), Comment(rawValue: both.standardError))
     }
