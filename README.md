@@ -6,7 +6,9 @@
 
 Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
-**[Download for Mac](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg)**<br>Apple silicon · macOS 15.0 (Sequoia) or later
+**[Download Right Here](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg)** · macOS 15+<br>
+**[Right Here for Finder on the Mac App Store](https://apps.apple.com/app/id6840927510)** · macOS 26+<br>
+Both editions require Apple silicon.
 
 [Try the Finder menu](https://boyugou.github.io/right-here/#try) · [Install and set up](#install)
 
@@ -19,13 +21,22 @@ Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
 ## Editions
 
-**Right Here** is the direct download above. Right-click a project in Finder to open your editor or start a coding agent in your preferred terminal. You can set this up entirely in the app. The same actions are available to scripts and AI assistants.
+| Choose | Best for | Requires |
+| --- | --- | --- |
+| [Right Here](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg) | Custom Finder menus, terminal commands, coding agents, Git worktrees, Shortcuts, CLI and MCP | macOS 15+ |
+| [Right Here for Finder](https://apps.apple.com/app/id6840927510) | Creating documents, previewing and copying paths, and opening selections in supported apps | macOS 26+ for version 1.0 |
 
-**Right Here for Finder** is the sandboxed edition in internal testing. Choose or drop files in its window, open a project in a supported app, or copy paths. With its Finder extension enabled, right-click a folder and choose **New File** to start a text, Markdown or Office document. The system Save dialog starts in the chosen folder. You can also create documents from the app window. The apps have independent identities and can be installed together. [Edition features and verification](docs/decisions/0037-two-macos-editions.md).
-
-In its window, scroll through the paths you selected. **Copy Path** and the format picker stay in reach, even at the last path. Press **Option-Command-C** to copy the whole selection in the chosen format. Choose **Markdown Link** to paste clickable links to the original files into a local note.
+You can install both on the same Mac. The App Store edition runs in the macOS sandbox. For custom shell commands, agent presets or the `rh` command, choose the direct download. [Compare the two editions](docs/decisions/0037-two-macos-editions.md).
 
 ## Install
+
+### Mac App Store
+
+1. Get [Right Here for Finder](https://apps.apple.com/app/id6840927510) and open it. Drop files into its window or click **Choose Files or Folders**.
+2. Pick a path format and press **Option-Command-C** to copy the selection. **Markdown Link** creates clickable links for local notes.
+3. To create files from Finder, click **Finder Extension Settings** and enable **Right Here for Finder**. Right-click a local folder, choose **New File**, then confirm the name and location. For iCloud Drive, choose the folder in the app and use **New File** in the toolbar.
+
+### Direct download
 
 1. [Download the signed and notarized DMG](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg).
 2. Open the DMG and drag **Right Here** into **Applications**.
@@ -43,6 +54,8 @@ Open **Right Here** from **Applications**.
 </details>
 
 ## Set up
+
+The following instructions apply to the direct download and Homebrew installations.
 
 1. Choose your terminal, editor and AI agents. Click **Set Up**.
 2. If Right Here asks you to turn on its Finder extension, click **Finder Extension Settings**. Turn on **Right Here**.

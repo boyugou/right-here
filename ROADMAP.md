@@ -4,6 +4,7 @@
 
 **The product**
 
+- **[Right Here for Finder](https://apps.apple.com/app/id6840927510).** The Mac App Store edition opens selections, copies paths and creates documents with a system Save dialog. [Compare editions](docs/decisions/0037-two-macos-editions.md).
 - **The Finder menu.** Open in a terminal or an editor, Open With, start an agent, agent presets, New File and Copy Path. The extension builds
   the menu from prebuilt templates and does no network or other slow work.
 - **`rh`.** The commands: run, actions, menu, agents, apps, pin, unpin, pins, recents, worktree, config, setup, init, install, uninstall, docs,

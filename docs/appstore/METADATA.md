@@ -1,6 +1,6 @@
 # Right Here for Finder
 
-Draft listing for the sandboxed macOS edition. See the [edition decision](../decisions/0037-two-macos-editions.md) for its capabilities.
+[Mac App Store listing](https://apps.apple.com/app/id6840927510) for the sandboxed macOS edition. See the [edition decision](../decisions/0037-two-macos-editions.md) for its capabilities.
 
 - Name: Right Here for Finder
 - Category: Utilities
@@ -15,7 +15,12 @@ Drop files or a folder into Right Here for Finder, or choose them with the syste
 
 Create a text, Markdown, Word, Excel or PowerPoint document from the window. Enable the Finder extension to work with items in local folders. Right-click a folder or one file, choose a template under New File, and confirm the name and location in the system Save sheet. For iCloud Drive, choose the folder in the app and use New File from the toolbar.
 
-## Internal testing
+## Releases
+
+- Version 1.0 (build 6) released on December 21, 2026 for Apple silicon Macs running macOS 26 or later.
+- Version 1.0.1 (build 8) targets macOS 15 or later on Apple silicon. The direct download has its own version number.
+
+## TestFlight checks
 
 Choose enough files to fill the window. Scroll to the last path, switch between File Name and Markdown Link, and copy. Paste into a text document and check the first and last items. Choose another file from the toolbar without scrolling back.
 
