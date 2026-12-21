@@ -148,7 +148,7 @@
   "home.status.next.title": "接下來",
   "home.status.next.1d": "Right Here 進入 Homebrew 官方儲存庫，與專案自己的 tap 並存",
   "home.status.next.2": "由母語人士審閱譯文",
-  "home.status.next.3": "供 App Store 使用的僅選單版本",
+  "store.summary": "建立文件、以六種格式複製路徑，或用已安裝的 App 開啟檔案。如需自訂終端機指令、CLI 或 MCP，請選擇直接下載版。",
   "home.end.title": "了解更多",
   "home.end.body": "說明文件介紹了設定、設定檔、各項動作，以及出問題時該怎麼辦。",
   "home.end.docs": "閱讀說明文件",

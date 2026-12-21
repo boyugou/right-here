@@ -99,6 +99,13 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.2rem); line-height: 1.12; margin: 0 0 1rem;
 .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; max-width: 40em; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
 .release-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.25rem; font-size: 0.95rem; }
+.store-edition { color: var(--muted); font-size: 0.95rem; }
+.hero .store-edition { margin-top: 1.4rem; padding-top: 1.15rem; border-top: 1px solid var(--border); }
+.store-edition div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 1rem; }
+.store-edition strong { color: var(--text); }
+.store-edition a { font-weight: 600; }
+.store-edition > bdi { font-size: 0.875rem; }
+.store-edition p { margin: 0.4rem 0 0; max-width: 42em; }
 .release-version bdi { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .btn {
   display: inline-block;

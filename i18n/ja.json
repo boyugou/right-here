@@ -148,7 +148,7 @@
   "home.status.next.title": "次の予定",
   "home.status.next.1d": "プロジェクト独自の tap に加えて、Homebrew の公式リポジトリへの Right Here の収録",
   "home.status.next.2": "ネイティブスピーカーによる翻訳の確認",
-  "home.status.next.3": "App Store 向けのメニュー専用版",
+  "store.summary": "書類を作成し、パスを6種類の形式でコピーし、インストール済みのアプリでファイルを開けます。ターミナルのカスタムコマンド、CLI、MCP を使う場合は、直接ダウンロード版をお選びください。",
   "home.end.title": "もっと詳しく",
   "home.end.body": "ドキュメントでは、セットアップ、設定ファイル、アクション、そして問題が起きたときの対処方法を説明しています。",
   "home.end.docs": "ドキュメントを読む",

@@ -148,7 +148,7 @@
   "home.status.next.title": "Prochaines étapes",
   "home.status.next.1d": "Right Here dans le dépôt officiel de Homebrew, à côté du tap propre au projet",
   "home.status.next.2": "Relecture des traductions par des locuteurs natifs",
-  "home.status.next.3": "Une édition limitée au menu pour l’App Store",
+  "store.summary": "Créez des documents, copiez des chemins dans six formats et ouvrez des fichiers dans les apps installées. Pour les commandes de terminal personnalisées, la CLI ou MCP, choisissez le téléchargement direct.",
   "home.end.title": "En savoir plus",
   "home.end.body": "La documentation explique la configuration, le fichier de configuration, les actions, et ce qu’il faut faire quand quelque chose échoue.",
   "home.end.docs": "Lire la documentation",

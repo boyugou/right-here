@@ -148,7 +148,7 @@
   "home.status.next.title": "Volgende",
   "home.status.next.1d": "Right Here in de officiële repository van Homebrew, naast de eigen tap van het project",
   "home.status.next.2": "Controle van de vertalingen door moedertaalsprekers",
-  "home.status.next.3": "Een editie voor de App Store met alleen het menu",
+  "store.summary": "Maak documenten, kopieer paden in zes formaten en open bestanden in geïnstalleerde apps. Kies de directe download voor eigen terminalcommando’s, CLI of MCP.",
   "home.end.title": "Lees verder",
   "home.end.body": "De documentatie legt de installatie, het configuratiebestand en de acties uit, en wat je moet doen als er iets misgaat.",
   "home.end.docs": "Lees de documentatie",

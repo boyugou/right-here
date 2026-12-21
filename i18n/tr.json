@@ -148,7 +148,7 @@
   "home.status.next.title": "Sıradaki",
   "home.status.next.1d": "Right Here’in, projenin kendi tap’inin yanı sıra Homebrew’un resmi deposuna girmesi",
   "home.status.next.2": "Çevirilerin ana dili konuşanlar tarafından incelenmesi",
-  "home.status.next.3": "App Store için yalnızca menü içeren bir sürüm",
+  "store.summary": "Belge oluşturun, yolları altı biçimde kopyalayın ve dosyaları yüklü uygulamalarda açın. Özel terminal komutları, CLI veya MCP için doğrudan indirme seçeneğini kullanın.",
   "home.end.title": "Daha fazlasını okuyun",
   "home.end.body": "Belgeler kurulumu, yapılandırma dosyasını, eylemleri ve bir şey başarısız olduğunda ne yapılacağını açıklar.",
   "home.end.docs": "Belgeleri okuyun",

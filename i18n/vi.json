@@ -148,7 +148,7 @@
   "home.status.next.title": "Tiếp theo",
   "home.status.next.1d": "Right Here trong kho chính thức của Homebrew, bên cạnh tap riêng của dự án",
   "home.status.next.2": "Người bản ngữ xem lại các bản dịch",
-  "home.status.next.3": "Một phiên bản chỉ có menu cho App Store",
+  "store.summary": "Tạo tài liệu, sao chép đường dẫn theo sáu định dạng và mở tệp bằng ứng dụng đã cài đặt. Để dùng lệnh terminal tùy chỉnh, CLI hoặc MCP, hãy chọn bản tải xuống trực tiếp.",
   "home.end.title": "Đọc thêm",
   "home.end.body": "Tài liệu giải thích việc thiết lập, tệp cấu hình, các tác vụ, và việc cần làm khi có gì đó bị lỗi.",
   "home.end.docs": "Đọc tài liệu",

@@ -412,6 +412,13 @@ def setup_command(key, label, command):
 
 SETUP_COMMANDS = "\n".join(setup_command(*source) for source in INSTALLATIONS)
 
+STORE_EDITION = """<aside class="store-edition">
+<div><strong><bdi dir="ltr">Right Here for Finder</bdi></strong>
+<a href="https://apps.apple.com/app/id6840927510" rel="noopener"><bdi dir="ltr">Mac App Store <span aria-hidden="true">↗</span></bdi></a></div>
+<bdi dir="ltr">1.0 · macOS 26+ · Apple silicon</bdi>
+<p data-i18n="store.summary"></p>
+</aside>"""
+
 INDEX = f"""<main id="main">
 <section class="hero">
 <div class="wrap">
@@ -430,6 +437,7 @@ INDEX = f"""<main id="main">
 <a class="btn secondary" href="docs.html" data-keep-lang data-i18n="home.hero.docs"></a>
 </div>
 <div class="release-links">{RELEASE_NOTES}<a href="docs.html#update" data-keep-lang data-i18n="update.title"></a></div>
+{STORE_EDITION}
 </div>
 <figure class="shot demo">
 <picture>
@@ -504,7 +512,7 @@ __TRY__
 <div class="status-col open"><h3 data-i18n="home.status.open.title"></h3><ul>
 <li data-i18n="home.status.open.1"></li><li data-i18n="home.status.open.2"></li><li data-i18n="home.status.open.3b"></li><li data-i18n="home.status.open.4"></li></ul></div>
 <div class="status-col next"><h3 data-i18n="home.status.next.title"></h3><ul>
-<li data-i18n="home.status.next.1d"></li><li data-i18n="home.status.next.2"></li><li data-i18n="home.status.next.3"></li></ul></div>
+<li data-i18n="home.status.next.1d"></li><li data-i18n="home.status.next.2"></li></ul></div>
 </div>
 </div>
 </section>
@@ -727,6 +735,8 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <div class="doc-body">
 <section id="install" aria-labelledby="install-h">
 <h2 id="install-h" data-i18n="doc.install.title"></h2>
+{STORE_EDITION}
+<h3 dir="ltr">Right Here · DMG / Homebrew</h3>
 <p data-i18n="home.setup.lead"></p>
 <ol class="numbered">
 <li><a href="{DOWNLOAD_URL}" rel="noopener">{DOWNLOAD_LABEL}</a> · {RELEASE_NOTES}</li>

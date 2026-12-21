@@ -137,6 +137,9 @@ for name, page in parsed.items():
     if name not in ("index.html", "docs.html"):
         continue
     anchors = [a for tag, a in page.tags if tag == "a"]
+    store = [a["href"] for a in anchors if "apps.apple.com/" in a.get("href", "")]
+    if store != ["https://apps.apple.com/app/id6840927510"]:
+        errors.append(f"{name}: expected one Right Here for Finder link")
     downloads = {a["href"] for a in anchors if a.get("href", "").endswith(".dmg")}
     notes = {a["href"] for a in anchors if a.get("data-i18n") == "release.notes"}
     if downloads != {f"{releases}/download/v{version}/Right-Here-{version}.dmg"} or notes != {f"{releases}/tag/v{version}"}:

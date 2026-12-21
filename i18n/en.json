@@ -148,7 +148,7 @@
   "home.status.next.title": "Next",
   "home.status.next.1d": "Right Here in Homebrew's own repository, beside the project's tap",
   "home.status.next.2": "Review of the translations by native speakers",
-  "home.status.next.3": "A menu-only edition for the App Store",
+  "store.summary": "Create documents, copy paths in six formats and open files in installed apps. For custom terminal commands, CLI or MCP, use the direct download.",
   "home.end.title": "Read more",
   "home.end.body": "The documentation explains the setup, the config file, the actions, and what to do when something fails.",
   "home.end.docs": "Read the docs",
