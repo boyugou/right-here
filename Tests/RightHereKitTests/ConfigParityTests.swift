@@ -84,6 +84,7 @@ struct ConfigParityTests {
         // The editors of the window write these keys (GeneralSettings, MenuEditor, AgentOptions): each has to be a control here, or the registry says a person cannot do what the window does,
         // and each control has an editor that writes it.
         let written = Set(["general.terminal", "general.editor", "general.terminal_placement", "general.bypass_permissions", "general.agents", "general.language", "menu.items", "copy_path.title", "copy_path.styles", "services.items"]).union(try agentOptionKeys()).union(try presetOptionKeys()).union(try newFileOptionKeys()).union(try variantOptionKeys()).union(try appOptionKeys()).union(["open_with.hidden"])
+            .union(GeneralSettings.operations(settingUpdates: true).flatMap(\.writtenKeys))
         let controls = Set(ConfigParity.editors.compactMap { key, editor -> String? in if case .control = editor { key } else { nil } })
         #expect(controls == written)
         #expect(Set((GeneralSettings.operations(settingLanguage: "de") + GeneralSettings.operations(settingLanguage: nil)).flatMap(\.writtenKeys)) == ["general.language"])

@@ -1,6 +1,7 @@
 import AppKit
 import RightHereCore
 import RightHereKit
+import RightHereUpdates
 import SwiftUI
 
 /// The arguments of this run: `--tab` takes the name of a section after it.
@@ -428,7 +429,25 @@ func demoSnapshot(_ facts: FakeSystemFacts) -> SetupSnapshot {
     return SetupSnapshot(
         checks: demoChecks(), menuExamples: demoMenuExamples(facts), general: general, agentOptions: demoAgentOptions(facts, general: general, bypass: flag("--switch-on")), presets: demoPresets(flag("--switch-on")), newFile: demoNewFile(facts), copyPath: demoCopyPath(), quickActions: demoQuickActions(facts), apps: apps, openWith: openWith, folders: folders,
         configFile: URL(fileURLWithPath: "\(demoHome)/.config/right-here/config.toml"), configProblems: [], mcpCommand: "rh",
-        home: URL(fileURLWithPath: demoHome), agentCommands: demoAgentCommands(general))
+        home: URL(fileURLWithPath: demoHome), agentCommands: demoAgentCommands(general), checksForUpdates: value(of: "--update") == "ask" ? nil : true)
+}
+
+/// The states of an update, for `--update`.
+func demoUpdate(_ name: String) -> UpdateModel.State {
+    let release = AppRelease(version: "1.5.0", notes: """
+    - **Update Right Here from its window.** The Finder menu says when a new version is there.
+    - **Change the Finder menu in place.** Drag, uncheck or add a line right on the Finder Menu page. Open With, New File, Copy Path and Quick Actions each have a page of their own.
+    - **Undo more than the last change.** Press ⌘Z in the setup window.
+    """, size: 1)
+    switch name {
+    case "available": return .available(release)
+    case "downloading": return .downloading(release, 0.4)
+    case "untrusted": return .failed(.untrusted, release)
+    case "offline": return .failed(.unreachable, nil)
+    case "newest": return .newest
+    case "ask": return .idle
+    default: fatalError("--update takes available, downloading, untrusted, offline, newest or ask")
+    }
 }
 
 /// What the demo's login shell says of the agents: the ones of the menu and Gemini CLI are installed, the rest are not.
@@ -592,6 +611,7 @@ func render(to path: String) async {
         model.simulate(configPage: demoConfigPage())
         model.selectedTab = tab
     }
+    if let name = value(of: "--update") { model.updates.simulate(demoUpdate(name)) }
     if let name = value(of: "--page") {
         guard let page = MenuSubpage.allCases.first(where: { "\($0)" == name }) else { fatalError("--page takes one of \(MenuSubpage.allCases)") }
         model.openMenuPage(page)

@@ -306,3 +306,32 @@ struct PathText: View {
             .font(font)
     }
 }
+
+/// A switch. In the preview, which draws nothing for a control that AppKit draws, a capsule and a knob stand for it, with the switch's own measures: on
+/// macOS 27.2 the track is 54 by 24 points and the knob a pill of 32 by 20, 2 points in (`preview_setup.sh --real-controls`, measured in pixels).
+struct SwitchControl: View {
+    let isOn: Bool
+    let label: String
+    let set: (Bool) -> Void
+
+    var body: some View {
+        #if STANDINS
+        Capsule()
+            .fill(isOn ? Color.accentColor : Color.primary.opacity(0.13))
+            .frame(width: 54, height: 24)
+            .overlay(alignment: isOn ? .trailing : .leading) {
+                Capsule()
+                    .fill(WindowPalette.lightSelection)
+                    .shadow(color: WindowPalette.shadow.opacity(0.18), radius: 1.5, y: 1)
+                    .frame(width: 32, height: 20)
+                    .padding(WindowSpacing.tight)
+            }
+            .accessibilityLabel(label)
+        #else
+        Toggle(isOn: Binding(get: { isOn }, set: set)) { EmptyView() }
+            .toggleStyle(.switch)
+            .labelsHidden()
+            .accessibilityLabel(label)
+        #endif
+    }
+}

@@ -27,6 +27,8 @@ public enum ConfigTrust {
         // argument whose spelling the guard does not know): what it is told then runs as it is.
         "preset.*.prompt": "it is typed after the command that starts the agent, which may start without asking",
         "general.bypass_permissions": "it switches the agents' permission prompts off",
+        // Without it Right Here makes no network connection, and whether it may is the person's to say.
+        "updates.check": "it lets Right Here connect to GitHub once a day",
         // The tool that makes a new file takes the folder from whoever asks, so what a template holds can be put in any folder: a script, or a login item in a folder that starts programs.
         "new_file.template.*.contents": "it becomes a file that something on this Mac may run (a script, a login item)"
     ]
@@ -86,7 +88,7 @@ public enum ConfigTrust {
         "agent.*.bypass_permission_arg": .trustPartOfAgent, "agent.*.variant.*.arguments": .trustPartOfAgent,
         "agent.*.launcher": .trustAgentRoute, "preset.*.prompt": .trustPresetPrompt,
         "agent.*.bypass_permissions": .trustPromptsOff, "general.bypass_permissions": .trustPromptsOffAll,
-        "new_file.template.*.contents": .trustFileRuns, "terminal.*.template": .trustTemplate, "*": .trustWholeFile
+        "new_file.template.*.contents": .trustFileRuns, "terminal.*.template": .trustTemplate, "updates.check": .trustNetwork, "*": .trustWholeFile
     ]
 
     /// Whether a value that is written to a setting can start nothing: `false` for a permission setting that is off by default, a list with nothing in it, and an empty text for the contents of a

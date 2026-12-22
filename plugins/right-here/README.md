@@ -49,7 +49,8 @@ The MCP tools:
 
 `scripts/right-here-mcp --print-path` prints which `rh` it uses.
 
-- **No network.** The plugin and `rh` make no network connections of their own.
+- **No network.** The plugin and its tools make no network connections. `rh` asks GitHub for updates only when the person allowed it or runs
+  `rh update`.
 - **A limit on what tool calls do.** In a minute the tools open or create about 24 documents, or start 8 commands. A worktree costs as much as a
   command and a config change as much as a document, and all of them count against the one limit.
 - **Your approval for what starts.** An AI assistant cannot change by itself which program a click starts, or turn off an agent's

@@ -630,3 +630,24 @@ test folder in iCloud Drive. Use disposable documents throughout.
    clicked in Finder, which window came forward, and the folder and name the panel displayed.
 5. Use Choose Files or Folders in the app to select the iCloud test folder. Start a new workbook
    from the app's toolbar. Save it and check the file in iCloud Drive.
+
+## 14. An update of the installed app
+
+Tests install made-up updates into temporary folders. `rh update` was run once with the published 1.4.6 in a temporary folder (ADR 0043).
+What only the installed app shows:
+
+1. Install the release before the newest one in Applications, run `rh setup`, and switch the Finder extension on. Open the app.
+   - The Overview asks whether to check for updates. The log of a network monitor shows no connection yet.
+2. Choose Check Automatically.
+   - The card of the newest version appears, with its notes.
+3. Close the window and right-click a folder in Finder.
+   - The last line of the menu names the new version. Choose it: the window opens with the card.
+4. Choose Install Update.
+   - The bar fills, the window closes, and the new version opens by itself with "Right Here was updated".
+   - macOS asks for nothing. If it says that Right Here was prevented from modifying apps, record the macOS version and the wording.
+5. Right-click a folder again.
+   - The menu is there without the last line, and an action works. `rh doctor` shows the new version and every line `[ok]`.
+6. Repeat step 1, and run `rh update` in Terminal instead.
+   - It ends with "is installed". The Finder menu works without opening the app.
+7. Repeat step 1 with the app in a folder that your account cannot change.
+   - The card offers the download page and no Install Update button.

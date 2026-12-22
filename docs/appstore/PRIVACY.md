@@ -1,9 +1,10 @@
 # Right Here privacy policy
 
-Effective date: 2026-10-16
+Effective date: 2026-12-22
 
 Right Here sends the folder you picked in Finder to a terminal, an editor or an AI agent on your Mac. It works
-on your Mac and makes no network connections of its own.
+on your Mac. The store edition makes no network connections. The direct edition connects to GitHub to look for updates, and
+only if you allow it.
 
 ## Right Here for Finder
 
@@ -16,8 +17,18 @@ diagnostic reporting.
 
 ## What Right Here collects
 
-Nothing. Right Here has no accounts, no analytics, no advertising, no crash reporting and no tracking. It makes no
-network connections, and it does not contain any code that could. The developer receives no data from the app.
+Nothing. Right Here has no accounts, no analytics, no advertising, no crash reporting and no tracking. The developer
+receives no data from the app. The store edition makes no network connections, and it does not contain any code that
+could.
+
+## Updates of the direct edition
+
+The direct edition asks whether it may look for updates. Until you say yes, it makes no connection. If you say yes, it asks
+GitHub for the newest version at most once a day. It also asks when you choose Check for Updates or run `rh update`, and it
+downloads the new version from GitHub when you install it. A request carries no account, no identifier, not the version you
+have and nothing about your files. GitHub sees your IP address, as it does when you visit its website, and handles it under
+its own privacy statement. The switch on the Overview page stops the check. Right Here keeps the newest version number, the
+date of the next check and the version you skipped in a small file `update.json` next to the settings file.
 
 ## What Right Here reads on your Mac
 

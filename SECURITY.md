@@ -32,6 +32,9 @@ For example:
   [ADR 0016](docs/decisions/0016-agent-permissions-and-worktrees.md).
 - A request through the runner script of the Finder extension that starts more than a menu click can.
 - A file in the sync folder that makes `rh` read more than 1 MiB of it.
+- An update that is installed without the signature of the developer and Apple's notarization, or an older version that is installed as an
+  update.
+- A connection to the network that the person did not allow.
 
 ## Not a vulnerability
 

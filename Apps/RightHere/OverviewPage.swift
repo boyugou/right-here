@@ -17,6 +17,9 @@ struct OverviewPage: View {
                 if model.locationProblem != nil {
                     LocationCard()
                 }
+                if model.updates.state != .idle {
+                    UpdateCard(model: model)
+                }
                 if model.needsFirstRunChoice {
                     // A Set Up that did not come out leaves no config, so the chooser stays: what went wrong is said above it, where the person is
                     // looking, and not only in the footnote of the sidebar. A refusal that started nothing has no report, only the notice.
@@ -59,7 +62,9 @@ struct OverviewPage: View {
                         }
                         DefaultAppRow(model: model, role: .editor)
                         if model.general != nil { LanguageRow(model: model) }
+                        if model.general != nil, let checks = model.snapshot?.checksForUpdates { UpdateRow(model: model, isOn: checks) }
                     }
+                    if model.asksAboutUpdates { UpdateQuestion(model: model) }
                 }
             }
             // The button that was pressed may be far down the page; the answer is at the top.

@@ -562,6 +562,15 @@ public struct FinderExtensionManager: Sendable {
         try await run(["-e", "ignore", "-i", AppIdentity.extensionBundleID])
     }
 
+    /// Ends the extension's process and lets Finder start it again, by switching it off and on. Only for an extension that is switched on: it is on afterwards.
+    func restart(activity: ProbeActivity = .shared, pause: Duration = .seconds(1)) async {
+        await activity.switching {
+            try? await disable()
+            try? await Task.sleep(for: pause)
+            try? await run(["-e", "use", "-i", AppIdentity.extensionBundleID])
+        }
+    }
+
     /// Registers the extension again and nothing more: after the app was replaced (a Homebrew upgrade, a copy dragged over the old one) macOS no longer knows it, and
     /// the Finder menu is gone (measured on macOS 27.2: `pluginkit -m` listed nothing two minutes after, and Launch Services did not bring it back). `-a` alone brings
     /// back the person's own choice to use it or not, which pluginkit keeps by the extension's identifier; `register` would switch it on.

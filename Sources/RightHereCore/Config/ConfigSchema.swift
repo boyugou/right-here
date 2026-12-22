@@ -130,6 +130,11 @@ public enum ConfigSchema {
                            "Apps, by id (`rh apps` lists them), that the submenu leaves out. Each one is still an action of its own (`rh run open.app.<id>`), and a line of the menu can name it.",
                            example: "[\"xcode\", \"textedit\"]")
             ]),
+            SchemaNode("updates", .table, "New versions of the app from GitHub.", children: [
+                SchemaNode("check", .boolean,
+                           "Whether Right Here asks GitHub for a newer version, once a day, after an action from the Finder menu. Without this setting it asks nothing, and the setup window asks you which you want. `rh update --check` asks at once.",
+                           default: "false")
+            ]),
             SchemaNode("services", .table, "The Quick Actions, which `rh setup` installs.", children: [
                 SchemaNode("items", .stringArray,
                            "The action ids to offer. By default: open in the terminal and in the editor, each enabled agent, a new Markdown file, and two forms of the path (full, and from the git root).",

@@ -2,6 +2,7 @@ import ArgumentParser
 import Foundation
 import RightHereCore
 import RightHereKit
+import RightHereUpdates
 
 struct Run: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
@@ -62,6 +63,7 @@ struct Run: AsyncParsableCommand {
     func run() async throws {
         do {
             try await runChecked()
+            if alert, !dryRun { await checkForUpdate() }
         } catch let error where json && !(error is ExitCode) {
             // A script that asked for JSON gets JSON for a failure before the plan too (an action id that does not parse, a path the context
             // refuses, an option that does not apply); `fail` answers the others.
@@ -69,6 +71,12 @@ struct Run: AsyncParsableCommand {
             try Output.json(RunFailure(ok: false, error: text.withControlCharactersEscaped, messages: (error as? any LocalizedFailure)?.sentences))
             throw error
         }
+    }
+
+    /// Nothing of Right Here stays running, so the daily check goes with a click in Finder, after its action is done and for a person who allowed it.
+    private func checkForUpdate() async {
+        let runtime = Runtime()
+        await UpdateChecker(store: UpdateRecordStore(paths: runtime.paths)).checkIfDue(allowed: runtime.config.checksForUpdates)
     }
 
     private func runChecked() async throws {

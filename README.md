@@ -109,9 +109,9 @@ The same actions also run from:
 
 ## Update or uninstall
 
-To update, choose **Right Here → View Latest Release**. Compare the published version with the number in the app’s sidebar.
-For a DMG installation, quit Right Here and replace the app in its original Applications folder.
-For a Homebrew cask, run `brew upgrade --cask right-here`. Reopen Right Here. If prompted, choose **Install or Repair**.
+Choose **Right Here → Check for Updates…**, or run `rh update`. Right Here downloads the new version, checks its signature, replaces
+itself and opens again. It can look once a day if you allow it. A waiting update is then the last line of the Finder menu.
+From 1.4.6 or older, quit Right Here, replace the app with the one in the [latest DMG](https://github.com/boyugou/right-here/releases/latest) and open it again.
 Your configuration stays in place. [Update guide](https://boyugou.github.io/right-here/docs.html#update) · [Release notes](https://github.com/boyugou/right-here/releases/latest)
 
 To uninstall, run `rh uninstall` to remove the Finder integration and keep your config file.
@@ -220,7 +220,7 @@ To let an assistant set Right Here up, give it [`docs/AGENT_SETUP.md`](docs/AGEN
   an agent's flag to skip them switches them off for every start; `rh doctor` names such an alias.
 - **You approve what starts.** Through the MCP tools, an AI assistant proposes a change of what a click starts; it does not make it. A config from a sync folder that would start something new is pulled only with your yes to the list it shows.
 - **Your own Quick Actions stay yours.** Right Here never replaces or removes a Quick Action it did not write.
-- **No telemetry.** Right Here makes no network connections of its own.
+- **No telemetry.** The only thing Right Here connects to is GitHub, for updates, and only after you say yes. It sends nothing about you or your files. An update is installed only when the same developer signed it and Apple notarized it.
 
 [`docs/DESIGN.md`](docs/DESIGN.md) (section 9) has the full list. [`SECURITY.md`](SECURITY.md) says how to report a problem.
 

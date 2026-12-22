@@ -16,6 +16,7 @@ cask "right-here" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :sequoia
 
@@ -40,7 +41,8 @@ cask "right-here" do
     Then switch on Right Here under System Settings > General > Login Items & Extensions > Finder.
     `rh setup` can be run again at any time, and `rh doctor` checks everything.
 
-    After an upgrade, open Right Here once: replacing the app makes macOS forget the Finder extension,
-    and the app registers it again, with your choice to use it or not.
+    Right Here updates itself: choose Right Here > Check for Updates, or run `rh update`.
+    After `brew upgrade --greedy`, open Right Here once: replacing the app makes macOS forget the Finder
+    extension, and the app registers it again, with your choice to use it or not.
   EOS
 end

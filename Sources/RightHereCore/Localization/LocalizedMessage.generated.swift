@@ -1273,6 +1273,8 @@ extension LocalizedMessage {
     public static var trustAppStarted: LocalizedMessage { LocalizedMessage(.trustAppStarted) }
     /// it becomes a file that something on this Mac may run (a script, a login item)
     public static var trustFileRuns: LocalizedMessage { LocalizedMessage(.trustFileRuns) }
+    /// it lets Right Here connect to GitHub once a day
+    public static var trustNetwork: LocalizedMessage { LocalizedMessage(.trustNetwork) }
     /// it is the program that opens a folder
     public static var trustOpensFolder: LocalizedMessage { LocalizedMessage(.trustOpensFolder) }
     /// it is part of the command that starts the agent
@@ -1291,6 +1293,52 @@ extension LocalizedMessage {
     public static var trustTemplate: LocalizedMessage { LocalizedMessage(.trustTemplate) }
     /// it rewrites the whole file, and a program may be among what it says
     public static var trustWholeFile: LocalizedMessage { LocalizedMessage(.trustWholeFile) }
+    /// Don’t Check
+    public static var updateAskNo: LocalizedMessage { LocalizedMessage(.updateAskNo) }
+    /// Check for updates automatically?
+    public static var updateAskTitle: LocalizedMessage { LocalizedMessage(.updateAskTitle) }
+    /// Check Automatically
+    public static var updateAskYes: LocalizedMessage { LocalizedMessage(.updateAskYes) }
+    /// Right Here %1$@ is available
+    public static func updateAvailable(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.updateAvailable, [argument1]) }
+    /// Check for Updates…
+    public static var updateCheckNow: LocalizedMessage { LocalizedMessage(.updateCheckNow) }
+    /// Checking for updates…
+    public static var updateChecking: LocalizedMessage { LocalizedMessage(.updateChecking) }
+    /// Right Here was updated to %1$@.
+    public static func updateDone(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.updateDone, [argument1]) }
+    /// Downloading the update…
+    public static var updateDownloading: LocalizedMessage { LocalizedMessage(.updateDownloading) }
+    /// Another update is running.
+    public static var updateErrorBusy: LocalizedMessage { LocalizedMessage(.updateErrorBusy) }
+    /// The download is not complete. Try again.
+    public static var updateErrorIncomplete: LocalizedMessage { LocalizedMessage(.updateErrorIncomplete) }
+    /// Right Here could not replace itself. Download the new version and put it in your Applications folder.
+    public static var updateErrorNotReplaced: LocalizedMessage { LocalizedMessage(.updateErrorNotReplaced) }
+    /// Right Here %1$@ needs macOS %2$@ or later.
+    public static func updateErrorSystem(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.updateErrorSystem, [argument1, argument2]) }
+    /// Right Here could not get the newest version from GitHub. Try again later.
+    public static var updateErrorUnreachable: LocalizedMessage { LocalizedMessage(.updateErrorUnreachable) }
+    /// The download is not signed by the developer of Right Here. Nothing was installed.
+    public static var updateErrorUntrusted: LocalizedMessage { LocalizedMessage(.updateErrorUntrusted) }
+    /// Install Update
+    public static var updateInstall: LocalizedMessage { LocalizedMessage(.updateInstall) }
+    /// You have %1$@.
+    public static func updateInstalled(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.updateInstalled, [argument1]) }
+    /// Installing the update…
+    public static var updateInstalling: LocalizedMessage { LocalizedMessage(.updateInstalling) }
+    /// Update to Right Here %1$@…
+    public static func updateMenuEntry(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.updateMenuEntry, [argument1]) }
+    /// Right Here %1$@ is the newest version.
+    public static func updateNewest(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.updateNewest, [argument1]) }
+    /// What’s New
+    public static var updateNotes: LocalizedMessage { LocalizedMessage(.updateNotes) }
+    /// Once a day, Right Here asks GitHub for the newest version. It sends nothing about you or your files.
+    public static var updateSettingCaption: LocalizedMessage { LocalizedMessage(.updateSettingCaption) }
+    /// Check for updates
+    public static var updateSettingTitle: LocalizedMessage { LocalizedMessage(.updateSettingTitle) }
+    /// Skip This Version
+    public static var updateSkip: LocalizedMessage { LocalizedMessage(.updateSkip) }
     /// Continue Last Session
     public static var variantContinue: LocalizedMessage { LocalizedMessage(.variantContinue) }
     /// Resume a Session…

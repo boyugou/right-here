@@ -13,7 +13,7 @@ final class FinderSyncExtension: FIFinderSync {
     private lazy var icons = IconProvider(facts: facts)
     private lazy var paths = RHPaths.current(facts: facts)
 
-    private var configCache: (stamp: ConfigStore.Stamp, loaded: LoadedConfig)?
+    private var configCache: (stamp: ConfigStore.Stamp, loaded: LoadedConfig, update: String?)?
     private var folderMenus = FinderMenuCache<NSMenu>()
     private var isWarmingUp = false
     /// Whether Finder draws a separator as a line; where it draws an empty row instead, the menu goes without (`FinderMenuPresentation`).
@@ -58,6 +58,7 @@ final class FinderSyncExtension: FIFinderSync {
             facts.expire()
             let stamp = ConfigStore.stamp(paths: paths)
             let config = ConfigStore.load(paths: paths).config
+            let update = Self.offeredUpdate(config, paths)
             var iconsToWarm: [Icon] = []
             for app in config.allApps {
                 if let bundleID = app.installedBundleID(facts: facts) {
@@ -74,7 +75,7 @@ final class FinderSyncExtension: FIFinderSync {
             }
             icons.prewarm(iconsToWarm)
             let folderContext = HereContext(origin: .container, container: URL(fileURLWithPath: "/tmp"))
-            let nodes = FinderMenuPresentation.nodes(MenuBuilder(config: config, facts: facts, localizer: config.localizer.isolatingNames()).build(for: folderContext), separators: separators)
+            let nodes = Self.nodes(config, facts, folderContext, update: update, separators: separators)
             DispatchQueue.main.async {
                 guard let self = owner.object else { return }
                 self.isWarmingUp = false
@@ -115,7 +116,7 @@ final class FinderSyncExtension: FIFinderSync {
         // selection as a folder.
         guard !context.items.isEmpty || context.container != nil else { return nil }
         let isSingleFolder = context.items.isEmpty || (context.items.count == 1 && facts.isDirectory(context.items[0]) == true)
-        let (config, stamp) = currentConfigWithStamp()
+        let (config, stamp, update) = currentConfigWithStamp()
 
         if isSingleFolder, let cached = folderMenus[kind] {
             switch MenuCachePolicy.freshness(builtAt: cached.builtAt, now: Date(), sameConfig: cached.stamp == stamp) {
@@ -132,7 +133,7 @@ final class FinderSyncExtension: FIFinderSync {
             }
         }
 
-        let nodes = FinderMenuPresentation.nodes(MenuBuilder(config: config, facts: facts, localizer: config.localizer.isolatingNames()).build(for: context), separators: showsSeparators)
+        let nodes = Self.nodes(config, facts, context, update: update, separators: showsSeparators)
         guard !nodes.isEmpty else { return nil }
 
         let menu = makeMenu(nodes, kind: kind)
@@ -141,6 +142,17 @@ final class FinderSyncExtension: FIFinderSync {
         }
         log.notice("menu \(kind.rawValue, privacy: .public): \(context.items.count, privacy: .public) items, built in \(String(describing: ContinuousClock.now - started), privacy: .public)")
         return menu
+    }
+
+    /// The menu of the config, and while an update waits a last line that opens the window.
+    private static func nodes(_ config: Config, _ facts: any SystemFacts, _ context: HereContext, update: String?, separators: Bool) -> [MenuNode] {
+        let menu = MenuBuilder(config: config, facts: facts, localizer: config.localizer.isolatingNames()).build(for: context)
+        return FinderMenuPresentation.nodes(UpdateMenuEntry.adding(update, to: menu, localizer: config.localizer), separators: separators)
+    }
+
+    /// The version that `rh` found, for a person who lets it look (`updates.check`).
+    private static func offeredUpdate(_ config: Config, _ paths: RHPaths) -> String? {
+        config.checksForUpdates == true ? UpdateRecordStore(paths: paths).read().offer(to: AppIdentity.version) : nil
     }
 
     private static func kind(_ kind: FIMenuKind) -> FinderMenuKind {
@@ -158,13 +170,14 @@ final class FinderSyncExtension: FIFinderSync {
         return HereContext.finder(kind: kind, selected: controller.selectedItemURLs() ?? [], targeted: controller.targetedURL())
     }
 
-    /// The config, re-read only when one of its two files (the config and the per-machine overlay) changed.
-    private func currentConfigWithStamp() -> (config: Config, stamp: ConfigStore.Stamp) {
+    /// The config and the update that waits, re-read only when one of their files changed.
+    private func currentConfigWithStamp() -> (config: Config, stamp: ConfigStore.Stamp, update: String?) {
         let stamp = ConfigStore.stamp(paths: paths)
-        if let cache = configCache, cache.stamp == stamp { return (cache.loaded.config, stamp) }
+        if let cache = configCache, cache.stamp == stamp { return (cache.loaded.config, stamp, cache.update) }
         let loaded = ConfigStore.load(paths: paths)
-        configCache = (stamp, loaded)
-        return (loaded.config, stamp)
+        let update = Self.offeredUpdate(loaded.config, paths)
+        configCache = (stamp, loaded, update)
+        return (loaded.config, stamp, update)
     }
 
     private func makeMenu(_ nodes: [MenuNode], kind: FinderMenuKind) -> NSMenu {
@@ -208,11 +221,25 @@ final class FinderSyncExtension: FIFinderSync {
         let id = entry.actionID
         let context = currentContext(entry.kind)
         log.notice("action \(id, privacy: .public) from \(entry.kind.rawValue, privacy: .public) menu, \(context.items.count, privacy: .public) items")
+        if id == UpdateMenuEntry.id {
+            openWindow()
+            return
+        }
         // A copy is done here, at once; one that is refused goes to `rh`, whose alert says why in the person's language (the extension can only beep).
         if case .copyPath(let style)? = ActionRef(parsing: id), copyPath(style, context) {
             return
         }
         runThroughRunner(id, context)
+    }
+
+    /// Opens the app this extension is in, whose window shows the update. No file and no argument goes with it.
+    private func openWindow() {
+        let app = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration()) { [log] _, error in
+            guard let error else { return }
+            log.error("the window did not open: \(error.localizedDescription, privacy: .public)")
+            NSSound.beep()
+        }
     }
 
     /// Whether the path was copied: `false` when the renderer refuses it, which leaves the pasteboard as it was.

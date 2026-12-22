@@ -13,6 +13,8 @@ let package = Package(
         .library(name: "RightHereCore", targets: ["RightHereCore"]),
         // macOS runtime: executes launch plans and answers questions about the live system.
         .library(name: "RightHereKit", targets: ["RightHereKit"]),
+        // The one module that makes network connections. The Finder extension and the App Store edition do not link it.
+        .library(name: "RightHereUpdates", targets: ["RightHereUpdates"]),
         .executable(name: "rh", targets: ["rh"])
     ],
     dependencies: [
@@ -28,6 +30,11 @@ let package = Package(
             name: "RightHereKit",
             dependencies: ["RightHereCore"]
         ),
+        // Finds a newer version on GitHub, checks who signed it and puts it in place of the app.
+        .target(
+            name: "RightHereUpdates",
+            dependencies: ["RightHereCore", "RightHereKit"]
+        ),
         // A small MCP server over the action registry, written against the protocol directly.
         .target(
             name: "RightHereMCP",
@@ -36,7 +43,7 @@ let package = Package(
         // The setup window's model (`Apps/RightHere/SetupModel.swift`, linked in as it is), so that its states can be tested: the window itself cannot be.
         .target(
             name: "AppModel",
-            dependencies: ["RightHereCore", "RightHereKit"]
+            dependencies: ["RightHereCore", "RightHereKit", "RightHereUpdates"]
         ),
         .executableTarget(
             name: "rh",
@@ -44,6 +51,7 @@ let package = Package(
                 "RightHereCore",
                 "RightHereKit",
                 "RightHereMCP",
+                "RightHereUpdates",
                 .product(name: "ArgumentParser", package: "swift-argument-parser")
             ]
         ),
@@ -55,6 +63,10 @@ let package = Package(
             name: "RightHereKitTests",
             dependencies: ["RightHereKit", "RightHereCore"]
         ),
+        .testTarget(
+            name: "RightHereUpdatesTests",
+            dependencies: ["RightHereUpdates", "RightHereKit", "RightHereCore"]
+        ),
         // Starts the real `rh` binary; nothing here touches the real home directory or Finder.
         .testTarget(
             name: "RightHereCLITests",
@@ -63,7 +75,7 @@ let package = Package(
         // The window's model with a made-up Mac: a temporary home, fake facts, a scripted runner.
         .testTarget(
             name: "AppModelTests",
-            dependencies: ["AppModel", "RightHereKit", "RightHereCore"]
+            dependencies: ["AppModel", "RightHereUpdates", "RightHereKit", "RightHereCore"]
         ),
         .testTarget(
             name: "RightHereMCPTests",

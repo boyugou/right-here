@@ -76,8 +76,11 @@ REPO_URL="$(gh repo view --json url -q .url)"
 sed -i '' -E "s#\]\(([^):\#][^):]*)\)#](${REPO_URL}/blob/${TAG}/\1)#g" "$NOTES"
 [[ -s "$NOTES" ]] || fail "the CHANGELOG section of $VERSION is empty or missing"
 TITLE="${RELEASE_TITLE:-Right Here $VERSION}"
-# What every release says beside its own changes: who can run it and how to update.
-printf '\n%s\n' "Needs a Mac with Apple silicon and macOS 15.0 (Sequoia) or later. To update, quit Right Here and replace your existing app with the one in the DMG, or run \`brew upgrade --cask right-here\` for a Homebrew installation. Reopen Right Here. If the checks ask for a repair, choose Install or Repair." >> "$NOTES"
+# What every release says beside its own changes: who can run it and how to update. The comment, which GitHub does not show, ends the part that the app shows
+# (AppRelease.marker) and says which macOS the release needs, so that an older Mac is not offered it.
+MINIMUM_SYSTEM="$(sed -nE 's/^ *macOS: *"([0-9.]+)".*/\1/p' project.yml | head -n 1)"
+[[ "$MINIMUM_SYSTEM" =~ ^[0-9]+\.[0-9]+$ ]] || fail "no macOS deployment target in project.yml"
+printf '\n%s\n\n%s\n' "<!-- right-here macos=$MINIMUM_SYSTEM -->" "Needs a Mac with Apple silicon and macOS $MINIMUM_SYSTEM or later. From 1.5.0 on, Right Here updates itself: choose Right Here → Check for Updates…, or run \`rh update\`. From an older version, quit Right Here, replace the app with the one in the DMG and open it again." >> "$NOTES"
 
 if [[ "$DRY_RUN" == 1 ]]; then
   echo "title: $TITLE"
@@ -160,8 +163,10 @@ mkdir -p "$TAP_DIR/Casks" "$TAP_DIR/Formula"
 cp packaging/homebrew/right-here.rb "$TAP_DIR/Casks/right-here.rb"
 cp packaging/homebrew/rh.rb "$TAP_DIR/Formula/rh.rb"
 git -C "$TAP_DIR" add Casks/right-here.rb Formula/rh.rb
-# The tap's commits carry this repository's identity, not the global one.
-git -C "$TAP_DIR" -c user.name="$(git config user.name)" -c user.email="$(git config user.email)" commit --quiet -m "right-here and rh $VERSION"
+# The tap's commits carry the noreply address of the commit that is released: git's own setting can be a private mailbox.
+AUTHOR_EMAIL="$(git log -1 --format=%ae "$TAG")"
+[[ "$AUTHOR_EMAIL" == *@users.noreply.github.com ]] || fail "the released commit's author address is not GitHub's noreply one: commit to $TAP by hand"
+git -C "$TAP_DIR" -c user.name="$(git log -1 --format=%an "$TAG")" -c user.email="$AUTHOR_EMAIL" commit --quiet -m "right-here and rh $VERSION"
 git -C "$TAP_DIR" push --quiet origin HEAD
 
 log "Publishing the matching website download and update guide"

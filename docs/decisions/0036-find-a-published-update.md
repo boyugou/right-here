@@ -1,6 +1,6 @@
 # 0036. Find and download a published update
 
-Date: 2026-11-29. Status: accepted.
+Date: 2026-11-29. Status: replaced by [0043](0043-updates-in-the-app.md).
 
 An installed 1.3.0 copy showed its version in the sidebar while GitHub offered 1.4.1. Its Help command opened the
 translated guide. Neither the guide nor the home page displayed the available version. A visitor had to leave the site

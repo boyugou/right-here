@@ -92,6 +92,8 @@ public struct Config: Sendable, Equatable {
     public var localizer: Localizer { .preferring(language) }
     public var newFile: NewFileSettings
     public var openWith: OpenWithSettings
+    /// `updates.check`: whether `rh` asks GitHub for a newer version, once a day. `nil`, which nobody answered yet, asks nothing, as `false` does.
+    public var checksForUpdates: Bool?
     /// Agents offered in the menu, in order. Empty until `rh setup` finds the installed ones.
     public var enabledAgents: [String]
     /// The entries of the Finder menu, in order; `nil` means the default layout.
@@ -123,6 +125,7 @@ public struct Config: Sendable, Equatable {
         terminalPlacement: TerminalPlacement = .newWindow,
         newFile: NewFileSettings = NewFileSettings(),
         openWith: OpenWithSettings = OpenWithSettings(),
+        checksForUpdates: Bool? = nil,
         enabledAgents: [String] = [],
         menuItems: [String]? = nil,
         copyPathStyles: [PathStyle] = Config.defaultCopyPathStyles,
@@ -141,6 +144,7 @@ public struct Config: Sendable, Equatable {
         self.terminalPlacement = terminalPlacement
         self.newFile = newFile
         self.openWith = openWith
+        self.checksForUpdates = checksForUpdates
         self.enabledAgents = enabledAgents
         self.menuItems = menuItems
         self.copyPathStyles = copyPathStyles

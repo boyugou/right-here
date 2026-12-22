@@ -22,7 +22,7 @@ struct RH: AsyncParsableCommand {
             Run.self, Actions.self, MenuCommand.self, Agents.self, Apps.self,
             Pin.self, Unpin.self, Pins.self, Recents.self, WorktreeCommand.self,
             ConfigCommand.self, Setup.self, Init.self, Install.self, Uninstall.self, Docs.self, Doctor.self,
-            FinderCommand.self, MCP.self, Probe.self
+            Update.self, FinderCommand.self, MCP.self, Probe.self
         ]
     )
 

@@ -166,6 +166,10 @@ public enum GeneralSettings {
 
     public static func operations(settingPlacement placement: TerminalPlacement) -> [ConfigOperation] { [.set("general.terminal_placement", .string(placement.configName))] }
 
+    public static let updatesKey = "updates.check"
+
+    public static func operations(settingUpdates on: Bool) -> [ConfigOperation] { [.set(updatesKey, .boolean(on))] }
+
     public static func operations(settingBypassPermissions on: Bool) -> [ConfigOperation] { [.set("general.bypass_permissions", .boolean(on))] }
 
     /// The list as the window showed it: a change by place is made only if the file still says that, and never when its places are not those of the agents shown.

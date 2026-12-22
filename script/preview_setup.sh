@@ -23,6 +23,7 @@
 #   ./script/preview_setup.sh out.png en --demo --tab menu --sample oneFile  the preview with one file selected (also folder and twoFiles)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --edited  the menu after removing Copy Path, with the bar that takes it back
 #   ./script/preview_setup.sh out.png en --demo --tab menu --page openWith  a page behind the menu's list (also newFile, copyPath and quickActions)
+#   ./script/preview_setup.sh out.png en --demo --update available  the Overview with an update (also downloading, untrusted, offline, newest and ask, the question before the first check)
 #   ./script/preview_setup.sh out.png en --demo --tab config  the Config page: the text, a change an assistant proposed, the recent changes
 #   ./script/preview_setup.sh out.png en --demo --proposals   the Overview with the line that says a change an assistant proposed is waiting
 #   ./script/preview_setup.sh out.png en --demo --tab agents  the Agents page: the list in the menu, the others, the permission switch (--switch-on: switched on; --edited: the note of a change)
@@ -93,6 +94,10 @@ for ((i = 0; i < ${#args[@]}; i++)); do
       i=$((i + 1))
       case "${args[$i]:-}" in openWith|newFile|copyPath|quickActions) FLAGS+=(--page "${args[$i]}") ;; *) echo "preview_setup.sh: --page needs openWith, newFile, copyPath or quickActions" >&2; exit 2 ;; esac
       ;;
+    --update)
+      i=$((i + 1))
+      case "${args[$i]:-}" in available|downloading|untrusted|offline|newest|ask) FLAGS+=(--update "${args[$i]}") ;; *) echo "preview_setup.sh: --update needs available, downloading, untrusted, offline, newest or ask" >&2; exit 2 ;; esac
+      ;;
     --app)
       i=$((i + 1))
       FLAGS+=(--app "${args[$i]:?preview_setup.sh: --app needs an app id}")
@@ -130,7 +135,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "preview",
-            dependencies: [.product(name: "RightHereCore", package: "$PKG"), .product(name: "RightHereKit", package: "$PKG")],
+            dependencies: [.product(name: "RightHereCore", package: "$PKG"), .product(name: "RightHereKit", package: "$PKG"), .product(name: "RightHereUpdates", package: "$PKG")],
             path: "Sources/preview",
             swiftSettings: [.swiftLanguageMode(.v5), $DEFINES]
         )

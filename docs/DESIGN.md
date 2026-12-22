@@ -54,6 +54,7 @@ repository must not be able to run commands because it was right-clicked).
 | `RightHereCore` | Pure logic: context, path styles, shell quoting, launch plans, planner, terminal adapters, catalogs, config parser and schema, menu builder. Foundation, TOMLDecoder (the config parser) and CryptoKit (the sync hash) only; deterministic; fully unit-tested. |
 | `RightHereKit` | macOS runtime: real system facts, process runner, plan executor, config store, installer, doctor, extension manager, Finder query, failure alerts. |
 | `RightHereMCP` | The MCP server over the same registry. |
+| `RightHereUpdates` | The search for a newer version and its installation. The only module with network code; the app and `rh` link it, and the extension, the MCP server and the App Store edition do not. |
 | `rh` | The command-line tool (swift-argument-parser). |
 | `Apps/RightHere` | The app: setup and status window, with a preview of the Finder menu. Dormant otherwise. |
 | `Apps/FinderExtension` | The Finder Sync extension. Builds the menu and hands actions over. |
@@ -401,6 +402,13 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    CLI and MCP report a failed read instead of presenting an empty list; see [0034](decisions/0034-reconcile-the-window-on-current-main.md).
 13. Shortcuts runs an app's actions without asking, so Start AI Agent asks before an agent that starts without asking starts in a
    folder the person did not pin; see [0030](decisions/0030-saved-folders-for-shortcuts.md).
+14. Right Here connects to one place, GitHub, and only after the person said yes (`updates.check`) or asked at that moment. An assistant
+   can propose that setting and not make it, and a pull from the sync folder that brings it waits for a yes. The request names no account, no version and no Mac. An answer is not trusted: the version in
+   it must be three numbers, every address is made from it, and a redirect is followed only over HTTPS to a host of GitHub. A downloaded
+   image is opened only when a Developer ID of the running copy's own team signed it and Apple notarized it. The app copied out of
+   it must pass the same test, be Right Here, be the version that was offered, be newer than the running one and be no link. It takes the
+   place of the app in one step, and the old app comes back when what is in place does not pass. One installation runs at a time. A build
+   that no Developer ID signed installs nothing. See [0043](decisions/0043-updates-in-the-app.md).
 
 An independent review and a cold-start usability test shaped several of these; see
 [0008](decisions/0008-independent-review.md). The Mac App Store question is in [0007](decisions/0007-app-store-edition.md).

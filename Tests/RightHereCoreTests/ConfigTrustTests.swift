@@ -20,7 +20,9 @@ struct ConfigTrustTests {
         #expect(Set(ConfigTrust.programKeys.keys) == [
             "app.*.bundle_id", "app.*.bundle_ids", "app.*.role", "app.*.open_args", "app.*.run_args",
             "agent.*.command", "agent.*.args", "agent.*.prompt_arg", "agent.*.bypass_permission_arg", "agent.*.variant.*.arguments",
-            "agent.*.bypass_permissions", "agent.*.launcher", "preset.*.prompt", "general.bypass_permissions", "new_file.template.*.contents"
+            "agent.*.bypass_permissions", "agent.*.launcher", "preset.*.prompt", "general.bypass_permissions", "new_file.template.*.contents",
+            // ADR 0043: whether Right Here may connect to the network.
+            "updates.check"
         ])
         for (key, reason) in ConfigTrust.programKeys { #expect(!reason.isEmpty && !reason.hasSuffix("."), "\(key)") }
     }

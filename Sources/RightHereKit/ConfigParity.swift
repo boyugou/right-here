@@ -47,6 +47,7 @@ public enum ConfigParity {
             "new_file.template.*.open_with": .control(.menu, "the menu of the app that opens a new file"),
             "menu.items": .control(.menu, "the rows, their order and what can be added"),
             "open_with.hidden": .control(.menu, "the check of an app's line on the Open With page"),
+            "updates.check": .control(.overview, "the switch of the check for updates"),
             "copy_path.title": .control(.menu, "the title field of the Copy Path page"),
             "copy_path.styles": .control(.menu, "the checks and the order of the forms of Copy Path"),
             "services.items": .control(.menu, "the list of Quick Actions and its Add menu"),

@@ -68,10 +68,12 @@ Then it does these steps, and stops if a notarization fails or is not accepted:
    output is `dist/Right-Here-<version>.dmg` and its `.sha256`.
 2. It tags `v<version>`.
 3. It makes the GitHub release, with the versioned DMG, its checksum, an identical copy named `Right-Here.dmg` for the website’s permanent download link, and the section of `CHANGELOG.md` as its notes.
+   Installed copies offer this release from that moment, and show the notes up to the hidden comment `<!-- right-here macos=15.0 -->`. A Mac with an
+   older macOS than the comment names is not offered it. Write each item of the changelog so that it reads well in the app.
 4. It puts a "superseded" banner on the release that `SUPERSEDES` names.
 5. It writes the new version and the DMG's checksum into `packaging/homebrew/right-here.rb`, and the tag and the checksum of GitHub's
    source archive of the tag into `rh.rb`.
-6. It copies both to the tap (`TAP`, by default `<owner>/homebrew-tap`) and pushes it, with this repository's git identity.
+6. It copies both to the tap (`TAP`, by default `<owner>/homebrew-tap`) and pushes it, with the author of the released commit, which must be a GitHub noreply address.
 7. It runs `script/publish_site_release.py`. This reads the actual latest public release and the published cask, matches their
    version and DMG checksums, regenerates and checks the site in a fresh checkout, and pushes its updated links to `gh-pages`.
 

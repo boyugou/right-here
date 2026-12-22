@@ -26,7 +26,7 @@ struct EditedMac {
         let helper = "/Applications/Right Here.app/Contents/Helpers/rh"
         let loader = SetupLoader(facts: facts, paths: paths, runner: runner, helperPath: helper, localizer: .english)
         let actions = SetupActions(facts: facts, paths: paths, runner: runner, helperPath: helper, app: nil, trialHome: home)
-        model = SetupModel(loader: loader, actions: actions, facts: facts, helper: helper, pollInterval: .milliseconds(10), idleInterval: .milliseconds(10),
+        model = SetupModel(loader: loader, actions: actions, updates: ScriptedReleases().model(for: home, paths: paths), facts: facts, helper: helper, pollInterval: .milliseconds(10), idleInterval: .milliseconds(10),
                            activationQuietPeriod: .zero, patience: .seconds(30), windowIsVisible: { true })
     }
 

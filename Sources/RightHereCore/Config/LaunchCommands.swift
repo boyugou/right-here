@@ -130,6 +130,10 @@ public struct LaunchCommands: Sendable, Equatable {
         for item in config.agentItemsWithoutTheirCommand.sorted() {
             found.append(Entry(place: "an item of the menu or of the Quick Actions: \(item) (starts the agent without its command and arguments)", value: Self.quoted(item)))
         }
+        // It starts no program and opens the one connection Right Here makes, which waits for a yes on this Mac: a yes in the folder can be somebody else's.
+        if config.checksForUpdates == true {
+            found.append(Entry(place: "[updates] check (lets Right Here connect to GitHub once a day)", value: "true"))
+        }
         var seen = Set<String>()
         // What runs a program of its own first: a list that shows only its first lines shows those, and the apps a click hands things to after.
         entries = found.filter { seen.insert($0.place).inserted }.sorted { ($0.isBundle ? 1 : 0, $0.place) < ($1.isBundle ? 1 : 0, $1.place) }

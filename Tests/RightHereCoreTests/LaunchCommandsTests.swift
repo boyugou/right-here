@@ -213,6 +213,9 @@ struct LaunchCommandsTests {
         title = "Notes"
         extension = "plist"
         contents = "<plist/>"
+
+        [updates]
+        check = true
         """
         let config = ConfigParser.parse(text).config
         // `fake` has the bundle identifier of a terminal that only the config a pull already has defines (in this one, a second entry for `mine`'s would be refused).
@@ -221,10 +224,19 @@ struct LaunchCommandsTests {
             "app.*.bundle_id": "[[app]] mine bundle_ids", "app.*.bundle_ids": "[[app]] mine bundle_ids", "app.*.role": "[[app]] fake role", "app.*.open_args": "[[app]] mine open_args", "app.*.run_args": "[[app]] mine run_args",
             "agent.*.command": "[agent.claude] command", "agent.*.args": "[agent.claude] args", "agent.*.prompt_arg": "[agent.claude] prompt_arg", "agent.*.bypass_permission_arg": "[agent.claude] bypass_permission_arg",
             "agent.*.variant.*.arguments": "[[agent.claude.variant]] fast arguments", "agent.*.bypass_permissions": "[agent.claude] bypass_permissions", "general.bypass_permissions": "[agent.claude] bypass_permissions",
-            "new_file.template.*.contents": "[[new_file.template]] notes contents", "agent.*.launcher": "[agent.claude] launcher", "preset.*.prompt": "[[preset]] push prompt"
+            "new_file.template.*.contents": "[[new_file.template]] notes contents", "agent.*.launcher": "[agent.claude] launcher", "preset.*.prompt": "[[preset]] push prompt",
+            "updates.check": "[updates] check"
         ]
         #expect(Set(place.keys) == Set(ConfigTrust.programKeys.keys), "a setting that waits for the person has to have a place here, or a reason written in this test")
         for (key, fragment) in place { #expect(places.contains { $0.hasPrefix(fragment) }, "\(key) has no place that starts \(fragment): \(places)") }
+    }
+
+    /// Right Here makes no connection until the person of this Mac says so, and the folder can be written by others.
+    @Test func aFolderThatAllowsTheCheckForUpdatesWaitsForAYes() {
+        let changes = LaunchCommands.changes(from: nil, to: Data("[updates]\ncheck = true\n".utf8), overlay: nil)
+        #expect(changes.map(\.line) == ["[updates] check (lets Right Here connect to GitHub once a day) = true"])
+        #expect(LaunchCommands.changes(from: Data("[updates]\ncheck = true\n".utf8), to: Data("[updates]\ncheck = true\n".utf8), overlay: nil).isEmpty)
+        #expect(LaunchCommands.changes(from: Data("[updates]\ncheck = true\n".utf8), to: Data("[updates]\ncheck = false\n".utf8), overlay: nil).isEmpty)
     }
 
     @Test func howAnAgentStartsAndWhatAPresetTypesAfterItsCommandAreListedAndAChangeOfThemIsNew() {

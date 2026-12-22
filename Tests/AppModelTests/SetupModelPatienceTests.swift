@@ -18,7 +18,7 @@ struct SetupModelPatienceTests {
         let helper = try Mac.makeHelper(in: home)
         let model = SetupModel(loader: SetupLoader(facts: facts, paths: paths, runner: FakeProcessRunner(), helperPath: helper),
                                actions: SetupActions(facts: facts, paths: paths, runner: FakeProcessRunner(), helperPath: helper, trialHome: home),
-                               facts: facts, helper: helper, windowIsVisible: { false })
+                               updates: ScriptedReleases().model(for: home, paths: paths), facts: facts, helper: helper, windowIsVisible: { false })
         #expect(model.patience >= .seconds(1), "\(model.patience)")
     }
 }

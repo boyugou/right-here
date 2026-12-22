@@ -29,6 +29,8 @@ public struct SetupSnapshot: Sendable, Equatable {
     public var promptsOffByAlias: [String: String]
     /// The language the config names (`general.language`); `nil` follows the system.
     public var language: String?
+    /// `updates.check`; `nil` when the person has not said.
+    public var checksForUpdates: Bool?
     /// The copies of the app in the Applications folders, newest first (`AppCopies.installed`); `nil` when they were not looked at.
     public var installedCopies: [AppCopy]?
     /// The Finder menus and corresponding editable rows for each sample. An unreadable config has no examples.
@@ -75,13 +77,14 @@ public struct SetupSnapshot: Sendable, Equatable {
     public init(checks: [DoctorCheck] = [], menuExamples: [MenuPreviewSample: MenuExample] = [:], menuTarget: ConfigTarget = .shared, general: GeneralSettingsState? = nil, agentsTarget: ConfigTarget = .shared,
                 agentOptions: [AgentOptionsState] = [], presets: PresetsState? = nil, newFile: NewFileState? = nil, copyPath: CopyPathState? = nil, quickActions: QuickActionsState? = nil, apps: AppsState? = nil, openWith: OpenWithState? = nil, proposals: [ConfigProposal] = [], folders: FolderSnapshot = FolderSnapshot(),
                 configFile: URL, configExists: Bool = true, offer: SetupOffer? = nil, configProblems: [ConfigDiagnostic] = [], mcpCommand: String = AppIdentity.cliName, home: URL, readAt: ContinuousClock.Instant = .now,
-                agentCommands: LoginShellFacts? = nil, promptsOffByAlias: [String: String] = [:], language: String? = nil, installedCopies: [AppCopy]? = nil, underneath: [String: String] = [:], configState: SetupConfigState? = nil) {
+                agentCommands: LoginShellFacts? = nil, promptsOffByAlias: [String: String] = [:], language: String? = nil, checksForUpdates: Bool? = nil, installedCopies: [AppCopy]? = nil, underneath: [String: String] = [:], configState: SetupConfigState? = nil) {
         self.configState = configState
         self.checks = checks
         self.promptsOffByAlias = promptsOffByAlias
         self.underneath = underneath
         self.agentCommands = agentCommands
         self.language = language
+        self.checksForUpdates = checksForUpdates
         self.installedCopies = installedCopies
         self.menuExamples = menuExamples
         self.menuTarget = menuTarget
@@ -112,7 +115,7 @@ public struct SetupSnapshot: Sendable, Equatable {
     /// The parts that come from the config alone, as this snapshot has them.
     public var configPart: MenuSnapshot {
         MenuSnapshot(examples: menuExamples, target: menuTarget, general: general, agentsTarget: agentsTarget, agentOptions: agentOptions, presets: presets, newFile: newFile,
-                     copyPath: copyPath, quickActions: quickActions, apps: apps, openWith: openWith, problems: configProblems, language: language, underneath: underneath)
+                     copyPath: copyPath, quickActions: quickActions, apps: apps, openWith: openWith, problems: configProblems, language: language, checksForUpdates: checksForUpdates, underneath: underneath)
     }
 
     /// The parts that come from the config alone, all of them, from `shown`: a read of the config after a change, or what the window showed when a read of the whole state that began before
@@ -131,6 +134,7 @@ public struct SetupSnapshot: Sendable, Equatable {
         openWith = shown.openWith
         configProblems = shown.problems
         language = shown.language
+        checksForUpdates = shown.checksForUpdates
         underneath = shown.underneath
     }
 }
@@ -150,6 +154,7 @@ public struct MenuSnapshot: Sendable, Equatable {
     public var openWith: OpenWithState?
     public var problems: [ConfigDiagnostic]
     public var language: String?
+    public var checksForUpdates: Bool?
     /// The value config.toml gives a setting that this Mac's own file sets too, by its key (`general.terminal`, `agent.claude.bypass_permissions`): what the
     /// setting's default comes to. Automatic, Same as macOS and Same as all agents take the key out of this Mac's file, and config.toml's value is then the one
     /// that holds, which the default's row says instead of the built-in default. A choice made on this Mac never writes config.toml, which the other Macs read.
@@ -207,7 +212,7 @@ public struct SetupLoader: Sendable {
             configFile: loaded.file, configExists: configExists, offer: offer,
             configProblems: loaded.result.diagnostics,
             mcpCommand: SetupSnippets.mcpCommand(home: facts.homeDirectory, helperPath: helperPath), home: facts.homeDirectory, readAt: readAt,
-            agentCommands: doctor.shell, promptsOffByAlias: promptsOffByAlias, language: loaded.config.language,
+            agentCommands: doctor.shell, promptsOffByAlias: promptsOffByAlias, language: loaded.config.language, checksForUpdates: loaded.config.checksForUpdates,
             installedCopies: AppCopies.installed(facts.applicationCopies(bundleID: AppIdentity.hostBundleID), home: facts.homeDirectory.path), underneath: shown.underneath, configState: configState)
     }
 
@@ -255,7 +260,7 @@ public struct SetupLoader: Sendable {
         let openWith = editable ? OpenWithOptions.state(config: loaded.config, facts: facts, localizer: localizer) : nil
         return MenuSnapshot(examples: examples, target: service.owner(of: MenuEditorState.key), general: general,
                             agentsTarget: service.owner(of: GeneralSettingsState.agentsKey), agentOptions: options, presets: presets, newFile: newFile, copyPath: copyPath, quickActions: quickActions, apps: apps, openWith: openWith, problems: loaded.result.diagnostics,
-                            language: loaded.config.language,
+                            language: loaded.config.language, checksForUpdates: loaded.config.checksForUpdates,
                             underneath: editable ? Self.underneath(service: service, shared: ConfigStore.sharedConfig(paths: paths), agents: options.map(\.id)) : [:])
     }
 

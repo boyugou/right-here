@@ -241,6 +241,21 @@ Find the line of `rh doctor` that matches what you see:
 - **You run Right Here from a disk image or from Downloads.** The registration names the path of the app. When you eject the image or
   move the app, that path is gone. Move Right Here.app to Applications and run `rh install --finder` from there.
 
+## An update does not install
+
+The installed app stays as it was when an update fails. The card on the Overview and `rh update` say why.
+
+- **"Right Here could not replace itself."** The app is in a folder that your account cannot change, or macOS did not allow the change. Download
+  the new version, quit Right Here and replace the app in Applications. Then open it once.
+- **"The download is not signed by the developer of Right Here."** Do not open that file. Try again later on another network. If it
+  happens again, report it as `SECURITY.md` says.
+- **"Right Here could not get the newest version from GitHub."** Check the connection. GitHub also limits how often one address may ask in an
+  hour.
+- **There is no card, and the menu shows no update.** Right Here looks once a day, and only if you allowed it. `rh config get updates.check` says
+  whether you did, and `rh update --check` asks now.
+- **You installed with Homebrew.** `rh update` works for the cask as well. Homebrew upgrades it only with `brew upgrade --greedy`. The formula
+  `rh`, which has no app, is updated with `brew upgrade rh`.
+
 ## `rh setup` fails on my config file
 
 `rh setup` never rewrites a config file. If the file is there but cannot be used, the config step fails. It names the file and the line.

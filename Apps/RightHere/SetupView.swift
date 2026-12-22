@@ -122,13 +122,19 @@ struct SetupView: View {
             #endif
         }
         .task {
+            await model.finishUpdate()
             await model.refresh()
             await model.restoreExtensionIfMissing()
+            // On its own: GitHub may take seconds to answer, and the watch of the extension does not wait for it.
+            Task { await model.lookForUpdate() }
             await model.watchExtension()
         }
         .onChange(of: undoManager, initial: true) { model.undoManager = undoManager }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await model.refreshOnActivation() }
+            Task {
+                await model.refreshOnActivation()
+                await model.lookForUpdate()
+            }
         }
         // Whichever control a change comes from, one that would make an agent start without its permission prompts waits for the person's yes.
         .alert(looseningTitle(model.pendingLoosening), isPresented: Binding(get: { model.pendingLoosening != nil }, set: { if !$0 { model.cancelLoosening() } }), presenting: model.pendingLoosening) { held in

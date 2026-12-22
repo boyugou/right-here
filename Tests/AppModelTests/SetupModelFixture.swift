@@ -5,6 +5,7 @@ import SwiftUI
 import Testing
 import RightHereCore
 import RightHereKit
+import RightHereUpdates
 @testable import AppModel
 
 /// Answers the questions the window asks of the Mac as a scripted Mac would: pluginkit says whether the Finder extension is switched on, the login shell finds no agent
@@ -58,6 +59,59 @@ final class ScriptedMac: ProcessRunner, Sendable {
     }
 }
 
+/// GitHub, `hdiutil` and the check of the signature for the window: no release until a test publishes one, and a signature that passes unless a test says otherwise.
+final class ScriptedReleases: ReleaseSource, UpdateVerifier, ProcessRunner {
+    private struct State {
+        var release: AppRelease?
+        var fails = false
+        var isSigned = true
+        var asked = 0
+        var quits = 0
+    }
+
+    private let state = Mutex(State())
+    private static let image = Data("image".utf8)
+
+    var asked: Int { state.withLock { $0.asked } }
+    var quits: Int { state.withLock { $0.quits } }
+    func publish(_ version: String?, notes: String = "") { state.withLock { $0.release = version.map { AppRelease(version: $0, notes: notes, size: Self.image.count) } } }
+    func loseConnection() { state.withLock { $0.fails = true } }
+    func signAsSomebodyElse() { state.withLock { $0.isSigned = false } }
+    func quit() { state.withLock { $0.quits += 1 } }
+
+    /// The updates of a window whose app is at `app`.
+    @MainActor
+    func model(for app: URL, paths: RHPaths) -> UpdateModel {
+        let installer = UpdateInstaller(app: app, source: self, verifier: self, runner: self, lockFile: paths.installLockFile, system: AppVersion("26.0"), environment: [:])
+        return UpdateModel(source: self, store: UpdateRecordStore(paths: paths, environment: [:]), installer: installer, running: "1.4.6")
+    }
+
+    func latest() async throws -> AppRelease? {
+        try state.withLock { state in
+            state.asked += 1
+            if state.fails { throw UpdateError.unreachable }
+            return state.release
+        }
+    }
+
+    func download(_ release: AppRelease, to file: URL, progress: @escaping @Sendable (Double) -> Void) async throws { try Self.image.write(to: file) }
+    func verifyImage(_ file: URL) throws { guard state.withLock({ $0.isSigned }) else { throw UpdateError.untrusted } }
+    func verifyApp(_ bundle: URL) throws { try verifyImage(bundle) }
+
+    func run(_ step: ProcessStep, timeout: Duration?) async throws -> ProcessResult {
+        let mount = URL(fileURLWithPath: step.arguments.last ?? "/nowhere")
+        let app = mount.appendingPathComponent("Right Here.app/Contents")
+        if step.arguments.first == "attach", let version = state.withLock({ $0.release?.version }) {
+            try FileManager.default.createDirectory(at: app, withIntermediateDirectories: true)
+            let information = ["CFBundleIdentifier": AppIdentity.hostBundleID, "CFBundleShortVersionString": version]
+            try PropertyListSerialization.data(fromPropertyList: information, format: .xml, options: 0).write(to: app.appendingPathComponent("Info.plist"))
+        } else {
+            try FileManager.default.removeItem(at: app.deletingLastPathComponent())
+        }
+        return ProcessResult(status: 0)
+    }
+}
+
 private final class Switch: Sendable {
     private let state: Mutex<(on: Bool, reads: Int)>
     init(_ on: Bool) { state = Mutex((on, 0)) }
@@ -76,6 +130,8 @@ struct Mac {
     /// The made-up Mac the window and its actions look at.
     let facts: FakeSystemFacts
     let model: SetupModel
+    /// What GitHub answers, and what an installation came to.
+    let releases = ScriptedReleases()
     private let visible: Switch
 
     static func makeHelper(in home: URL) throws -> String {
@@ -109,8 +165,9 @@ struct Mac {
         let loader = SetupLoader(facts: facts, paths: paths, runner: runner, helperPath: helper, localizer: .english)
         // A trial leaves the registration of the Finder extension alone; without one, there is no app here to register, so that step is skipped all the same.
         let actions = SetupActions(facts: facts, paths: paths, runner: runner, helperPath: helper, app: app, trialHome: trial ? home : nil)
-        model = SetupModel(loader: loader, actions: actions, facts: facts, helper: helper, pollInterval: pollInterval, idleInterval: idleInterval,
-                           activationQuietPeriod: activationQuietPeriod, patience: patience, windowIsVisible: { flag.isOn })
+        let releases = releases
+        model = SetupModel(loader: loader, actions: actions, updates: releases.model(for: bundle, paths: paths), facts: facts, helper: helper, pollInterval: pollInterval, idleInterval: idleInterval,
+                           activationQuietPeriod: activationQuietPeriod, patience: patience, windowIsVisible: { flag.isOn }, quit: { releases.quit() })
     }
 
     func cleanUp() { try? FileManager.default.removeItem(at: home) }

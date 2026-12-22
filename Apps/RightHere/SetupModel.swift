@@ -119,6 +119,10 @@ final class SetupModel {
 
     let loader: SetupLoader
     let actions: SetupActions
+    /// A newer version of the app, and its installation.
+    let updates: UpdateModel
+    /// Quits the app, after an update took its place.
+    @ObservationIgnored let quit: @MainActor () -> Void
     let browser: WorktreeBrowser
     private let home: URL
     private let pollInterval: Duration
@@ -148,11 +152,13 @@ final class SetupModel {
     ///   - activationQuietPeriod: Coming back to the app reads the state again only when it was last read longer ago than this: each read starts the person's login
     ///     shell, which runs their startup files, and a person who switches between windows must not have those run at every switch.
     ///   - patience: How long a change waits for the one that is being written before it is refused and says so.
-    init(loader: SetupLoader, actions: SetupActions, facts: any SystemFacts, helper: String, pollInterval: Duration = .seconds(2), idleInterval: Duration = .seconds(30),
+    init(loader: SetupLoader, actions: SetupActions, updates: UpdateModel, facts: any SystemFacts, helper: String, pollInterval: Duration = .seconds(2), idleInterval: Duration = .seconds(30),
          activationQuietPeriod: Duration = .seconds(20), patience: Duration = SetupModel.defaultPatience, worktreeBrowser: WorktreeBrowser = WorktreeBrowser(),
-         windowIsVisible: @escaping @MainActor () -> Bool = SetupModel.liveWindowIsVisible) {
+         windowIsVisible: @escaping @MainActor () -> Bool = SetupModel.liveWindowIsVisible, quit: @escaping @MainActor () -> Void = { NSApplication.shared.terminate(nil) }) {
         self.loader = loader
         self.actions = actions
+        self.updates = updates
+        self.quit = quit
         browser = worktreeBrowser
         icons = IconProvider(facts: facts)
         home = facts.homeDirectory
@@ -181,6 +187,7 @@ final class SetupModel {
         let facts = LiveSystemFacts()
         self.init(loader: SetupLoader(facts: facts, runner: LiveProcessRunner(), helperPath: Self.helper),
                   actions: SetupActions(facts: facts, runner: LiveProcessRunner(), helperPath: Self.helper, app: Bundle.main.bundleURL),
+                  updates: .ofThisApp(paths: RHPaths.current(facts: facts)),
                   facts: facts, helper: Self.helper)
     }
 

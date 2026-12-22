@@ -228,6 +228,18 @@ public struct SetupActions: Sendable {
         return await extensionCheck()
     }
 
+    /// The first thing a new version does after it took the place of the old one: it writes the runner script and the Quick Actions as this version has them, and has Finder load
+    /// this version's extension. macOS forgets the extension of an app that was replaced, and its process goes on with the old version's code until it ends. Whether the
+    /// person uses the extension stays their choice.
+    /// - Parameter pause: How long the extension is off between the two.
+    public func finishUpdate(pause: Duration = .seconds(1)) async {
+        _ = await run(SetupRequest(pieces: [.runnerScript, .services], createsConfig: false), progress: { _ in })
+        guard let app else { return }
+        let manager = FinderExtensionManager(runner: runner)
+        try? await manager.restore(appexPath: HostApp.extensionURL(in: app).path)
+        if await manager.status().state == .enabled { await manager.restart(pause: pause) }
+    }
+
     /// The Finder extension's check alone, one `pluginkit` call: what the window looks at while it waits for the person to switch
     /// the extension on.
     public func extensionCheck() async -> DoctorCheck {

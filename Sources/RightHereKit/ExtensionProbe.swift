@@ -78,13 +78,7 @@ public struct ExtensionProbe: Sendable {
         guard (try? RealHomeGuard.checkSystemWide(environment: environment)) != nil else { return nil }
         guard ProbeMarker.write(text ?? kind.rawValue, in: paths) else { return nil }
 
-        let manager = FinderExtensionManager(runner: runner, environment: environment)
-        let runner = runner
-        await activity.switching {
-            try? await manager.disable()
-            try? await Task.sleep(for: .seconds(1))
-            _ = try? await runner.run(ProcessStep(executable: "/usr/bin/pluginkit", arguments: ["-e", "use", "-i", AppIdentity.extensionBundleID]), timeout: FinderExtensionManager.changeTimeout)
-        }
+        await FinderExtensionManager(runner: runner, environment: environment).restart(activity: activity)
 
         let deadline = ContinuousClock.now + timeout
         while ContinuousClock.now < deadline {

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Update Right Here from its window.** Choose **Right Here → Check for Updates…** or run `rh update`. Right Here downloads the new version, checks that the same developer signed it and that Apple notarized it, replaces itself and opens again.
+- **Hear about updates, if you want to.** Right Here asks whether it may look for updates once a day. It makes no connection until you say yes. When there is one, the last line of the Finder menu opens it.
 - **Change the Finder menu in place.** Drag, uncheck or add a line right on the Finder Menu page. Open With, New File, Copy Path and Quick Actions each have a page of their own.
 - **Choose what Open With offers.** Uncheck a terminal or an editor to leave it out of the submenu, or set `open_with.hidden` in the config. Apps you added are in the same list.
 - **Undo more than the last change.** Press ⌘Z in the setup window to take back several changes, the newest first. The note of a change stays in sight at the foot of the window.

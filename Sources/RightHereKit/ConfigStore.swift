@@ -24,6 +24,11 @@ public struct RHPaths: Sendable, Equatable {
     public var historyDirectory: URL { configDirectory.appendingPathComponent(".history") }
     /// The changes an AI assistant proposed that wait for the person (`ConfigProposals`).
     public var proposalsDirectory: URL { configDirectory.appendingPathComponent(".pending") }
+    /// What the last check for a newer version found (`UpdateRecordStore`).
+    public var updateFile: URL { configDirectory.appendingPathComponent("update.json") }
+    var updateLockFile: URL { configDirectory.appendingPathComponent(".update.lock") }
+    /// The lock that one installation of an update at a time takes.
+    public var installLockFile: URL { configDirectory.appendingPathComponent(".install.lock") }
     /// The home the paths were derived from; the default sync folder is under it.
     public var home: URL
     /// `RH_LOG_DIR`, else `~/Library/Logs/right-here`.
@@ -168,11 +173,13 @@ public enum ConfigStore {
         ConfigLayers.load(base: read(paths.configFile).source, local: .absent, overlayName: paths.localConfigFile.lastPathComponent).config
     }
 
-    /// What identifies the config as the menu sees it: the modification dates of both files and whether each exists.
+    /// What identifies the config as the menu sees it: the modification dates of both files, and of the record of updates, and whether each exists.
     /// A pair, not the later date: an overlay copied in with an older date (`cp -p`, a sync tool) must still count as a change.
     public struct Stamp: Sendable, Equatable {
         var base: Date?
         var local: Date?
+        /// `update.json`: the menu has a line for an update that waits.
+        var update: Date?
     }
 
     public static func stamp(paths: RHPaths) -> Stamp {
@@ -180,7 +187,7 @@ public enum ConfigStore {
             // Of what the path leads to: for a config kept as a link (dotfile managers do that), the link's own date never changes.
             (try? FileManager.default.attributesOfItem(atPath: file.resolvingSymlinksInPath().path))?[.modificationDate] as? Date
         }
-        return Stamp(base: modified(paths.configFile), local: modified(paths.localConfigFile))
+        return Stamp(base: modified(paths.configFile), local: modified(paths.localConfigFile), update: modified(paths.updateFile))
     }
 
     /// One file: its text, or the reason it was not read. A file that is there and cannot be read is not a missing one: the

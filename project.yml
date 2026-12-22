@@ -75,6 +75,9 @@ targets:
         product: RightHereCore
       - package: RightHerePackage
         product: RightHereKit
+      # Not in the extension, and not in the App Store edition: it is the only module that connects to the network.
+      - package: RightHerePackage
+        product: RightHereUpdates
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.boyugou.righthere

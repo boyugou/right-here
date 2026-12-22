@@ -84,3 +84,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0040 Shared agent instructions and early verification](decisions/0040-shared-agent-instructions.md)
 - [0041 Swift safety and formatting checks](decisions/0041-swift-style.md)
 - [0042 The Finder menu is one list, and its submenus are pages](decisions/0042-one-menu-list-with-pages.md)
+- [0043 The direct edition updates itself, and asks before it looks](decisions/0043-updates-in-the-app.md)

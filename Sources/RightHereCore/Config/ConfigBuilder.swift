@@ -25,6 +25,7 @@ struct ConfigBuilder {
         readApps(root, into: &config)
         checkTemplateApps(&config)
         readOpenWith(root, into: &config)
+        readUpdates(root, into: &config)
         resolveTerminalAndEditor(general, into: &config)
         readAgents(root, into: &config)
         enableAgents(general.agents, into: &config)
@@ -55,6 +56,12 @@ struct ConfigBuilder {
         general.editor = table.string("editor")
         general.agents = table.stringArray("agents") ?? []
         return general
+    }
+
+    private func readUpdates(_ root: ConfigReader, into config: inout Config) {
+        guard let table = root.subtable("updates") else { return }
+        table.checkKnownKeys()
+        config.checksForUpdates = table.boolean("check")
     }
 
     /// Reads each table with `read` and keeps the first definition of every id; a later one is an error.

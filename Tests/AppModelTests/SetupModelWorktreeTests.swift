@@ -94,7 +94,7 @@ private struct WorktreeMac {
         let helper = "/Applications/Right Here.app/Contents/Helpers/rh"
         model = SetupModel(loader: SetupLoader(facts: facts, paths: paths, runner: FakeProcessRunner(), helperPath: helper),
                            actions: SetupActions(facts: facts, paths: paths, runner: FakeProcessRunner(), helperPath: helper, trialHome: home),
-                           facts: facts, helper: helper, worktreeBrowser: WorktreeBrowser(runner: runner))
+                           updates: ScriptedReleases().model(for: home, paths: paths), facts: facts, helper: helper, worktreeBrowser: WorktreeBrowser(runner: runner))
     }
 
     func cleanUp() { try? FileManager.default.removeItem(at: home) }
