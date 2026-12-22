@@ -194,7 +194,8 @@ struct SetupModelAgentOptionsTests {
         mac.model.select(.agents)
         mac.model.openAgentOptions("claude")
         mac.model.select(.agents)
-        #expect(mac.model.agentDetail == "claude", "choosing the section that is open changes nothing")
+        #expect(mac.model.agentDetail == nil && mac.model.selectedTab == .agents, "choosing the section that is open goes back to its list")
+        mac.model.openAgentOptions("claude")
         mac.model.select(.overview)
         #expect(mac.model.agentDetail == nil)
     }

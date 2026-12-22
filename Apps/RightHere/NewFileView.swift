@@ -3,18 +3,15 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-// The "New File" templates on the Finder menu page (ADR 0026): their lines under the menu, what happens after a file is made, the page of one template and the form for a new one. While the
+// The "New File" page of the Finder menu (ADR 0026): the lines of the templates, what happens after a file is made, the page of one template and the form for a new one. While the
 // templates are the ones that come with the app they are read as they are and made the config's own with "Customize Templates" (a config that defines one replaces them); then a change of a
-// template is written to the config file that holds it at once, in the smallest way, and can be undone from the note below.
+// template is written to the config file that holds it at once, in the smallest way, and can be undone.
 
-/// The lines of the templates, what happens after a file is made, and the button for a new template, under the menu of the Finder menu page.
+/// The lines of the templates, what happens after a file is made, and the button for a new template.
 struct NewFilePanel: View {
     let model: SetupModel
     let state: NewFileState
     @Environment(\.localizer) private var l10n
-
-    /// The settings of this panel, as the page says which editor a change was made in.
-    static func concerns(_ key: String) -> Bool { key.hasPrefix("new_file.") }
 
     private func thenTitle(_ then: Config.AfterNewFile) -> String {
         switch then {
@@ -26,8 +23,6 @@ struct NewFilePanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            Text(l10n.string(.groupNewFile))
-                .font(.headline)
             Text(l10n.string(.appNewFileCaption))
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -67,7 +62,6 @@ struct NewFilePanel: View {
             .panel()
             // A setting of its own, apart from the buttons of the list above.
             .padding(.top, WindowSpacing.related)
-            ConfigEditBanner(model: model, tab: .menu, concerning: Self.concerns)
         }
     }
 }
@@ -145,7 +139,6 @@ struct TemplatePage: View {
                 } else {
                     editor(row, state)
                 }
-                ConfigEditBanner(model: model, tab: .menu, concerning: NewFilePanel.concerns)
             }
         }
     }

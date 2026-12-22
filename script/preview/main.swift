@@ -134,6 +134,16 @@ func demoApps(_ facts: FakeSystemFacts) -> AppsState {
     return state
 }
 
+/// The Open With page of the demo Mac: its terminals and editors with the apps its config adds, and one taken out of the submenu.
+func demoOpenWith(_ facts: FakeSystemFacts) -> OpenWithState {
+    var config = demoConfig(bypass: false)
+    if !flag("--demo") { config.apps = [] }
+    config.openWith = Config.OpenWithSettings(hidden: flag("--demo") ? ["textedit"] : [], writesHidden: flag("--demo"))
+    let state = OpenWithOptions.state(config: config, facts: facts, localizer: .system)
+    requireNothingOfThisMac(state.rows.map(\.name))
+    return state
+}
+
 /// The presets of the demo Mac: one built-in, one customized, one of the person's own.
 func demoPresets(_ bypass: Bool) -> PresetsState {
     let state = PresetOptions.state(config: demoConfig(bypass: bypass), entries: [
@@ -414,8 +424,9 @@ func demoSnapshot(_ facts: FakeSystemFacts) -> SetupSnapshot {
     // Only the demo has apps the config adds: a Mac that was just set up has none.
     var apps = demoApps(facts)
     if !flag("--demo") { apps.rows = [] }
+    let openWith = demoOpenWith(facts)
     return SetupSnapshot(
-        checks: demoChecks(), menuExamples: demoMenuExamples(facts), general: general, agentOptions: demoAgentOptions(facts, general: general, bypass: flag("--switch-on")), presets: demoPresets(flag("--switch-on")), newFile: demoNewFile(facts), copyPath: demoCopyPath(), quickActions: demoQuickActions(facts), apps: apps, folders: folders,
+        checks: demoChecks(), menuExamples: demoMenuExamples(facts), general: general, agentOptions: demoAgentOptions(facts, general: general, bypass: flag("--switch-on")), presets: demoPresets(flag("--switch-on")), newFile: demoNewFile(facts), copyPath: demoCopyPath(), quickActions: demoQuickActions(facts), apps: apps, openWith: openWith, folders: folders,
         configFile: URL(fileURLWithPath: "\(demoHome)/.config/right-here/config.toml"), configProblems: [], mcpCommand: "rh",
         home: URL(fileURLWithPath: demoHome), agentCommands: demoAgentCommands(general))
 }
@@ -567,7 +578,6 @@ func render(to path: String) async {
     if flag("--repaired") { model.simulate(repaired: SetupReport(steps: [
         SetupStep(.config, .unchanged), SetupStep(.runnerScript, .updated), SetupStep(.cliLink, .unchanged), SetupStep(.services, .updated), SetupStep(.finderExtension, .unchanged)])) }
     if let name = value(of: "--sample"), let sample = MenuPreviewSample(rawValue: name) { model.menuSample = sample }
-    if flag("--submenus") { model.simulateAllSubmenusOpen() }
     if flag("--demo") && tab == .config {
         model.simulate(configPage: flag("--config-unreadable")
             ? ConfigPageState(target: .shared, text: nil, problem: .failure(ConfigService.Failure.unreadable(file: "\(demoHome)/.config/right-here/config.toml",
@@ -582,7 +592,10 @@ func render(to path: String) async {
         model.simulate(configPage: demoConfigPage())
         model.selectedTab = tab
     }
-    if flag("--editing") { model.simulateEditingMenu(edit: ConfigEdit(message: .appMenuEditedMoved(model.menuRows.first?.title ?? ""), key: "menu.items", tab: .menu, digest: nil)) }
+    if let name = value(of: "--page") {
+        guard let page = MenuSubpage.allCases.first(where: { "\($0)" == name }) else { fatalError("--page takes one of \(MenuSubpage.allCases)") }
+        model.openMenuPage(page)
+    }
     if let agent = value(of: "--agent") { model.openAgentOptions(agent) }
     if let preset = value(of: "--preset") { model.openPreset(preset) }
     if let template = value(of: "--template") { model.openTemplate(template) }

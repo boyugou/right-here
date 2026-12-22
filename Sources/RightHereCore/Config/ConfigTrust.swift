@@ -50,7 +50,7 @@ public enum ConfigTrust {
         "version", "disabled",
         "general.terminal", "general.editor", "general.terminal_placement", "general.agents", "general.language",
         "menu.items", "services.items",
-        "copy_path.title", "copy_path.styles",
+        "copy_path.title", "copy_path.styles", "open_with.hidden",
         "new_file.then", "new_file.hidden", "new_file.template.*.id", "new_file.template.*.title", "new_file.template.*.base_name", "new_file.template.*.extension",
         "new_file.template.*.open_with", "new_file.template.*.format",
         "app.*.id", "app.*.name",

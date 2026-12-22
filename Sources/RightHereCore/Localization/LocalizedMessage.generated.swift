@@ -155,8 +155,6 @@ extension LocalizedMessage {
     public static var appAppsCaption: LocalizedMessage { LocalizedMessage(.appAppsCaption) }
     /// Choose the app to add.
     public static var appAppsChooseMessage: LocalizedMessage { LocalizedMessage(.appAppsChooseMessage) }
-    /// Your Apps
-    public static var appAppsHeading: LocalizedMessage { LocalizedMessage(.appAppsHeading) }
     /// %1$@ starts without asking, prompt presets included: its alias in your login shell adds %2$@.
     public static func appBypassByAlias(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.appBypassByAlias, [argument1, argument2]) }
     /// Start Without Asking
@@ -375,22 +373,12 @@ extension LocalizedMessage {
     public static var appMcpCopied: LocalizedMessage { LocalizedMessage(.appMcpCopied) }
     /// Add to Menu
     public static var appMenuAdd: LocalizedMessage { LocalizedMessage(.appMenuAdd) }
-    /// Expand submenus in the preview. Run actions in Finder.
-    public static var appMenuCaption: LocalizedMessage { LocalizedMessage(.appMenuCaption) }
-    /// Finder uses your changes the next time you open its menu.
-    public static var appMenuChangeInFinder: LocalizedMessage { LocalizedMessage(.appMenuChangeInFinder) }
     /// The menu preview is unavailable until the configuration errors are fixed.
     public static var appMenuConfigError: LocalizedMessage { LocalizedMessage(.appMenuConfigError) }
-    /// This is the default menu. Your first change writes the list of lines to your config file, and from then on the file decides.
-    public static var appMenuDefaultNote: LocalizedMessage { LocalizedMessage(.appMenuDefaultNote) }
     /// Edit Menu
     public static var appMenuEdit: LocalizedMessage { LocalizedMessage(.appMenuEdit) }
     /// Drag rows to reorder them. Each edit immediately updates the Finder menu for all selections.
     public static var appMenuEditCaption: LocalizedMessage { LocalizedMessage(.appMenuEditCaption) }
-    /// Done
-    public static var appMenuEditDone: LocalizedMessage { LocalizedMessage(.appMenuEditDone) }
-    /// To move, add or remove lines, press Edit Menu.
-    public static var appMenuEditHint: LocalizedMessage { LocalizedMessage(.appMenuEditHint) }
     /// Added “%@”
     public static func appMenuEditedAdded(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appMenuEditedAdded, [argument1]) }
     /// Moved “%@”
@@ -425,10 +413,6 @@ extension LocalizedMessage {
     public static var appMenuSampleTwoFiles: LocalizedMessage { LocalizedMessage(.appMenuSampleTwoFiles) }
     /// Separator
     public static var appMenuSeparator: LocalizedMessage { LocalizedMessage(.appMenuSeparator) }
-    /// Submenu, collapsed
-    public static var appMenuSubmenuCollapsed: LocalizedMessage { LocalizedMessage(.appMenuSubmenuCollapsed) }
-    /// Submenu, expanded
-    public static var appMenuSubmenuExpanded: LocalizedMessage { LocalizedMessage(.appMenuSubmenuExpanded) }
     /// Finder Menu
     public static var appMenuTitle: LocalizedMessage { LocalizedMessage(.appMenuTitle) }
     /// Undo
@@ -485,14 +469,16 @@ extension LocalizedMessage {
     public static var appOlderCopyReveal: LocalizedMessage { LocalizedMessage(.appOlderCopyReveal) }
     /// This is an older copy of Right Here (%1$@)
     public static func appOlderCopyTitle(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appOlderCopyTitle, [argument1]) }
-    /// Set up in three steps
-    public static var appOnboardTitle: LocalizedMessage { LocalizedMessage(.appOnboardTitle) }
     /// Open Checks to see what to do.
     public static var appOpenChecksHint: LocalizedMessage { LocalizedMessage(.appOpenChecksHint) }
     /// Open Config
     public static var appOpenConfig: LocalizedMessage { LocalizedMessage(.appOpenConfig) }
     /// Open in Text Editor
     public static var appOpenInTextEditor: LocalizedMessage { LocalizedMessage(.appOpenInTextEditor) }
+    /// The terminals and editors on this Mac. Uncheck an app to leave it out of the submenu.
+    public static var appOpenWithCaption: LocalizedMessage { LocalizedMessage(.appOpenWithCaption) }
+    /// Has its own line in the menu
+    public static var appOpenWithOwnLine: LocalizedMessage { LocalizedMessage(.appOpenWithOwnLine) }
     /// The copy to keep is in %1$@. Open it, and move this copy to the Trash so that Spotlight opens that one.
     public static func appOtherCopyBody(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appOtherCopyBody, [argument1]) }
     /// This is not the copy of Right Here to keep
@@ -635,8 +621,6 @@ extension LocalizedMessage {
     public static var appSetupButton: LocalizedMessage { LocalizedMessage(.appSetupButton) }
     /// Command-line tool `rh`
     public static var appSetupCommandLink: LocalizedMessage { LocalizedMessage(.appSetupCommandLink) }
-    /// Created
-    public static var appSetupCreated: LocalizedMessage { LocalizedMessage(.appSetupCreated) }
     /// What Right Here set up
     public static var appSetupDoneTitle: LocalizedMessage { LocalizedMessage(.appSetupDoneTitle) }
     /// Failed
@@ -677,12 +661,6 @@ extension LocalizedMessage {
     public static var appStatusProblem: LocalizedMessage { LocalizedMessage(.appStatusProblem) }
     /// Warning
     public static var appStatusWarning: LocalizedMessage { LocalizedMessage(.appStatusWarning) }
-    /// Step %1$@: %2$@
-    public static func appStepLabel(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.appStepLabel, [argument1, argument2]) }
-    /// Right Here opens these by default. To change them, use the menus below.
-    public static var appStepOneBody: LocalizedMessage { LocalizedMessage(.appStepOneBody) }
-    /// Your terminal and editor
-    public static var appStepOneTitle: LocalizedMessage { LocalizedMessage(.appStepOneTitle) }
     /// After that, right-click a folder in Finder. The Checks page also has a test that opens a terminal window and closes it again.
     public static var appStepThreeBody: LocalizedMessage { LocalizedMessage(.appStepThreeBody) }
     /// Try it

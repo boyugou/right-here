@@ -169,7 +169,7 @@ struct SetupModelReview26Tests {
         await mac.model.refresh()
         #expect(mac.model.editRefusal == nil)
         #expect(await mac.model.createApp(name: "Terminal", bundleID: "com.apple.Terminal", role: .editor) == nil)
-        #expect(mac.model.editRefusal == EditRefusal(notice: .appTurnedOff("Terminal"), tab: .overview, key: "app"), "\(String(describing: mac.model.editRefusal))")
+        #expect(mac.model.editRefusal == EditRefusal(notice: .appTurnedOff("Terminal"), tab: .menu, key: "app"), "\(String(describing: mac.model.editRefusal))")
     }
 
     @Test func pickingAnAppLeavesTheRefusalOfAnotherEditor() async throws {

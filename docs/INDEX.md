@@ -83,3 +83,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0039 Shared design tokens for the setup window](decisions/0039-setup-window-design-tokens.md)
 - [0040 Shared agent instructions and early verification](decisions/0040-shared-agent-instructions.md)
 - [0041 Swift safety and formatting checks](decisions/0041-swift-style.md)
+- [0042 The Finder menu is one list, and its submenus are pages](decisions/0042-one-menu-list-with-pages.md)

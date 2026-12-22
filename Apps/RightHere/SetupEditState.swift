@@ -71,6 +71,14 @@ struct PendingIgnoredRemoval: Equatable, Sendable {
     var files: [String]
 }
 
+/// A change on the window's undo stack. Undo in the Edit menu takes back this change and no other, whatever page is shown by then.
+@MainActor
+final class UndoableEdit {
+    let edit: ConfigEdit
+
+    init(_ edit: ConfigEdit) { self.edit = edit }
+}
+
 /// What an Undo takes back: the change the banner says, or the newest of the Config page's recent changes, each held to the text it left and the one it replaced (`ConfigService.undo(expecting:replacing:)`).
 struct UndoRequest: Equatable, Sendable {
     var target: ConfigTarget

@@ -1,21 +1,6 @@
 import Foundation
 import RightHereCore
 
-/// One line of the Finder menu as the setup window draws it.
-public struct MenuPreviewRow: Sendable, Equatable, Identifiable {
-    /// Where the line is in the menu: `2` is the third entry, `2.0` the first entry of that entry's submenu. It is how a
-    /// submenu is named in the set of open ones, and it stays the same while the menu does.
-    public let id: String
-    public let kind: MenuNode.Kind
-    /// 0 in the menu itself, one more for each submenu above the line.
-    public let level: Int
-    public let title: String
-    public let icon: Icon?
-    /// A submenu with entries in it; only such a line can be opened.
-    public let hasChildren: Bool
-    public let isExpanded: Bool
-}
-
 /// The three Finder clicks represented in the setup window. The file names belong only to the example.
 public enum MenuPreviewSample: String, CaseIterable, Sendable {
     case folder, oneFile, twoFiles
@@ -80,75 +65,5 @@ public enum MenuPreview {
             let editor = editable ? MenuEditor.state(config: config.config, facts: machine, localizer: localizer, context: context, inFile: inFile) : nil
             return (sample, MenuExample(nodes: menu, editor: editor))
         })
-    }
-
-    /// The disclosure path to a preset action includes its ancestors even when presets live inside More Agent Options.
-    public static func presetSubmenus(_ nodes: [MenuNode]) -> Set<String> {
-        var open = Set<String>()
-        func visit(_ nodes: [MenuNode], parents: [String]) {
-            for (index, node) in nodes.enumerated() {
-                let path = parents + [String(index)]
-                if node.kind == .submenu { visit(node.children, parents: path) }
-                if let id = node.actionID, case .preset? = ActionRef(parsing: id) {
-                    for length in 1..<path.count { open.insert(path.prefix(length).joined(separator: ".")) }
-                }
-            }
-        }
-        visit(nodes, parents: [])
-        return open
-    }
-
-    /// The lines that can be seen: each entry in order, and after a submenu whose id is in `expanded` its own entries,
-    /// one level deeper. An entry in a submenu that is shut stays out of sight whatever the set says about it.
-    public static func rows(_ nodes: [MenuNode], expanded: Set<String> = []) -> [MenuPreviewRow] {
-        var rows: [MenuPreviewRow] = []
-        func append(_ nodes: [MenuNode], level: Int, path: [Int]) {
-            for (index, node) in nodes.enumerated() {
-                let position = path + [index]
-                let id = position.map(String.init).joined(separator: ".")
-                let hasChildren = node.kind == .submenu && !node.children.isEmpty
-                let isExpanded = hasChildren && expanded.contains(id)
-                rows.append(MenuPreviewRow(id: id, kind: node.kind, level: level, title: node.title, icon: node.icon, hasChildren: hasChildren, isExpanded: isExpanded))
-                if isExpanded { append(node.children, level: level + 1, path: position) }
-            }
-        }
-        append(nodes, level: 0, path: [])
-        return rows
-    }
-
-    /// The positions of every submenu with entries in it, at any depth.
-    public static func submenuIDs(_ nodes: [MenuNode]) -> Set<String> {
-        var ids = Set<String>()
-        func collect(_ nodes: [MenuNode], path: [Int]) {
-            for (index, node) in nodes.enumerated() where node.kind == .submenu && !node.children.isEmpty {
-                let position = path + [index]
-                ids.insert(position.map(String.init).joined(separator: "."))
-                collect(node.children, path: position)
-            }
-        }
-        collect(nodes, path: [])
-        return ids
-    }
-
-    /// Finder groups have distinct icons that survive translations and renamed titles. Match each sibling once so duplicates
-    /// keep their order. A moved group stays open, while a different group at its old position starts closed.
-    public static func keepingOpen(_ open: Set<String>, from previous: [MenuNode], in current: [MenuNode]) -> Set<String> {
-        guard !open.isEmpty else { return [] }
-        var kept = Set<String>()
-        func match(_ old: [MenuNode], _ new: [MenuNode], oldPrefix: String, newPrefix: String) {
-            var available = new.indices.filter { new[$0].kind == .submenu && !new[$0].children.isEmpty }
-            for (index, node) in old.enumerated() where node.kind == .submenu && !node.children.isEmpty {
-                guard let slot = available.firstIndex(where: {
-                    let candidate = new[$0]
-                    return node.icon == candidate.icon && (node.icon != nil || node.title == candidate.title)
-                }) else { continue }
-                let next = available.remove(at: slot)
-                let oldPath = oldPrefix + String(index), newPath = newPrefix + String(next)
-                if open.contains(oldPath) { kept.insert(newPath) }
-                match(node.children, new[next].children, oldPrefix: oldPath + ".", newPrefix: newPath + ".")
-            }
-        }
-        match(previous, current, oldPrefix: "", newPrefix: "")
-        return kept
     }
 }

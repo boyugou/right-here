@@ -113,20 +113,7 @@ public struct MenuBuilder: Sendable {
 
     private func assembleEntries(for context: HereContext, items entries: [String], collector: MenuNoteCollector?) -> [EntryResult] {
         var results: [EntryResult] = []
-        // "Open With" leaves out what the menu already offers on its own line, through a group or named by its id; so does "More Agent Options" (DESIGN 7: the other ways, never the
-        // same one twice).
-        var listedAbove = Set<String>()
-        let terminal = try? defaults.resolve(role: .terminal, configured: config.terminal), editor = try? defaults.resolve(role: .editor, configured: config.editor)
-        if entries.contains("open-terminal"), let terminal { listedAbove.insert(terminal.id) }
-        if entries.contains("open-editor"), let editor { listedAbove.insert(editor.id) }
-        for entry in entries {
-            switch ActionRef(parsing: entry) {
-            case .openApp(let id)?: listedAbove.insert(id)
-            case .openTerminal(let id)?: if let id = id ?? terminal?.id { listedAbove.insert(id) }
-            case .openEditor?: if let id = editor?.id { listedAbove.insert(id) }
-            default: break
-            }
-        }
+        let listedAbove = appsOnOwnLines(entries)
         let ownLines = Set(entries)
         for entry in entries {
             var nodes: [MenuNode] = []
@@ -167,6 +154,43 @@ public struct MenuBuilder: Sendable {
             results.append(EntryResult(entry: entry, nodes: nodes))
         }
         return results
+    }
+
+    /// The apps that `entries` offers on lines of their own, through a group or named by their ids. "Open With" leaves them out, and so does "More Agent Options" (DESIGN 7: the other
+    /// ways, never the same one twice).
+    private func appsOnOwnLines(_ entries: [String]) -> Set<String> {
+        var ids = Set<String>()
+        let terminal = try? defaults.resolve(role: .terminal, configured: config.terminal), editor = try? defaults.resolve(role: .editor, configured: config.editor)
+        if entries.contains("open-terminal"), let terminal { ids.insert(terminal.id) }
+        if entries.contains("open-editor"), let editor { ids.insert(editor.id) }
+        for entry in entries {
+            switch ActionRef(parsing: entry) {
+            case .openApp(let id)?: ids.insert(id)
+            case .openTerminal(let id)?: if let id = id ?? terminal?.id { ids.insert(id) }
+            case .openEditor?: if let id = editor?.id { ids.insert(id) }
+            default: break
+            }
+        }
+        return ids
+    }
+
+    /// An app that "Open With" is about: whether it is installed, and whether the menu has it on a line of its own.
+    struct OpenWithApp {
+        var app: AppDescriptor
+        var icon: Icon?
+        var installed: Bool
+        var onOwnLine: Bool
+    }
+
+    /// Every app the config knows, in the order of the submenu: the terminals, then the others.
+    func openWithApps() -> [OpenWithApp] {
+        let ownLines = appsOnOwnLines(config.menuItems ?? Self.defaultItems)
+        var seen = Set<String>()
+        let apps = config.allApps.filter { seen.insert($0.id).inserted }
+        return (apps.filter { $0.role == .terminal } + apps.filter { $0.role != .terminal }).map { app in
+            let info = registry.info(app.role == .terminal ? .openTerminal(app.id) : .openApp(app.id))
+            return OpenWithApp(app: app, icon: info.icon, installed: info.available, onOwnLine: ownLines.contains(app.id))
+        }
     }
 
     // MARK: Groups
@@ -219,18 +243,24 @@ public struct MenuBuilder: Sendable {
     }
 
     private func openWith(excluding listedAbove: Set<String>, _ collector: MenuNoteCollector?) -> [MenuNode] {
+        let hidden = Set(config.openWith.hidden)
         let terminals = config.allApps.filter { $0.role == .terminal && !listedAbove.contains($0.id) }
         let others = config.allApps.filter { $0.role != .terminal && !listedAbove.contains($0.id) }
         func entries(_ apps: [AppDescriptor], _ ref: (AppDescriptor) -> ActionRef) -> [MenuNode] {
             var seen = Set<String>()
             return apps.filter { seen.insert($0.id).inserted }.compactMap { app in
                 let info = registry.info(ref(app))
-                return info.available ? MenuNode.action(info, title: info.shortTitle) : nil
+                guard info.available else { return nil }
+                if hidden.contains(app.id) {
+                    collector?.leftOut(info.title, "open_with.hidden leaves it out of the submenu.")
+                    return nil
+                }
+                return MenuNode.action(info, title: info.shortTitle)
             }
         }
         let children = entries(terminals) { .openTerminal($0.id) } + [.separator] + entries(others) { .openApp($0.id) }
         let tidy = Self.tidy(children)
-        if tidy.isEmpty { collector?.leftOut(localizer.openWithGroup, "no other terminal or editor is installed.") }
+        if tidy.isEmpty { collector?.leftOut(localizer.openWithGroup, hidden.isEmpty ? "no other terminal or editor is installed." : "no other terminal or editor is installed that open_with.hidden does not leave out.") }
         return tidy.isEmpty ? [] : [.submenu(localizer.openWithGroup, icon: Self.groupIcon("open-with"), tidy)]
     }
 

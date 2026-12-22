@@ -80,7 +80,6 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appAppsAdd = "app.appsAdd"
     case appAppsCaption = "app.appsCaption"
     case appAppsChooseMessage = "app.appsChooseMessage"
-    case appAppsHeading = "app.appsHeading"
     case appBypassByAlias = "app.bypassByAlias"
     case appBypassConfirmButton = "app.bypassConfirmButton"
     case appBypassConfirmMessage = "app.bypassConfirmMessage"
@@ -190,14 +189,9 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appLocationTitle = "app.locationTitle"
     case appMcpCopied = "app.mcpCopied"
     case appMenuAdd = "app.menuAdd"
-    case appMenuCaption = "app.menuCaption"
-    case appMenuChangeInFinder = "app.menuChangeInFinder"
     case appMenuConfigError = "app.menuConfigError"
-    case appMenuDefaultNote = "app.menuDefaultNote"
     case appMenuEdit = "app.menuEdit"
     case appMenuEditCaption = "app.menuEditCaption"
-    case appMenuEditDone = "app.menuEditDone"
-    case appMenuEditHint = "app.menuEditHint"
     case appMenuEditedAdded = "app.menuEditedAdded"
     case appMenuEditedMoved = "app.menuEditedMoved"
     case appMenuEditedRemoved = "app.menuEditedRemoved"
@@ -215,8 +209,6 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appMenuSampleOneFile = "app.menuSampleOneFile"
     case appMenuSampleTwoFiles = "app.menuSampleTwoFiles"
     case appMenuSeparator = "app.menuSeparator"
-    case appMenuSubmenuCollapsed = "app.menuSubmenuCollapsed"
-    case appMenuSubmenuExpanded = "app.menuSubmenuExpanded"
     case appMenuTitle = "app.menuTitle"
     case appMenuUndo = "app.menuUndo"
     case appMessageCopied = "app.messageCopied"
@@ -245,10 +237,11 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appOlderCopyOpen = "app.olderCopyOpen"
     case appOlderCopyReveal = "app.olderCopyReveal"
     case appOlderCopyTitle = "app.olderCopyTitle"
-    case appOnboardTitle = "app.onboardTitle"
     case appOpenChecksHint = "app.openChecksHint"
     case appOpenConfig = "app.openConfig"
     case appOpenInTextEditor = "app.openInTextEditor"
+    case appOpenWithCaption = "app.openWithCaption"
+    case appOpenWithOwnLine = "app.openWithOwnLine"
     case appOtherCopyBody = "app.otherCopyBody"
     case appOtherCopyTitle = "app.otherCopyTitle"
     case appPin = "app.pin"
@@ -320,7 +313,6 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appSetupBody = "app.setupBody"
     case appSetupButton = "app.setupButton"
     case appSetupCommandLink = "app.setupCommandLink"
-    case appSetupCreated = "app.setupCreated"
     case appSetupDoneTitle = "app.setupDoneTitle"
     case appSetupFailed = "app.setupFailed"
     case appSetupNotFound = "app.setupNotFound"
@@ -341,9 +333,6 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appStatusOK = "app.statusOK"
     case appStatusProblem = "app.statusProblem"
     case appStatusWarning = "app.statusWarning"
-    case appStepLabel = "app.stepLabel"
-    case appStepOneBody = "app.stepOneBody"
-    case appStepOneTitle = "app.stepOneTitle"
     case appStepThreeBody = "app.stepThreeBody"
     case appStepThreeTitle = "app.stepThreeTitle"
     case appStepTwoBody = "app.stepTwoBody"
@@ -667,7 +656,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     public var arity: Int {
         switch self {
         case .alertPermissionMessage, .appAgentBypassConfirmTitle, .appAgentEdited, .appAgentFoundAt, .appAgentOptionsFor, .appAgentRemoveArgument, .appAgentStartsWithoutAsking, .appAppAlreadyAvailable, .appAppNameTaken, .appAppNotFound, .appAppTurnedOff, .appBypassConfirmMessage, .appBypassKeepsAsking, .appBypassNoFlag, .appBypassOwnSetting, .appChooseNotInstalled, .appCommandStopped, .appConfigBy, .appConfigTabLocal, .appConfigTabShared, .appFirstFinderAction, .appHelpMenu, .appLanguageSystem, .appMenuEditedAdded, .appMenuEditedMoved, .appMenuEditedRemoved, .appMenuRemoveItem, .appNeedAttentionCount, .appNewFileShowTemplate, .appNotARepository, .appOlderCopyOpen, .appOlderCopyTitle, .appOtherCopyBody, .appPinFolder, .appPlacementNoSplits, .appPlacementWindowOnly, .appQuickActionRemoveItem, .appRemoveDetachedWorktreeMessage, .appRemoveIgnoredMessage, .appRemoveWorktreeMessage, .appRemoveWorktreeNamed, .appRepairLeft, .appTerminalAutomatic, .appTerminalNoAgents, .appUnpinFolder, .appVersion, .appWorktreeBranch, .appWorktreeRemoved, .configCannotBeEdited, .configEditedMeanwhile, .configLockUnavailable, .configNoConfig, .configReadOnly, .configReplaceLockUnavailable, .configWouldBeInvalid, .copyPathTitleFormat, .doctorAgentNotFound, .doctorAgentUnknown, .doctorAppNotInstalled, .doctorClaudeLinkMissing, .doctorCliMissing, .doctorCliNotOnPath, .doctorCliPathUnknown, .doctorConfigMissing, .doctorConfigOverlay, .doctorConfigSymlink, .doctorConfigWarnings, .doctorExtensionEnabled, .doctorFixAgentRemove, .doctorFixAgentsAdd, .doctorFixAppCopies, .doctorFixCliPath, .doctorFixProbeAllow, .doctorFixProbeUnsupported, .doctorFixServicesHeld, .doctorPendingWaiting, .doctorProbeDenied, .doctorRunnerOk, .doctorRunnerStale, .doctorRunnerTargetMissing, .doctorServicesOk, .doctorSyncCommandsMore, .doctorSyncFolderUnreachable, .doctorSyncStateUnreadable, .doctorVerbatim, .installNotALink, .installOnAnotherVolume, .intentDone, .intentFailed, .menuAgentDesktop, .menuAgentHere, .menuAgentLink, .menuNewFile, .menuOpenIn, .refusalAgentDesktopAppNotInstalled, .refusalAgentNoDesktopLink, .refusalAgentNoTerminalLink, .refusalCannotRunCommandsYet, .refusalCopyPathControlCharacter, .refusalCopyPathHiddenCharacter, .refusalCopyPathMentionEscape, .refusalCopyPathMentionMisread, .refusalDanglingLink, .refusalDidYouMean, .refusalFileExists, .refusalKnown, .refusalNoRunArgs, .refusalNotAFolder, .refusalPathNotFound, .refusalPresetShellSyntax, .refusalPresetPrompt, .refusalPresetsAdd, .refusalPromptTooLong, .refusalRepositoryGitFailed, .refusalRepositoryNotInCommit, .refusalRepositoryNotInRepository, .refusalRepositoryNotPushed, .refusalRepositoryNotRead, .refusalRepositoryPushesElsewhere, .refusalRepositorySeveralRemotes, .refusalRepositorySubmodule, .refusalRepositoryUnreadableRemote, .refusalRepositoryWiki, .refusalTemplatesReplace, .refusalUnknownAgent, .refusalUnknownApp, .refusalUnknownPreset, .refusalUnknownTemplate, .refusalUnknownTerminal, .refusalUnreadable, .refusalUnsafeFolder, .refusalUnsafeText, .refusalWarpLink, .refusalWorktreeLink, .setupNoConfigToRepair: 1
-        case .appAgentBypassConfirmMessage, .appBypassByAlias, .appChoiceShared, .appOlderCopyBody, .appSavedFoldersReadFailed, .appSavedFoldersTooLarge, .appStepLabel, .configCannotBeUsed, .configTooLarge, .doctorActivityCli, .doctorActivityContainer, .doctorActivityItems, .doctorActivityServices, .doctorActivitySidebar, .doctorActivityToolbar, .doctorAgentOk, .doctorAppFallback, .doctorAppCopies, .doctorExtensionMultiple, .doctorFixAgentLauncher, .doctorSyncCommandsOwn, .doctorSyncCommandsPending, .doctorSyncConflict, .intentConfirmWithoutAsking, .menuAgentIn, .menuAgentVariant, .refusalAgentArgumentBackslash, .refusalAgentVariantBackslash, .refusalLaunchFirstArgument, .refusalNotATerminal, .refusalPresetLauncher, .refusalPresetPermissionFlag, .refusalPresetTooManyFiles, .refusalPresetFileName, .refusalPresetFolderName, .refusalPresetItemName, .refusalRepositoryGitError, .refusalRepositoryOutside, .refusalRepositoryUnknownHost, .refusalTerminalNotEditor, .refusalTimedOut, .refusalTypesFolderBackslash, .refusalUnknownVariant, .refusalWorktreeHoldsOthers, .refusalWorktreeIgnoredFiles, .setupConfigUnusable, .setupServicesConfigUnusable: 2
+        case .appAgentBypassConfirmMessage, .appBypassByAlias, .appChoiceShared, .appOlderCopyBody, .appSavedFoldersReadFailed, .appSavedFoldersTooLarge, .configCannotBeUsed, .configTooLarge, .doctorActivityCli, .doctorActivityContainer, .doctorActivityItems, .doctorActivityServices, .doctorActivitySidebar, .doctorActivityToolbar, .doctorAgentOk, .doctorAppFallback, .doctorAppCopies, .doctorExtensionMultiple, .doctorFixAgentLauncher, .doctorSyncCommandsOwn, .doctorSyncCommandsPending, .doctorSyncConflict, .intentConfirmWithoutAsking, .menuAgentIn, .menuAgentVariant, .refusalAgentArgumentBackslash, .refusalAgentVariantBackslash, .refusalLaunchFirstArgument, .refusalNotATerminal, .refusalPresetLauncher, .refusalPresetPermissionFlag, .refusalPresetTooManyFiles, .refusalPresetFileName, .refusalPresetFolderName, .refusalPresetItemName, .refusalRepositoryGitError, .refusalRepositoryOutside, .refusalRepositoryUnknownHost, .refusalTerminalNotEditor, .refusalTimedOut, .refusalTypesFolderBackslash, .refusalUnknownVariant, .refusalWorktreeHoldsOthers, .refusalWorktreeIgnoredFiles, .setupConfigUnusable, .setupServicesConfigUnusable: 2
         case .doctorAgentAliasBypass, .doctorAgentBypass, .doctorServicesDiffer, .doctorServicesHeld, .menuAgentVariantIn, .refusalStepFailed, .refusalTerminalTooOld, .refusalTypedLineTooLong: 3
         case .doctorProbeRan, .refusalPresetNoPromptArgument: 4
         case .installNotTheCopyToKeep: 5

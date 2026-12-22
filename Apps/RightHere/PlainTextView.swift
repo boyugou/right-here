@@ -71,6 +71,11 @@ struct PlainTextView: NSViewRepresentable {
             text.wrappedValue = view.string
         }
 
+        /// What is typed here is undone here. The window's own stack holds the changes of the config, which a text put in from outside must not empty.
+        private let typing = UndoManager()
+
+        func undoManager(for view: NSTextView) -> UndoManager? { typing }
+
         func textDidEndEditing(_ notification: Notification) {
             parent?.onEndEditing?()
         }

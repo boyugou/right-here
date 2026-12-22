@@ -4,7 +4,7 @@ import RightHereKit
 import SwiftUI
 
 // The prompt presets on the Agents page (ADR 0026): their lines under the agents, the page of one of them, and the form for a new one. A preset that comes with the app is read as it is and
-// made the person's own with "Customize"; a change of a preset of one's own is written to the config file that holds it at once, in the smallest way, and can be undone from the note below.
+// made the person's own with "Customize"; a change of a preset of one's own is written to the config file that holds it at once, in the smallest way, and can be undone.
 
 /// The most files a preset takes can be chosen among these, and the one it has.
 private let maxFilesChoices = [1, 2, 3, 5, 10, 20, 30, 50]
@@ -29,12 +29,8 @@ struct PresetsPanel: View {
                 }
             }
             NewPresetForm(model: model)
-            // A change of the presets is said under them, where it was made.
-            ConfigEditBanner(model: model, tab: .agents, concerning: Self.concerns)
         }
     }
-
-    static func concerns(_ key: String) -> Bool { key.hasPrefix("preset.") }
 }
 
 /// One preset as a line: its title with what it is (built in, customized), the start of its prompt, and the chevron that opens it.
@@ -116,7 +112,6 @@ struct PresetPage: View {
                 } else {
                     editable(row, presets)
                 }
-                ConfigEditBanner(model: model, tab: .agents, concerning: { $0.hasPrefix("preset.") })
             }
         }
     }

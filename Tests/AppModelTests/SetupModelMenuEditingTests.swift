@@ -35,7 +35,7 @@ struct SetupModelMenuEditingTests {
         #expect(mac.model.firstFinderHints == [.appFirstFinderAction("Open in Terminal"), .appCloudFolderQuickActions])
         await mac.model.removeMenuRow(1)
         mac.model.menuSample = .twoFiles
-        #expect(mac.model.menuRows.isEmpty)
+        #expect(mac.model.menuNodes.isEmpty)
         #expect(mac.model.firstFinderHints == [.appAllSetHint, .appCloudFolderQuickActions])
         #expect(await mac.model.removeChoice(.quickActions, at: 1))
         #expect(mac.model.firstFinderHints == [.appAllSetHint, .appCloudFolderLocalHint])
@@ -48,30 +48,22 @@ struct SetupModelMenuEditingTests {
         #expect(mac.model.firstFinderHints.isEmpty)
     }
 
-    @Test func thePreviewSelectionStaysLocalAndRemembersWhichPresetBranchesWereClosed() async throws {
+    @Test func theSampleChangesWhatTheLinesSayAndNeverTheConfig() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         let source = "[general]\nagents = [\"claude\"]\n[menu]\nitems = [\"presets\", \"new-file\"]\n"
         try mac.writeConfig(source)
         await mac.model.refresh()
         let calls = mac.runner.calls.count
-        #expect(mac.model.menuSample == .folder && mac.model.menuRows.map(\.title) == ["New File"])
+        #expect(mac.model.menuSample == .folder && mac.model.menuNodes.map(\.title) == ["New File"])
         mac.model.menuSample = .oneFile
-        let presets = try #require(mac.model.menuRows.first { $0.title == "Agent Presets" })
-        #expect(presets.isExpanded && mac.model.menuRows.contains { $0.title == "Review" })
-        mac.model.toggleSubmenu(presets.id)
+        #expect(mac.model.menuNodes.map(\.title) == ["Agent Presets", "New File"])
         mac.model.menuSample = .twoFiles
-        #expect(mac.model.menuRows.contains { $0.title == "Review" })
-        #expect(!mac.model.menuRows.contains { $0.title == "New File" })
-        mac.model.menuSample = .oneFile
-        #expect(!mac.model.menuRows.contains { $0.title == "Review" })
+        #expect(mac.model.menuNodes.map(\.title) == ["Agent Presets"])
         #expect(mac.runner.calls.count == calls && text(mac) == source)
         await mac.model.refresh()
-        #expect(mac.model.menuSample == .oneFile && mac.model.menuRows.first?.isExpanded == false)
-        mac.model.setEditingMenu(true)
-        mac.model.menuSample = .twoFiles
-        #expect(mac.model.menuEditor?.rows.last?.nodes.isEmpty == true)
+        #expect(mac.model.menuSample == .twoFiles && mac.model.menuEditor?.rows.last?.nodes.isEmpty == true)
         await mac.model.removeMenuRow(2)
-        #expect(entries(mac) == ["presets"] && mac.model.menuRows.contains { $0.title == "Review" })
+        #expect(entries(mac) == ["presets"])
         await mac.model.undoEdit()
         #expect(text(mac) == source && mac.model.menuSample == .twoFiles)
     }
@@ -83,50 +75,39 @@ struct SetupModelMenuEditingTests {
         try mac.writeConfig("[menu]\nitems = [\"new-file\"]\n")
         await mac.model.refresh()
         mac.model.menuSample = .twoFiles
-        #expect(mac.model.canPreviewMenuSamples && mac.model.menuRows.isEmpty)
+        #expect(mac.model.canPreviewMenuSamples && mac.model.menuNodes.isEmpty)
         mac.model.menuSample = .folder
-        #expect(mac.model.menuRows.map(\.title) == ["New File"])
+        #expect(mac.model.menuNodes.map(\.title) == ["New File"])
         mac.model.menuSample = .twoFiles
-        mac.model.setEditingMenu(true)
         try mac.writeConfig("[menu\n")
         await mac.model.refresh()
-        #expect(!mac.model.canPreviewMenuSamples && mac.model.menuEditor == nil && !mac.model.isEditingMenu)
+        #expect(!mac.model.canPreviewMenuSamples && mac.model.menuEditor == nil)
         try mac.writeConfig("[menu]\nitems = [\"reveal\"]\n")
         await mac.model.refresh()
-        #expect(mac.model.canPreviewMenuSamples && mac.model.menuSample == .twoFiles && !mac.model.menuRows.isEmpty)
+        #expect(mac.model.canPreviewMenuSamples && mac.model.menuSample == .twoFiles && !mac.model.menuNodes.isEmpty)
     }
 
-    @Test func undoFromThePreviewPreservesExternalChangesAndEndsWhenLeavingTheMenuPage() async throws {
+    @Test func undoPreservesExternalChangesAndEndsWhenLeavingTheMenuPage() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         try mac.writeConfig(Self.listed)
         await mac.model.refresh()
-        mac.model.openMenuEditor()
+        mac.model.select(.menu)
         await mac.model.removeMenuRow(1)
-        mac.model.setEditingMenu(false)
         #expect(mac.model.configEdit?.key == MenuEditorState.key)
         let intervening = text(mac) + "# Written by another editor\n"
         try mac.writeConfig(intervening)
         await mac.model.undoEdit()
         #expect(text(mac) == intervening && mac.model.editRefusal?.key == MenuEditorState.key)
-        mac.model.setEditingMenu(true)
         await mac.model.removeMenuRow(1)
-        mac.model.setEditingMenu(false)
         #expect(mac.model.configEdit?.key == MenuEditorState.key)
         mac.model.select(.overview)
         #expect(mac.model.configEdit == nil && mac.model.editRefusal == nil)
     }
 
-    @Test func overviewOpensTheEditorWhereAChoiceCanBeAddedAndUndone() async throws {
+    @Test func aLineThatIsAddedIsTheLastOneAndCanBeUndone() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
-        await mac.model.refresh()
-        mac.model.openMenuEditor()
-        #expect(mac.model.selectedTab == .overview && !mac.model.isEditingMenu)
-
         try mac.writeConfig(Self.listed)
         await mac.model.refresh()
-        mac.model.openMenuEditor()
-        #expect(mac.model.selectedTab == .menu && mac.model.isEditingMenu)
-        #expect(text(mac) == Self.listed)
         await mac.model.addMenuItem("reveal")
         #expect(entries(mac).last == "reveal")
         await mac.model.undoEdit()
@@ -137,16 +118,10 @@ struct SetupModelMenuEditingTests {
         let mac = try Mac(); defer { mac.cleanUp() }
         await mac.model.refresh()
         #expect(mac.model.menuEditor == nil)
-        mac.model.setEditingMenu(true)
-        #expect(!mac.model.isEditingMenu, "there is nothing to edit before the first run has made a config")
         try mac.writeConfig(Self.listed)
         await mac.model.refresh()
         #expect(entries(mac) == ["open-terminal", "open-editor", "-", "copy-path", "new-file"])
         #expect(mac.model.menuEditor?.usesDefaults == false && !mac.model.menuIsMachineOwn)
-        mac.model.setEditingMenu(true)
-        #expect(mac.model.isEditingMenu)
-        mac.model.setEditingMenu(false)
-        #expect(!mac.model.isEditingMenu && mac.model.configEdit == nil)
     }
 
     @Test func aConfigThatIsNotTOMLCannotBeEditedAndOneWithAnErrorInASettingCan() async throws {
@@ -178,7 +153,7 @@ struct SetupModelMenuEditingTests {
         #expect(mac.model.configEdit?.message == .appMenuEditedMoved("Copy Path") && mac.model.configEdit?.key == "menu.items" && mac.model.configEdit?.tab == .menu)
         #expect(mac.model.configEdit?.digest == SHA256.hash(data: Data(text(mac).utf8)).map { String(format: "%02x", $0) }.joined(), "the note says which text the change wrote")
         #expect(mac.model.drag == nil && !mac.model.isWorking && mac.model.notice == nil)
-        #expect(mac.model.menuRows.first?.title == "Copy Path", "the preview shows the new order")
+        #expect(mac.model.menuNodes.first?.title == "Copy Path", "the example shows the new order")
     }
 
     @Test func aDragEndsWhereSwiftUIWouldPutTheRow() async throws {
@@ -319,18 +294,18 @@ struct SetupModelMenuEditingTests {
         #expect(mac.model.notice == nil && mac.model.editRefusal == nil, "and the other said nothing: it was never sent, which is not the same as being refused")
     }
 
-    @Test func editingEndsWhenTheConfigCanNoLongerBeEdited() async throws {
+    @Test func theLinesGoWhenTheConfigCanNoLongerBeEditedAndComeBackWithIt() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         try mac.writeConfig(Self.listed)
         await mac.model.refresh()
-        mac.model.setEditingMenu(true)
-        #expect(mac.model.isEditingMenu)
-        try "[menu\n".write(to: mac.paths.configFile, atomically: true, encoding: .utf8)
+        mac.model.select(.menu)
+        mac.model.openMenuPage(.copyPath)
+        try mac.writeConfig("[menu\n")
         await mac.model.removeMenuRow(1)
-        #expect(!mac.model.isEditingMenu && mac.model.menuEditor == nil, "the rows of a config that does not read are not shown")
-        try Self.listed.write(to: mac.paths.configFile, atomically: true, encoding: .utf8)
+        #expect(mac.model.menuEditor == nil && mac.model.openDetailPage == nil, "the rows of a config that does not read are not shown, and neither is a page that arranges them")
+        try mac.writeConfig(Self.listed)
         await mac.model.refresh()
-        #expect(mac.model.menuEditor != nil && !mac.model.isEditingMenu, "and the editor does not open by itself again")
+        #expect(mac.model.menuEditor != nil)
     }
 
     @Test func iconsOfTheEditorAreReadWithTheMenusOwn() async throws {

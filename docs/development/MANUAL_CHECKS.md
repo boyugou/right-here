@@ -136,13 +136,12 @@ they never open one. The preview is the same code as the extension's, not Finder
 2. Right-click the empty background of a folder window. Compare the menu with the window's list.
    - The entries, their order, the separators and the titles match.
    - The icons match (the menu's own glyphs and the apps' icons).
-   - Click a line with a chevron in the window. Its entries open in place, indented. The chevron turns down.
-   - Open the same submenu in Finder. Compare its entries and separators.
-   - Click an entry in the window. Nothing happens.
-   - Switch to One File and right-click a regular file in Finder. With a file preset enabled, the preview opens the branch that contains it.
+   - Click the chevron of Open With, New File and Copy Path. Each opens a page. Compare what is checked there with the submenu in Finder.
+   - Uncheck an app on the Open With page. Finder's submenu no longer has it, and `rh config get open_with.hidden` names it.
+   - Switch to One File and right-click a regular file in Finder. Compare the menus.
    - Switch to Two Files and select a pair of regular files in Finder. Compare their menus again. New File is absent, and a preset limited
      to one file is absent. An empty sample still lets you switch back.
-   - Choose Edit Menu and switch samples. Check that entries keep their place and a hidden entry describes the selected sample.
+   - Entries keep their place when the sample changes. An entry that the sample does not have says so.
 3. Change `[menu] items`, or enable another agent. Choose Install or Repair and relaunch Finder.
    - The window and the Finder menu both follow the config.
    - An app that is not installed is missing from both.
@@ -242,8 +241,8 @@ they never open one. The preview is the same code as the extension's, not Finder
 This check needs the real window. The tests and `script/preview_setup.sh` cannot drag. They draw the rows without the
 drag handlers.
 
-1. Open "Finder Menu" and press "Edit Menu".
-   - The preview becomes rows with a grip and a check box on the left. A separator has a minus button on the right.
+1. Open "Finder Menu".
+   - Each line has a grip and a check box on the left. A separator has a minus button on the right.
    - A row that makes several entries (the agents) is one row.
    - Under the rows, "Not in the Menu" lists the groups that the menu does not have. Each has an empty check box.
    - Check one. It goes to the end of the menu.
@@ -253,17 +252,18 @@ drag handlers.
    - While it is over a row, a blue line shows above or below it.
    - The upper half of a row is "before", the lower half "after".
    - Drop it. The row is in its new place at once.
-   - "Moved ..." and an Undo button appear.
+   - "Moved ..." and an Undo button appear at the foot of the window, also when the page is scrolled.
    - `rh config show` has the list in the new order, with every comment still in place.
    - Drag a row to the very end, onto the lower half of the last row. Then drag one to the very top.
 3. Press Undo. The order is back, and `rh config history` no longer lists the change.
+   - Move two rows and change an agent. Press ⌘Z three times, from any section. All three are taken back, the newest first.
+   - Click into a text field, type, and press ⌘Z. The typing is undone first.
    - Press the minus of a row. Then press "Add to Menu" and choose it again. It is back at the end.
    - "Separator" in that menu adds a line. Add and remove a few, and look at the config file.
 4. Right-click a row. Move Up and Move Down work, and they are off at the ends.
    - With VoiceOver, a row reads its title. It offers the same actions (Move Up, Move Down, Remove).
 5. Change a menu that the config does not list. The first change writes `[menu] items = [...]` with the default lines
    first.
-   - The note above the list says so.
    - Open Finder's menu afterwards. You do not need to relaunch Finder. The menu follows the list.
 6. While the window shows the editor, change the list in a terminal (`rh config add menu.items presets --at 1`).
    - Drag a row or press a minus. The window refuses the change ("Something else changed this list").
@@ -377,8 +377,8 @@ question.
    - "Use the Built-in Preset" takes your copy away.
    - "New Preset…" asks for a title and a prompt. "Add Preset" is off until both are there.
    - With a preset in `config.local.toml` as well, changes go to the file that holds the preset. Undo does too.
-10. Open "Finder Menu" and look below the menu.
-    - "New File" lists Text Document, Markdown Document, Word Document, Excel Workbook and PowerPoint Presentation, each with a
+10. Open "Finder Menu" and click the chevron of New File.
+    - The page lists Text Document, Markdown Document, Word Document, Excel Workbook and PowerPoint Presentation, each with a
       check and no chevron.
     - Uncheck PowerPoint Presentation: Finder's New File submenu no longer offers it, and `rh config get new_file.hidden` names it.
       Check it again.
@@ -419,7 +419,7 @@ question.
     - The Finder menu's "More Agent Options" submenu lists it.
     - With a start option in `config.local.toml` as well, changes go to the file that holds it.
     - A new one for an agent defined there goes there.
-12. Open "Finder Menu" and look below New File.
+12. Open the Copy Path page of "Finder Menu", then its Quick Actions page.
     - "Copy Path" has a Title field. Its placeholder is the localized "Copy Path". An empty field takes the setting out.
     - The six default forms are checked. The other four are under "Not in the Menu".
     - Uncheck one, check another, and drag.
@@ -430,15 +430,15 @@ question.
     - The window writes a change to `services.items`. The Overview's Quick Actions check says they differ.
     - Install or Repair makes them. System Settings › Keyboard › Keyboard Shortcuts › Services lists them.
     - With `copy_path.styles` or `services.items` in `config.local.toml`, the change goes there.
-13. Open "Overview" and look below the default terminal and editor.
-    - On a new config, "Your Apps" is empty, with "Add App…".
+13. Open "Finder Menu" and click the chevron of Open With.
+    - The page lists the installed terminals and editors, with "Add App…" below them.
     - Press "Add App…". Choose an application that Right Here does not offer (Tower, Nova, Pulsar...).
     - The form shows these:
       - its name (change it)
       - "Use as" (Editor, Terminal, Other app)
       - its bundle identifier
     - "Add App" writes an `[[app]]` entry (`rh config show`). The line appears with the app's own icon.
-    - The app can be the default editor or terminal, or a line added with Edit Menu.
+    - The app can be the default editor or terminal, or a line of the menu.
     - Choose Ghostty or Terminal (built in) and an app that you added. The note says it is available already.
     - The window then writes nothing.
     - The page of an app changes its name and role.
@@ -579,7 +579,7 @@ No test can see the window's own chrome or Finder's window of a disk image.
    - While Install or Repair runs they are grey and do not open.
    - With VoiceOver, VO-Space opens one (it is a menu button with its name and what is chosen, measured: ADR 0029, 10). Tab reaches
      it when Keyboard Navigation is on.
-6. The rows that open a page: Your Apps on the Overview, the presets on Agents, the templates on Finder Menu, an agent's start options.
+6. The rows that open a page: the lines of Finder Menu with a chevron, your own apps on Open With, the templates on New File, the presets on Agents, an agent's start options.
    - Their names are in the text colour, as the agents' names above them, not grey. Write down a grey row and whether the window
      was in front.
    - A click anywhere on a row, also on its empty middle, opens its page; the row dims while it is pressed.
@@ -588,7 +588,7 @@ No test can see the window's own chrome or Finder's window of a disk image.
 
 Tests read real repositories with the real git and check every link form against the hosts; what they cannot do is click in Finder.
 
-1. On the Finder Menu page, press Edit Menu. Under Not in the Menu, check Copy Repository Link and Open Repository Page.
+1. On the Finder Menu page, under Not in the Menu, check Copy Repository Link and Open Repository Page.
    - Both appear in the menu at once (the next time it opens), with a link and a globe symbol.
 2. In a clone of a public GitHub repository whose checked-out commit is pushed, right-click a file, then Copy Repository Link.
    - The clipboard holds `https://github.com/<owner>/<repo>/blob/<commit>/<path>`; pasted into a browser, it shows that file at that

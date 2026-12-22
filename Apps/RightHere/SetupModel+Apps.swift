@@ -4,21 +4,31 @@ import RightHereCore
 import RightHereKit
 import UniformTypeIdentifiers
 
-// Changing the apps that the config adds (ADR 0026): a line on the Overview for each, and the page of one. An app is an entry of a file, so a change names the entry by its place under the check
+// Changing the apps that the config adds (ADR 0026): a line on the Open With page for each, and the page of one. An app is an entry of a file, so a change names the entry by its place under the check
 // that it is still the one that was shown, and goes to the file that holds it (`AppOptions`, as `PresetOptions` does for the presets).
 
 extension SetupModel {
     /// The apps the config adds as lines to edit; `nil` while the config cannot be edited.
     var apps: AppsState? { snapshot?.apps }
 
+    /// The apps of the "Open With" submenu; `nil` while the config cannot be edited.
+    var openWith: OpenWithState? { snapshot?.openWith }
+
+    /// Whether the "Open With" submenu offers an app (`open_with.hidden`).
+    func setOpenWithShown(_ id: String, shown: Bool) async {
+        guard await settled(on: .menu, key: OpenWithOptions.hiddenKey), let state = openWith, let row = state.row(id: id) else { return }
+        await edit(OpenWithOptions.operations(settingShown: shown, of: row, in: state), deciding: OpenWithOptions.hiddenKey,
+                   saying: shown ? .appMenuEditedAdded(row.name) : .appMenuEditedRemoved(row.name), on: .menu)
+    }
+
     func app(_ id: String) -> AppRowState? { snapshot?.apps?.row(id: id) }
 
     /// Writes what `build` makes of the app as it is now, to the file that holds it. Nothing to change is done; an app that is not there is not.
     @discardableResult
     private func changeApp(_ id: String, _ build: (AppRowState) -> FileChange?) async -> Bool {
-        guard await settled(on: .overview, key: "app.\(id)"), let row = app(id) else { return false }
+        guard await settled(on: .menu, key: "app.\(id)"), let row = app(id) else { return false }
         guard let change = build(row) else { return true }
-        return await edit(change.operations, deciding: "app.\(id)", target: change.target, saying: .appAgentEdited(row.name), on: .overview)
+        return await edit(change.operations, deciding: "app.\(id)", target: change.target, saying: .appAgentEdited(row.name), on: .menu)
     }
 
     @discardableResult
@@ -35,12 +45,12 @@ extension SetupModel {
     /// first is written, finds another entry with the id (the shared file's) and takes none out.
     func removeApp(_ id: String) async {
         let shown = app(id)?.entry
-        guard await settled(on: .overview, key: "app.\(id)"), let row = app(id), let change = AppOptions.removing(row) else { return }
+        guard await settled(on: .menu, key: "app.\(id)"), let row = app(id), let change = AppOptions.removing(row) else { return }
         guard row.entry == shown else {
             say(.listChanged)
             return
         }
-        await edit(change.operations, deciding: "app.\(id)", target: change.target, saying: .appMenuEditedRemoved(row.name), on: .overview)
+        await edit(change.operations, deciding: "app.\(id)", target: change.target, saying: .appMenuEditedRemoved(row.name), on: .menu)
     }
 
     /// Lets the person choose an application, and says what it says of itself; `nil` when none was chosen, or when the one chosen cannot be added (it is available already, or it has no bundle
@@ -60,7 +70,7 @@ extension SetupModel {
 
     /// Says under the apps, where the person pressed Add App…, why the application cannot be added.
     private func refuseApp(_ notice: SetupNotice) {
-        refuse(notice, on: .overview, key: "app")
+        refuse(notice, on: .menu, key: "app")
     }
 
     /// What the window does with the application that was chosen, apart from the panel that chose it.
@@ -93,7 +103,7 @@ extension SetupModel {
         // that `disabled` names, and the apps are those the files offer now, which the window's own reading may not know yet (something else added the same app meanwhile).
         let used = await actions.disableableIDsInUse()
         let offered = await actions.appsAvailable()
-        guard await settled(on: .overview, key: "app"), let apps else { return nil }
+        guard await settled(on: .menu, key: "app"), let apps else { return nil }
         if let name = AppOptions.turnedOff(bundleID: bundleID, in: apps) {
             refuseApp(.appTurnedOff(name))
             return nil
@@ -103,7 +113,7 @@ extension SetupModel {
             return nil
         }
         guard let made = AppOptions.creating(name: name, bundleID: bundleID, role: role, in: apps, alsoTaken: used) else { return nil }
-        await edit(made.change.operations, deciding: "app.\(made.id)", target: made.change.target, saying: .appMenuEditedAdded(name.trimmingCharacters(in: .whitespaces)), on: .overview)
+        await edit(made.change.operations, deciding: "app.\(made.id)", target: made.change.target, saying: .appMenuEditedAdded(name.trimmingCharacters(in: .whitespaces)), on: .menu)
         return app(made.id) != nil ? made.id : nil
     }
 }

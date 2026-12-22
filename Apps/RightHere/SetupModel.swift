@@ -31,19 +31,17 @@ final class SetupModel {
     var chosenRepositories: [URL] = []
     var isRemovingWorktree = false
     private var selectedMenuSample: MenuPreviewSample = .folder
-    /// Positions are local to one example. An empty set remembers that the person closed every branch.
-    private var openSubmenus: [MenuPreviewSample: Set<String>] = [:]
-    /// The menu page shows rows to drag, remove and add to instead of the preview.
-    var isEditingMenu = false
+    /// The page of the Finder menu section that is open in place of its list; `nil` is the list.
+    var menuPage: MenuSubpage?
     /// The agent whose own options the Agents page shows in place of the list; `nil` is the list.
     var agentDetail: String?
     /// The prompt preset that the Agents page shows in place of the list; `nil` is the list.
     var presetDetail: String?
-    /// The new-file template that the Finder menu page shows in place of the menu; `nil` is the menu.
+    /// The new-file template whose page is open in place of the New File page.
     var templateDetail: String?
     /// The start option of an agent whose page is open in place of the page of its agent.
     var variantDetail: VariantRef?
-    /// The app of the config whose page the Overview shows in place of itself; `nil` is the Overview.
+    /// The app of the config whose page is open in place of the Open With page.
     var appDetail: String?
     /// A change waits for the person's yes because it would make agents start without their permission prompts.
     var pendingLoosening: PendingLoosening?
@@ -58,6 +56,10 @@ final class SetupModel {
     private(set) var lastAnnouncement: String?
     /// What the last change in an editor did; it stays, with a button that takes it back, until the next change or until the page is left.
     var configEdit: ConfigEdit?
+    /// The window's own undo stack, which Undo in the Edit menu (⌘Z) takes from: each change made in the window is put on it (`offerUndo`).
+    @ObservationIgnored weak var undoManager: UndoManager?
+    /// The changes that are on the undo stack, oldest first. The stack does not keep its targets alive.
+    @ObservationIgnored var undoable: [UndoableEdit] = []
     /// Why the last change in an editor was refused; it stays until the next change or until the page is left.
     var editRefusal: EditRefusal?
     /// The row (from 1) that is being dragged, in whichever list is edited, and the text the drag carries: only a drop of that text moves anything. A drag that was cancelled leaves
@@ -221,18 +223,13 @@ final class SetupModel {
     var menuSample: MenuPreviewSample {
         get { selectedMenuSample }
         set {
-            guard newValue != selectedMenuSample, let example = snapshot?.menuExamples[newValue] else { return }
+            guard snapshot?.menuExamples[newValue] != nil else { return }
             selectedMenuSample = newValue
-            if newValue != .folder, openSubmenus[newValue] == nil {
-                openSubmenus[newValue] = MenuPreview.presetSubmenus(example.nodes)
-            }
         }
     }
 
-    /// The lines of the Finder menu preview that can be seen now.
-    var menuRows: [MenuPreviewRow] {
-        MenuPreview.rows(menuExample?.nodes ?? [], expanded: openSubmenus[menuSample] ?? [])
-    }
+    /// The entries Finder would show for the selected example.
+    var menuNodes: [MenuNode] { menuExample?.nodes ?? [] }
 
     /// The menu as rows to edit, and what can be added to it; `nil` while the config cannot be edited (it has an error, or there is none).
     var menuEditor: MenuEditorState? { menuExample?.editor }
@@ -291,10 +288,6 @@ final class SetupModel {
         #endif
     }
 
-    func toggleSubmenu(_ id: String) {
-        if !openSubmenus[menuSample, default: []].insert(id).inserted { openSubmenus[menuSample]?.remove(id) }
-    }
-
     var showsFolderSearch: Bool { !folders.pins.isEmpty || !folders.recents.isEmpty || !folderQuery.isEmpty }
 
     var canFindFolders: Bool { selectedTab == .folders && snapshot != nil && folders.problem == nil && showsFolderSearch }
@@ -311,12 +304,9 @@ final class SetupModel {
             repairOutcome = nil
             // "Copied" belongs to the button of the AI Assistants page it is under; it is not news on the next page.
             if [.promptCopied, .mcpConfigurationCopied, .pluginCommandsCopied].contains(notice) { notice = nil }
-            agentDetail = nil
-            presetDetail = nil
-            templateDetail = nil
-            variantDetail = nil
-            appDetail = nil
         }
+        // A click on the section that is open goes back to its first page, as the sidebar of System Settings does.
+        closeEveryDetail()
         selectedTab = tab
         if tab == .worktrees { Task { await refreshWorktrees() } }
         if tab == .config { Task { await openConfigPage(keepingDraft: true) } }
@@ -540,13 +530,8 @@ final class SetupModel {
             // The check of the Quick Actions that a change of their list made says they differ (`refreshEditable`): an older read does not know of the change, and would say they are as the config asks.
             if let services = checks.first(where: { $0.id == .services }) { loaded.checks = loaded.checks.replacing(services) }
         }
-        let previousExamples = snapshot?.menuExamples ?? [:]
         snapshot = loaded
-        if let open = agentDetail, !loaded.agentOptions.contains(where: { $0.id == open }) { agentDetail = nil }
-        if let open = presetDetail, loaded.presets?.row(id: open) == nil { presetDetail = nil }
-        if let open = templateDetail, !Self.templatePageStays(open, in: loaded.newFile) { templateDetail = nil }
-        if let open = appDetail, loaded.apps?.row(id: open) == nil { appDetail = nil }
-        if let open = variantDetail, !(loaded.agentOptions.first { $0.id == open.agent }?.variants.contains { $0.id == open.id } ?? false) { variantDetail = nil }
+        closeLostDetails(in: loaded.configPart)
         lastRead = .now
         checks = loaded.checks + (launchResult.map { [$0] } ?? [])
         // A setup that failed is shown until the next read that is not the one it ends with: the Checks say the same, and somebody else (an AI assistant, `rh setup` in a
@@ -555,18 +540,14 @@ final class SetupModel {
         applyWorktreeFolders(loaded.folders)
         offer = loaded.offer
         updateChoices(from: loaded.offer)
-        updateMenuExamples(in: loaded, previous: previousExamples)
+        warmMenuIcons(in: loaded)
         if selectedTab == .worktrees { Task { await refreshWorktrees() } }
         if selectedTab == .config { Task { await openConfigPage(keepingDraft: true) } }
     }
 
-    func updateMenuExamples(in current: SetupSnapshot, previous: [MenuPreviewSample: MenuExample]) {
-        if menuEditor == nil { isEditingMenu = false }
-        for (sample, opened) in openSubmenus {
-            openSubmenus[sample] = MenuPreview.keepingOpen(opened, from: previous[sample]?.nodes ?? [], in: current.menuExamples[sample]?.nodes ?? [])
-        }
+    func warmMenuIcons(in current: SetupSnapshot) {
         let nodes = MenuPreviewSample.allCases.flatMap { current.menuExamples[$0]?.nodes ?? [] }
-        warmIcons(nodes, editor: menuEditor, general: current.general, apps: current.apps, offer: current.offer)
+        warmIcons(nodes, editor: menuEditor, general: current.general, apps: current.openWith, offer: current.offer)
     }
 
     func chooseAgent(_ id: String, selected: Bool) {
@@ -640,15 +621,15 @@ final class SetupModel {
 
     /// The icons of the menu are read from the apps on disk, which takes a moment for each; they are read off the main actor so
     /// that opening the menu does not wait for them.
-    private func warmIcons(_ menu: [MenuNode], editor: MenuEditorState? = nil, general: GeneralSettingsState? = nil, apps: AppsState? = nil, offer: SetupOffer? = nil) {
+    private func warmIcons(_ menu: [MenuNode], editor: MenuEditorState? = nil, general: GeneralSettingsState? = nil, apps: OpenWithState? = nil, offer: SetupOffer? = nil) {
         let provider = icons
         let wanted = Self.iconsToWarm(menu, editor: editor, general: general, apps: apps, offer: offer)
         Task.detached { provider.prewarm(wanted) }
     }
 
-    /// Every icon a page of the window can draw from what was read: the menu, its editor, the Overview's apps and agents, the apps of the config, and the
+    /// Every icon a page of the window can draw from what was read: the menu, its editor, the Overview's apps and agents, the apps of Open With, and the
     /// first run's terminals and editors.
-    nonisolated static func iconsToWarm(_ menu: [MenuNode], editor: MenuEditorState? = nil, general: GeneralSettingsState? = nil, apps: AppsState? = nil, offer: SetupOffer? = nil) -> [Icon] {
+    nonisolated static func iconsToWarm(_ menu: [MenuNode], editor: MenuEditorState? = nil, general: GeneralSettingsState? = nil, apps: OpenWithState? = nil, offer: SetupOffer? = nil) -> [Icon] {
         var wanted = icons(in: menu)
         if let editor {
             let rowNodes = editor.rows.flatMap(\.nodes)
@@ -742,22 +723,9 @@ final class SetupModel {
         selectedTab = .config
     }
 
-    /// For `--editing`: the Finder menu page is being edited, with the note of a change that was just made.
-    func simulateEditingMenu(edit: ConfigEdit?) {
-        selectedTab = .menu
-        isEditingMenu = true
-        configEdit = edit
-    }
-
-    /// For `--tab agents` and `--tab overview`: the page with the note of a change that was just made.
+    /// For `--edited`: the page with the note of a change that was just made.
     func simulate(edit: ConfigEdit?) {
         configEdit = edit
-    }
-
-    /// For `--submenus`: these submenus of the Finder menu start open.
-    func simulateAllSubmenusOpen() {
-        openSubmenus[menuSample] = MenuPreview.submenuIDs(menuExample?.nodes ?? [])
-        selectedTab = .menu
     }
 
     /// An app's icon comes as a 16-bit extended-range image, and `ImageRenderer` renders the whole picture in extended range as soon

@@ -3,27 +3,13 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-/// Every check of the doctor, with what it found and what to do. The launch test is here, where its answer goes.
+/// Every check of the doctor, with what it found and what to do. The launch test, whose answer goes here, and the repair are in the window's header.
 struct ChecksPage: View {
     let model: SetupModel
     @Environment(\.localizer) private var l10n
 
     var body: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            HStack(alignment: .center, spacing: WindowSpacing.group) {
-                Text(l10n.string(statusTitle(model.summary.state)))
-                    .font(.body.weight(.medium))
-                Spacer(minLength: WindowSpacing.group)
-                Button {
-                    Task { await model.testLaunch() }
-                } label: {
-                    Label(l10n.string(.appTestLaunch), systemImage: "play.circle")
-                }
-                .buttonStyle(.bordered)
-                // The test goes through the extension: with it off it would wait its 75 seconds and say the extension did not answer.
-                .disabled(model.isWorking || model.isRefreshing || model.summary.extensionNeedsSetup)
-            }
-
             if model.isTestingLaunch {
                 ProgressRow(message: .appTesting)
             }

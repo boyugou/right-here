@@ -3,92 +3,71 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-/// The menu Finder shows for the selected example, built by the code the extension runs: the lines it would show, with the submenus that open
-/// in place. With Edit, the lines become rows that can be dragged, removed and added to (`MenuEditorView`).
+/// The Finder menu as it is, line by line, made by the code the extension runs. Every line can be dragged, taken out and put back here; a line that is a submenu with settings of
+/// its own opens them as a page, the way the submenu opens in Finder (`MenuSubpage`).
 struct MenuPage: View {
     let model: SetupModel
     @Environment(\.localizer) private var l10n
 
-    private var previewingMenuEdit: Bool {
-        !model.isEditingMenu && model.configEdit?.tab == .menu && model.configEdit?.key == MenuEditorState.key
+    var body: some View {
+        switch model.openDetailPage {
+        case .template(let id)?: TemplatePage(model: model, id: id)
+        case .app(let id)?: AppPage(model: model, id: id)
+        case .menu(let page)?: subpage(page)
+        default: list
+        }
     }
 
-    var body: some View {
-        if case .template(let open)? = model.openDetailPage {
-            TemplatePage(model: model, id: open)
-        } else {
-            list
+    @ViewBuilder private func subpage(_ page: MenuSubpage) -> some View {
+        switch page {
+        case .openWith:
+            if let state = model.openWith { OpenWithPanel(model: model, state: state) }
+        case .newFile:
+            if let state = model.newFile { NewFilePanel(model: model, state: state) }
+        case .copyPath:
+            if let state = model.copyPath { CopyPathPanel(model: model, state: state) }
+        case .quickActions:
+            if let state = model.quickActions { QuickActionsPanel(model: model, state: state) }
         }
     }
 
     private var list: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.section) {
-            HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.group) {
-                VStack(alignment: .leading, spacing: WindowSpacing.compact) {
-                    if previewingMenuEdit {
-                        Text(l10n.string(.appMenuChangeInFinder))
-                    } else {
-                        Text(l10n.string(model.isEditingMenu ? .appMenuEditCaption : .appMenuCaption))
-                        if !model.isEditingMenu, model.menuEditor != nil { Text(l10n.string(.appMenuEditHint)) }
-                    }
-                }
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: .zero)
+            VStack(alignment: .leading, spacing: WindowSpacing.group) {
                 if model.menuEditor != nil {
-                    // The preview above looks like a picture of a menu; the button that makes it rows to change has to read as one.
-                    Button {
-                        model.setEditingMenu(!model.isEditingMenu)
-                    } label: {
-                        Label(l10n.string(model.isEditingMenu ? .appMenuEditDone : .appMenuEdit), systemImage: model.isEditingMenu ? "checkmark" : "slider.horizontal.3")
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(model.isWorking)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: WindowSpacing.related) {
-                if !model.isEditingMenu {
-                    ConfigEditBanner(model: model, tab: .menu, concerning: { $0 == MenuEditorState.key })
+                    Text(l10n.string(.appMenuEditCaption))
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 if model.canPreviewMenuSamples { MenuSamplePicker(model: model) }
                 menuContent
             }
-            if let state = model.newFile { NewFilePanel(model: model, state: state) }
-            if let state = model.copyPath { CopyPathPanel(model: model, state: state) }
-            if let state = model.quickActions { QuickActionsPanel(model: model, state: state) }
+            if let actions = model.quickActions {
+                QuickActionsRow(model: model, state: actions)
+            }
         }
     }
 
     @ViewBuilder private var menuContent: some View {
         if model.snapshot == nil {
             ProgressRow(message: .appChecking)
-        } else if model.isEditingMenu, let editor = model.menuEditor {
+        } else if let editor = model.menuEditor {
             MenuEditorView(model: model, editor: editor)
-        } else if model.menuRows.isEmpty {
+        } else if model.menuNodes.isEmpty {
             emptyMenu
         } else {
-            // A picture of the menu as Finder shows it, as wide as its lines, so that it does not read as one more list of settings. A line
-            // longer than the page (a title of the person's own) cuts it at the page's width instead of widening the page.
-            let menu = VStack(spacing: .zero) {
-                ForEach(model.menuRows) { row in
-                    MenuLine(row: row, image: model.image(for: row.icon)) {
-                        model.toggleSubmenu(row.id)
+            // A config that cannot be edited here still makes a menu: its lines, with nothing to change them by.
+            VStack(spacing: .zero) {
+                ForEach(Array(model.menuNodes.enumerated()), id: \.offset) { _, node in
+                    if node.kind == .separator {
+                        MenuSeparatorLine().frame(height: editorLineHeight)
+                    } else {
+                        MenuNodeLine(model: model, node: node)
                     }
                 }
             }
-            .padding(.vertical, WindowSpacing.small)
-            .frame(minWidth: 280)
-            // On a stage of the group's colour across the page, the menu in its middle: a menu on the bare page, at its leading edge, floated
-            // there with the right half of the page empty (a design review of 0.3.21).
-            ViewThatFits(in: .horizontal) {
-                menu.fixedSize(horizontal: true, vertical: false)
-                menu
-            }
-            .background(MenuCard())
-            .padding(WindowSpacing.section)
-            .frame(maxWidth: .infinity)
+            .padding(.horizontal, WindowSpacing.card)
             .panel()
         }
     }
@@ -115,6 +94,72 @@ struct MenuPage: View {
     private var emptyMenuMessage: LocalizationKey {
         if model.snapshot?.configHasErrors == true && !model.canPreviewMenuSamples { return .appMenuConfigError }
         return model.configIsThere ? .appMenuEmpty : .appMenuNeedsSetup
+    }
+}
+
+/// The way to the Quick Actions, which are the same actions in a menu of Finder's own.
+private struct QuickActionsRow: View {
+    let model: SetupModel
+    let state: QuickActionsState
+    @Environment(\.localizer) private var l10n
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
+            PlainButton(action: { model.openMenuPage(.quickActions) }) {
+                HStack(spacing: WindowSpacing.row) {
+                    SectionSymbol(symbol: "bolt", size: 18)
+                    Text(l10n.string(.appQuickActionsHeading))
+                        .font(.body)
+                    Spacer(minLength: WindowSpacing.related)
+                    SubmenuIcons(model: model, icons: state.rows.compactMap(\.icon))
+                    OpenChevron()
+                }
+                .padding(.horizontal, WindowSpacing.card)
+                .frame(minHeight: 40)
+            }
+            .panel()
+            .accessibilityLabel(l10n.string(.appQuickActionsHeading))
+            Text(l10n.string(.appQuickActionsCaption))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// The chevron at the end of a line that opens a page.
+struct OpenChevron: View {
+    var body: some View {
+        Image(systemName: "chevron.forward")
+            .font(.callout.weight(.semibold))
+            .foregroundStyle(.tertiary)
+            .frame(width: 24, height: 24)
+            .accessibilityHidden(true)
+    }
+}
+
+/// What a closed submenu holds, as its first few different icons.
+struct SubmenuIcons: View {
+    let model: SetupModel
+    let icons: [Icon]
+
+    private static let most = 5
+
+    private var shown: [Icon] {
+        var seen: [Icon] = []
+        for icon in icons where !seen.contains(icon) { seen.append(icon) }
+        return Array(seen.prefix(Self.most))
+    }
+
+    var body: some View {
+        HStack(spacing: WindowSpacing.small) {
+            ForEach(Array(shown.enumerated()), id: \.offset) { _, icon in
+                RowIcon(image: model.listImage(for: icon))
+                    .frame(width: 16, height: 16)
+            }
+        }
+        .opacity(0.8)
+        .accessibilityHidden(true)
     }
 }
 
@@ -185,79 +230,4 @@ private struct MenuSamplePicker: View {
         .background(Color.primary.opacity(0.08), in: Capsule())
     }
     #endif
-}
-
-/// The ground of the menu's picture: a menu's light sheet with a hairline edge and a soft shadow, as macOS draws a context menu.
-struct MenuCard: View {
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: WindowRadius.menu, style: .continuous)
-        shape
-            .fill(scheme == .dark ? WindowPalette.darkMenu : WindowPalette.lightMenu)
-            .overlay(shape.strokeBorder(Color.primary.opacity(scheme == .dark ? 0.16 : 0.1), lineWidth: 0.5))
-            .shadow(color: WindowPalette.shadow.opacity(scheme == .dark ? 0.45 : 0.14), radius: 12, y: 5)
-    }
-}
-
-/// One line of the Finder menu preview: what Finder's menu line looks like, and nothing that acts. A submenu opens and closes in
-/// place; an entry does nothing when it is clicked.
-struct MenuLine: View {
-    let row: MenuPreviewRow
-    let image: NSImage?
-    let toggle: () -> Void
-    @Environment(\.localizer) private var l10n
-    @State private var hovering = false
-
-    var body: some View {
-        switch row.kind {
-        case .separator:
-            Divider()
-                .padding(.horizontal, WindowSpacing.group)
-                .padding(.vertical, WindowSpacing.small)
-                .accessibilityHidden(true)
-        case .submenu where row.hasChildren:
-            Button(action: toggle) { line }
-                .buttonStyle(.plain)
-                .background(RoundedRectangle(cornerRadius: WindowRadius.hover).fill(Color.primary.opacity(hovering ? 0.07 : 0)))
-                .onHover { hovering = $0 }
-                .accessibilityValue(l10n.string(row.isExpanded ? .appMenuSubmenuExpanded : .appMenuSubmenuCollapsed))
-        case .action, .submenu:
-            line.accessibilityElement(children: .combine)
-        }
-    }
-
-    private var line: some View {
-        HStack(spacing: WindowSpacing.related) {
-            icon
-                .frame(width: 16, height: 16)
-                .accessibilityHidden(true)
-            Text(row.title)
-                .font(.body)
-                .lineLimit(1)
-                .truncationMode(.tail)
-            Spacer(minLength: WindowSpacing.section)
-            if row.hasChildren {
-                // Not a rotated chevron: the forward one is drawn mirrored in a right-to-left language, the down one is not.
-                Image(systemName: row.isExpanded ? "chevron.down" : "chevron.forward")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-            }
-        }
-        .padding(.leading, WindowSpacing.group + CGFloat(row.level) * WindowSpacing.panel)
-        .padding(.trailing, WindowSpacing.group)
-        .frame(height: 24)
-        .contentShape(Rectangle())
-    }
-
-    @ViewBuilder private var icon: some View {
-        if let image {
-            Image(nsImage: image)
-                .renderingMode(image.isTemplate ? .template : .original)
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.primary)
-        }
-    }
 }

@@ -49,15 +49,33 @@ struct SetupModelDetailHeaderTests {
         model.select(.menu)
         await model.customizeTemplates()
         model.openTemplate("txt")
-        #expect(model.openDetailPage == .template("txt") && model.detailHeader(l10n)?.parent == l10n.string(.appMenuTitle))
+        #expect(model.openDetailPage == .template("txt") && model.detailHeader(l10n)?.parent == l10n.string(.groupNewFile))
         model.closeDetail()
-        #expect(model.templateDetail == nil)
+        #expect(model.templateDetail == nil && model.openDetailPage == .menu(.newFile), "back from a template is New File, not the menu")
+        #expect(model.detailHeader(l10n)?.title == l10n.string(.groupNewFile) && model.detailHeader(l10n)?.parent == l10n.string(.appMenuTitle))
 
-        model.select(.overview)
+        model.openMenuPage(nil)
         model.openApp("pulsar")
-        #expect(model.openDetailPage == .app("pulsar") && model.detailHeader(l10n)?.title == "Pulsar" && model.detailHeader(l10n)?.parent == l10n.string(.appTabOverview))
+        #expect(model.openDetailPage == .app("pulsar") && model.detailHeader(l10n)?.title == "Pulsar" && model.detailHeader(l10n)?.parent == l10n.string(.groupOpenWith))
         model.closeDetail()
-        #expect(model.appDetail == nil && model.openDetailPage == nil)
+        #expect(model.appDetail == nil && model.openDetailPage == .menu(.openWith))
+        model.closeDetail()
+        #expect(model.openDetailPage == nil)
+    }
+
+    @Test func aClickOnTheSectionThatIsOpenGoesBackToItsList() async throws {
+        let mac = try await started(); defer { mac.cleanUp() }
+        mac.model.select(.menu)
+        for page in MenuSubpage.allCases {
+            mac.model.openMenuPage(page)
+            #expect(mac.model.openDetailPage == .menu(page))
+            mac.model.select(.menu)
+            #expect(mac.model.openDetailPage == nil && mac.model.selectedTab == .menu)
+        }
+        mac.model.openApp("pulsar")
+        mac.model.select(.overview)
+        mac.model.select(.menu)
+        #expect(mac.model.openDetailPage == nil, "a section that is come back to starts at its list")
     }
 
     @Test func aPageOfAThingThatIsNotThereIsNoPage() async throws {

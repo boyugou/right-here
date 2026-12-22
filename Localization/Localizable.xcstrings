@@ -13952,7 +13952,7 @@
       }
     },
     "app.appsCaption": {
-      "comment": "Caption under the heading 'Your Apps' on the Overview page. 'Right Here' is the app's name and stays as it is. 'editor' and 'terminal' are the app kinds named by app.appRoleEditor and app.appRoleTerminal (use the same words). 'Finder menu' is the existing translation of the Finder menu page's name (glossary entry app.menuTitle).",
+      "comment": "Caption under the button that adds an app, on the Open With page of the Finder menu. 'Right Here' is the app's name and stays as it is. 'editor' and 'terminal' are the app kinds named by app.appRoleEditor and app.appRoleTerminal (use the same words). 'Finder menu' is the existing translation of the Finder menu page's name (glossary entry app.menuTitle).",
       "extractionState": "manual",
       "localizations": {
         "ar": {
@@ -14319,192 +14319,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "選擇要加入的 App。"
-          }
-        }
-      }
-    },
-    "app.appsHeading": {
-      "comment": "Heading of the list, on the Overview page of the setup window, of the apps that the person added themselves (terminals, editors and other apps that Right Here does not know by itself). Short, title-case in English like a heading.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تطبيقاتك"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আপনার অ্যাপ"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deine Apps"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Οι εφαρμογές σας"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Apps"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus apps"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برنامه‌های شما"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vos apps"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "היישומים שלך"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके ऐप्स"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App Anda"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le tue app"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "追加した App"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "내 앱"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "तुमचे ॲप्स"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikasi Anda"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jouw apps"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Własne aplikacje"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seus apps"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicațiile dvs."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваши приложения"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "உங்கள் செயலிகள்"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మీ యాప్‌లు"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แอปของคุณ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygulamalarınız"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваші програми"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آپ کی ایپس"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ứng dụng của bạn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的 App"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的 App"
           }
         }
       }
@@ -34780,378 +34594,6 @@
         }
       }
     },
-    "app.menuCaption": {
-      "comment": "Caption on the Finder Menu page. A submenu can be expanded here. Actions are run from Finder.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "وسّع القوائم الفرعية في المعاينة. نفّذ الإجراءات في فايندر."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "পূর্বরূপে সাবমেনুগুলি খুলুন। কাজগুলি Finder-এ চালান।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Klappen Sie Untermenüs in der Vorschau auf. Aktionen führen Sie im Finder aus."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Αναπτύξτε τα υπομενού στην προεπισκόπηση. Εκτελέστε τις ενέργειες στο Finder."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expand submenus in the preview. Run actions in Finder."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Despliegue los submenús en la vista previa. Ejecute las acciones en el Finder."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "زیرمنوها را در پیش‌نمایش باز کنید. عملیات را در Finder انجام دهید."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Dépliez les sous-menus dans l’aperçu. Exécutez les actions dans le Finder."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "אפשר להרחיב תפריטי משנה בתצוגה המקדימה. את הפעולות מבצעים ב-Finder."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "पूर्वावलोकन में सबमेनू खोलें। कार्रवाइयाँ Finder में चलाएँ।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Buka submenu di pratinjau. Jalankan tindakan di Finder."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Espandi i sottomenu nell’anteprima. Esegui le azioni nel Finder."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "プレビューでサブメニューを展開できます。アクションはFinderで実行してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "미리보기에서 하위 메뉴를 펼치세요. 동작은 Finder에서 실행하세요."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "पूर्वावलोकनात उपमेनू उघडा. क्रिया Finder मध्ये चालवा."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Kembangkan submenu dalam pratonton. Jalankan tindakan dalam Finder."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Klap submenu’s open in het voorbeeld. Voer acties uit in de Finder."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Rozwiń podmenu w podglądzie. Czynności wykonuj w Finderze."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Expanda os submenus na prévia. Execute as ações no Finder."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Extindeți submeniurile în previzualizare. Executați acțiunile în Finder."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Раскройте подменю в области предпросмотра. Выполняйте действия в Finder."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "முன்னோட்டத்தில் துணைமெனுக்களை விரிவாக்கவும். செயல்களை Finder-இல் இயக்கவும்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "ప్రివ్యూలో ఉపమెనూలను విప్పండి. చర్యలను Finderలో అమలు చేయండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "ขยายเมนูย่อยในตัวอย่าง เรียกใช้คำสั่งใน Finder"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Önizlemede alt menüleri genişletin. Eylemleri Finder’da çalıştırın."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Розгорніть підменю в попередньому перегляді. Виконуйте дії у Finder."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "پیش نظارے میں ذیلی مینو کھولیں۔ کارروائیاں Finder میں چلائیں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Mở rộng các menu con trong bản xem trước. Chạy thao tác trong Finder."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "在预览中展开子菜单。要执行操作，请前往访达。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "在預覽中展開子選單。若要執行動作，請前往 Finder。"
-          }
-        }
-      }
-    },
-    "app.menuChangeInFinder": {
-      "comment": "Shown in Preview after editing the Finder menu. The edit is already saved. Finder reads it the next time the person opens the contextual menu.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "ستظهر تغييراتك في المرة القادمة التي تفتح فيها قائمة فايندر."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "পরের বার Finder-এর মেনু খুললে আপনার পরিবর্তনগুলি দেখতে পাবেন।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Wenn du das Finder-Menü das nächste Mal öffnest, siehst du deine Änderungen."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Οι αλλαγές σας θα εμφανιστούν την επόμενη φορά που θα ανοίξετε το μενού στο Finder."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finder uses your changes the next time you open its menu."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "La próxima vez que abras el menú del Finder, verás tus cambios."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "بار بعد که منوی Finder را باز کنید، تغییراتتان را می‌بینید."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Vos modifications apparaîtront à la prochaine ouverture du menu dans le Finder."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "השינויים יופיעו בפעם הבאה שתפתחו את התפריט ב-Finder."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "अगली बार Finder का मेनू खोलने पर आपको अपने बदलाव दिखाई देंगे।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Perubahan Anda akan terlihat saat Anda membuka kembali menu Finder."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "La prossima volta che apri il menu del Finder, vedrai le tue modifiche."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "次にFinderでメニューを開くと、変更が反映されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "다음에 Finder에서 메뉴를 열면 변경 사항이 표시됩니다."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "पुढच्या वेळी Finder चा मेनू उघडल्यावर तुम्हाला तुमचे बदल दिसतील."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Perubahan anda akan kelihatan apabila anda membuka semula menu Finder."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "De volgende keer dat je het Finder-menu opent, zie je je wijzigingen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Zmiany będą widoczne przy następnym otwarciu menu w Finderze."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Suas alterações aparecerão na próxima vez que você abrir o menu do Finder."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Modificările vor apărea data viitoare când deschizi meniul în Finder."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Изменения появятся, когда вы в следующий раз откроете меню в Finder."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "அடுத்த முறை Finder மெனுவைத் திறக்கும்போது உங்கள் மாற்றங்களைக் காணலாம்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "మీరు మళ్లీ Finder మెనూను తెరిచినప్పుడు మీ మార్పులు కనిపిస్తాయి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "คุณจะเห็นการเปลี่ยนแปลงเมื่อเปิดเมนูใน Finder ครั้งถัดไป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Finder menüsünü bir sonraki açışınızda değişikliklerinizi göreceksiniz."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Зміни з’являться, коли ви наступного разу відкриєте меню у Finder."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "اگلی بار جب آپ Finder کا مینو کھولیں گے تو آپ کو اپنی تبدیلیاں نظر آئیں گی۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "Bạn sẽ thấy các thay đổi khi mở lại menu trong Finder."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "下次在访达中打开菜单时，就能看到你的更改。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "needs_review",
-            "value": "下次在 Finder 中打開選單時，就會看到你的更改。"
-          }
-        }
-      }
-    },
     "app.menuConfigError": {
       "extractionState": "manual",
       "localizations": {
@@ -35333,192 +34775,6 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "修正設定錯誤後，即可預覽選單。"
-          }
-        }
-      }
-    },
-    "app.menuDefaultNote": {
-      "comment": "Note above the menu editor when the config file does not list the menu yet. 'Config file' is the app's settings file (config.toml).",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هذه هي القائمة الافتراضية. عند أول تغيير تُكتب قائمة الأسطر في ملف الإعداد، ومن ذلك الحين يحدد الملف ما تعرضه القائمة."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "এটি ডিফল্ট মেনু। প্রথম পরিবর্তনের সময় লাইনের তালিকা কনফিগারেশন ফাইলে লেখা হয়, এরপর থেকে ফাইলটিই সিদ্ধান্ত নেয়।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dies ist das Standardmenü. Die erste Änderung schreibt die Liste der Zeilen in die Konfigurationsdatei, und von da an entscheidet die Datei."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αυτό είναι το προεπιλεγμένο μενού. Η πρώτη αλλαγή γράφει τη λίστα των γραμμών στο αρχείο ρυθμίσεων, και από τότε και στο εξής αποφασίζει το αρχείο."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is the default menu. Your first change writes the list of lines to your config file, and from then on the file decides."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este es el menú predeterminado. El primer cambio escribe la lista de líneas en el archivo de configuración, y a partir de entonces decide el archivo."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "این منوی پیش‌فرض است. اولین تغییر شما فهرست سطرها را در فایل پیکربندی می‌نویسد و از آن پس، همان فایل تعیین می‌کند."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voici le menu par défaut. Votre première modification écrit la liste des lignes dans votre fichier de configuration ; à partir de là, c’est ce fichier qui décide."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "זהו תפריט ברירת המחדל. השינוי הראשון יכתוב את רשימת השורות לקובץ התצורה, ומאותו רגע הקובץ הוא שקובע."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह डिफ़ॉल्ट मेन्यू है। आपका पहला बदलाव पंक्तियों की सूची आपकी कॉन्फ़िगरेशन फ़ाइल में लिख देगा, और उसके बाद से वही फ़ाइल तय करेगी।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ini adalah menu default. Perubahan pertama Anda akan menuliskan daftar baris ke file konfigurasi, dan sejak itu file itulah yang menentukan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questo è il menu predefinito. La prima modifica scrive l’elenco delle righe nel file di configurazione, e da quel momento decide il file."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "これは既定のメニューです。最初に変更すると、行の一覧が設定ファイルに書き込まれ、それ以降は設定ファイルの内容で決まります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이것은 기본 메뉴입니다. 처음 변경하면 항목 목록이 설정 파일에 기록되고, 그 후로는 설정 파일에 따라 메뉴가 정해집니다."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "हा डीफॉल्ट मेनू आहे. तुमचा पहिला बदल ओळींची यादी कॉन्फिगरेशन फाइलमध्ये लिहितो, आणि तेव्हापासून फाइलच ठरवते."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ini ialah menu lalai. Perubahan pertama anda menulis senarai baris ke dalam fail konfigurasi, dan selepas itu fail tersebutlah yang menentukan."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit is het standaardmenu. De eerste wijziging schrijft de lijst met regels naar het configuratiebestand, en van dan af beslist dat bestand."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To jest domyślne menu. Pierwsza zmiana zapisuje listę wierszy w pliku konfiguracji, a od tej pory decyduje ten plik."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este é o menu padrão. A primeira alteração grava a lista de linhas no arquivo de configuração, e a partir daí o arquivo decide."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acesta este meniul implicit. Prima modificare scrie lista de linii în fișierul de configurare, iar de atunci înainte decide fișierul."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Это меню по умолчанию. Первое изменение записывает список строк в файл конфигурации, и с этого момента решает именно он."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "இது இயல்புநிலை மெனு. உங்கள் முதல் மாற்றம் வரிகளின் பட்டியலை உங்கள் உள்ளமைவுக் கோப்பில் எழுதும்; அதன் பிறகு கோப்பே முடிவு செய்யும்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ఇది డిఫాల్ట్ మెనూ. మీ మొదటి మార్పు వరుసల జాబితాను మీ కాన్ఫిగరేషన్ ఫైల్‌లో రాస్తుంది; ఆ తర్వాత ఫైలే నిర్ణయిస్తుంది."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "นี่คือเมนูค่าเริ่มต้น การเปลี่ยนแปลงครั้งแรกของคุณจะเขียนรายการบรรทัดลงในไฟล์การกำหนดค่า และหลังจากนั้นไฟล์จะเป็นตัวกำหนด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu, saptanmış menüdür. İlk değişikliğiniz satırların listesini yapılandırma dosyanıza yazar; bundan sonra belirleyici olan dosyadır."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Це стандартне меню. Ваша перша зміна записує список рядків у файл конфігурації, і відтоді вирішує саме файл."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "یہ ڈیفالٹ مینو ہے۔ آپ کی پہلی تبدیلی آئٹمز کی فہرست کو کنفیگریشن فائل میں لکھ دیتی ہے، اور اس کے بعد سے فائل ہی فیصلہ کرتی ہے۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đây là menu mặc định. Lần thay đổi đầu tiên sẽ ghi danh sách các mục vào tệp cấu hình của bạn, và từ đó trở đi tệp này quyết định."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这是默认菜单。首次更改时会把菜单项目列表写入配置文件，此后以配置文件为准。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "這是預設選單。第一次變更時會把選單項目清單寫入設定檔，此後以設定檔為準。"
           }
         }
       }
@@ -35891,378 +35147,6 @@
           "stringUnit": {
             "state": "needs_review",
             "value": "拖移選單項目即可調整順序。無論選取什麼，編輯都會立即套用到同一個 Finder 選單。"
-          }
-        }
-      }
-    },
-    "app.menuEditDone": {
-      "comment": "Button that ends editing the Finder menu and goes back to the preview. One word if the language has one for 'done'.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "সম্পন্ন"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fertig"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Τέλος"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Listo"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تمام"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminé"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "סיום"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूर्ण"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selesai"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fatto"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完了"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "완료"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पूर्ण"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selesai"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gereed"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gotowe"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Готово"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "முடிந்தது"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "పూర్తయింది"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เสร็จสิ้น"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bitti"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Готово"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ہو گیا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Xong"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完成"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "完成"
-          }
-        }
-      }
-    },
-    "app.menuEditHint": {
-      "comment": "Finder menu page, under the caption of the menu preview: how to change the menu. 'Edit Menu' is the button next to it (key app.menuEdit): use its existing translation exactly.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لنقل الأسطر أو إضافتها أو إزالتها، اضغط «تعديل القائمة»."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "লাইন সরাতে, যোগ করতে বা মুছতে “মেনু সম্পাদনা করুন” চাপ দিন।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um Zeilen zu verschieben, hinzuzufügen oder zu entfernen, drücke „Menü bearbeiten“."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Για να μετακινήσετε, να προσθέσετε ή να αφαιρέσετε γραμμές, πατήστε «Επεξεργασία μενού»."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To move, add or remove lines, press Edit Menu."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para mover, añadir o quitar líneas, pulsa «Editar menú»."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برای جابه‌جا کردن، افزودن یا حذف سطرها، «ویرایش منو» را بزنید."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour déplacer, ajouter ou supprimer des lignes, appuyez sur Modifier le menu."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "כדי להזיז, להוסיף או להסיר שורות, יש ללחוץ על ״עריכת התפריט״."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पंक्तियाँ खिसकाने, जोड़ने या हटाने के लिए मेन्यू संपादित करें बटन दबाएँ।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Untuk memindahkan, menambah, atau menghapus baris, tekan Edit Menu."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Per spostare, aggiungere o rimuovere righe, premi Modifica menu."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "行を移動、追加、削除するには、「メニューを編集」を押してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "항목을 옮기거나 추가하거나 제거하려면 메뉴 편집을 누르십시오."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ओळी हलवण्यासाठी, जोडण्यासाठी किंवा काढण्यासाठी “मेनू संपादित करा” दाबा."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Untuk mengalihkan, menambah atau mengeluarkan baris, tekan Edit Menu."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klik op „Wijzig menu” om regels te verplaatsen, toe te voegen of te verwijderen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aby przenieść, dodać lub usunąć wiersze, kliknij w Edytuj menu."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para mover, adicionar ou remover linhas, clique em Editar Menu."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pentru a muta, adăuga sau elimina linii, faceți clic pe Editați meniul."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Чтобы переместить, добавить или удалить строки, нажмите «Изменить меню»."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "வரிகளை நகர்த்த, சேர்க்க அல்லது நீக்க மெனுவைத் திருத்து பொத்தானை அழுத்தவும்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "వరుసలను తరలించడానికి, జోడించడానికి లేదా తొలగించడానికి మెనూను ఎడిట్ చేయండి బటన్‌ను నొక్కండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หากต้องการย้าย เพิ่ม หรือเอาบรรทัดออก ให้กดปุ่มแก้ไขเมนู"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Satırları taşımak, eklemek veya kaldırmak için Menüyü Düzenle düğmesine basın."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Щоб перемістити, додати або вилучити рядки, натисніть «Редагувати меню»."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آئٹمز کو منتقل کرنے، شامل کرنے یا ہٹانے کے لیے “مینو میں ترمیم کریں” دبائیں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Để di chuyển, thêm hoặc xóa các mục, hãy nhấn Sửa menu."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要移动、添加或移除菜单项目，请点按“编辑菜单”。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要移動、加入或移除選單項目，請按一下「編輯選單」。"
           }
         }
       }
@@ -39424,378 +38308,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "分隔線"
-          }
-        }
-      }
-    },
-    "app.menuSubmenuCollapsed": {
-      "comment": "Spoken by VoiceOver after the name of a line of the Finder menu preview that has a submenu, while the submenu is closed. It reads like: Open With, submenu, collapsed.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قائمة فرعية، مطوية"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "সাবমেনু, সংকুচিত"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Untermenü, eingeklappt"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Υπομενού, συμπτυγμένο"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, collapsed"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenú, contraído"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "زیرمنو، جمع‌شده"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sous-menu, réduit"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תפריט משנה, מכווץ"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबमेन्यू, समेटा गया"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, diciutkan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sottomenu, compresso"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サブメニュー、折りたたまれています"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "하위 메뉴, 접힘"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबमेनू, संकुचित"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, diruntuhkan"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, samengevouwen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podmenu, zwinięte"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, recolhido"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submeniu, restrâns"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подменю, свернуто"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "துணைமெனு, சுருக்கப்பட்டது"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "సబ్‌మెనూ, కుదించబడింది"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เมนูย่อย, ยุบแล้ว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alt menü, daraltılmış"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Підменю, згорнуто"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ذیلی مینو، سمٹا ہوا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menu con, đã thu gọn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "子菜单，已折叠"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "子選單，已收合"
-          }
-        }
-      }
-    },
-    "app.menuSubmenuExpanded": {
-      "comment": "Spoken by VoiceOver after the name of a line of the Finder menu preview that has a submenu, while the submenu is open. It reads like: Open With, submenu, expanded.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قائمة فرعية، موسّعة"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "সাবমেনু, প্রসারিত"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Untermenü, ausgeklappt"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Υπομενού, αναπτυγμένο"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, expanded"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenú, expandido"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "زیرمنو، گسترده"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sous-menu, développé"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "תפריט משנה, מורחב"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबमेन्यू, विस्तारित"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, diperluas"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sottomenu, espanso"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "サブメニュー、展開されています"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "하위 메뉴, 펼쳐짐"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सबमेनू, विस्तारित"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, dikembangkan"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, uitgevouwen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podmenu, rozwinięte"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submenu, expandido"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Submeniu, extins"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подменю, развернуто"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "துணைமெனு, விரிவாக்கப்பட்டது"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "సబ్‌మెనూ, విస్తరించబడింది"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เมนูย่อย, ขยายแล้ว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alt menü, genişletilmiş"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Підменю, розгорнуто"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ذیلی مینو، پھیلا ہوا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menu con, đã mở rộng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "子菜单，已展开"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "子選單，已展開"
           }
         }
       }
@@ -45006,192 +43518,6 @@
         }
       }
     },
-    "app.onboardTitle": {
-      "comment": "Heading of the first-run card in the setup window.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإعداد في ثلاث خطوات"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "তিন ধাপে সেটআপ করুন"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In drei Schritten einrichten"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ρυθμίστε το σε τρία βήματα"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set up in three steps"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configuración en tres pasos"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "راه‌اندازی در سه مرحله"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configuration en trois étapes"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "הגדרה בשלושה שלבים"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "तीन चरणों में सेट अप करें"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siapkan dalam tiga langkah"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configurazione in tre passaggi"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "3つのステップで設定"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "세 단계로 설정하기"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "तीन पायऱ्यांमध्ये सेटअप करा"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sediakan dalam tiga langkah"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instellen in drie stappen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Konfiguracja w trzech krokach"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configure em três etapas"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Configurare în trei pași"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Настройка в три шага"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "மூன்று படிகளில் அமைக்கவும்"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మూడు దశల్లో సెటప్ చేయండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ตั้งค่าใน 3 ขั้นตอน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Üç adımda kurun"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Налаштування у три кроки"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تین مراحل میں سیٹ اپ کریں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thiết lập trong ba bước"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "三步完成设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "三個步驟完成設定"
-          }
-        }
-      }
-    },
     "app.openChecksHint": {
       "comment": "Sentence under the list of checks that need attention, in the status card of the setup window. 'Checks' is the name of a section (app.tabChecks), so the same word.",
       "extractionState": "manual",
@@ -45746,6 +44072,378 @@
           "stringUnit": {
             "state": "translated",
             "value": "在文字編輯器中打開"
+          }
+        }
+      }
+    },
+    "app.openWithCaption": {
+      "comment": "Caption at the top of the Open With page of the setup window. Below it is a list of apps with checkboxes. 'The submenu' is the Open With submenu of the Finder menu.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطبيقات الطرفية والمحررات على هذا الـ Mac. ألغِ تحديد تطبيق لاستبعاده من القائمة الفرعية."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই Mac-এর টার্মিনাল ও এডিটরগুলো। কোনো অ্যাপ সাবমেনু থেকে বাদ দিতে সেটির টিকচিহ্ন তুলে দিন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Terminals und Editoren auf diesem Mac. Entferne das Häkchen bei einer App, um sie aus dem Untermenü wegzulassen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τα τερματικά και οι επεξεργαστές σε αυτό το Mac. Αποεπιλέξτε μια εφαρμογή για να μην εμφανίζεται στο υπομενού."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The terminals and editors on this Mac. Uncheck an app to leave it out of the submenu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los terminales y editores de este Mac. Desmarca una app para que no aparezca en el submenú."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترمینال‌ها و ویرایشگرهای این Mac. برای کنار گذاشتن یک برنامه از زیرمنو، علامت آن را بردارید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les terminaux et les éditeurs de ce Mac. Décochez une app pour la retirer du sous-menu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המסופים והעורכים ב-Mac הזה. ביטול הסימון של יישום משמיט אותו מתפריט המשנה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस Mac के टर्मिनल और एडिटर। किसी ऐप को सबमेन्यू से बाहर रखने के लिए उसका चेक हटाएँ।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal dan editor di Mac ini. Hapus centang pada app agar tidak muncul di submenu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I terminali e gli editor su questo Mac. Deseleziona un'app per escluderla dal sottomenu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac にあるターミナルとエディタです。チェックを外した App はサブメニューに表示されません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 Mac에 있는 터미널과 편집기입니다. 앱을 선택 해제하면 하위 메뉴에서 빠집니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या Mac वरील टर्मिनल आणि एडिटर. एखादे ॲप सबमेनूमधून वगळण्यासाठी त्याची खूण काढा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal dan editor pada Mac ini. Nyahtanda aplikasi untuk mengecualikannya daripada submenu."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De terminals en editors op deze Mac. Schakel een app uit om die uit het submenu weg te laten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminale i edytory na tym Macu. Odznacz aplikację, aby pominąć ją w podmenu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os terminais e editores deste Mac. Desmarque um app para deixá-lo fora do submenu."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminalele și editoarele de pe acest Mac. Debifați o aplicație pentru a o exclude din submeniu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Терминалы и редакторы на этом Mac. Снимите флажок, чтобы убрать приложение из подменю."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இந்த Mac இல் உள்ள டெர்மினல்களும் எடிட்டர்களும். ஒரு செயலியைத் துணை மெனுவிலிருந்து விலக்க, அதன் தேர்வை நீக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ Mac లోని టెర్మినల్‌లు, ఎడిటర్‌లు. ఒక యాప్‌ను ఉపమెనూ నుండి తీసివేయడానికి దాని టిక్‌ను తొలగించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เทอร์มินัลและโปรแกรมแก้ไขบน Mac เครื่องนี้ ยกเลิกการเลือกแอปเพื่อไม่ให้แสดงในเมนูย่อย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Mac’teki terminaller ve düzenleyiciler. Bir uygulamayı alt menüden çıkarmak için işaretini kaldırın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Термінали й редактори на цьому Mac. Зніміть прапорець, щоб прибрати програму з підменю."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس Mac پر موجود ٹرمینل اور ایڈیٹر۔ کسی ایپ کو ذیلی مینو سے باہر رکھنے کے لیے اس کا نشان ہٹائیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các terminal và trình soạn thảo trên máy Mac này. Bỏ chọn một ứng dụng để ẩn ứng dụng đó khỏi menu con."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 Mac 上的终端和编辑器。取消勾选某个 App，子菜单里就不再显示它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這台 Mac 上的終端機和編輯器。取消勾選某個 App，子選單就不再顯示它。"
+          }
+        }
+      }
+    },
+    "app.openWithOwnLine": {
+      "comment": "Shown beside an app on the Open With page of the setup window. The app is already a line of the Finder menu itself, so the Open With submenu does not repeat it. No final period.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "له سطر خاص في القائمة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মেনুতে এর নিজস্ব লাইন আছে"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hat eine eigene Zeile im Menü"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έχει δική της γραμμή στο μενού"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has its own line in the menu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiene su propia línea en el menú"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سطر جداگانهٔ خود را در منو دارد"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sa propre ligne dans le menu"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לו שורה משלו בתפריט"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेन्यू में इसकी अपनी पंक्ति है"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punya baris sendiri di menu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha una riga propria nel menu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メニューに専用の行があります"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메뉴에 별도 항목이 있음"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेनूमध्ये याची स्वतःची ओळ आहे"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mempunyai baris sendiri dalam menu"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heeft een eigen regel in het menu"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma własny wiersz w menu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tem uma linha própria no menu"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are propria linie în meniu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Есть отдельной строкой в меню"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மெனுவில் தனக்கென ஒரு வரி உள்ளது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మెనూలో దీనికి సొంత వరుస ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีบรรทัดของตัวเองในเมนู"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menüde kendi satırı var"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Має власний рядок у меню"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مینو میں اس کی اپنی سطر ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có dòng riêng trong menu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单中单独成行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在選單中自成一行"
           }
         }
       }
@@ -58953,192 +57651,6 @@
         }
       }
     },
-    "app.setupCreated": {
-      "comment": "Outcome beside an item in the list under app.setupDoneTitle: it did not exist and was made. One word or short phrase.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم الإنشاء"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "তৈরি হয়েছে"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erstellt"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Δημιουργήθηκε"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Created"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Creado"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ایجاد شد"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Créé"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נוצר"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "बनाया गया"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dibuat"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Creato"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "作成済み"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "생성됨"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "तयार केले"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dicipta"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aangemaakt"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Utworzono"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Criado"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Creat"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Создано"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "உருவாக்கப்பட்டது"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "సృష్టించబడింది"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "สร้างแล้ว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oluşturuldu"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Створено"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بنایا گیا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đã tạo"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已创建"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已建立"
-          }
-        }
-      }
-    },
     "app.setupDoneTitle": {
       "comment": "Heading of the list of what the first setup did: the config file, the Quick Actions and so on.",
       "extractionState": "manual",
@@ -62855,564 +61367,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "警告"
-          }
-        }
-      }
-    },
-    "app.stepLabel": {
-      "comment": "Spoken label for a step, for VoiceOver. %1$@ is the step number, %2$@ the step heading. Keep both placeholders.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الخطوة %1$@: %2$@"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ধাপ %1$@: %2$@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schritt %1$@: %2$@"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Βήμα %1$@: %2$@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Step %1$@: %2$@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paso %1$@: %2$@"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مرحلهٔ %1$@: %2$@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Étape %1$@ : %2$@"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שלב %1$@: %2$@"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "चरण %1$@: %2$@"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Langkah %1$@: %2$@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Passaggio %1$@: %2$@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ステップ %1$@: %2$@"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@단계: %2$@"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पायरी %1$@: %2$@"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Langkah %1$@: %2$@"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stap %1$@: %2$@"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Krok %1$@: %2$@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etapa %1$@: %2$@"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pasul %1$@: %2$@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Шаг %1$@: %2$@"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "படி %1$@: %2$@"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "దశ %1$@: %2$@"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ขั้นตอนที่ %1$@: %2$@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adım %1$@: %2$@"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Крок %1$@: %2$@"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مرحلہ %1$@: %2$@"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bước %1$@: %2$@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "步骤 %1$@：%2$@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "步驟 %1$@：%2$@"
-          }
-        }
-      }
-    },
-    "app.stepOneBody": {
-      "comment": "Text of step 1 of the first-run card, under the title app.stepOneTitle; below it the terminal and the editor are named. 'config file' as in app.checkConfig.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يفتح Right Here هذين افتراضيًا. لتغييرهما، استخدم القوائم أدناه."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here এগুলি ডিফল্টভাবে খোলে। এগুলি বদলাতে নিচের মেনুগুলো ব্যবহার করুন।"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here öffnet diese standardmäßig. Um sie zu ändern, nutze die Menüs unten."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αυτά ανοίγει το Right Here από προεπιλογή. Για να τα αλλάξετε, χρησιμοποιήστε τα μενού παρακάτω."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here opens these by default. To change them, use the menus below."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here abre estos de forma predeterminada. Para cambiarlos, usa los menús de abajo."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here این‌ها را به‌طور پیش‌فرض باز می‌کند. برای تغییر آن‌ها، از منوهای زیر استفاده کنید."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here les ouvre par défaut. Pour les changer, utilisez les menus ci-dessous."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here פותח אותם כברירת מחדל. כדי לשנות אותם, יש להשתמש בתפריטים שלמטה."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here इन्हें डिफ़ॉल्ट रूप से खोलता है। इन्हें बदलने के लिए, नीचे दिए गए मेन्यू का उपयोग करें।"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here membuka keduanya secara default. Untuk mengubahnya, gunakan menu di bawah ini."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here apre queste app per impostazione predefinita. Per cambiarle, usa i menu qui sotto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here は既定でこれらを開きます。変更するには、下のメニューで選んでください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here는 기본적으로 이 두 앱을 사용합니다. 바꾸려면 아래 메뉴에서 선택하십시오."
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here डीफॉल्टनुसार हे दोन्ही उघडतो. ते बदलण्यासाठी खालील मेनू वापरा."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here membuka ini secara lalai. Untuk menukarnya, gunakan menu di bawah."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here opent deze standaard. Om ze te wijzigen, gebruik je de menu's hieronder."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Domyślnie Right Here otwiera te aplikacje. Aby je zmienić, skorzystaj z poniższych menu."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Right Here abre estes por padrão. Para alterá-los, use os menus abaixo."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here folosește aceste aplicații în mod implicit. Pentru a le schimba, folosiți meniurile de mai jos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here открывает их по умолчанию. Чтобы изменить их, используйте меню ниже."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here இவற்றை இயல்புநிலையில் திறக்கும். அவற்றை மாற்ற, கீழே உள்ள மெனுக்களைப் பயன்படுத்தவும்."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here వీటిని డిఫాల్ట్‌గా తెరుస్తుంది. వాటిని మార్చడానికి, కింద ఉన్న మెనూలను ఉపయోగించండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here จะเปิดสิ่งเหล่านี้โดยค่าเริ่มต้น หากต้องการเปลี่ยน ให้ใช้เมนูด้านล่าง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here bunları saptanmış olarak açar. Değiştirmek için aşağıdaki menüleri kullanın."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here типово відкриває саме їх. Щоб змінити їх, скористайтеся меню нижче."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here انہیں ڈیفالٹ طور پر کھولتا ہے۔ انہیں بدلنے کے لیے نیچے دیے گئے مینو استعمال کریں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here mở chúng theo mặc định. Để thay đổi, dùng các menu bên dưới."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here 默认会打开这些应用。如需更改，请使用下方的菜单。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Right Here 預設會開啟這些應用程式。如需變更，請使用下方的選單。"
-          }
-        }
-      }
-    },
-    "app.stepOneTitle": {
-      "comment": "Step 1 heading.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوحدة الطرفية والمحرر"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আপনার টার্মিনাল ও এডিটর"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminal und Editor"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Το τερματικό και ο επεξεργαστής σας"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your terminal and editor"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminal y editor"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ترمینال و ویرایشگر شما"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre terminal et votre éditeur"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "המסוף והעורך שלך"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपका टर्मिनल और एडिटर"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminal dan editor Anda"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tuo terminale ed editor"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "お使いのターミナルとエディタ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "내 터미널과 편집기"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "तुमचे टर्मिनल आणि एडिटर"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminal dan editor anda"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jouw terminal en editor"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Twój terminal i edytor"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seu terminal e editor"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminalul și editorul dvs."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваш терминал и редактор"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "உங்கள் டெர்மினலும் எடிட்டரும்"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మీ టెర్మినల్ మరియు ఎడిటర్"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เทอร์มินัลและโปรแกรมแก้ไขของคุณ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminaliniz ve düzenleyiciniz"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваш термінал і редактор"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اپنا ٹرمینل اور ایڈیٹر"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminal và trình soạn thảo của bạn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的终端和编辑器"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的終端機和編輯器"
           }
         }
       }

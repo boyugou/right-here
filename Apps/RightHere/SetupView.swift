@@ -31,6 +31,8 @@ struct SetupView: View {
     /// Which way the window's title bar runs, and so on which side its close, minimize and zoom buttons stand. The Mac's language decides it
     /// (`NSWindow.windowTitlebarLayoutDirection`), not the window's; the window reads it from itself once it is in one.
     @State private var titlebarRightToLeft = NSApplication.shared.userInterfaceLayoutDirection == .rightToLeft
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.undoManager) private var undoManager
     #if PREVIEW
     @Environment(\.previewTitlebarRightToLeft) private var previewTitlebarRightToLeft
     @Environment(\.previewWindowWidth) private var previewWindowWidth
@@ -96,6 +98,14 @@ struct SetupView: View {
                 .id(model.pageIdentity)
                 .onChange(of: model.pageIdentity) { pageIsScrolled = false }
                 .clipped()
+                // Over the foot of the page, which keeps room to scroll clear of it.
+                .safeAreaInset(edge: .bottom, spacing: .zero) {
+                    if EditBar.isShown(model) {
+                        EditBar(model: model)
+                            .transition(.opacity)
+                    }
+                }
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.18), value: EditBar.isShown(model))
             }
             .frame(minWidth: 560, maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { columnWidth = $0 }
@@ -116,6 +126,7 @@ struct SetupView: View {
             await model.restoreExtensionIfMissing()
             await model.watchExtension()
         }
+        .onChange(of: undoManager, initial: true) { model.undoManager = undoManager }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await model.refreshOnActivation() }
         }
@@ -280,33 +291,22 @@ struct SetupView: View {
         return KeyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
     }
 
+    /// Nothing while everything is as it should be: a corner of the window that always says "all is well" is not read on the day it says something else.
     private var footer: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.small) {
-            HStack(spacing: WindowSpacing.related) {
-                Circle()
-                    .fill(statusColor)
-                    .frame(width: 8, height: 8)
-                    .accessibilityHidden(true)
-                Text(l10n.string(model.needsFirstRunChoice ? .appNotSetUpYet : statusTitle(model.summary.state)))
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: WindowSpacing.compact)
-                Button {
-                    Task { await model.refresh() }
-                } label: {
-                    Image(systemName: "arrow.clockwise")
-                        .font(.caption)
+            if model.needsFirstRunChoice || model.summary.state != .allSet {
+                HStack(spacing: WindowSpacing.related) {
+                    Circle()
+                        .fill(statusColor)
+                        .frame(width: 8, height: 8)
+                        .accessibilityHidden(true)
+                    Text(l10n.string(model.needsFirstRunChoice ? .appNotSetUpYet : statusTitle(model.summary.state)))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
-                .help(l10n.string(.appRefresh))
-                .accessibilityLabel(l10n.string(.appRefresh))
-                .keyboardShortcut("r", modifiers: .command)
-                .disabled(model.isRefreshing)
             }
-
-            if model.isRefreshing {
+            if model.isRefreshing, model.summary.state != .checking {
                 ProgressRow(message: .appRefreshing)
                     .font(.caption2)
             } else if let notice = model.notice {
@@ -376,61 +376,60 @@ struct SetupView: View {
 
             Spacer(minLength: WindowSpacing.group)
 
-            // On the first run the card of the first section is the way in: it makes the config file from what is chosen. These two act on a
+            // On the first run the card of the first section is the way in: it makes the config file from what is chosen. These act on a
             // config that is there, and are not offered before the first look has found out whether it is.
             if model.configIsThere {
                 ViewThatFits(in: .horizontal) {
-                    headerButtons(repairInWords: true)
-                    headerButtons(repairInWords: false)
+                    pageActions(inWords: true)
+                    pageActions(inWords: false)
                 }
+                .buttonStyle(.bordered)
+                // Small, as the buttons of a title bar: the header is the band of one, 32 points tall, and a button of the regular size touched its edges.
+                .controlSize(.small)
                 .layoutPriority(1)
             }
         }
     }
 
-    /// The two buttons of the header. Open Config is its symbol, with its words as its tooltip and for VoiceOver; Install or Repair, which a
-    /// person looks for when something is wrong, keeps its words unless the window is too narrow for them.
-    private func headerButtons(repairInWords: Bool) -> some View {
-        HStack(spacing: WindowSpacing.related) {
-            // On the Config page the file is already in front of the person; there the button says where it opens it.
-            let open = l10n.string(model.selectedTab == .config ? .appOpenInTextEditor : .appOpenConfig)
-            Button {
-                Task { await model.openConfig() }
-            } label: {
-                Label(open, systemImage: "square.and.pencil")
-                    .labelStyle(.iconOnly)
-                    .frame(width: 16, height: 16)
+    /// What the section that is shown can do as a whole. A section whose actions are all on its page has none here.
+    @ViewBuilder private func pageActions(inWords: Bool) -> some View {
+        switch model.selectedTab {
+        case .checks:
+            HStack(spacing: WindowSpacing.related) {
+                pageAction(.appTestLaunch, symbol: "play.circle", inWords: inWords) { await model.testLaunch() }
+                    // The test goes through the extension: with it off it would wait its 75 seconds and say the extension did not answer.
+                    .disabled(model.isWorking || model.isRefreshing || model.summary.extensionNeedsSetup)
+                // The main button (blue, and Return presses it) only when a check asks for what it does.
+                pageAction(.appInstallOrRepair, symbol: "wrench.and.screwdriver", inWords: inWords, isRunning: model.isRepairing) { await model.repair() }
+                    .keyboardShortcut(model.repairIsWanted ? .defaultAction : nil)
+                    .disabled(model.isWorking || !model.canSetUp)
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.circle)
-            .help(open)
-            .disabled(model.isWorking)
-
-            Button {
-                Task { await model.repair() }
-            } label: {
-                // While it runs, the button that was pressed turns: the line under the header says what it does now, but it is at the other end of the
-                // header from the button, and a person who looked at the button saw only that it went grey.
-                Label {
-                    Text(l10n.string(.appInstallOrRepair))
-                } icon: {
-                    if model.isRepairing {
-                        Spinner()
-                            .frame(width: 14, height: 14)
-                    } else {
-                        Image(systemName: "wrench.and.screwdriver")
-                    }
-                }
-                .labelStyle(InWords(inWords: repairInWords))
-            }
-            // The main button (blue, and Return presses it) only when a check asks for what it does.
-            .buttonStyle(.bordered)
-            .help(l10n.string(.appInstallOrRepair), when: !repairInWords)
-            .keyboardShortcut(model.repairIsWanted ? .defaultAction : nil)
-            .disabled(model.isWorking || !model.canSetUp)
+        case .config:
+            pageAction(.appOpenInTextEditor, symbol: "square.and.pencil", inWords: inWords) { await model.openConfig() }
+                .disabled(model.isWorking)
+        case .overview, .menu, .agents, .ai, .worktrees, .folders:
+            EmptyView()
         }
-        // Small, as the buttons of a title bar: the header is the band of one, 32 points tall, and a button of the regular size touched its edges.
-        .controlSize(.small)
+    }
+
+    /// - Parameter isRunning: The button that was pressed turns while it runs: the line under the header says what is done now, but it is at the other end of the header, and a
+    ///   person who looked at the button saw only that it went grey.
+    private func pageAction(_ title: LocalizationKey, symbol: String, inWords: Bool, isRunning: Bool = false, action: @escaping () async -> Void) -> some View {
+        Button {
+            Task { await action() }
+        } label: {
+            Label {
+                Text(l10n.string(title))
+            } icon: {
+                if isRunning {
+                    Spinner().frame(width: 14, height: 14)
+                } else {
+                    Image(systemName: symbol)
+                }
+            }
+            .labelStyle(InWords(inWords: inWords))
+        }
+        .help(l10n.string(title), when: !inWords)
     }
 
     /// A label with its title and icon, or with its icon alone.

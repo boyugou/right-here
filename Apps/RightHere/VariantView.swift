@@ -101,7 +101,6 @@ struct VariantPage: View {
                     if !row.arguments.isExact { caption(.appAgentArgumentsInexactNote) }
                 }
                 RemoveButton(title: l10n.string(.appVariantRemove)) { await model.removeVariant(agent, id) }
-                ConfigEditBanner(model: model, tab: .agents, concerning: { $0.hasPrefix("agent.") })
             }
         }
         // Off while something that is not a change of the config runs (an install), as the page of an agent is: a change by place would be dropped.

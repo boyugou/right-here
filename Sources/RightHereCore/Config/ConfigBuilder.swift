@@ -24,6 +24,7 @@ struct ConfigBuilder {
         readNewFile(root, into: &config)
         readApps(root, into: &config)
         checkTemplateApps(&config)
+        readOpenWith(root, into: &config)
         resolveTerminalAndEditor(general, into: &config)
         readAgents(root, into: &config)
         enableAgents(general.agents, into: &config)

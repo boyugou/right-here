@@ -3,8 +3,8 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-// The apps that the config adds, on the Overview (ADR 0026): their lines under the default terminal and editor, the page of one of them, and the form that adds the application the person chose. An
-// app is an entry of a file: a change is written to the config file that holds it at once, in the smallest way, and can be undone from the note below.
+// The apps that the config adds, on the Open With page of the Finder menu (ADR 0026): their lines, the page of one of them, and the form that adds the application the person chose. An
+// app is an entry of a file: a change is written to the config file that holds it at once, in the smallest way, and can be undone.
 
 /// What an app is used as, in the words of the menu.
 private func roleTitle(_ role: AppDescriptor.Role, _ l10n: Localizer) -> String {
@@ -15,77 +15,92 @@ private func roleTitle(_ role: AppDescriptor.Role, _ l10n: Localizer) -> String 
     }
 }
 
-/// The lines of the apps the config adds, and the button that adds another, under the default terminal and editor.
-struct AppsPanel: View {
+/// The "Open With" submenu: every terminal and editor of this Mac, each with a check that takes it out of the submenu, and the button that adds an app Right Here does not know.
+struct OpenWithPanel: View {
     let model: SetupModel
-    let apps: AppsState
+    let state: OpenWithState
     @Environment(\.localizer) private var l10n
 
-    /// The settings of this panel, as the page says which editor a change was made in.
-    static func concerns(_ key: String) -> Bool { key == "app" || key.hasPrefix("app.") }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            Text(l10n.string(.appAppsHeading))
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            Text(l10n.string(.appAppsCaption))
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if !apps.rows.isEmpty {
-                LinedRows {
-                    ForEach(apps.rows) { row in
-                        AppRowLine(model: model, row: row)
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
+            VStack(alignment: .leading, spacing: WindowSpacing.related) {
+                text(.appOpenWithCaption, font: .callout)
+                if !state.rows.isEmpty {
+                    LinedRows {
+                        ForEach(state.rows) { row in
+                            OpenWithRow(model: model, row: row)
+                        }
                     }
                 }
             }
-            NewAppForm(model: model)
-            ConfigEditBanner(model: model, tab: .overview, concerning: Self.concerns)
+            VStack(alignment: .leading, spacing: WindowSpacing.related) {
+                NewAppForm(model: model)
+                text(.appAppsCaption, font: .caption)
+            }
         }
+    }
+
+    private func text(_ key: LocalizationKey, font: Font) -> some View {
+        Text(l10n.string(key))
+            .font(font)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
-/// One app as a line: its icon, its name with what it is used as, and the chevron that opens it.
-private struct AppRowLine: View {
+/// One app: a check when it can be in the submenu, its icon and name, what it is used as, and, for an app the config adds, the chevron that opens its page.
+private struct OpenWithRow: View {
     let model: SetupModel
-    let row: AppRowState
+    let row: OpenWithRowState
     @Environment(\.localizer) private var l10n
 
+    private var isShown: Bool { row.place == .submenu }
+    private var canToggle: Bool { row.place == .submenu || row.place == .hidden }
+
     private var detail: String {
-        row.installed ? roleTitle(row.role, l10n) : l10n.render(.appChooseNotInstalled(roleTitle(row.role, l10n)))
+        switch row.place {
+        case .submenu, .hidden: roleTitle(row.role, l10n)
+        case .ownLine: l10n.string(.appOpenWithOwnLine)
+        case .notInstalled: l10n.render(.appChooseNotInstalled(roleTitle(row.role, l10n)))
+        }
     }
 
     var body: some View {
-        PlainButton(action: { model.openApp(row.id) }) {
-            HStack(spacing: WindowSpacing.row) {
-                RowIcon(image: model.image(for: row.icon))
-                    .frame(width: 22, height: 22)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
-                    Text(verbatim: row.name)
-                        .font(.body)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(verbatim: detail)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: WindowSpacing.related)
-                Image(systemName: "chevron.forward")
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .frame(width: 24, height: 24)
-                    .accessibilityHidden(true)
+        HStack(spacing: WindowSpacing.row) {
+            if canToggle {
+                RowCheck(isOn: isShown, label: row.name) { Task { await model.setOpenWithShown(row.id, shown: !isShown) } }
+                    .disabled(model.isWorking)
+            } else {
+                Color.clear.frame(width: 18, height: 1)
             }
-            .padding(.horizontal, WindowSpacing.card)
-            .padding(.vertical, WindowSpacing.small)
-            .frame(minHeight: 46)
-            .contentShape(Rectangle())
+            content
+                .accessibilityElement(children: .combine)
+            if row.isOwn {
+                PlainButton(action: { model.openApp(row.id) }) { OpenChevron() }
+                    .help(l10n.render(.appAgentOptionsFor(row.name)))
+                    .accessibilityLabel(l10n.render(.appAgentOptionsFor(row.name)))
+            }
         }
-        .accessibilityLabel(row.name)
-        .accessibilityValue(detail)
+        .padding(.horizontal, WindowSpacing.card)
+        .frame(minHeight: 40)
+    }
+
+    private var content: some View {
+        HStack(spacing: WindowSpacing.row) {
+            RowIcon(image: model.image(for: row.icon))
+                .frame(width: 20, height: 20)
+                .opacity(row.place == .notInstalled ? 0.5 : 1)
+                .accessibilityHidden(true)
+            Text(verbatim: row.name)
+                .font(.body)
+                .foregroundStyle(row.place == .hidden || row.place == .notInstalled ? .secondary : .primary)
+                .lineLimit(1)
+            Spacer(minLength: WindowSpacing.related)
+            Text(verbatim: detail)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
     }
 }
 
@@ -107,13 +122,11 @@ struct AppPage: View {
                 } else {
                     editor(row)
                 }
-                // Only what was done to this app: the refusal of Add App and the notes of the other apps are under the list of apps.
-                ConfigEditBanner(model: model, tab: .overview, concerning: { $0 == "app.\(id)" })
             }
         }
     }
 
-    /// What the Overview says an app of one's own can be: the default terminal or editor, and a line of the Finder menu. Each is a button here, while it is
+    /// What the caption of the apps says one can be: the default terminal or editor, and a line of the Finder menu. Each is a button here, while it is
     /// not so already.
     @ViewBuilder private func nextSteps(_ row: AppRowState) -> some View {
         let entry = row.role == .terminal ? "open.terminal@\(row.id)" : "open.app.\(row.id)"

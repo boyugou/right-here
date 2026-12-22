@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Change the Finder menu in place.** Drag, uncheck or add a line right on the Finder Menu page. Open With, New File, Copy Path and Quick Actions each have a page of their own.
+- **Choose what Open With offers.** Uncheck a terminal or an editor to leave it out of the submenu, or set `open_with.hidden` in the config. Apps you added are in the same list.
+- **Undo more than the last change.** Press ⌘Z in the setup window to take back several changes, the newest first. The note of a change stays in sight at the foot of the window.
+- **See fewer buttons.** Install or Repair and Test Terminal Launch are on Checks. ⌘, opens the config file.
+
 ## 1.4.6 (2026-12-03)
 
 - **Go forward in right-to-left languages.** Navigation arrows in the Finder Menu editor and Checks point left in Arabic, Persian, Hebrew, and Urdu.

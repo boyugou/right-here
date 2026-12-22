@@ -50,6 +50,7 @@ public struct SetupSnapshot: Sendable, Equatable {
     public var quickActions: QuickActionsState?
     /// The apps the config adds as lines to edit; `nil` when the config has errors or there is none.
     public var apps: AppsState?
+    public var openWith: OpenWithState?
     /// The changes an AI assistant proposed that wait for the person (`ConfigService.submit`).
     public var proposals: [ConfigProposal]
     public var folders: FolderSnapshot
@@ -72,7 +73,7 @@ public struct SetupSnapshot: Sendable, Equatable {
     public var configState: SetupConfigState?
 
     public init(checks: [DoctorCheck] = [], menuExamples: [MenuPreviewSample: MenuExample] = [:], menuTarget: ConfigTarget = .shared, general: GeneralSettingsState? = nil, agentsTarget: ConfigTarget = .shared,
-                agentOptions: [AgentOptionsState] = [], presets: PresetsState? = nil, newFile: NewFileState? = nil, copyPath: CopyPathState? = nil, quickActions: QuickActionsState? = nil, apps: AppsState? = nil, proposals: [ConfigProposal] = [], folders: FolderSnapshot = FolderSnapshot(),
+                agentOptions: [AgentOptionsState] = [], presets: PresetsState? = nil, newFile: NewFileState? = nil, copyPath: CopyPathState? = nil, quickActions: QuickActionsState? = nil, apps: AppsState? = nil, openWith: OpenWithState? = nil, proposals: [ConfigProposal] = [], folders: FolderSnapshot = FolderSnapshot(),
                 configFile: URL, configExists: Bool = true, offer: SetupOffer? = nil, configProblems: [ConfigDiagnostic] = [], mcpCommand: String = AppIdentity.cliName, home: URL, readAt: ContinuousClock.Instant = .now,
                 agentCommands: LoginShellFacts? = nil, promptsOffByAlias: [String: String] = [:], language: String? = nil, installedCopies: [AppCopy]? = nil, underneath: [String: String] = [:], configState: SetupConfigState? = nil) {
         self.configState = configState
@@ -92,6 +93,7 @@ public struct SetupSnapshot: Sendable, Equatable {
         self.copyPath = copyPath
         self.quickActions = quickActions
         self.apps = apps
+        self.openWith = openWith
         self.proposals = proposals
         self.folders = folders
         self.configFile = configFile
@@ -110,7 +112,7 @@ public struct SetupSnapshot: Sendable, Equatable {
     /// The parts that come from the config alone, as this snapshot has them.
     public var configPart: MenuSnapshot {
         MenuSnapshot(examples: menuExamples, target: menuTarget, general: general, agentsTarget: agentsTarget, agentOptions: agentOptions, presets: presets, newFile: newFile,
-                     copyPath: copyPath, quickActions: quickActions, apps: apps, problems: configProblems, language: language, underneath: underneath)
+                     copyPath: copyPath, quickActions: quickActions, apps: apps, openWith: openWith, problems: configProblems, language: language, underneath: underneath)
     }
 
     /// The parts that come from the config alone, all of them, from `shown`: a read of the config after a change, or what the window showed when a read of the whole state that began before
@@ -126,6 +128,7 @@ public struct SetupSnapshot: Sendable, Equatable {
         copyPath = shown.copyPath
         quickActions = shown.quickActions
         apps = shown.apps
+        openWith = shown.openWith
         configProblems = shown.problems
         language = shown.language
         underneath = shown.underneath
@@ -144,6 +147,7 @@ public struct MenuSnapshot: Sendable, Equatable {
     public var copyPath: CopyPathState?
     public var quickActions: QuickActionsState?
     public var apps: AppsState?
+    public var openWith: OpenWithState?
     public var problems: [ConfigDiagnostic]
     public var language: String?
     /// The value config.toml gives a setting that this Mac's own file sets too, by its key (`general.terminal`, `agent.claude.bypass_permissions`): what the
@@ -199,7 +203,7 @@ public struct SetupLoader: Sendable {
         }, uniquingKeysWith: { first, _ in first })
         return SetupSnapshot(
             checks: checks, menuExamples: shown.examples, menuTarget: shown.target, general: shown.general, agentsTarget: shown.agentsTarget, agentOptions: shown.agentOptions, presets: shown.presets, newFile: shown.newFile,
-            copyPath: shown.copyPath, quickActions: shown.quickActions, apps: shown.apps, proposals: ConfigService(paths: paths).pending(), folders: await folders(),
+            copyPath: shown.copyPath, quickActions: shown.quickActions, apps: shown.apps, openWith: shown.openWith, proposals: ConfigService(paths: paths).pending(), folders: await folders(),
             configFile: loaded.file, configExists: configExists, offer: offer,
             configProblems: loaded.result.diagnostics,
             mcpCommand: SetupSnippets.mcpCommand(home: facts.homeDirectory, helperPath: helperPath), home: facts.homeDirectory, readAt: readAt,
@@ -248,8 +252,9 @@ public struct SetupLoader: Sendable {
         let quickActions = editable ? QuickActionsOptions.state(config: loaded.config, facts: facts, localizer: localizer, listed: service.listed(QuickActionsOptions.key),
                                                                 sharedDefaults: ActionRegistry.defaultServiceItems(enabledAgents: ConfigStore.sharedConfig(paths: paths).enabledAgents)) : nil
         let apps = editable ? AppOptions.state(config: loaded.config, entries: service.entryLocations(of: "app", in: loaded.result), facts: facts) : nil
+        let openWith = editable ? OpenWithOptions.state(config: loaded.config, facts: facts, localizer: localizer) : nil
         return MenuSnapshot(examples: examples, target: service.owner(of: MenuEditorState.key), general: general,
-                            agentsTarget: service.owner(of: GeneralSettingsState.agentsKey), agentOptions: options, presets: presets, newFile: newFile, copyPath: copyPath, quickActions: quickActions, apps: apps, problems: loaded.result.diagnostics,
+                            agentsTarget: service.owner(of: GeneralSettingsState.agentsKey), agentOptions: options, presets: presets, newFile: newFile, copyPath: copyPath, quickActions: quickActions, apps: apps, openWith: openWith, problems: loaded.result.diagnostics,
                             language: loaded.config.language,
                             underneath: editable ? Self.underneath(service: service, shared: ConfigStore.sharedConfig(paths: paths), agents: options.map(\.id)) : [:])
     }

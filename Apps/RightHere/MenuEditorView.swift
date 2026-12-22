@@ -3,8 +3,8 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-// The Finder menu page while it is edited (ADR 0026): the lines of the menu as they are, which can be dragged to another place, taken out with the minus button and added to
-// with a menu of what the menu lacks. Each change is written to the config file at once, in the smallest way, and can be undone.
+// The lines of the Finder menu as they are (ADR 0026), which can be dragged to another place, taken out and added to with a menu of what the menu lacks. Each change is written to
+// the config file at once, in the smallest way, and can be undone.
 
 struct MenuEditorView: View {
     let model: SetupModel
@@ -14,8 +14,19 @@ struct MenuEditorView: View {
     @Environment(\.localizer) private var l10n
 
     var body: some View {
+        VStack(alignment: .leading, spacing: WindowSpacing.section) {
+            lines
+            VStack(alignment: .leading, spacing: WindowSpacing.group) {
+                outOfMenu
+                AddToMenuButton(model: model, editor: editor)
+                    .disabled(!editor.isExact)
+                    .atTrailingEdge()
+            }
+        }
+    }
+
+    private var lines: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.group) {
-            if editor.usesDefaults { note(.appMenuDefaultNote) }
             if model.menuIsMachineOwn { note(.appMenuMachineNote) }
             if !editor.isExact { note(.appMenuInexactNote) }
             VStack(spacing: .zero) {
@@ -25,24 +36,23 @@ struct MenuEditorView: View {
             }
             .panel()
             .disabled(model.isWorking || !editor.isExact)
-            let hidden = editor.choices.filter { $0.section == .group || $0.section == .reveal }
-            if !hidden.isEmpty {
-                // What the menu could have and does not: a check puts it in, as a check on a line above takes it out.
-                Text(l10n.string(.appMenuHiddenHeading))
-                    .font(.headline)
-                    .accessibilityAddTraits(.isHeader)
-                VStack(spacing: .zero) {
-                    ForEach(hidden) { choice in
-                        HiddenChoiceRow(model: model, choice: choice)
-                    }
+        }
+    }
+
+    /// What the menu could have and does not: a check puts it in, as a check on a line above takes it out.
+    @ViewBuilder private var outOfMenu: some View {
+        let hidden = editor.choices.filter { $0.section == .group || $0.section == .reveal }
+        if !hidden.isEmpty {
+            Text(l10n.string(.appMenuHiddenHeading))
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: .zero) {
+                ForEach(hidden) { choice in
+                    HiddenChoiceRow(model: model, choice: choice)
                 }
-                .panel()
-                .disabled(model.isWorking || !editor.isExact)
             }
-            AddToMenuButton(model: model, editor: editor)
-                .disabled(!editor.isExact)
-                .atTrailingEdge()
-            ConfigEditBanner(model: model, tab: .menu, concerning: { $0 == MenuEditorState.key })
+            .panel()
+            .disabled(model.isWorking || !editor.isExact)
         }
     }
 
@@ -80,14 +90,14 @@ private struct MenuEditorRowView: View {
             }
             content
             Spacer(minLength: WindowSpacing.related)
-            // One row is every agent of the menu: which agents, and in what order, is the Agents page's, a click away.
-            if row.entry == "agents" {
-                PlainButton(action: { model.select(.agents) }) {
-                    Label(l10n.string(.appTabAgents), systemImage: "arrow.forward.circle")
-                        .font(.caption)
-                        .foregroundStyle(Color.accentColor)
+            if let destination = MenuLineDestination(row: row, model: model) {
+                PlainButton(action: { destination.open(model) }) {
+                    HStack(spacing: WindowSpacing.small) {
+                        SubmenuSummary(model: model, row: row)
+                        OpenChevron()
+                    }
                 }
-                .help(l10n.string(.appAgentsCaption))
+                .help(destination.title(l10n))
                 .frame(height: editorLineHeight)
             }
             if row.isSeparator {
@@ -122,18 +132,15 @@ private struct MenuEditorRowView: View {
         .accessibilityAction(named: Text(l10n.string(.appMenuMoveUp))) { Task { await model.moveMenuRow(row.position, by: -1) } }
         .accessibilityAction(named: Text(l10n.string(.appMenuMoveDown))) { Task { await model.moveMenuRow(row.position, by: 1) } }
         .accessibilityAction(named: Text(removeText)) { Task { await model.removeMenuRow(row.position) } }
-        .modifier(AgentsPageAction(model: model, shown: row.entry == "agents"))
+        .modifier(OpenAction(model: model, destination: MenuLineDestination(row: row, model: model)))
     }
 
     private var removeText: String { l10n.render(.appMenuRemoveItem(label)) }
 
     @ViewBuilder private var content: some View {
         if row.isSeparator {
-            // Not `Divider`: in a row of a stack it is drawn upright.
-            Rectangle()
-                .fill(Color.primary.opacity(0.18))
-                .frame(height: 1)
-                .accessibilityHidden(true)
+            MenuSeparatorLine()
+                .frame(height: editorLineHeight)
         } else if shown.isEmpty {
             VStack(alignment: .leading, spacing: WindowSpacing.hairline) {
                 Text(verbatim: row.fallbackTitle)
@@ -145,21 +152,7 @@ private struct MenuEditorRowView: View {
         } else {
             VStack(alignment: .leading, spacing: .zero) {
                 ForEach(Array(shown.enumerated()), id: \.offset) { _, node in
-                    HStack(spacing: WindowSpacing.row) {
-                        RowIcon(image: model.image(for: node.icon))
-                            .frame(width: 18, height: 18)
-                            .accessibilityHidden(true)
-                        Text(node.title)
-                            .font(.body)
-                        Spacer(minLength: WindowSpacing.related)
-                        if node.kind == .submenu {
-                            Image(systemName: "chevron.forward")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                                .accessibilityHidden(true)
-                        }
-                    }
-                    .frame(height: editorLineHeight, alignment: .leading)
+                    MenuNodeLine(model: model, node: node)
                 }
             }
             // The lines of one item on one ground, so that they read as the one item the check and the grip move.
@@ -260,13 +253,98 @@ private struct AddToMenuButton: View {
     }
 }
 
-/// The agents' row of the menu editor opens the Agents page; VoiceOver reads the row as one element, so it is an action of it.
-private struct AgentsPageAction: ViewModifier {
+/// One entry of the menu: its icon and its title, as Finder writes them.
+struct MenuNodeLine: View {
     let model: SetupModel
-    let shown: Bool
+    let node: MenuNode
+
+    var body: some View {
+        HStack(spacing: WindowSpacing.row) {
+            RowIcon(image: model.image(for: node.icon))
+                .frame(width: 18, height: 18)
+                .accessibilityHidden(true)
+            Text(node.title)
+                .font(.body)
+                .lineLimit(1)
+                .truncationMode(.tail)
+            Spacer(minLength: .zero)
+        }
+        .frame(height: editorLineHeight, alignment: .leading)
+    }
+}
+
+/// A separator of the menu. Not `Divider`: in a row of a stack it is drawn upright.
+struct MenuSeparatorLine: View {
+    var body: some View {
+        Rectangle()
+            .fill(Color.primary.opacity(0.18))
+            .frame(height: 1)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Where the chevron of a line leads: the page of the submenu's own settings, or the Agents page, which arranges every line that starts an agent.
+private enum MenuLineDestination {
+    case subpage(MenuSubpage)
+    case agents
+
+    @MainActor
+    init?(row: MenuEditorRow, model: SetupModel) {
+        if let page = MenuSubpage(entry: row.entry), model.hasPage(page) {
+            self = .subpage(page)
+        } else if ["agents", "agents-more", "presets"].contains(row.entry) {
+            self = .agents
+        } else {
+            return nil
+        }
+    }
+
+    @MainActor
+    func open(_ model: SetupModel) {
+        switch self {
+        case .subpage(let page): model.openMenuPage(page)
+        case .agents: model.select(.agents)
+        }
+    }
+
+    func title(_ l10n: Localizer) -> String {
+        switch self {
+        case .subpage(let page): l10n.string(page.titleKey)
+        case .agents: l10n.string(.appTabAgents)
+        }
+    }
+}
+
+/// What a submenu holds, said beside its chevron without opening it: the apps of Open With as their icons, the kinds of New File as their extensions.
+private struct SubmenuSummary: View {
+    let model: SetupModel
+    let row: MenuEditorRow
+
+    var body: some View {
+        switch row.entry {
+        case "open-with":
+            SubmenuIcons(model: model, icons: row.nodes.flatMap(\.children).compactMap(\.icon))
+        case "new-file":
+            if let state = model.newFile {
+                Text(verbatim: state.rows.filter(\.shown).map { ".\($0.fileExtension)" }.joined(separator: "  "))
+                    .font(WindowType.command)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .environment(\.layoutDirection, .leftToRight)
+            }
+        default:
+            EmptyView()
+        }
+    }
+}
+
+/// VoiceOver reads a line as one element, so what its chevron opens is an action of it.
+private struct OpenAction: ViewModifier {
+    let model: SetupModel
+    let destination: MenuLineDestination?
     @Environment(\.localizer) private var l10n
 
     func body(content: Content) -> some View {
-        if shown { content.accessibilityAction(named: Text(l10n.string(.appTabAgents))) { model.select(.agents) } } else { content }
+        if let destination { content.accessibilityAction(named: Text(destination.title(l10n))) { destination.open(model) } } else { content }
     }
 }

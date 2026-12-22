@@ -4,7 +4,7 @@ import RightHereKit
 import SwiftUI
 
 // The Agents page (ADR 0026): the AI coding agents the Finder menu offers, in the order it lists them, and the switch that starts them without their permission prompts. Each change is
-// written to the config file at once, in the smallest way, and can be undone from the note below the list.
+// written to the config file at once, in the smallest way, and can be undone.
 
 /// The height of a line of the list of agents: its name, and under it what is typed to start it.
 private let agentLineHeight: CGFloat = 46
@@ -60,23 +60,14 @@ struct AgentsPage: View {
                     }
                 }
             }
-            // A move, a check or a new agent is said under the list it changed: at the end of the page it was out of sight.
-            ConfigEditBanner(model: model, tab: .agents, concerning: Self.concernsTheList)
         }
         VStack(alignment: .leading, spacing: WindowSpacing.related) {
             outOfMenu(others: others, missing: missing, listsMissingAtFirst: model.listsMissingAgentsAtFirst(general), locked: locked)
             NewAgentForm(model: model, general: general)
         }
         if let presets = model.presets { PresetsPanel(model: model, presets: presets) }
-        VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            BypassPanel(model: model, general: general)
-            // The switch's change, and any other of this page, under the switch.
-            ConfigEditBanner(model: model, tab: .agents, concerning: { !Self.concernsTheList($0) && !PresetsPanel.concerns($0) })
-        }
+        BypassPanel(model: model, general: general)
     }
-
-    /// The changes of the list of agents: its order and which are in it, an agent added or taken out.
-    static func concernsTheList(_ key: String) -> Bool { key == GeneralSettingsState.agentsKey || key.hasPrefix("agent.") }
 
     @ViewBuilder private func outOfMenu(others: [GeneralSettingsState.Agent], missing: [GeneralSettingsState.Agent], listsMissingAtFirst: Bool, locked: Bool) -> some View {
         if !others.isEmpty || !missing.isEmpty {

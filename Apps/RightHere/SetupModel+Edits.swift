@@ -6,7 +6,37 @@ extension SetupModel {
     /// Takes back the change the banner says, as long as it is the last one of its file and the file is as it left it.
     func undoEdit() async {
         guard let last = configEdit else { return }
-        await takeBack(UndoRequest(target: last.target, expecting: last.digest, replacing: last.beforeDigest, banner: last, alongside: last.alongside), startingWithoutAsking: [])
+        // The same change leaves the undo stack, or ⌘Z would next ask for what is taken back here.
+        for undone in undoable where undone.edit == last { undoManager?.removeAllActions(withTarget: undone) }
+        undoable.removeAll { $0.edit == last }
+        await takeBack(last)
+    }
+
+    private func takeBack(_ edit: ConfigEdit) async {
+        await takeBack(UndoRequest(target: edit.target, expecting: edit.digest, replacing: edit.beforeDigest, banner: edit, alongside: edit.alongside), startingWithoutAsking: [])
+    }
+
+    /// Puts a change that was made on the window's undo stack. Several can be taken back, the newest first: each is held to the text it left, which is what the file says again
+    /// once the changes after it are gone. There is no Redo.
+    private func offerUndo(_ edit: ConfigEdit) {
+        guard let undoManager else { return }
+        let undo = UndoableEdit(edit)
+        undoable.append(undo)
+        undoManager.beginUndoGrouping()
+        undoManager.registerUndo(withTarget: undo) { [weak self] undo in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.undoable.removeAll { $0 === undo }
+                Task { await self.undoFromStack(undo.edit) }
+            }
+        }
+        undoManager.endUndoGrouping()
+    }
+
+    /// Takes back a change that ⌘Z took from the undo stack, once the change that is being written, if there is one, has ended.
+    func undoFromStack(_ edit: ConfigEdit) async {
+        guard await settled(on: selectedTab, key: edit.key) else { return }
+        await takeBack(edit)
     }
 
     /// An Undo is a change like any other: one that would make agents start without their permission prompts (the switch that is turned back on, with an agent put in the menu since) waits for
@@ -66,6 +96,7 @@ extension SetupModel {
             configEdit = ConfigEdit(message: message, key: key, tab: tab, digest: change.afterDigest, beforeDigest: change.beforeDigest, target: change.target,
                                     warnings: change.warnings + (result.alongsideChange?.warnings ?? []), alongside: other)
             editRefusal = nil
+            if let made = configEdit { offerUndo(made) }
             say(nil)
             if announcing { announce(localizer.render(message)) }
         } else {
@@ -133,15 +164,10 @@ extension SetupModel {
         guard var current = snapshot, editedAt == nil || editedAt.map({ $0 <= started }) == true else { return }
         if let services, !checks.isEmpty { checks = checks.replacing(services) }
         editedAt = .now
-        let previousExamples = current.menuExamples
         current.take(shown)
         current.configState = read.state
         snapshot = current
-        if let open = templateDetail, !Self.templatePageStays(open, in: shown.newFile) { templateDetail = nil }
-        if let open = appDetail, shown.apps?.row(id: open) == nil { appDetail = nil }
-        if let open = agentDetail, !shown.agentOptions.contains(where: { $0.id == open }) { agentDetail = nil }
-        if let open = presetDetail, shown.presets?.row(id: open) == nil { presetDetail = nil }
-        if let open = variantDetail, !(shown.agentOptions.first { $0.id == open.agent }?.variants.contains { $0.id == open.id } ?? false) { variantDetail = nil }
-        updateMenuExamples(in: current, previous: previousExamples)
+        closeLostDetails(in: shown)
+        warmMenuIcons(in: current)
     }
 }

@@ -29,8 +29,6 @@ struct OverviewPage: View {
                     }
                     // No config file yet: what is installed, to choose from, before anything is written.
                     FirstRunChooser(model: model)
-                } else if case .app(let app)? = model.openDetailPage {
-                    AppPage(model: model, id: app)
                 } else {
                     if model.proposalsWaiting > 0 {
                         ProposalsNotice(model: model)
@@ -53,20 +51,14 @@ struct OverviewPage: View {
                             .id(Self.resultID)
                     }
 
-                    VStack(alignment: .leading, spacing: WindowSpacing.related) {
-                        // The lines between the rows start where their names do, past the tiles.
-                        RowGroup(inset: 14 + SettingRow<EmptyView, EmptyView>.tileSize + 12) {
-                            DefaultAppRow(model: model, role: .terminal)
-                            if let general = model.general, general.placements.count > 1 {
-                                PlacementRow(model: model, general: general)
-                            }
-                            DefaultAppRow(model: model, role: .editor)
-                            if model.general != nil { LanguageRow(model: model) }
+                    // The lines between the rows start where their names do, past the tiles.
+                    RowGroup(inset: 14 + SettingRow<EmptyView, EmptyView>.tileSize + 12) {
+                        DefaultAppRow(model: model, role: .terminal)
+                        if let general = model.general, general.placements.count > 1 {
+                            PlacementRow(model: model, general: general)
                         }
-                        ConfigEditBanner(model: model, tab: .overview, concerning: { !AppsPanel.concerns($0) })
-                    }
-                    if let apps = model.apps {
-                        AppsPanel(model: model, apps: apps)
+                        DefaultAppRow(model: model, role: .editor)
+                        if model.general != nil { LanguageRow(model: model) }
                     }
                 }
             }
@@ -99,11 +91,10 @@ struct StatusCard: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     if model.menuEditor?.isExact == true {
-                        Button(l10n.string(.appMenuEdit)) { model.openMenuEditor() }
+                        Button(l10n.string(.appMenuEdit)) { model.select(.menu) }
                             .buttonStyle(.bordered)
                             .controlSize(.small)
                             .padding(.top, WindowSpacing.compact)
-                            .disabled(model.isWorking)
                     }
                 } else if state == .needsAttention {
                     Text(l10n.list(model.summary.openTitles(in: l10n)))
@@ -113,10 +104,18 @@ struct StatusCard: View {
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    Button(l10n.string(.appShowChecks)) { model.select(.checks) }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                        .padding(.top, WindowSpacing.compact)
+                    HStack(spacing: WindowSpacing.related) {
+                        if model.repairIsWanted {
+                            Button(l10n.string(.appInstallOrRepair)) { Task { await model.repair() } }
+                                .buttonStyle(.borderedProminent)
+                                .keyboardShortcut(.defaultAction)
+                                .disabled(model.isWorking || !model.canSetUp)
+                        }
+                        Button(l10n.string(.appShowChecks)) { model.select(.checks) }
+                            .buttonStyle(.bordered)
+                    }
+                    .controlSize(.small)
+                    .padding(.top, WindowSpacing.compact)
                 }
             }
             Spacer(minLength: .zero)

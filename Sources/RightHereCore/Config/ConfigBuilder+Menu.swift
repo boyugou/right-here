@@ -1,6 +1,6 @@
 import Foundation
 
-/// `[menu]`, `[services]` and `[copy_path]`, and the check that the action ids they list name something.
+/// `[menu]`, `[open_with]`, `[services]` and `[copy_path]`, and the check that the action ids they list name something.
 extension ConfigBuilder {
     func readMenu(_ root: ConfigReader, into config: inout Config) {
         guard let menu = root.subtable("menu") else { return }
@@ -22,6 +22,19 @@ extension ConfigBuilder {
         for entry in config.menuItems ?? [] where entry != "-" && !seen.insert(entry).inserted {
             sink.warning(["menu", "items"], "\"\(entry)\" is listed twice, so the menu shows it twice; take one out with `rh config remove menu.items \(entry)`")
         }
+    }
+
+    /// Runs after the apps are read: the list names apps by their ids.
+    func readOpenWith(_ root: ConfigReader, into config: inout Config) {
+        guard let table = root.subtable("open_with") else { return }
+        table.checkKnownKeys()
+        guard let hidden = table.stringArray("hidden") else { return }
+        // A built-in app that this Mac turns off with `disabled` is still the name of an app.
+        let known = config.allApps.map { ($0.id, $0.name) } + KnownApps.all.map { ($0.id, $0.name) }
+        for (index, id) in hidden.enumerated() where !known.contains(where: { $0.0 == id }) {
+            sink.warning(["open_with", "hidden", String(index + 1)], "no app \"\(id)\"", suggestion: Suggestion.didYouMean(id, in: known))
+        }
+        config.openWith = Config.OpenWithSettings(hidden: hidden, writesHidden: true)
     }
 
     func readServices(_ root: ConfigReader, into config: inout Config) {

@@ -8,6 +8,31 @@ enum DetailPage: Hashable {
     case preset(String)
     case template(String)
     case app(String)
+    case menu(MenuSubpage)
+}
+
+/// The submenus of the Finder menu that have settings of their own, and the Quick Actions, each a page behind the list of the menu's lines.
+enum MenuSubpage: Hashable, CaseIterable, Sendable {
+    case openWith, newFile, copyPath, quickActions
+
+    /// The page that arranges what the line `entry` of the menu holds; `nil` for a line with nothing of its own to arrange here.
+    init?(entry: String) {
+        switch entry {
+        case "open-with": self = .openWith
+        case "new-file": self = .newFile
+        case "copy-path": self = .copyPath
+        default: return nil
+        }
+    }
+
+    var titleKey: LocalizationKey {
+        switch self {
+        case .openWith: .groupOpenWith
+        case .newFile: .groupNewFile
+        case .copyPath: .groupCopyPath
+        case .quickActions: .appQuickActionsHeading
+        }
+    }
 }
 
 extension SetupModel {
@@ -29,12 +54,22 @@ extension SetupModel {
             if let open = presetDetail, preset(open) != nil { return .preset(open) }
         case .menu:
             if let open = templateDetail, template(open) != nil { return .template(open) }
-        case .overview:
-            if !needsFirstRunChoice, let open = appDetail, app(open) != nil { return .app(open) }
-        case .config, .checks, .ai, .worktrees, .folders:
+            if let open = appDetail, app(open) != nil { return .app(open) }
+            if let open = menuPage, hasPage(open) { return .menu(open) }
+        case .overview, .config, .checks, .ai, .worktrees, .folders:
             break
         }
         return nil
+    }
+
+    /// Whether the config that was read has what the page arranges; none has a page while the config cannot be edited.
+    func hasPage(_ page: MenuSubpage) -> Bool {
+        switch page {
+        case .openWith: openWith != nil
+        case .newFile: newFile != nil
+        case .copyPath: copyPath != nil
+        case .quickActions: quickActions != nil
+        }
     }
 
     /// What the header says of the open page: its name, and the name of the page its back button returns to (its tooltip, and what VoiceOver
@@ -52,16 +87,18 @@ extension SetupModel {
             return (row.title, l10n.string(SetupTab.agents.titleKey))
         case .template(let id)?:
             guard let row = template(id) else { return nil }
-            return (row.title, l10n.string(SetupTab.menu.titleKey))
+            return (row.title, l10n.string(MenuSubpage.newFile.titleKey))
         case .app(let id)?:
             guard let row = app(id) else { return nil }
-            return (row.name, l10n.string(SetupTab.overview.titleKey))
+            return (row.name, l10n.string(MenuSubpage.openWith.titleKey))
+        case .menu(let page)?:
+            return (l10n.string(page.titleKey), l10n.string(SetupTab.menu.titleKey))
         case nil:
             return nil
         }
     }
 
-    /// The header's back button: a start option goes back to its agent's page, anything else to its section's list.
+    /// The header's back button: a start option goes back to its agent's page, a template to New File, an app to Open With, anything else to its section's list.
     func closeDetail() {
         switch openDetailPage {
         case .variant?: openVariant(nil)
@@ -69,6 +106,7 @@ extension SetupModel {
         case .preset?: openPreset(nil)
         case .template?: openTemplate(nil)
         case .app?: openApp(nil)
+        case .menu?: openMenuPage(nil)
         case nil: break
         }
     }

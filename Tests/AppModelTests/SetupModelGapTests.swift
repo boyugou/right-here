@@ -100,19 +100,6 @@ struct SetupModelGapTests {
         #expect(mac.model.configEdit?.message == .appMenuEditedAdded(choice.title) && mac.model.configEdit?.tab == .menu && mac.model.configEdit?.key == "services.items")
     }
 
-    /// Kills S9: Edit Menu ends the note of a change of the menu rows only; the panels under the menu keep theirs, with its Undo.
-    @Test func theNoteOfACopyPathOrQuickActionsChangeSurvivesEditMenu() async throws {
-        let mac = try await started(Self.sample); defer { mac.cleanUp() }
-        mac.model.select(.menu)
-        #expect(await mac.model.addChoice(.copyPath, "parent"))
-        mac.model.setEditingMenu(true)
-        #expect(mac.model.configEdit?.key == "copy_path.styles")
-        mac.model.setEditingMenu(false)
-        #expect(await mac.model.addChoice(.quickActions, "copy-path.name"))
-        mac.model.setEditingMenu(true)
-        #expect(mac.model.configEdit?.key == "services.items")
-    }
-
     // MARK: A read that began before an edit
 
     /// Kills S1, S2, S3, S4 and S8: none of what the editors show is put back by a read that began before the edit.

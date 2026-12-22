@@ -250,12 +250,12 @@ icons for the life of the process, so a right-click costs milliseconds.
 The setup window shows this menu without Finder, so that a person can see what the extension will offer and why an
 entry is missing (the extension needs System Settings and a Finder relaunch before anything shows).
 `MenuPreview.examples` builds the three Finder contexts for a folder background, one file and two files. Each example uses the
-current config and installed applications. The file selections use ordinary files in memory. Switching examples changes the menu
-and the editor's rendering of its rows. Every editor still writes the same ordered list in the config.
-`MenuPreview.rows` draws the result with submenus that open in place. The app and extension share their glyph catalog.
+current config and installed applications. The file selections use ordinary files in memory. Switching examples changes what the
+lines say. The list that they edit is the same one in the config. A submenu with settings of its own opens as a page.
+The app and extension share their glyph catalog.
 An error in one setting leaves the rest of the menu visible. An unreadable config file suppresses the preview because
 the menu built without that file could give the wrong impression of its contents.
-[ADR 0035](decisions/0035-finder-menu-selection-preview.md) records the interaction.
+[ADR 0035](decisions/0035-finder-menu-selection-preview.md) records the examples and [ADR 0042](decisions/0042-one-menu-list-with-pages.md) the list and its pages.
 [Manual checks](development/MANUAL_CHECKS.md) section 5 compares the preview with Finder.
 
 ## 8. Config

@@ -21,9 +21,8 @@
 #   ./script/preview_setup.sh out.png en --demo             a healthy setup with canned checks, folders, worktrees and menu (screenshots)
 #   ./script/preview_setup.sh out.png en --demo --tab folders
 #   ./script/preview_setup.sh out.png en --demo --tab menu --sample oneFile  the preview with one file selected (also folder and twoFiles)
-#   ./script/preview_setup.sh out.png en --demo --submenus  the Finder menu with every submenu open
-#   ./script/preview_setup.sh out.png en --demo --tab menu --edited  the menu after removing Copy Path and pressing Done
-#   ./script/preview_setup.sh out.png en --demo --editing   the Finder menu page while it is edited: rows to drag, and the note of a change just made
+#   ./script/preview_setup.sh out.png en --demo --tab menu --edited  the menu after removing Copy Path, with the bar that takes it back
+#   ./script/preview_setup.sh out.png en --demo --tab menu --page openWith  a page behind the menu's list (also newFile, copyPath and quickActions)
 #   ./script/preview_setup.sh out.png en --demo --tab config  the Config page: the text, a change an assistant proposed, the recent changes
 #   ./script/preview_setup.sh out.png en --demo --proposals   the Overview with the line that says a change an assistant proposed is waiting
 #   ./script/preview_setup.sh out.png en --demo --tab agents  the Agents page: the list in the menu, the others, the permission switch (--switch-on: switched on; --edited: the note of a change)
@@ -31,7 +30,7 @@
 #   ./script/preview_setup.sh out.png en --demo --tab agents --preset find-bugs  the page of one prompt preset (explain: built in; review: customized; find-bugs: the person's own)
 #   ./script/preview_setup.sh out.png en --demo --tab agents --variant claude/opus  the page of one start option of an agent (the demo's own: opus)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --template notes  the page of one New File template (the demo's own templates: notes, script)
-#   ./script/preview_setup.sh out.png en --demo --app pulsar  the page of one app the config adds (the demo's own: tower, pulsar, tabby)
+#   ./script/preview_setup.sh out.png en --demo --tab menu --app pulsar  the page of one app the config adds (the demo's own: tower, pulsar, tabby)
 #   --long-titles gives the demo's presets, start option and templates titles that do not fit on one line, to look at how a line wraps.
 #   --empty gives the demo no pinned or recent folders, no repository and no recent changes of the config, to look at the empty lists.
 #   --wide draws a window 1400 points wide, where the header and the page stop growing and stand in the middle.
@@ -56,7 +55,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT="${1:?usage: preview_setup.sh out.png [language] [--tab section] [--dark] [--onboarding] [--first-run] [--shell-silent] [--failed-set-up] [--location] [--set-up] [--picks-not-applied] [--demo] [--submenus] [--gallery] [--minimum] [--large-text]}"
+OUT="${1:?usage: preview_setup.sh out.png [language] [--tab section] [--dark] [--onboarding] [--first-run] [--shell-silent] [--failed-set-up] [--location] [--set-up] [--picks-not-applied] [--demo] [--page name] [--gallery] [--minimum] [--large-text]}"
 # The script changes folder before it renders, so a relative output path is resolved against where it was started.
 case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
 LANGUAGE="en"
@@ -90,12 +89,16 @@ for ((i = 0; i < ${#args[@]}; i++)); do
       i=$((i + 1))
       FLAGS+=(--variant "${args[$i]:?preview_setup.sh: --variant needs agent/id}")
       ;;
+    --page)
+      i=$((i + 1))
+      case "${args[$i]:-}" in openWith|newFile|copyPath|quickActions) FLAGS+=(--page "${args[$i]}") ;; *) echo "preview_setup.sh: --page needs openWith, newFile, copyPath or quickActions" >&2; exit 2 ;; esac
+      ;;
     --app)
       i=$((i + 1))
       FLAGS+=(--app "${args[$i]:?preview_setup.sh: --app needs an app id}")
       ;;
     --details) TAB="checks" ;;
-    --older-copy | --repairing | --repaired | --dark | --onboarding | --first-run | --shell-silent | --failed-set-up | --location | --set-up | --picks-not-applied | --demo | --long-titles | --empty | --wide | --submenus | --editing | --proposals | --switch-on | --edited | --gallery | --long-notice | --worktrees-failed | --config-unreadable | --minimum | --default-window | --large-text | --titlebar-ltr | --titlebar-rtl | --real-controls) FLAGS+=("$argument") ;;
+    --older-copy | --repairing | --repaired | --dark | --onboarding | --first-run | --shell-silent | --failed-set-up | --location | --set-up | --picks-not-applied | --demo | --long-titles | --empty | --wide | --proposals | --switch-on | --edited | --gallery | --long-notice | --worktrees-failed | --config-unreadable | --minimum | --default-window | --large-text | --titlebar-ltr | --titlebar-rtl | --real-controls) FLAGS+=("$argument") ;;
     --*) echo "preview_setup.sh: unknown option $argument" >&2; exit 2 ;;
     *) LANGUAGE="$argument" ;;
   esac

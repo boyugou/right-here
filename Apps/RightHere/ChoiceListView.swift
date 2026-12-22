@@ -3,7 +3,7 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-// The two lists of choices on the Finder menu page (ADR 0026): the forms that Copy Path offers, and the Quick Actions. A line is a grip, a check that takes it out, and its name; a drag moves it,
+// The two lists of choices behind the Finder menu page (ADR 0026): the forms that Copy Path offers, and the Quick Actions. A line is a grip, a check that takes it out, and its name; a drag moves it,
 // and a right click, VoiceOver's actions and Option with the arrow keys move it up and down. Each change is written to the config file at once, in the smallest way, and can be undone.
 
 /// A line of a list of choices.
@@ -156,7 +156,7 @@ private func samplePath(_ text: String) -> some View {
         .help(text)
 }
 
-/// The forms of Copy Path, and the title of its entry, under the New File templates of the Finder menu page.
+/// The forms of Copy Path, and the title of its entry.
 struct CopyPathPanel: View {
     let model: SetupModel
     let state: CopyPathState
@@ -171,9 +171,6 @@ struct CopyPathPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            Text(l10n.string(.groupCopyPath))
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
             Text(l10n.string(.appCopyPathCaption))
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -188,7 +185,6 @@ struct CopyPathPanel: View {
             if !state.list.isExact { Text(l10n.string(.appCopyPathInexactNote)).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
             ChoiceListPanel(model: model, owner: .copyPath, rows: state.offered.map(row),
                             others: state.others.map(row))
-            ConfigEditBanner(model: model, tab: .menu, concerning: { $0.hasPrefix("copy_path.") })
         }
     }
 }
@@ -201,9 +197,6 @@ struct QuickActionsPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            Text(l10n.string(.appQuickActionsHeading))
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
             Text(l10n.string(.appQuickActionsCaption))
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -213,7 +206,6 @@ struct QuickActionsPanel: View {
             AddQuickActionButton(model: model, state: state)
                 .disabled(!state.list.isExact)
                 .atTrailingEdge()
-            ConfigEditBanner(model: model, tab: .menu, concerning: { $0.hasPrefix("services.") })
         }
     }
 }

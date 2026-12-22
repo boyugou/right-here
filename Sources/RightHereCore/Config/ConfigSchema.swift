@@ -125,6 +125,11 @@ public enum ConfigSchema {
                            default: "[\"open-terminal\", \"open-editor\", \"open-with\", \"agents\", \"agents-more\", \"-\", \"new-file\", \"copy-path\"]",
                            suggested: Array(MenuBuilder.groups).sorted() + ["-"])
             ]),
+            SchemaNode("open_with", .table, "The \"Open With\" submenu.", children: [
+                SchemaNode("hidden", .stringArray,
+                           "Apps, by id (`rh apps` lists them), that the submenu leaves out. Each one is still an action of its own (`rh run open.app.<id>`), and a line of the menu can name it.",
+                           example: "[\"xcode\", \"textedit\"]")
+            ]),
             SchemaNode("services", .table, "The Quick Actions, which `rh setup` installs.", children: [
                 SchemaNode("items", .stringArray,
                            "The action ids to offer. By default: open in the terminal and in the editor, each enabled agent, a new Markdown file, and two forms of the path (full, and from the git root).",

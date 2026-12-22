@@ -27,7 +27,6 @@ struct AgentOptionsPage: View {
                     }
                 }
                 .disabled(model.isWorking && !model.isEditingConfig)
-                ConfigEditBanner(model: model, tab: .agents, concerning: { $0.hasPrefix("agent.") })
             }
         }
     }

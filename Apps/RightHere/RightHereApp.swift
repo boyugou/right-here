@@ -62,6 +62,19 @@ struct RightHereApp: App {
                     NSWorkspace.shared.open(AppIdentity.guideURL(language: model.localizer.resolvedLanguage, section: "update"))
                 }
             }
+            // The settings are the window itself; what ⌘, opens is the file they are kept in.
+            CommandGroup(replacing: .appSettings) {
+                Button(model.localizer.string(.appOpenConfig)) { Task { await model.openConfig() } }
+                    .keyboardShortcut(",", modifiers: .command)
+                    .disabled(!model.configIsThere || model.isWorking)
+                Button(model.localizer.string(.appInstallOrRepair)) { Task { await model.repair() } }
+                    .disabled(!model.configIsThere || model.isWorking || !model.canSetUp)
+            }
+            CommandGroup(after: .toolbar) {
+                Button(model.localizer.string(.appRefresh)) { Task { await model.refresh() } }
+                    .keyboardShortcut("r", modifiers: .command)
+                    .disabled(model.isRefreshing)
+            }
             CommandGroup(after: .textEditing) {
                 Button(model.localizer.string(.appFindFolders)) { model.findFolders() }
                     .keyboardShortcut("f", modifiers: .command)

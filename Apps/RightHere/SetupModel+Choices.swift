@@ -5,19 +5,6 @@ import RightHereKit
 extension SetupModel {
     // MARK: Editing the Finder menu
 
-    func openMenuEditor() {
-        guard !isWorking, menuEditor?.isExact == true else { return }
-        select(.menu)
-        setEditingMenu(true)
-    }
-
-    func setEditingMenu(_ on: Bool) {
-        isEditingMenu = on && menuEditor != nil
-        // Done changes how this page draws the saved menu. Its most recent change can still be undone in the preview.
-        if configEdit?.tab != .menu { configEdit = nil }
-        drag = nil
-    }
-
     /// Says under the editor of a change that it was not made because the window stayed busy.
     func refuseBusy(on tab: SetupTab, key: String) {
         refuse(.busy, on: tab, key: key)
@@ -170,14 +157,41 @@ extension SetupModel {
         variantDetail = ref
     }
 
-    /// Shows one new-file template in place of the Finder menu (`nil` goes back to the menu).
+    /// Shows one page of the Finder menu section in place of its list (`nil` goes back to the list).
+    func openMenuPage(_ page: MenuSubpage?) {
+        menuPage = page
+        templateDetail = nil
+        appDetail = nil
+    }
+
+    /// Shows one new-file template in place of the New File page (`nil` goes back to it).
     func openTemplate(_ id: String?) {
+        if id != nil { menuPage = .newFile }
         templateDetail = id
     }
 
-    /// Shows one app of the config in place of the Overview (`nil` goes back to it). What Add App refused is said under the apps, and is not carried to the page of an app.
+    /// Shows one app of the config in place of the Open With page (`nil` goes back to it). What Add App refused is not carried to the page of an app.
     func openApp(_ id: String?) {
+        if id != nil { menuPage = .openWith }
         appDetail = id
         clearRefusal(key: "app")
+    }
+
+    /// Closes the page of a thing that the config no longer has.
+    func closeLostDetails(in shown: MenuSnapshot) {
+        if let open = templateDetail, !Self.templatePageStays(open, in: shown.newFile) { templateDetail = nil }
+        if let open = appDetail, shown.apps?.row(id: open) == nil { appDetail = nil }
+        if let open = agentDetail, !shown.agentOptions.contains(where: { $0.id == open }) { agentDetail = nil }
+        if let open = presetDetail, shown.presets?.row(id: open) == nil { presetDetail = nil }
+        if let open = variantDetail, shown.agentOptions.first(where: { $0.id == open.agent })?.variants.contains(where: { $0.id == open.id }) != true { variantDetail = nil }
+    }
+
+    func closeEveryDetail() {
+        agentDetail = nil
+        presetDetail = nil
+        variantDetail = nil
+        menuPage = nil
+        templateDetail = nil
+        appDetail = nil
     }
 }

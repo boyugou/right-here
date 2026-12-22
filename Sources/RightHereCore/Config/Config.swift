@@ -31,6 +31,19 @@ public struct Config: Sendable, Equatable {
         public var shownTemplates: [NewFileTemplate] { templates.filter { !hidden.contains($0.id) } }
     }
 
+    /// `[open_with]`.
+    public struct OpenWithSettings: Sendable, Equatable {
+        /// The ids of the apps the "Open With" submenu leaves out; each is still an action of its own.
+        public var hidden: [String]
+        /// The config writes `open_with.hidden` (an empty list is a list).
+        public var writesHidden: Bool
+
+        public init(hidden: [String] = [], writesHidden: Bool = false) {
+            self.hidden = hidden
+            self.writesHidden = writesHidden
+        }
+    }
+
     public struct AgentSettings: Sendable, Equatable {
         /// How the agent starts when an action does not name a launcher; `nil` types it into the default terminal.
         public var launcher: AgentLauncher?
@@ -78,6 +91,7 @@ public struct Config: Sendable, Equatable {
     /// What the person reads: the config's language, or the system's.
     public var localizer: Localizer { .preferring(language) }
     public var newFile: NewFileSettings
+    public var openWith: OpenWithSettings
     /// Agents offered in the menu, in order. Empty until `rh setup` finds the installed ones.
     public var enabledAgents: [String]
     /// The entries of the Finder menu, in order; `nil` means the default layout.
@@ -108,6 +122,7 @@ public struct Config: Sendable, Equatable {
         editor: String? = nil,
         terminalPlacement: TerminalPlacement = .newWindow,
         newFile: NewFileSettings = NewFileSettings(),
+        openWith: OpenWithSettings = OpenWithSettings(),
         enabledAgents: [String] = [],
         menuItems: [String]? = nil,
         copyPathStyles: [PathStyle] = Config.defaultCopyPathStyles,
@@ -125,6 +140,7 @@ public struct Config: Sendable, Equatable {
         self.editor = editor
         self.terminalPlacement = terminalPlacement
         self.newFile = newFile
+        self.openWith = openWith
         self.enabledAgents = enabledAgents
         self.menuItems = menuItems
         self.copyPathStyles = copyPathStyles

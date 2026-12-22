@@ -3,113 +3,6 @@ import Testing
 @testable import RightHereCore
 @testable import RightHereKit
 
-private func action(_ title: String, icon: Icon? = nil) -> MenuNode {
-    MenuNode(kind: .action, title: title, icon: icon, actionID: "test." + title, children: [])
-}
-
-private func submenu(_ title: String, icon: Icon? = nil, _ children: [MenuNode]) -> MenuNode {
-    MenuNode(kind: .submenu, title: title, icon: icon, actionID: nil, children: children)
-}
-
-/// What a person reads in the preview: the title of a line, `-` for a separator.
-private func titles(_ rows: [MenuPreviewRow]) -> [String] {
-    rows.map { $0.kind == .separator ? "-" : $0.title }
-}
-
-/// Run, Open With (a terminal, a separator, an editor), a separator, Copy Path.
-private let sample: [MenuNode] = [
-    action("Run"),
-    submenu("Open With", icon: .symbol("arrow.up.forward.app"), [action("Terminal"), .separator, action("Zed")]),
-    .separator,
-    submenu("Copy Path", [action("Full Path"), action("File Name")]),
-]
-
-@Suite("MenuPreview rows")
-struct MenuPreviewRowTests {
-    @Test func aMenuWithoutSubmenusIsOneLevelOfPlainRows() {
-        let rows = MenuPreview.rows([action("Run"), .separator, action("Copy Path")])
-        #expect(titles(rows) == ["Run", "-", "Copy Path"])
-        #expect(rows.map(\.kind) == [.action, .separator, .action])
-        #expect(rows.map(\.level) == [0, 0, 0])
-        #expect(rows.map(\.hasChildren) == [false, false, false])
-        #expect(rows.map(\.isExpanded) == [false, false, false])
-    }
-
-    @Test func anEmptyMenuHasNoRows() {
-        #expect(MenuPreview.rows([]).isEmpty)
-        #expect(MenuPreview.rows([], expanded: ["0"]).isEmpty)
-    }
-
-    @Test func aShutSubmenuShowsOnlyItselfAndSaysItHasEntries() {
-        let rows = MenuPreview.rows(sample)
-        #expect(titles(rows) == ["Run", "Open With", "-", "Copy Path"])
-        let openWith = rows[1]
-        #expect(openWith.kind == .submenu)
-        #expect(openWith.hasChildren)
-        #expect(!openWith.isExpanded)
-    }
-
-    @Test func anOpenSubmenuShowsItsEntriesRightAfterItOneLevelDeeper() {
-        let rows = MenuPreview.rows(sample, expanded: ["1"])
-        #expect(titles(rows) == ["Run", "Open With", "Terminal", "-", "Zed", "-", "Copy Path"])
-        #expect(rows.map(\.level) == [0, 0, 1, 1, 1, 0, 0])
-        #expect(rows.map(\.isExpanded) == [false, true, false, false, false, false, false])
-    }
-
-    @Test func aSeparatorInsideASubmenuIsARowOfThatLevel() {
-        let rows = MenuPreview.rows(sample, expanded: ["1"])
-        let separator = rows[3]
-        #expect(separator.kind == .separator)
-        #expect(separator.level == 1)
-        #expect(separator.title.isEmpty)
-        #expect(!separator.hasChildren)
-    }
-
-    @Test func severalSubmenusOpenIndependently() {
-        let both = MenuPreview.rows(sample, expanded: ["1", "3"])
-        #expect(titles(both) == ["Run", "Open With", "Terminal", "-", "Zed", "-", "Copy Path", "Full Path", "File Name"])
-        let second = MenuPreview.rows(sample, expanded: ["3"])
-        #expect(titles(second) == ["Run", "Open With", "-", "Copy Path", "Full Path", "File Name"])
-    }
-
-    @Test func aSubmenuInsideAShutSubmenuStaysHiddenWhateverTheSetSays() {
-        let nested = [submenu("More", [action("Continue"), submenu("Presets", [action("Review")])])]
-        #expect(titles(MenuPreview.rows(nested, expanded: ["0.1"])) == ["More"])
-        #expect(titles(MenuPreview.rows(nested, expanded: ["0"])) == ["More", "Continue", "Presets"])
-        let rows = MenuPreview.rows(nested, expanded: ["0", "0.1"])
-        #expect(titles(rows) == ["More", "Continue", "Presets", "Review"])
-        #expect(rows.map(\.level) == [0, 1, 1, 2])
-    }
-
-    @Test func aSubmenuWithNothingInItCannotBeOpened() {
-        let rows = MenuPreview.rows([submenu("Empty", [])], expanded: ["0"])
-        #expect(titles(rows) == ["Empty"])
-        #expect(!rows[0].hasChildren)
-        #expect(!rows[0].isExpanded)
-    }
-
-    @Test func aLineKeepsTheTitleAndTheIconOfItsEntry() {
-        let rows = MenuPreview.rows(sample, expanded: ["1"])
-        #expect(rows[1].icon == .symbol("arrow.up.forward.app"))
-        #expect(rows[0].icon == nil)
-        #expect(rows[2].title == "Terminal")
-    }
-
-    @Test func idsAreThePositionsInTheMenuAndUniqueEvenForEqualTitles() {
-        let menu = [action("Same"), action("Same"), submenu("Same", [action("Same"), .separator, action("Same")])]
-        let rows = MenuPreview.rows(menu, expanded: ["2"])
-        #expect(rows.map(\.id) == ["0", "1", "2", "2.0", "2.1", "2.2"])
-        #expect(Set(rows.map(\.id)).count == rows.count)
-    }
-
-    @Test func openingASubmenuLeavesTheIdsOfTheLinesAfterItAlone() {
-        let shut = MenuPreview.rows(sample).map(\.id)
-        let open = MenuPreview.rows(sample, expanded: ["1"]).map(\.id)
-        #expect(shut == ["0", "1", "2", "3"])
-        #expect(open.filter { !$0.contains(".") } == shut)
-    }
-}
-
 private let home = URL(fileURLWithPath: "/Users/tester")
 
 private func machine() -> FakeSystemFacts {
@@ -150,16 +43,6 @@ struct MenuPreviewFolderMenuTests {
         ])
     }
 
-    @Test func everyEntryOfTheBuiltMenuIsOnSomeLineOfItsRows() {
-        let preview = folderPreview(loaded(config), localizer: .english)
-        var expanded: Set<String> = []
-        while let next = MenuPreview.rows(preview, expanded: expanded).first(where: { $0.hasChildren && !$0.isExpanded }) { expanded.insert(next.id) }
-        let all = MenuPreview.rows(preview, expanded: expanded)
-        func titles(_ nodes: [MenuNode]) -> [String] { nodes.flatMap { [$0.kind == .separator ? "" : $0.title] + titles($0.children) } }
-        #expect(all.map(\.title) == titles(preview))
-        #expect(all.count > preview.count)
-    }
-
     @Test func eachSampleMatchesFinderIncludingTheNumberOfFilesAndTheInstalledApps() throws {
         var config = Config(enabledAgents: ["claude"], menuItems: ["presets", "new-file", "open-with"])
         config.presets = [AgentPreset(id: "solo", title: "One at a time", prompt: "Read {files}", maxFiles: 1)]
@@ -185,17 +68,6 @@ struct MenuPreviewFolderMenuTests {
             #expect(editor.rows.flatMap(\.nodes) == actual)
             #expect(editor.isExact)
         }
-    }
-
-    @Test func findingThePresetBranchesLeavesUnrelatedAndTopLevelActionsAlone() {
-        let config = Config(enabledAgents: ["claude"], menuItems: ["open-with", "agents-more", "new-file", "preset.review"])
-        let examples = MenuPreview.examples(loaded(config), facts: machine(), localizer: .english, separators: true, editable: false, inFile: nil)
-        let menu = examples[.oneFile]?.nodes ?? []
-        let open = MenuPreview.presetSubmenus(menu)
-        let rows = MenuPreview.rows(menu, expanded: open)
-        #expect(rows.filter(\.isExpanded).map(\.title) == ["More Agent Options", "Agent Presets"])
-        #expect(rows.contains { $0.title == "Review" && $0.level == 2 })
-        #expect(examples[.oneFile]?.editor == nil)
     }
 
     @Test func itFollowsTheLanguageItIsGiven() {
