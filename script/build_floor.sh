@@ -6,6 +6,8 @@
 # Its output goes under .build/floor and .build/floor-xcode, apart from the selected Xcode's.
 
 set -euo pipefail
+# One heavy command at a time on this Mac (script/heavy.sh).
+[[ -n "${HEAVY_LOCK_HELD:-}" || "${CI:-}" == true ]] || exec "$(dirname "${BASH_SOURCE[0]}")/heavy.sh" "${BASH_SOURCE[0]}" "$@"
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 FLOOR=26
@@ -29,12 +31,12 @@ fi
 
 export DEVELOPER_DIR="$floor_app/Contents/Developer"
 echo "==> Building with $(xcodebuild -version | head -n 1) ($floor_app)" >&2
-swift build --scratch-path .build/floor --build-tests
+swift build ${JOBS:+-j $JOBS} --scratch-path .build/floor --build-tests
 command -v xcodegen >/dev/null || { echo "note: xcodegen is missing, so the app was not built with Xcode $FLOOR" >&2; exit 0; }
 xcodegen generate --quiet
 LOG=.build/floor-xcode.log
 mkdir -p .build
-if ! xcodebuild -project RightHere.xcodeproj -scheme RightHere -configuration Release -derivedDataPath .build/floor-xcode \
+if ! xcodebuild ${JOBS:+-jobs $JOBS} -project RightHere.xcodeproj -scheme RightHere -configuration Release -derivedDataPath .build/floor-xcode \
   CODE_SIGNING_ALLOWED=NO build > "$LOG" 2>&1; then
   grep -E "error:" "$LOG" >&2 || true
   echo "error: the app does not build with Xcode $FLOOR. The end of $LOG:" >&2

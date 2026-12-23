@@ -102,10 +102,11 @@ xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1 \
   || fail "the notarytool profile $NOTARY_PROFILE does not work (xcrun notarytool history --keychain-profile $NOTARY_PROFILE says why): store it again with xcrun notarytool store-credentials, then run this again"
 
 # A release built with a newer Xcode can pass locally while the supported Xcode crashes compiling the app.
+# The run of the push: a check on demand of the same commit does only a part of the gate.
 log "Waiting for the macOS CI build of $SOURCE"
 RUN=""
 for ((attempt = 0; attempt < 12; attempt++)); do
-  RUN="$(gh run list --repo "$REPOSITORY" --workflow ci.yml --branch main --commit "$SOURCE" --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+  RUN="$(gh run list --repo "$REPOSITORY" --workflow ci.yml --branch main --event push --commit "$SOURCE" --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
   [[ -z "$RUN" ]] || break
   sleep 5
 done

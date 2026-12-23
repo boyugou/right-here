@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Build the standalone sandboxed edition. See docs/development/RELEASING.md.
 set -euo pipefail
+# One heavy command at a time on this Mac (script/heavy.sh).
+if [[ "${1:-}" == --check || "${1:-}" == --package ]] && [[ -z "${HEAVY_LOCK_HELD:-}" && "${CI:-}" != true ]]; then
+  exec "$(dirname "${BASH_SOURCE[0]}")/heavy.sh" "${BASH_SOURCE[0]}" "$@"
+fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 work="$PWD/.build/xcode-store"
 if [[ "${1:-}" == --check ]]; then work="${MAS_CHECK_DERIVED_DATA:-$work-check}"; fi
@@ -23,7 +27,7 @@ build() {
   preflight
   mkdir -p "$work"
   xcodegen generate --quiet
-  if ! xcodebuild -project RightHere.xcodeproj -scheme RightHereStore -configuration Release \
+  if ! xcodebuild ${JOBS:+-jobs $JOBS} -project RightHere.xcodeproj -scheme RightHereStore -configuration Release \
     -derivedDataPath "$work" CODE_SIGNING_ALLOWED=NO build >"$log" 2>&1; then
     tail -n 65 "$log" >&2
     return 1

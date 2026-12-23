@@ -56,7 +56,8 @@ The gate builds `rh`, the app and the Finder extension. It runs the tests and ch
 - the commands and links in the documents and coverage of the documentation index,
 - that no file has an email address, a path of your Mac or a key.
 
-Run the gate before you open a pull request. Run `./script/mutation_check.py` after you change a protection. For example:
+CI runs the gate on your pull request, which goes to the `next` branch. Before you open it, run `./script/verify_static.sh` and the tests of what
+you changed. After you change a protection, run its mutants (`./script/mutation_check.py --list` numbers them). For example:
 quoting, planning, the limits of the MCP server, or the probe.
 
 [`docs/development/SETUP.md`](docs/development/SETUP.md) gives more about the build and the install.

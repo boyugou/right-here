@@ -17,14 +17,15 @@
 
 ## For contributors
 
-Before new development, run `git fetch origin`, inspect `git status --short --branch` and compare the checkout with `origin/main`.
-Start from the current main. Preserve work on an older line separately and compare its behavior and contracts before adapting it;
+Before new development, run `git fetch origin`, inspect `git status --short --branch` and compare the checkout with `origin/next`.
+Start from the current `next`. Preserve work on an older line separately and compare its behavior and contracts before adapting it;
 a cached remote-tracking ref does not establish the current baseline.
 
 - [`../CONTRIBUTING.md`](../CONTRIBUTING.md): how to build, test and contribute.
 - [`../AGENTS.md`](../AGENTS.md): the rules for coding agents that work in this repository.
 - [`DESIGN.md`](DESIGN.md): the architecture, the decisions, and the facts about the platform that we verified. Section 9 lists the
   safety rules.
+- [`development/WORKFLOW.md`](development/WORKFLOW.md): the branches, what runs on a Mac and what in CI, and when a version is released.
 - [`development/SETUP.md`](development/SETUP.md): build, install and test.
 - [`development/WRITING.md`](development/WRITING.md): how to write the text that people read.
 - [`development/RECONCILIATION.md`](development/RECONCILIATION.md): the current-main baseline, comparison with the earlier development line and integration evidence.
@@ -87,3 +88,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0043 The direct edition updates itself, and asks before it looks](decisions/0043-updates-in-the-app.md)
 - [0044 The real Finder is looked at on a CI machine](decisions/0044-the-real-finder-in-ci.md)
 - [0045 A panel for the places where Finder shows no menu](decisions/0045-a-panel-where-finder-shows-no-menu.md)
+- [0046 Development on `next`, the gate in CI, and few releases](decisions/0046-development-on-next-gate-in-ci.md)

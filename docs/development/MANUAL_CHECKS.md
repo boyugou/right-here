@@ -655,8 +655,8 @@ What only the installed app shows:
 ## 15. Pictures of the real Finder from CI
 
 `script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, right-clicks in its Finder, uses the action
-panel, opens the window, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). Start it for the app of a branch, or for a published
-version:
+panel, opens the window, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). CI does this on each push to `next`. Start it yourself for the app
+of another branch, or for a published version:
 
 ```sh
 gh workflow run ci.yml --ref <branch> -f desktop=built

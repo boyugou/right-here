@@ -4,6 +4,8 @@ New releases require Apple silicon and macOS 15.0 (Sequoia) or later.
 
 ## Steps
 
+[WORKFLOW.md](WORKFLOW.md#when-a-version-is-released) says when there is a release. A regular version starts with `next` brought to `main`.
+
 1. **Pass the gate.** `./script/verify_all.sh` must pass, and the working tree must be clean.
    - After a change to the MCP server, also run `./script/verify_mcp_protocol.py`. It checks the server's answers against the schemas of
      every protocol version that it claims. It needs `swift build` and, the first time, the network.
@@ -34,8 +36,7 @@ New releases require Apple silicon and macOS 15.0 (Sequoia) or later.
 5. **Commit the cask and the formula.** The script writes the new version and checksums into `packaging/homebrew` and pushes both files
    to the tap, [boyugou/homebrew-tap](https://github.com/boyugou/homebrew-tap), whose CI then installs them as a person would. Look at
    the change, commit it and push it. Change the "latest is" line of `ROADMAP.md` in the same commit.
-6. **Keep the releases page current.** When a fix that people with the released build need lands on `main`, raise the patch version and
-   publish again (steps 2 and 4). The notes of the release that it replaces then say which one to download.
+6. **Bring `main` back to `next`** (`git merge`), so that the next version starts from this one.
 7. **Update the screenshots.** They show the version in the sidebar of the window. Render them again ([`WEBSITE.md`](WEBSITE.md) lists the
    flags): the three of the website, each light and dark, and the one of the README. Resize them to 800 px. Push `gh-pages`.
 8. **Try the DMG on a new user account.** Open the app and press Set Up (with no config, the window asks first), or run `rh setup`. Then run

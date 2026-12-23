@@ -23,7 +23,12 @@ or the Finder probe.
     ./script/mutation_check.py --list       what they are
     ./script/mutation_check.py --check      whether every pattern still matches exactly once in the tree (seconds; the gate runs it)
     ./script/mutation_check.py 3 7          only these
+    ./script/mutation_check.py --changed origin/main              only those of files that differ from that commit
+    ./script/mutation_check.py --changed origin/main --shard 2/4  the second of four parts of them: CI runs the parts beside each other
+
+From day to day CI runs it (docs/development/WORKFLOW.md). On a Mac that somebody works on it has a low priority.
 """
+import argparse
 import json
 import os
 import pathlib
@@ -92,7 +97,8 @@ def run_tests(clone: pathlib.Path, only: list[str] = []) -> tuple[str, bool]:
     scratch = clone.parent / "tmp"
     scratch.mkdir(exist_ok=True)
     environment = dict(os.environ, TMPDIR=str(scratch) + "/")
-    process = subprocess.Popen(["swift", "test", *only], cwd=clone, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    jobs = ["-j", os.environ["JOBS"]] if os.environ.get("JOBS") else []
+    process = subprocess.Popen(["swift", "test", *jobs, *only], cwd=clone, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                text=True, errors="replace", start_new_session=True, env=environment)
     try:
         output, _ = process.communicate(timeout=900)
@@ -150,13 +156,32 @@ def real_home_fingerprint() -> dict[str, object]:
     return state
 
 
+def choose(numbers: list[int], changed: set[str] | None, shard: str | None) -> list[int]:
+    """The mutants to try: the numbers that are named, or all; of these the ones in a changed file; of these every n-th."""
+    chosen = sorted(set(numbers)) if numbers else list(range(len(MUTANTS)))
+    if changed is not None:
+        chosen = [index for index in chosen if MUTANTS[index][1] in changed]
+    if shard:
+        part, parts = (int(number) for number in shard.split("/"))
+        if not 1 <= part <= parts:
+            sys.exit(f"error: there is no part {shard}")
+        chosen = chosen[part - 1::parts]
+    return chosen
+
+
 def main() -> int:
-    arguments = sys.argv[1:]
-    if arguments == ["--list"]:
+    parser = argparse.ArgumentParser(description="Check that the tests notice when a protection is taken away.")
+    parser.add_argument("numbers", nargs="*", type=int, help="only these mutants")
+    parser.add_argument("--list", action="store_true", help="what the mutants are")
+    parser.add_argument("--check", action="store_true", help="only whether every pattern matches the tree exactly once")
+    parser.add_argument("--changed", metavar="COMMIT", help="only the mutants of files that differ from this commit")
+    parser.add_argument("--shard", metavar="PART/PARTS", help="only one part of them")
+    options = parser.parse_args()
+    if options.list:
         for index, (name, file, _old, _new) in enumerate(MUTANTS):
             print(f"{index:2}  {name}  ({file})")
         return 0
-    if arguments == ["--check"]:
+    if options.check:
         # A line that was changed leaves its entry matching nothing, and a run of two hours skips it: found by a review, a hundred minutes into a run.
         problems = []
         for index, (name, file, old, new) in enumerate(MUTANTS):
@@ -174,7 +199,18 @@ def main() -> int:
             return 1
         print(f"ok: all {len(MUTANTS)} mutation entries match the tree exactly once")
         return 0
-    chosen = {int(a) for a in arguments} if arguments else set(range(len(MUTANTS)))
+    changed = None
+    if options.changed:
+        differ = subprocess.run(["git", "diff", "--name-only", f"{options.changed}...HEAD"], cwd=ROOT, check=True, capture_output=True, text=True)
+        changed = set(differ.stdout.splitlines())
+    chosen = choose(options.numbers, changed, options.shard)
+    if not chosen:
+        print("ok: no mutant is in what was chosen")
+        return 0
+    if os.environ.get("CI") != "true":
+        os.nice(10)
+        os.environ.setdefault("JOBS", "4")
+    print(f"{len(chosen)} of {len(MUTANTS)} mutants", flush=True)
 
     problems: list[str] = []
     home_before = real_home_fingerprint()

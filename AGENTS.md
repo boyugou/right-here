@@ -1,6 +1,6 @@
 # Right Here
 
-Read [docs/INDEX.md](docs/INDEX.md) for the architecture, user-facing guides and development procedures. Start development by fetching origin and comparing the checkout with remote main.
+Read [docs/INDEX.md](docs/INDEX.md) for the architecture, user-facing guides and development procedures. Start development by fetching origin and comparing the checkout with `origin/next`. [How we work](docs/development/WORKFLOW.md) has the branches, what runs where and when a version is released.
 
 ## Product and safety
 
@@ -18,4 +18,5 @@ Read [docs/INDEX.md](docs/INDEX.md) for the architecture, user-facing guides and
 - For new config settings, check ConfigTrust and ConfigParity. For user-visible app/menu text, use the string catalog, numbered placeholders, and typed LocalizedMessage constructors. Translate all shipped languages and regenerate with script/compile_localizations.py. CLI and MCP output remains English.
 - Use WindowDesign for setup window styles and semantic navigation symbols. Render changed screens from sample data using `script/preview_setup.sh out.png en --demo`. Use --real-controls when changing native controls, and check light and dark appearance.
 - Use Sendable across actors. Add a regression test for each fix.
-- Run `script/verify_static.sh` before each commit and `script/verify_all.sh` before pushing. After changing a protection in [DESIGN.md, section 9](docs/DESIGN.md#9-security), run `script/mutation_check.py`. Add a mutation for each new protection. Use uv for Python. Commit in small verified steps.
+- Run `script/verify_static.sh` before each commit and the tests of what changed (`script/heavy.sh swift test --filter …`). Push to `next` in batches: CI runs the whole gate there, and a red gate is the next thing to fix. Other sessions build on this Mac: start everything heavy through `script/heavy.sh`, and leave `script/verify_all.sh` to a release or a time without CI.
+- After changing a protection in [DESIGN.md, section 9](docs/DESIGN.md#9-security), run its mutants in CI (`-f mutations=origin/main`). Add a mutation for each new protection. Use uv for Python. Commit in small verified steps.

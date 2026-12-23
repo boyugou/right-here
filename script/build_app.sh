@@ -14,6 +14,8 @@
 # Nothing here is notarized; see script/package_dmg.sh for release builds.
 
 set -euo pipefail
+# One heavy command at a time on this Mac (script/heavy.sh).
+[[ -n "${HEAVY_LOCK_HELD:-}" || "${CI:-}" == true ]] || exec "$(dirname "${BASH_SOURCE[0]}")/heavy.sh" "${BASH_SOURCE[0]}" "$@"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -55,7 +57,7 @@ else
 fi
 
 log "Building rh (release, arm64)"
-swift build -c release --arch arm64 --product rh
+swift build ${JOBS:+-j $JOBS} -c release --arch arm64 --product rh
 RH_BINARY="$(swift build -c release --arch arm64 --show-bin-path)/rh"
 
 log "Generating the Xcode project"
@@ -64,7 +66,7 @@ xcodegen generate --quiet
 log "Building the app and the Finder extension ($CONFIGURATION)"
 mkdir -p "$DERIVED"
 XCODEBUILD_LOG="$DERIVED/xcodebuild.log"
-if ! xcodebuild -project RightHere.xcodeproj -scheme RightHere -configuration "$CONFIGURATION" \
+if ! xcodebuild ${JOBS:+-jobs $JOBS} -project RightHere.xcodeproj -scheme RightHere -configuration "$CONFIGURATION" \
   -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO build > "$XCODEBUILD_LOG" 2>&1; then
   grep -E "error:" "$XCODEBUILD_LOG" >&2 || true
   # A compiler that crashes prints a stack dump and no "error:" line, so show how the log ends as well.

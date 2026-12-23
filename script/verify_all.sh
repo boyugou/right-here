@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 #
-# Everything CI runs, locally (plus the app build): build, tests, the localization catalog, the window's control styles, the config schema, the docs
-# check (commands and links), the evaluation doc against its harness, and the public-safety check.
+# Everything CI runs, on this Mac: build, tests, the localization catalog, the window's control styles, the config schema, the docs
+# check (commands and links), the evaluation doc against its harness, the public-safety check and the app builds. It is for a release and for a
+# time without CI; from day to day CI does this work (docs/development/WORKFLOW.md).
 # Nothing here touches your home directory, Finder or installed apps.
 
 set -euo pipefail
+# One heavy command at a time on this Mac (script/heavy.sh).
+[[ -n "${HEAVY_LOCK_HELD:-}" || "${CI:-}" == true ]] || exec "$(dirname "${BASH_SOURCE[0]}")/heavy.sh" "${BASH_SOURCE[0]}" "$@"
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 # Say what is missing before the long steps, not after the build and the tests.
@@ -13,12 +16,12 @@ command -v uv >/dev/null || { echo "error: uv is not installed, and the checks a
 xcodebuild -version >/dev/null 2>&1 && have_xcode=1 || have_xcode=0
 
 ./script/verify_static.sh
-swift build
+swift build ${JOBS:+-j $JOBS}
 uv run script/verify_config_schema.py
 uv run script/verify_docs.py
 # The sync latency benchmark measures wall time. Keep its original workload and deadline,
 # and give it a separate run so other test suites do not consume the same CPU time.
-swift test --skip SyncCopyCostTests
+swift test ${JOBS:+-j $JOBS} --skip SyncCopyCostTests
 swift test --filter SyncCopyCostTests
 # The app and the Finder extension are not part of the package: build them too (ad hoc signed, into dist/), so a
 # broken target, project setting or entitlement file fails here and not at the next local install.
