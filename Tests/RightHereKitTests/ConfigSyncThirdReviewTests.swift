@@ -3,11 +3,11 @@ import Testing
 import RightHereCore
 @testable import RightHereKit
 
-private func seconds(_ body: () throws -> Void) rethrows -> Double {
-    let start = ContinuousClock.now
+/// The processor time of this thread, which does all the work of `body`: time on the clock also counts waiting for a busy Mac.
+func processorSeconds(_ body: () throws -> Void) rethrows -> Double {
+    let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
     try body()
-    let elapsed = ContinuousClock.now - start
-    return Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18
+    return Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9
 }
 
 @Suite("Config sync, a third review: what a look at the folder's copy costs (timed)", .serialized)
@@ -28,10 +28,10 @@ struct SyncCopyCostTests {
         #expect(!ConfigParser.parse(copy).hasErrors, "the copy is a valid config, which status and the doctor read as it is")
         let f = try SyncFixture.synced(local: "[general]\nterminal = \"terminal\"\n", folder: copy); defer { f.cleanUp() }
         var report: ConfigSync.Report?
-        let status = try seconds { report = try f.sync.status() }
+        let status = try processorSeconds { report = try f.sync.status() }
         #expect(report?.pendingCommands.isEmpty == false)
         #expect(status < 3.0, "`rh config sync status` took \(status) s for a copy of \(copy.utf8.count) bytes")
-        let doctor = seconds { _ = f.sync.doctorChecks() }
+        let doctor = processorSeconds { _ = f.sync.doctorChecks() }
         #expect(doctor < 3.0, "the doctor's sync rows took \(doctor) s for a copy of \(copy.utf8.count) bytes")
     }
 

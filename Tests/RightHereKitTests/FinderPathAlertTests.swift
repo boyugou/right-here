@@ -45,10 +45,9 @@ struct FinderPathAlertTests {
         defer { try? FileManager.default.removeItem(at: folder) }
         let paths = RHPaths(environment: ["RH_CONFIG_DIR": folder.path, "RH_LOG_DIR": folder.appendingPathComponent("logs").path], home: folder)
         try ("[" + Array(repeating: "a", count: 24_000).joined(separator: ".") + "]\nx = 1\n").write(to: paths.configFile, atomically: true, encoding: .utf8)
-        let start = ContinuousClock.now
-        let loaded = ConfigStore.load(paths: paths)
-        let elapsed = ContinuousClock.now - start
-        #expect(loaded.result.diagnostics.contains { $0.severity == .error })
-        #expect(elapsed < .seconds(3), "ConfigStore.load took \(elapsed)")
+        var loaded: LoadedConfig?
+        let elapsed = processorSeconds { loaded = ConfigStore.load(paths: paths) }
+        #expect(loaded?.result.diagnostics.contains { $0.severity == .error } == true)
+        #expect(elapsed < 3.0, "ConfigStore.load took \(elapsed) s")
     }
 }

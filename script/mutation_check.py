@@ -50,12 +50,14 @@ LOAD_SENSITIVE: set[str] = {
     "aChangeThatIsCalledOffWhileItWaitsIsNotSaidToBeBusyAndDoesNotSpinForTheRest",
     # Times a real `rh` against a two-second limit.
     "aShortcutStoppedAtItsLimitLeavesNothingOfItsActionRunning",
-    # Time a read of a config against three seconds; each bound also has a test that does not time anything (`ConfigBoundsTests`).
+    # Time a read of a config against three seconds of processor time; each bound also has a test that does not time anything (`ConfigBoundsTests`).
     "aLongTableHeaderIsReadInTimeThatGrowsWithTheText",
     "aLongUnknownKeyIsReadInTimeThatGrowsWithTheText",
     "aLongIdNextToALongReferenceIsReadInTimeThatGrowsWithTheText",
     "theMenuForFilesFromALongMenuListIsBuiltQuickly",
     "theConfigReadThatTheFinderMenuWaitsForStaysFastForALongTableHeader",
+    "manyAgentsOfTheConfigsOwnAreReadInTimeThatGrowsWithTheText",
+    "aCopyThatDefinesManyAgentsIsLookedAtQuickly",
 }
 
 
@@ -70,8 +72,13 @@ def failed_tests(output: str) -> set[str]:
 
 def tests_for(file: str) -> list[str]:
     """What to hand `swift test` for a mutant of `file`. The files of `Apps/` are compiled into the package only as the `AppModel` target, which no other test target links, so
-    the tests of that target are the ones that can notice a change in them; every other file is looked at by the whole suite."""
-    return ["--filter", "AppModelTests"] if file.startswith("Apps/") else []
+    the tests of that target are the ones that can notice a change in them. The updates have tests of their own, and the window and `rh update` are what else links them.
+    Every other file is looked at by the whole suite."""
+    if file.startswith("Apps/"):
+        return ["--filter", "AppModelTests"]
+    if file.startswith("Sources/RightHereUpdates/"):
+        return ["--filter", "RightHereUpdatesTests|SetupModelUpdateTests|UpdateCLITests"]
+    return []
 
 
 def run_tests(clone: pathlib.Path, only: list[str] = []) -> tuple[str, bool]:

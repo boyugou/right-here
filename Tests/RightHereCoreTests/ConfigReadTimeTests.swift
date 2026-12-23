@@ -6,14 +6,15 @@ import Testing
 /// (`FinderSyncExtension.currentConfigWithStamp`, through `ConfigStore.load`, which is `ConfigParser.parse` plus `locate`), and every
 /// `rh run` a click starts reads it again. `ConfigParser.maxBytes` (1 MiB) is meant to keep that to milliseconds. These texts are far
 /// below the limit and are not: the cost grows faster than the text.
-/// Timed: the limits are three seconds for what took between six and twenty-six before, and takes a third of a second at most now.
+/// Timed: the limits are three seconds of processor time for what took between six and twenty-six before, and takes a third of a second at most now.
 @Suite("What a hostile config costs the Finder menu (timed)", .serialized)
 struct ConfigReadTimeTests {
+    /// The processor time of this thread, which does all the work of `body`. Time on the clock also counts the moments in which the thread waits
+    /// for a processor: on a Mac that was building three other things, a read of a third of a second took 3.4 s and failed.
     private func seconds(_ body: () -> Void) -> Double {
-        let start = ContinuousClock.now
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         body()
-        let elapsed = ContinuousClock.now - start
-        return Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18
+        return Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9
     }
 
     /// `TOMLOutline.resolved` joins the first 1, 2, ... n segments of a table header to look each prefix up in `entryCounts`: n²/2 work for a
