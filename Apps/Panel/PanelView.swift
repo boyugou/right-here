@@ -27,16 +27,16 @@ struct PanelView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            searchField
-            Divider()
-            if hasFooter {
+            if hasList {
+                searchField
+                Divider()
                 content
                     .frame(height: contentHeight)
                 Divider()
                 footer
             } else {
                 content
-                    .frame(height: contentHeight + PanelLayout.footerHeight + WindowSpacing.hairline)
+                    .frame(height: PanelLayout.searchHeight + contentHeight + PanelLayout.footerHeight + 2 * WindowSpacing.hairline)
             }
         }
         .frame(width: PanelLayout.width)
@@ -47,8 +47,8 @@ struct PanelView: View {
         }
     }
 
-    /// Where there is no list, there is nothing that it is for.
-    private var hasFooter: Bool {
+    /// Where there is no list, there is nothing to search and nothing that it is for.
+    private var hasList: Bool {
         switch model.target {
         case .asking, .here: true
         case .nothing, .notAllowed, .failed: false
@@ -88,6 +88,7 @@ struct PanelView: View {
         case .notAllowed:
             message(symbol: "lock", title: localizer.string(.alertPermissionTitle), text: localizer.render(.alertPermissionMessage(Self.finderName))) {
                 Button(localizer.string(.alertOpenSettings), action: openSettings)
+                    .buttonStyle(.borderedProminent)
             }
         case .nothing:
             message(symbol: "folder", title: localizer.string(.panelNoFolder), text: localizer.string(.panelNoFolderFix))

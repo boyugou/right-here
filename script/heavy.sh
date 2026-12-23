@@ -22,5 +22,6 @@ export HEAVY_LOCK_HELD=1 JOBS="${JOBS:-4}"
 if ! lockf -k -s -t 0 "$lock" true; then
   echo "heavy.sh: waiting for: $(cat "$holder" 2>/dev/null || echo "another heavy command")" >&2
 fi
-# Whoever has the lock writes down what it runs.
-exec lockf -k "$lock" bash -c 'printf "%s (process %s, since %s)\n" "$2" "$$" "$(date +%H:%M)" > "$1"; shift 2; exec nice -n 10 "$@"' heavy "$holder" "$PWD: $*" "$@"
+# Whoever has the lock writes down what it runs, in one short line.
+what="${*//$'\n'/ }"
+exec lockf -k "$lock" bash -c 'printf "%s (process %s, since %s)\n" "$2" "$$" "$(date +%H:%M)" > "$1"; shift 2; exec nice -n 10 "$@"' heavy "$holder" "$(basename "$PWD"): ${what:0:120}" "$@"

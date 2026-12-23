@@ -72,7 +72,8 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func press(_ key: PanelKey) {
         switch key {
         case .move(let step): model?.move(step)
-        case .choose: model?.choose()
+        // Without the permission there is one thing to do, and its button looks like the one that Return presses.
+        case .choose: if model?.target == .notAllowed { openSettings() } else { model?.choose() }
         case .close: close()
         }
     }
