@@ -525,9 +525,9 @@ __TRY__
 <div class="status-col done"><h3 data-i18n="home.status.auto.title"></h3><ul>
 <li data-i18n="home.status.auto.1b"></li><li data-i18n="home.status.auto.2"></li></ul></div>
 <div class="status-col done"><h3 data-i18n="home.status.real.title"></h3><ul>
-<li data-i18n="home.status.real.1"></li><li data-i18n="home.status.real.2"></li></ul></div>
+<li data-i18n="home.status.real.1b"></li><li data-i18n="home.status.real.2b"></li></ul></div>
 <div class="status-col open"><h3 data-i18n="home.status.open.title"></h3><ul>
-<li data-i18n="home.status.open.1"></li><li data-i18n="home.status.open.2"></li><li data-i18n="home.status.open.3b"></li><li data-i18n="home.status.open.4"></li></ul></div>
+<li data-i18n="home.status.open.1b"></li><li data-i18n="home.status.open.3c"></li><li data-i18n="home.status.open.4"></li></ul></div>
 <div class="status-col next"><h3 data-i18n="home.status.next.title"></h3><ul>
 <li data-i18n="home.status.next.1d"></li><li data-i18n="home.status.next.2"></li></ul></div>
 </div>
@@ -809,7 +809,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <p data-i18n="doc.first.p2"></p>
 <p data-i18n="doc.first.p3"></p>
 <p data-i18n="doc.first.p4"></p>
-<p class="beta" data-i18n="doc.first.tried"></p>
+<p class="beta" data-i18n="doc.first.tried2"></p>
 <h3 id="terminal-setup" data-i18n="home.setup.cli.title"></h3>
 <p data-i18n="setup.preview"></p>
 {SETUP_COMMANDS}
@@ -891,13 +891,13 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <p data-i18n="doc.presets.p5b"></p>
 <p data-i18n="doc.presets.p6"></p>
 <p data-i18n="doc.presets.p7"></p>
-<p class="beta" data-i18n="doc.presets.tried"></p>
+<p class="beta" data-i18n="doc.presets.tried2"></p>
 </section>
 
 <section id="shortcuts" aria-labelledby="shortcuts-h">
 <h2 id="shortcuts-h" data-i18n="d.shortcuts.title"></h2>
 <p data-i18n="doc.shortcuts.p1"></p>
-<p data-i18n="doc.shortcuts.p2b"></p>
+<p data-i18n="doc.shortcuts.p2c"></p>
 <p data-i18n="doc.shortcuts.p3"></p>
 <ul class="phrases" lang="en" dir="ltr">
 <li>Open in terminal with Right Here</li>
@@ -905,7 +905,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <li>Create a new file with Right Here</li>
 <li>Copy a path with Right Here</li>
 </ul>
-<p class="beta" data-i18n="doc.shortcuts.tried"></p>
+<p class="beta" data-i18n="doc.shortcuts.tried2"></p>
 </section>
 
 <section id="sync" aria-labelledby="sync-h">
@@ -932,18 +932,18 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 
 <section id="terminals" aria-labelledby="terminals-h">
 <h2 id="terminals-h" data-i18n="d.terminals.title"></h2>
-<p data-i18n="doc.terminals.p1b"></p>
+<p data-i18n="doc.terminals.p1c"></p>
 <div class="tablewrap">
 <table>
 <thead><tr><th scope="col" data-i18n="d.terminals.col.terminal"></th><th scope="col" data-i18n="d.terminals.col.notes"></th></tr></thead>
 <tbody>
 <tr><td>Ghostty</td><td data-i18n="doc.terminals.ghostty"></td></tr>
 <tr><td>Terminal</td><td data-i18n="doc.terminals.terminal"></td></tr>
-<tr><td>iTerm2</td><td data-i18n="doc.terminals.iterm"></td></tr>
+<tr><td>iTerm2</td><td data-i18n="doc.terminals.iterm2"></td></tr>
 <tr><td>WezTerm</td><td data-i18n="doc.terminals.wezterm"></td></tr>
 <tr><td>kitty</td><td data-i18n="doc.terminals.kitty"></td></tr>
-<tr><td>Alacritty</td><td data-i18n="doc.terminals.alacritty"></td></tr>
-<tr><td>Warp</td><td data-i18n="doc.terminals.warp"></td></tr>
+<tr><td>Alacritty</td><td data-i18n="doc.terminals.alacritty2"></td></tr>
+<tr><td>Warp</td><td data-i18n="doc.terminals.warp2"></td></tr>
 <tr><td>cmux</td><td data-i18n="doc.terminals.folderonly"></td></tr>
 </tbody>
 </table>

@@ -216,7 +216,7 @@
 <p data-i18n="doc.first.p2">Press Set Up. The window runs the same steps as <code>rh setup</code> and lists what it did.</p>
 <p data-i18n="doc.first.p3">Then a card shows three steps. Its button opens System Settings for the Finder extension. The window checks every two seconds, so the card changes when you turn the extension on.</p>
 <p data-i18n="doc.first.p4">After the first setup, the app changes your config file only when you change a setting. Open Config opens the file. Install or Repair runs the other steps of setup again, and leaves the config as it is.</p>
-<p class="beta" data-i18n="doc.first.tried">Tests cover the setup with temporary folders and fake runners. Not tried on a real Mac yet: the first run in a real window, and the card when you turn the extension on.</p>
+<p class="beta" data-i18n="doc.first.tried2">Tests cover the setup with temporary folders. Each change is also tried on a new account of macOS 15 and macOS 26, from the first window to the first click in Finder.</p>
 <h3 id="terminal-setup" data-i18n="home.setup.cli.title">From a terminal</h3>
 <p data-i18n="setup.preview">Use the command for your installation. Add <code>--dry-run</code> to preview the changes.</p>
 <figure class="setup-command">
@@ -377,13 +377,13 @@ prompt_arg = "--prompt"   # or "positional"</code></pre>
 <p data-i18n="doc.presets.p5b">The agent must take a first prompt as an argument. Claude Code, Codex, Antigravity, Gemini CLI, GitHub Copilot, Cursor CLI, Qwen Code, Factory Droid and Kiro CLI do. For another agent, set <code>prompt_arg</code> in its <code>[agent.&lt;id&gt;]</code> table to <code>"positional"</code>, or to the flag that carries the prompt. Right Here offers no preset for an agent that cannot take a prompt.</p>
 <p data-i18n="doc.presets.p6">A preset with <code>{files}</code> needs selected files, not folders, and at most <code>max_files</code> of them. If not, the menu leaves it out, or <code>rh</code> refuses it and says why. A prompt cannot contain a line break, another control character or a backslash, and it cannot start with a dash.</p>
 <p data-i18n="doc.presets.p7">The built-in prompts ask the agent not to change files. The agent and its permission settings decide whether it obeys. The prompt contains the file names, and it goes to the agent before you read it. So use presets in folders that you trust.</p>
-<p class="beta" data-i18n="doc.presets.tried">Tests plan each preset and send unusual file names through real shells. Not tried on a real Mac yet: a preset in a real terminal.</p>
+<p class="beta" data-i18n="doc.presets.tried2">Tests plan each preset and send unusual file names through real shells. Each change is also tried in the real Finder and Terminal, with a stand-in for the agent.</p>
 </section>
 
 <section id="shortcuts" aria-labelledby="shortcuts-h">
 <h2 id="shortcuts-h" data-i18n="d.shortcuts.title">Shortcuts and Spotlight</h2>
 <p data-i18n="doc.shortcuts.p1">Four actions also run from the Shortcuts app, Siri and Spotlight, without the Finder extension: Open in Terminal, Start AI Agent, Create New File and Copy Path.</p>
-<p data-i18n="doc.shortcuts.p2b">Each one starts the <code>rh</code> that is inside the app, with a list of arguments, and stops it after 60 seconds. You choose the folder or the item as a file, or pick one of your pinned or recent folders from a list. You choose the agent and the file template from lists. Start AI Agent can also have a prompt. There is no field for a command of your own.</p>
+<p data-i18n="doc.shortcuts.p2c">Each one starts the <code>rh</code> that is inside the app, with a list of arguments, and stops it after 60 seconds. You choose the folder or the item as a file, or pick one of your pinned or recent folders from a list. You choose the agent and the file template from lists. Start AI Agent can also have a prompt. There is no field for a command of your own.</p>
 <p data-i18n="doc.shortcuts.p3">These are the English phrases for Siri and Spotlight. The app has them in 30 languages.</p>
 <ul class="phrases" lang="en" dir="ltr">
 <li>Open in terminal with Right Here</li>
@@ -391,7 +391,7 @@ prompt_arg = "--prompt"   # or "positional"</code></pre>
 <li>Create a new file with Right Here</li>
 <li>Copy a path with Right Here</li>
 </ul>
-<p class="beta" data-i18n="doc.shortcuts.tried">The app contains the four actions and their phrases, and tests cover the command that they make. Not tried on a real Mac yet: the actions in Shortcuts and in Spotlight.</p>
+<p class="beta" data-i18n="doc.shortcuts.tried2">The four actions were run in the Shortcuts app. Not tried on a real Mac yet: the actions in Spotlight and with Siri.</p>
 </section>
 
 <section id="sync" aria-labelledby="sync-h">
@@ -447,18 +447,18 @@ rh config sync disable                    # forget the folder; both copies stay<
 
 <section id="terminals" aria-labelledby="terminals-h">
 <h2 id="terminals-h" data-i18n="d.terminals.title">Supported terminals</h2>
-<p data-i18n="doc.terminals.p1b">Right Here has built-in support for six terminals: Ghostty, Terminal, iTerm2, WezTerm, kitty and Alacritty. Each one opens a folder, and starts an agent or a preset in it. Ghostty and Terminal were tried on a real Mac. The others were not, and <code>rh doctor --probe-launch</code> checks yours.</p>
+<p data-i18n="doc.terminals.p1c">Right Here has built-in support for six terminals: Ghostty, Terminal, iTerm2, WezTerm, kitty and Alacritty. Each one opens a folder, and starts an agent or a preset in it. The windows of WezTerm and kitty were not tried yet, and <code>rh doctor --probe-launch</code> checks yours.</p>
 <div class="tablewrap">
 <table>
 <thead><tr><th scope="col" data-i18n="d.terminals.col.terminal">Terminal</th><th scope="col" data-i18n="d.terminals.col.notes">Notes</th></tr></thead>
 <tbody>
 <tr><td>Ghostty</td><td data-i18n="doc.terminals.ghostty">A new window. With <code>terminal_placement = "tab"</code>, a new tab. A command needs Ghostty 1.3 or later.</td></tr>
 <tr><td>Terminal</td><td data-i18n="doc.terminals.terminal">A new window. It cannot start an agent in a folder whose name contains a backslash.</td></tr>
-<tr><td>iTerm2</td><td data-i18n="doc.terminals.iterm">A new window, a tab or a split. It needs iTerm2 3.0 or later. Not tried yet.</td></tr>
+<tr><td>iTerm2</td><td data-i18n="doc.terminals.iterm2">A new window, a tab or a split. It needs iTerm2 3.0 or later.</td></tr>
 <tr><td>WezTerm</td><td data-i18n="doc.terminals.wezterm">A new window. Not tried yet.</td></tr>
 <tr><td>kitty</td><td data-i18n="doc.terminals.kitty">A new window. kitty quits with its last window. Not tried yet.</td></tr>
-<tr><td>Alacritty</td><td data-i18n="doc.terminals.alacritty">A new window. Not tried yet.</td></tr>
-<tr><td>Warp</td><td data-i18n="doc.terminals.warp">A new window. With <code>terminal_placement = "tab"</code>, a new tab. Not tried yet. It cannot start agents.</td></tr>
+<tr><td>Alacritty</td><td data-i18n="doc.terminals.alacritty2">A new window.</td></tr>
+<tr><td>Warp</td><td data-i18n="doc.terminals.warp2">A new window. With <code>terminal_placement = "tab"</code>, a new tab. It cannot start agents. Open Warp once before you use it here: a new Warp shows its welcome and not your folder.</td></tr>
 <tr><td>cmux</td><td data-i18n="doc.terminals.folderonly">It opens the folder. To start agents in it, add it to the config as below.</td></tr>
 </tbody>
 </table>
