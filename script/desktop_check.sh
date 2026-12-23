@@ -44,5 +44,7 @@ try file "Create New" "Template" "Markdown"
 try path "Copy Path" "" ""
 # The saved folder in the sentence instead of the plain one
 "$RH" recents; tail -5 "$HOME/Library/Logs/right-here/rh.log"
-log show --last 8m --style compact --predicate '(process == "RightHere" OR process == "BackgroundShortcutRunner" OR process == "Shortcuts") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "error")' 2>/dev/null | cut -c1-300 | tail -150 > "$OUT/log.txt"
+/usr/bin/log show --last 12m --style compact --predicate '(process == "RightHere" OR process == "BackgroundShortcutRunner" OR process == "Shortcuts" OR process == "linkd" OR process == "siriactionsd" OR process == "amfid" OR process == "launchservicesd" OR process == "runningboardd" OR process == "kernel") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "right here" OR process == "BackgroundShortcutRunner")' 2>/dev/null | cut -c1-420 | tail -4000 > "$OUT/log.txt"
+codesign -dv "$INSTALLED" 2>&1 | grep -E "Signature|TeamIdentifier|flags"
+ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null
 exit 0
