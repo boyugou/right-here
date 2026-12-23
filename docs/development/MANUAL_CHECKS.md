@@ -47,14 +47,7 @@ For each one on your Mac, run `rh doctor --probe-launch`. Then check these by ha
 - Closing the agent leaves a usable shell.
 - For kitty, the app quits with its last window. `rh` starts it as a new process each time.
 
-Warp gets the `warp://action/new_window?path=` link of its documentation (`new_tab` with a tab placement); it cannot start
-agents. With Warp installed, open these folders from the Finder menu, once with `terminal_placement = "window"` and once with
-`"tab"`:
-
-- `it's a "test"`, `a&b#c+d%e`, `日本` and a name with an accented letter. Each opens in that folder.
-- The same with Warp not running: Warp starts and opens the folder.
-
-Right Here hands cmux only a folder. Nothing documents what cmux does with it.
+Warp and cmux open folders and start no agents. Both were tried on 2026-12-23 ([ADR 0025](../decisions/0025-terminal-launch-flags-are-the-documented-ones.md)).
 
 A config entry can start a terminal that has no adapter. The example below shows the shape. It uses the arguments of
 Alacritty's own adapter, so it replaces the built-in one.

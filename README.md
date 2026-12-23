@@ -276,9 +276,9 @@ Right Here has been public since 1.0 (2026-10-29). Config keys and the command l
 
 Tests cover the planning code, the command line, the Quick Actions, the MCP server and the plugin. They use temporary folders and real shells. Each change is also
 tried in the real Finder on macOS 15 and 26: the first setup, the menu, an agent and a preset in Terminal, a Quick Action and the action panel. Agents were started in iTerm2,
-Ghostty and Alacritty, and the actions were run in Shortcuts.
+Ghostty and Alacritty, folders were opened in Warp and cmux, and the actions were run in Shortcuts.
 
-Not tried on a real Mac yet: Warp, cmux, the window of WezTerm and of kitty, the actions in Spotlight, and the panel and config sync in a real iCloud Drive.
+Not tried on a real Mac yet: the window of WezTerm and of kitty, the actions in Spotlight, and the panel and config sync in a real iCloud Drive.
 [`docs/development/MANUAL_CHECKS.md`](docs/development/MANUAL_CHECKS.md) lists what needs a person.
 
 [Build Right Here from source](docs/development/SETUP.md#build-and-install) · [Contributor documentation](docs/INDEX.md) · [Changelog](CHANGELOG.md)

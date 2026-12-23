@@ -238,6 +238,10 @@ folder and types nothing.
 Set `terminal_placement = "tab"`, `"split-right"` or `"split-down"` under `[general]`. This works with Ghostty and iTerm. Warp opens
 a tab, and a window for a split; it cannot start agents.
 
+## Warp shows its welcome and not my folder
+
+A Warp that you never opened stops at "Welcome to Warp" and starts no shell, so the folder is lost. Go through the welcome once, then open the folder again.
+
 ## Quick Actions are missing or out of date
 
 Run `rh install --services`, or press Install or Repair in the setup window. It writes the Quick Actions again from the config. The doctor

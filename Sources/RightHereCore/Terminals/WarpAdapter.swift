@@ -4,9 +4,8 @@ import Foundation
 /// `warp://action/new_window?path=<folder>` and `warp://action/new_tab?path=<folder>` (`warppreview://` for Warp Preview), handed to
 /// the installed Warp with `open -b`. The same page says the scheme cannot run a command, so an agent is refused. It does not say how
 /// Warp reads `path`, so the folder is held to the rule for typed text (no control character) and every byte outside the unreserved
-/// characters and `/` is percent-encoded: an `&` or `#` in a folder name stays part of the folder and cannot add to the request. It has not
-/// yet been tried with a real Warp; `docs/development/MANUAL_CHECKS.md` lists what to look at.
-/// Before this adapter Warp was handed the folder with `open`, which nothing documents.
+/// characters and `/` is percent-encoded: an `&` or `#` in a folder name stays part of the folder and cannot add to the request. A real Warp
+/// decodes the path once and opens such folders (ADR 0025).
 public struct WarpAdapter: TerminalAdapter {
     public let terminalID = "warp"
     public var commandRefusal: LocalizedMessage? { .refusalCannotRunCommandsYet("Warp") }

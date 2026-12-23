@@ -37,7 +37,7 @@ without running any of them, from each terminal's own documentation, its man pag
   for a tab; a split opens a window. It still refuses agents. The page does not say whether `path` is percent-decoded or how Warp
   applies it, so every byte outside RFC 3986's unreserved characters and `/` is percent-encoded (an `&`, `#` or `=` in a name cannot
   add to the request; tested by parsing the link back) and a folder with a control character is refused, as for a terminal that
-  types the folder. Not confirmed: that Warp decodes the path, and what it does when it is not running. MANUAL_CHECKS, section 2.
+  types the folder. Tried in the real Warp since (below).
 - **`open` runs in `/`.** Its man page says a URL that also matches a file path is opened as that file unless `-u` is given, and
   `warp://action/…` read as a path is `warp:/action/…` under the working directory, which a cloned repository could hold; `rh` run
   there would hand Warp a file. Every `open` of the executor now runs in `/`, where no such folder can be made without an
@@ -47,6 +47,17 @@ without running any of them, from each terminal's own documentation, its man pag
 - **cmux stays handed the folder.** Its CLI reference (cmux.com/docs/api) documents `new-workspace` with no folder, `new-split
   --command`, and a socket that by default takes only programs started inside cmux; another program needs the person to set
   `CMUX_SOCKET_MODE`. Nothing documents opening a folder.
+
+## Warp and cmux, tried (2026-12-23)
+
+On machines of GitHub that are thrown away, with `rh run open.app.warp` and `open.app.cmux`, for folders named `Right Here Demo`, `it's a "test"`, `a&b#c+d%e`, `日本 é` and
+`100%25 done`:
+
+- **Warp 0.2026.12.09 on macOS 26** opens a window in each of them, also when it was not running, and a new tab with `terminal_placement = "tab"`. It decodes the path once.
+  After a restart it shows its earlier windows again beside the new one.
+- **A Warp that was never opened starts no shell.** Its window stops at "Welcome to Warp", and the folder is lost. It asks for no account: once the welcome is clicked away,
+  every folder opens. Right Here cannot see this state and says nothing about it; TROUBLESHOOTING does.
+- **cmux 0.65.2 on macOS 15 and 26** opens each folder as a workspace of its one window, also when it was not running.
 
 ## Licence
 

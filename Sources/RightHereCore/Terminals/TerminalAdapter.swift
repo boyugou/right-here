@@ -112,7 +112,7 @@ public struct OpenFolderTerminalAdapter: TerminalAdapter {
 }
 
 extension TerminalSession {
-    /// The folder for a terminal that is handed it with `open` although nothing documents what it does with it (cmux, an `[[app]]` terminal): it may
+    /// The folder for a terminal that is handed it with `open` although nothing documents what it does with it (cmux, which opens a workspace, or an `[[app]]` terminal): it may
     /// type a `cd`, so it is held to the rule for typed text, as Warp is (ADR 0025).
     func requireUndocumentedFolder(_ facts: any SystemFacts) throws -> String {
         let directory = try requireDirectory(facts)
