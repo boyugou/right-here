@@ -9,8 +9,8 @@ public protocol ServicesSettings: Sendable {
 }
 
 public struct LiveServicesSettings: ServicesSettings {
-    private static let key = "NSServicesStatus" as CFString
-    private static let domain = "pbs" as CFString
+    private static var key: CFString { "NSServicesStatus" as CFString }
+    private static var domain: CFString { "pbs" as CFString }
 
     public init() {}
 

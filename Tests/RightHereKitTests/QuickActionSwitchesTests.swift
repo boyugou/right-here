@@ -13,7 +13,6 @@ final class FakeServicesSettings: ServicesSettings {
     }
 
     private static func data(_ status: [String: Any]) -> Data {
-        // swiftlint:disable:next force_try
         try! PropertyListSerialization.data(fromPropertyList: status, format: .xml, options: 0)
     }
 
@@ -31,7 +30,7 @@ final class FakeServicesSettings: ServicesSettings {
 
     /// What the person does in Quick Actions › Customize…: macOS writes the entry, and removes it again.
     func person(switches title: String, on: Bool) throws {
-        var status = status()
+        var status = self.status()
         status[QuickActionSwitches.key(title)] = on ? ["presentation_modes": ["ContextMenu": 1, "FinderPreview": 1, "ServicesMenu": 1, "TouchBar": 0]] : nil
         try setStatus(status)
     }
