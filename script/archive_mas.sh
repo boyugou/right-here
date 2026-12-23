@@ -19,7 +19,9 @@ app_ent=Apps/RightHere/RightHereAppStore.entitlements
 extension_ent=Apps/FinderExtension/FinderExtensionAppStore.entitlements
 
 preflight() {
-  for tool in xcodegen xcodebuild codesign productbuild xcrun security uv; do command -v "$tool" >/dev/null; done
+  for tool in xcodegen xcodebuild codesign productbuild xcrun security uv; do
+    command -v "$tool" >/dev/null || { echo "error: $tool is not installed" >&2; return 1; }
+  done
   [[ -n "$version" && -n "$number" && -f "$app_ent" && -f "$extension_ent" ]]
 }
 

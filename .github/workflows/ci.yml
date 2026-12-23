@@ -92,7 +92,7 @@ jobs:
       - name: App and Finder extension build
         # Not part of the package: ad hoc signed, as script/verify_all.sh does it.
         run: |
-          brew install xcodegen
+          brew install xcodegen uv
           ./script/build_app.sh
           MAS_CHECK_DERIVED_DATA="$PWD/.build/xcode" ./script/archive_mas.sh --check
           mkdir -p "$RUNNER_TEMP/right-here-deployment"
