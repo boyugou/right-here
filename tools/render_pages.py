@@ -836,6 +836,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <h2 id="panel-h" data-i18n="d.panel.title"></h2>
 <p data-i18n="doc.panel.p1"></p>
 <p data-i18n="doc.panel.p2"></p>
+<p data-i18n="doc.panel.find"></p>
 <p data-i18n="doc.panel.p3"></p>
 <p data-i18n="doc.panel.p4"></p>
 </section>
@@ -1005,6 +1006,7 @@ PRIVACY = f"""<main id="main" class="wrap docs privacy">
 <li data-i18n="priv.stores.1"></li>
 <li data-i18n="priv.stores.sync"></li>
 <li data-i18n="priv.stores.folders"></li>
+<li data-i18n="priv.stores.panel"></li>
 <li data-i18n="priv.stores.2"></li>
 </ul></section>
 
