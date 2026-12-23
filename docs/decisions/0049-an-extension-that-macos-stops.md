@@ -67,6 +67,9 @@ round of `next` it did not, and the window brought it back after 5.4 seconds. `p
 The first form of the repair looked once in the first half minute. The check in the real Finder found the extension gone 17 seconds after an opening, so one look is too few: it can
 come before the process ends, and it is given up when the window reads the Mac again at that moment.
 
+With the looks at two-second intervals, the same check met the fault again on macOS 15: the extension was gone when `rh setup` and the opening had ended, and ran 6 seconds later. No
+extension of the experiments came back by itself after more than half a second, so the window did it.
+
 **Updates.** An update registers the extension in the same way. Four machines kept it after each of 39 updates, with a Finder that went on running: a copy in the place of the old
 app, an update from the window and `rh update`. No update that lost the extension has been seen, so 1.5.1 got no patch for it.
 
