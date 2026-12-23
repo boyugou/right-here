@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.1 (2026-12-23)
+
+- **Start agents in iTerm2.** An agent, a new tab and a split now open in iTerm2. They never did: Right Here could only open a window in a folder there.
+- **Type to the agent after a split.** The new half of a split window in iTerm2 has the keyboard.
+- **One window for an agent.** When Terminal is not running, an agent starts in one window. An empty one opened beside it.
+
 ## 1.5.0 (2026-12-22)
 
 - **Update Right Here from its window.** Choose **Right Here → Check for Updates…** or run `rh update`. Right Here downloads the new version, checks that the same developer signed it and that Apple notarized it, replaces itself and opens again.

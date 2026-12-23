@@ -29,11 +29,16 @@ public struct AppleTerminalAdapter: TerminalAdapter {
     }
 
     /// Constant source. The whole line to type arrives as an argument, already quoted and checked.
+    ///
+    /// `launch` starts Terminal without the window it opens by itself. Without it, `do script` opened a second one, and an agent that was started while
+    /// Terminal was not running had an empty window beside it (measured on macOS 15 and 26).
     static let script = """
     on run argv
+        set typedLine to item 1 of argv
         tell application "Terminal"
+            launch
+            do script typedLine
             activate
-            do script (item 1 of argv)
         end tell
     end run
     """

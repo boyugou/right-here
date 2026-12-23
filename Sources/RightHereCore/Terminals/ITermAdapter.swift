@@ -56,33 +56,45 @@ public struct ITermAdapter: TerminalAdapter {
     /// Constant source. The whole line to type and the placement arrive only as arguments.
     /// `write text` types into the user's login shell and sends a newline. Each branch types into the session of what its command returned
     /// (iTerm2's scripting documentation: `create tab` returns the new tab, which it does not say becomes the current one).
+    /// `line` is a word of AppleScript and cannot be set. A variable with that name stopped this script at its first line from 1.0 to 1.5.
+    /// `launch` starts iTerm without a window of its own, and `select` ("make receiver visible and selected") brings what was made to the front: without it
+    /// the keyboard stayed in the old half of a split, and a first window could stand behind Finder's.
     static let script = """
     on run argv
-        set line to item 1 of argv
+        set typedLine to item 1 of argv
         set placement to item 2 of argv
         tell application id "com.googlecode.iterm2"
+            launch
             if placement is "split-right" and (count of windows) > 0 then
                 tell current session of current window
                     set newSession to (split vertically with default profile)
-                    tell newSession to write text line
+                end tell
+                tell newSession
+                    select
+                    write text typedLine
                 end tell
             else if placement is "split-down" and (count of windows) > 0 then
                 tell current session of current window
                     set newSession to (split horizontally with default profile)
-                    tell newSession to write text line
+                end tell
+                tell newSession
+                    select
+                    write text typedLine
                 end tell
             else if placement is "tab" and (count of windows) > 0 then
                 tell current window
                     set newTab to (create tab with default profile)
                     tell current session of newTab
-                        write text line
+                        write text typedLine
                     end tell
                 end tell
+                tell newTab to select
             else
                 set targetWindow to (create window with default profile)
                 tell current session of targetWindow
-                    write text line
+                    write text typedLine
                 end tell
+                tell targetWindow to select
             end if
             activate
         end tell

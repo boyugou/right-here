@@ -36,8 +36,9 @@
 
 **Terminals**
 
-- Tried on a real Mac: Ghostty (1.3 and later for commands; window and tab) and Terminal.
-- Built in, not tried yet: iTerm2 (3.0 and later, with tabs and splits), WezTerm, kitty and Alacritty. `rh doctor --probe-launch` checks yours.
+- Tried from the real Finder on macOS 15 and 26: Terminal, iTerm2 (3.0 and later) and Ghostty (1.3 and later for commands), both with tabs and splits, and
+  Alacritty.
+- Built in, not tried yet: WezTerm and kitty. `rh doctor --probe-launch` checks yours.
 - Warp opens a window or tab in a folder through the `warp://` links its documentation gives (not tried yet); it cannot run a
   command. cmux is handed the folder. A config entry (`open_args`, `run_args`) can make any terminal start agents.
 
@@ -63,7 +64,7 @@
 terminals.
 
 - Try a click on items in Desktop, Documents and Downloads, and the first Automation prompt on a new Mac.
-- Try iTerm2, WezTerm, kitty, Alacritty and Warp on a real Mac. Agents in Warp (only through a saved Tab Config) and in cmux (its
+- Try WezTerm, kitty and Warp on a real Mac. Agents in Warp (only through a saved Tab Config) and in cmux (its
   socket takes outside programs only when the person allows it) wait for someone who uses them (ADR 0025).
 - The cask in Homebrew's own repository, so that `brew install --cask right-here` works. Homebrew takes a package that its author
   submits once the repository is 30 days old (from 2026-11-28) and has 225 stars, 90 forks or 90 watchers (75, 30 or 30 when someone
