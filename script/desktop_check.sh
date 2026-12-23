@@ -1,34 +1,37 @@
 #!/usr/bin/env bash
-# EXPERIMENT, never merged: does Finder lose the menu when the app is opened for the first time after rh setup?
+# EXPERIMENT, never merged: how often does Finder end up without the extension when the app is opened right after rh setup, and what brings it back?
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/desktop/common.sh"
 swiftc -O "$ROOT/script/desktop/pointer.swift" -o "$POINTER"
 DEMO="$HOME/Right Here Demo"; mkdir -p "$DEMO"; printf 'n\n' > "$DEMO/Notes.txt"
-defaults write com.apple.finder FXPreferredViewStyle -string Nlsv; killall Finder; sleep 5
-ditto "$APP" "$INSTALLED"; install_agent
-look() {
-  echo "-- $1 at $(date +%H:%M:%S)"; pluginkit -m -A -D -v -p com.apple.FinderSync -i com.boyugou.righthere.FinderExtension; pgrep -lf FinderExtension.appex | cut -c1-120
-  open "${2:-$DEMO}"; sleep 3; click_words "$1-item" "${3:-Notes.txt}" right-click; sleep 2; shot "$1"
-  if "$POINTER" text "$OUT/$1.png" "Open in Terminal" > /dev/null 2>&1; then echo "RESULT $1: menu"; else echo "RESULT $1: NO MENU"; fi
-  "$POINTER" key 53; sleep 1
-}
-places() {
-  look "$1-desktop" "$HOME/Desktop/Desk Demo" Desk.txt; look "$1-downloads" "$HOME/Downloads/Loads Demo" Loads.txt; look "$1-documents" "$HOME/Documents/Docs Demo" Docs.txt
-}
-for p in Desktop/Desk Downloads/Loads Documents/Docs; do mkdir -p "$HOME/$p Demo"; printf 'n\n' > "$HOME/$p Demo/${p#*/}.txt"; done
-START="$(date '+%Y-%m-%d %H:%M:%S')"
-state() { echo "-- state $1 at $(date +%H:%M:%S)"; pluginkit -m -A -D -v -p com.apple.FinderSync -i com.boyugou.righthere.FinderExtension | cut -c1-150; pgrep -lf FinderExtension.appex | cut -c1-120; }
-# Exactly what left Finder without the menu once (run 51350977868)
-"$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null; state setup
-open "$INSTALLED"; sleep 8; state open; killall RightHere; sleep 2; state killed
-look 20-desktop "$HOME/Desktop/Desk Demo" Desk.txt
-look 21-downloads "$HOME/Downloads/Loads Demo" Loads.txt
-look 22-home
-"$RH" doctor > "$OUT/doctor-1.txt"; grep -i "extension\|finder" "$OUT/doctor-1.txt"
-sleep 60; look 23-later
-open "$INSTALLED"; sleep 10; shot 24-window; killall RightHere; sleep 2; look 25-app-opened-again
-"$RH" setup > /dev/null; sleep 3; look 26-setup-again
-killall Finder; sleep 6; look 27-finder-again
-"$RH" doctor > "$OUT/doctor-2.txt"
-/usr/bin/log show --start "$START" --style compact --predicate 'subsystem BEGINSWITH "com.boyugou.righthere" OR process == "pkd" OR (process == "Finder" OR process == "RightHere" OR process == "FinderExtension" OR process == "runningboardd" OR process == "ExtensionFoundation") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-360 | tail -1500 > "$OUT/log.txt"
+defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
+install_agent
+ID=com.boyugou.righthere.FinderExtension
+running() { pgrep -f FinderExtension.appex/Contents/MacOS > /dev/null; }
+records() { pluginkit -m -A -D -v -p com.apple.FinderSync -i $ID | cut -c1-150; }
+waits() { for ((i = 0; i < $1; i++)); do running && { echo "$2 after $i s"; return 0; }; sleep 1; done; echo "$2: NOT after $1 s"; return 1; }
+START="$(date '+%Y-%m-%d %H:%M:%S')"; BAD=0
+for round in $(seq 1 24); do
+  "$RH" uninstall > /dev/null 2>&1; rm -rf "$INSTALLED" "$HOME/.config/right-here"; sleep 1
+  killall Finder; sleep 4
+  ditto "$APP" "$INSTALLED"
+  "$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null
+  # 0 to 3.5 seconds between the setup and the first start of the app
+  pause="$(python3 -c "print(($round - 1) % 8 * 0.5)")"; sleep "$pause"
+  running && first=yes || first=no
+  open "$INSTALLED"; sleep 7; killall RightHere; sleep 1
+  open "$DEMO"; sleep 2
+  if running; then echo "ROUND $round pause $pause, running after setup: $first: ok"; continue; fi
+  BAD=$((BAD + 1)); echo "ROUND $round pause $pause, running after setup: $first: NO EXTENSION at $(date +%H:%M:%S)"; records
+  click_words "bad-$round-item" Notes.txt right-click; sleep 2; shot "bad-$round"; "$POINTER" key 53
+  waits 20 "  by itself" && continue
+  case $((BAD % 3)) in
+    1) pluginkit -e ignore -i $ID; sleep 1; pluginkit -e use -i $ID; waits 8 "  off and on" && continue ;;
+    2) pluginkit -a "$INSTALLED/Contents/PlugIns/FinderExtension.appex"; pluginkit -e use -i $ID; waits 8 "  registered again" && continue ;;
+    0) open "$INSTALLED"; waits 8 "  app opened again" && { killall RightHere; continue; } ;;
+  esac
+  killall Finder; sleep 3; open "$DEMO"; waits 8 "  Finder again"
+done
+echo "RESULT bad rounds: $BAD of 24"
+/usr/bin/log show --start "$START" --style compact --predicate 'process == "pkd" OR process == "lsd" AND eventMessage CONTAINS[c] "righthere" OR process == "Finder" AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync" OR eventMessage CONTAINS[c] "PlugIn")' 2>/dev/null | cut -c1-330 | tail -6000 > "$OUT/log.txt"
 exit 0

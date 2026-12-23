@@ -147,7 +147,7 @@ jobs:
       matrix:
         runner: [macos-15, macos-26]
         check: [check]
-        attempt: [1, 2]
+        attempt: [1]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
