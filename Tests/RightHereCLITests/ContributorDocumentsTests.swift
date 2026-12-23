@@ -98,7 +98,9 @@ struct ContributorDocumentsTests {
                 "HOME": root.path,
                 // What a Mac with only the Command Line Tools looks like to `/usr/bin/xcodebuild`: the shim is there and refuses.
                 "DEVELOPER_DIR": root.appendingPathComponent("no-xcode").path,
-                "SIGN_IDENTITY": "-"
+                "SIGN_IDENTITY": "-",
+                // Without waiting for a build of this Mac (script/heavy.sh).
+                "HEAVY_LOCK_HELD": "1"
             ]
             let err = Pipe()
             process.standardOutput = Pipe()
@@ -148,6 +150,35 @@ struct ContributorDocumentsTests {
         #expect(result.status != 0)
         #expect(result.error.contains("AGENTS.md"))
         #expect(!gate.started.contains("swift build"))
+    }
+
+    /// Two heavy commands of one Mac run one after the other, with the arguments and the exit status they have without the queue.
+    @Test func aHeavyCommandWaitsForTheOneBeforeIt() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("rh-heavy-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let log = folder.appendingPathComponent("log")
+        func start(_ name: String) throws -> Process {
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/bin/bash")
+            process.arguments = [Self.repository.appendingPathComponent("script/heavy.sh").path, "/bin/bash", "-c",
+                                 #"echo "start $1" >> "$2"; sleep 0.3; echo "end $1 $JOBS" >> "$2"; exit 7"#, "test", name, log.path]
+            process.environment = ["PATH": "/usr/bin:/bin", "HOME": folder.path, "HEAVY_LOCK_FOLDER": folder.path]
+            process.standardError = FileHandle.nullDevice
+            try process.run()
+            return process
+        }
+        let commands = [try start("it's one"), try start("it's two")]
+        for command in commands {
+            command.waitUntilExit()
+            #expect(command.terminationStatus == 7)
+        }
+        let lines = try String(contentsOf: log, encoding: .utf8).split(separator: "\n").map(String.init)
+        #expect(lines.count == 4)
+        for pair in [lines.prefix(2), lines.suffix(2)] {
+            let name = try #require(pair.first).dropFirst("start ".count)
+            #expect(Array(pair) == ["start \(name)", "end \(name) 4"])
+        }
     }
 
     /// `verify_public_safety.sh` read only `git ls-files`, so a new file passed until it was staged: run before `git add`, the check said

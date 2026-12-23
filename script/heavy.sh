@@ -12,7 +12,8 @@ set -euo pipefail
 if [[ "${CI:-}" == true || -n "${HEAVY_LOCK_HELD:-}" ]]; then exec "$@"; fi
 
 # The folder of this account for temporary files, also when a caller has a TMPDIR of its own. The name says nothing of this project: another one can use the same lock.
-folder="$(getconf DARWIN_USER_TEMP_DIR)"
+# A test gives a folder of its own.
+folder="${HEAVY_LOCK_FOLDER:-$(getconf DARWIN_USER_TEMP_DIR)}"
 lock="$folder/heavy-build.lock"
 holder="$folder/heavy-build.holder"
 export HEAVY_LOCK_HELD=1 JOBS="${JOBS:-4}"
