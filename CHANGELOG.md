@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0 (2026-12-22)
 
 - **Update Right Here from its window.** Choose **Right Here → Check for Updates…** or run `rh update`. Right Here downloads the new version, checks that the same developer signed it and that Apple notarized it, replaces itself and opens again.
 - **Hear about updates, if you want to.** Right Here asks whether it may look for updates once a day. It makes no connection until you say yes. When there is one, the last line of the Finder menu opens it.

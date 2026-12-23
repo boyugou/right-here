@@ -3,7 +3,7 @@
 # Homebrew cask for the app (Finder extension, rh inside). The source of Casks/right-here.rb in the tap
 # boyugou/homebrew-tap: script/publish_release.sh fills the version and the DMG's checksum and copies the file there.
 cask "right-here" do
-  version "1.4.6"
+  version "1.5.0"
   sha256 "f3a1d75f2b27205ca6e1f73bb58ee2764a2943ea20f9e682839682b12931166a"
 
   url "https://github.com/boyugou/right-here/releases/download/v#{version}/Right-Here-#{version}.dmg"
@@ -42,7 +42,7 @@ cask "right-here" do
     `rh setup` can be run again at any time, and `rh doctor` checks everything.
 
     Right Here updates itself: choose Right Here > Check for Updates, or run `rh update`.
-    After `brew upgrade --greedy`, open Right Here once: replacing the app makes macOS forget the Finder
-    extension, and the app registers it again, with your choice to use it or not.
+    After `brew upgrade --cask right-here`, open Right Here once: replacing the app makes macOS forget the
+    Finder extension, and the app registers it again, with your choice to use it or not.
   EOS
 end
