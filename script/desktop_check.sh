@@ -126,9 +126,26 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   sleep 3
   pbpaste | tee "$OUT/copied.txt"
   echo
+  ! pgrep -l RightHerePanel || FAULTS+=("the action panel still runs after its action")
+
+  log "The action panel is put away: with its key, and with a click elsewhere"
+  press_panel_key
+  sleep 3
+  pgrep -q RightHerePanel || FAULTS+=("the action panel did not open again")
+  press_panel_key
+  sleep 2
+  ! pgrep -l RightHerePanel || FAULTS+=("the key did not put the open action panel away")
+  press_panel_key
+  sleep 3
+  "$POINTER" click $((X + WIDTH - 160)) $((Y + HEIGHT - 20))
+  sleep 2
+  if pgrep -l RightHerePanel; then
+    FAULTS+=("a click elsewhere did not put the action panel away")
+    shot 09b-panel-stays
+    pkill RightHerePanel || true
+  fi
   /usr/bin/log show --last 5m --style compact --predicate "$PANEL_LOG" | tee "$OUT/panel-log.txt"
   [[ "$(cat "$OUT/copied.txt")" == "$DEMO/"* ]] || FAULTS+=("the action panel did not copy the path of the selected file")
-  ! pgrep -l RightHerePanel || FAULTS+=("the action panel still runs after its action")
 fi
 
 # A published version that has a newer one after it is updated from its window, as a person does it.

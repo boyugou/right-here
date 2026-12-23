@@ -1,6 +1,6 @@
 # 0045: A panel for the places where Finder shows no menu
 
-Date: 2026-12-22. Status: accepted, built on `next/1.6`, not released: see the open fault.
+Date: 2026-12-22. Status: accepted, built on `next`, not released yet.
 
 ## Decision
 
@@ -40,21 +40,19 @@ Measured on CI machines with macOS 15 and macOS 26, with a small app that does o
 
 Not measured: the panel in a real iCloud Drive, for which a CI machine has no account. A service of Finder does not depend on the folder.
 
-## Open fault: no key reaches the panel after macOS's question
+## What the check in the real Finder found
 
-The first time, macOS asks whether Right Here may control Finder. After the answer the panel is in front and shows the right thing, and no key reaches
-it, on macOS 15 and macOS 26, after "Allow" as after "Don't Allow". Escape does not close it and no action can be run. Every person meets this at the first use, so
-1.6 must not be released with it. No run has yet shown an action started from the panel in the real Finder.
+[The check on a CI machine](0044-the-real-finder-in-ci.md) starts the panel with its key, answers macOS's question, types and presses Return.
 
-What is known (CI runs 51233692243, 51237726277 and 51239596876, 2026-12-22):
+| Found | Cause | Now |
+| --- | --- | --- |
+| After macOS's question no key did anything in the panel, on macOS 15 and 26. | The check itself. It sent Shift-Command-L and never let go of Shift and Command, so each later key was a Shift-Command key. | Each event of `script/desktop/pointer.swift` says which modifier keys are down. |
+| On macOS 26 no letter arrived in the search field, and Return ran the first action. | The panel gets the keyboard a moment after it is in front. SwiftUI's focus was asked for before that and was lost. | The panel makes the field its first responder when it becomes the key window (`ActionPanel.becomeKey`). |
+| On macOS 15 a panel could lose the keyboard 17 ms after it took it back. | The answer can arrive while macOS's question is still the frontmost app. | The panel waits until the question is gone, 2 seconds at most (`PermissionQuestion`). |
+| "text" ran Open With TextEdit and not New File: Text Document. | The start of a title counted the same for a whole word and for a part of one. | A word that is typed to its end is closer (`ActionSearch`). |
 
-- The process does not hang. A sample taken in that state shows its main thread waiting for events.
-- A click on the search field does not help. In a small app with the same kind of panel it does, so the difference is in the panel's own code. The cause is not known.
-- There is a race as well, seen in the small app on macOS 15. An answer can arrive while macOS's question is still the frontmost app. A panel that asks for the keyboard
-  at that moment has it for 17 ms and then loses it. Asking half a second later worked in each of the four cases tried. Waiting until Finder is the frontmost app again fits
-  the logs and has not been tried by itself.
-
-`script/desktop_check.sh` fails while the fault is there. The small app is on the local branch `experiment/keyboard`.
+The first row stood here for some hours as a serious fault of the panel. The pictures had the answer from the start: the search field had the focus and
+stayed empty while six keys arrived, and Finder had gone to its Computer window, which is Shift-Command-C.
 
 ## Alternatives
 
