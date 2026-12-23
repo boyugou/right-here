@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Asking Finder what is selected (the MCP tool and `rh`) says that macOS refused to let Right Here control Finder. It answered that nothing was selected.
+- The same question gives the Desktop when the Desktop is in front of an open Finder window. It gave the window's folder.
+
 ## 1.5.0 (2026-12-22)
 
 - **Update Right Here from its window.** Choose **Right Here → Check for Updates…** or run `rh update`. Right Here downloads the new version, checks that the same developer signed it and that Apple notarized it, replaces itself and opens again.
