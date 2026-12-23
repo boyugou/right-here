@@ -22,19 +22,17 @@ public struct GitHubReleases: ReleaseSource {
 
     public func latest() async throws -> AppRelease? {
         try refuseUnderTest()
-        var request = URLRequest(url: AppRelease.latestURL)
-        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         let session = Self.session(resourceTimeout: 20)
         defer { session.finishTasksAndInvalidate() }
         do {
-            let (bytes, response) = try await session.bytes(for: request, delegate: RedirectGuard())
+            let (bytes, response) = try await session.bytes(for: URLRequest(url: AppRelease.latestURL), delegate: RedirectGuard())
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError.unreachable }
             var data = Data()
             for try await byte in bytes {
                 data.append(byte)
                 guard data.count <= Self.answerLimit else { throw UpdateError.unreachable }
             }
-            return AppRelease(gitHubAnswer: data)
+            return AppRelease(description: data)
         } catch is CancellationError {
             throw CancellationError()
         } catch {
@@ -86,7 +84,7 @@ public struct GitHubReleases: ReleaseSource {
 class RedirectGuard: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
     static func allows(_ url: URL?) -> Bool {
         guard let url, url.scheme == "https", let host = url.host()?.lowercased() else { return false }
-        return host == "github.com" || host == "api.github.com" || host.hasSuffix(".githubusercontent.com")
+        return host == "github.com" || host.hasSuffix(".githubusercontent.com")
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest) async -> URLRequest? {

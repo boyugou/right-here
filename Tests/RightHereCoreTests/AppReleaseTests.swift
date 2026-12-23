@@ -4,45 +4,39 @@ import Testing
 
 @Suite("Releases and the record of updates")
 struct AppReleaseTests {
-    private func answer(tag: String = "v1.5.0", asset: String = "Right-Here-1.5.0.dmg", size: Int = 15_000_000, extra: String = "", body: String = "- New.") throws -> AppRelease? {
-        let text = try String(decoding: JSONEncoder().encode(body), as: UTF8.self)
-        return AppRelease(gitHubAnswer: Data("""
-        {"tag_name": "\(tag)", "body": \(text)\(extra), "assets": [
-          {"name": "Right-Here.dmg", "size": 1, "browser_download_url": "https://example.org/a"},
-          {"name": "\(asset)", "size": \(size), "browser_download_url": "https://example.org/b"}]}
-        """.utf8))
+    private func release(version: String = "1.5.0", size: Int = 15_000_000, notes: String = "- New.", rest: String = ", \"macos\": \"15.0\"") throws -> AppRelease? {
+        let text = try String(decoding: JSONEncoder().encode(notes), as: UTF8.self)
+        return AppRelease(description: Data("{\"version\": \"\(version)\", \"notes\": \(text), \"size\": \(size)\(rest)}".utf8))
     }
 
-    @Test func theAddressesAreMadeFromTheVersionAndNotTakenFromTheAnswer() throws {
-        let release = try #require(try answer())
-        #expect(release.version == "1.5.0")
-        #expect(release.size == 15_000_000)
+    @Test func theAddressesAreMadeFromTheVersion() throws {
+        let release = try #require(try release())
+        #expect(release == AppRelease(version: "1.5.0", notes: "- New.", minimumSystem: AppVersion("15.0"), size: 15_000_000))
         #expect(release.imageURL.absoluteString == "https://github.com/boyugou/right-here/releases/download/v1.5.0/Right-Here-1.5.0.dmg")
         #expect(release.pageURL.absoluteString == "https://github.com/boyugou/right-here/releases/tag/v1.5.0")
+        // Not GitHub's API, which refuses an address after 60 questions in an hour, whoever asked them.
+        #expect(AppRelease.latestURL.absoluteString == "https://github.com/boyugou/right-here/releases/latest/download/release.json")
     }
 
     @Test func aReleaseThatCannotBeInstalledIsNone() throws {
-        #expect(try answer(extra: ", \"draft\": true") == nil)
-        #expect(try answer(extra: ", \"prerelease\": true") == nil)
-        #expect(try answer(tag: "1.5.0") == nil)
-        #expect(try answer(asset: "Right-Here-1.4.6.dmg") == nil)
-        #expect(try answer(size: 0) == nil)
-        #expect(try answer(size: AppRelease.largestImage + 1) == nil)
-        #expect(AppRelease(gitHubAnswer: Data("no".utf8)) == nil)
+        #expect(try release(size: 0) == nil)
+        #expect(try release(size: AppRelease.largestImage + 1) == nil)
+        #expect(AppRelease(description: Data("no".utf8)) == nil)
+        #expect(AppRelease(description: Data("{\"version\": \"1.5.0\"}".utf8)) == nil)
     }
 
-    @Test(arguments: ["1.5", "1.5.0.1", "1.5.0-beta", "1.05.0", "1..0", "../1.0", "1.5.0 ", "１.5.0", "12345.0.0", ""]) func aVersionIsThreeNumbers(text: String) throws {
+    @Test(arguments: ["1.5", "1.5.0.1", "1.5.0-beta", "1.05.0", "1..0", "../1.0", "1.5.0 ", "１.5.0", "12345.0.0", "v1.5.0", ""]) func aVersionIsThreeNumbers(text: String) throws {
         #expect(!AppRelease.isVersion(text))
-        #expect(try answer(tag: "v" + text, asset: "Right-Here-\(text).dmg") == nil)
+        #expect(try release(version: text) == nil)
     }
 
-    @Test func theNotesEndWhereTheLinesOnHowToUpdateBegin() throws {
-        let release = try #require(try answer(body: "- One.\r\n- Two.\r\n\r\n<!-- right-here macos=15.0 -->\r\nTo update, quit Right Here."))
-        #expect(release.notes == "- One.\n- Two.")
-        #expect(release.minimumSystem == AppVersion("15.0"))
-        let plain = try #require(try answer(body: "- One."))
-        #expect(plain.notes == "- One.")
-        #expect(plain.minimumSystem == nil)
+    @Test func aReleaseCanLeaveOutTheOldestMacOS() throws {
+        #expect(try #require(try release(rest: "")).minimumSystem == nil)
+    }
+
+    @Test func notesOfAnyLengthAreCut() throws {
+        let long = try #require(try release(notes: "\n" + String(repeating: "a", count: AppRelease.longestNotes + 10)))
+        #expect(long.notes.count == AppRelease.longestNotes - 1)
     }
 
     @Test func onlyANewerVersionThatWasNotSkippedIsOffered() {

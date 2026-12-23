@@ -25,6 +25,11 @@ line away.
 The copy takes the place of the app in one step (`renamex_np` with `RENAME_SWAP`). What is in place is checked again, and the old app
 comes back when that fails. The addresses are made from the version number and never taken from GitHub's answer.
 
+**The answer is a file of the release.** `script/publish_release.sh` attaches `release.json` to each release, and `rh` and the window read it from
+`releases/latest/download/`. 1.5.0 and 1.5.1 asked GitHub's API. The API answers one network address 60 times an hour, and an office, a proxy or a VPN
+shares one, so the check can fail there. It did on a CI machine on 2026-12-23, whose address other machines of GitHub share. A download has no such limit. It is a request to the same place, and it is
+trusted as little.
+
 **One module has the network code.** `RightHereUpdates` is linked by the app and `rh`. The Finder extension, the MCP server and the App
 Store edition do not link it, and `script/verify_package_contract.py` fails when one does or when network code appears elsewhere.
 
@@ -38,6 +43,8 @@ published. Those releases fix faults of the Finder menu. A person who has to com
 
 ## Alternatives
 
+- **GitHub's API with an account's token.** It allows more questions. The app would then hold a credential, or ask people for one.
+- **A file on the website.** It has no limit either. It would be a second place that a release has to change, and could name a version that is not there.
 - **Sparkle.** It is the usual framework, and it solves more than this app needs: feeds, deltas, installers with administrator rights,
   and helper programs inside the bundle. It brings a second signing key to keep, and an appcast to publish beside the GitHub release.
   Apple's signature and notarization already say who made the file. The code here is about 400 lines with tests for each refusal.

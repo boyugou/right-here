@@ -73,8 +73,10 @@ Then it does these steps, and stops if a notarization fails or is not accepted:
 2. It compares the team that signed the DMG with the one that signed the latest release. Installed copies refuse an update of another team. Then it
    tags `v<version>`. The tag, the commit in the tap and the one on the website carry the name and the noreply address of the released commit, never the one in git’s own settings.
 3. It makes the GitHub release, with the versioned DMG, its checksum, an identical copy named `Right-Here.dmg` for the website’s permanent download link, and the section of `CHANGELOG.md` as its notes.
-   Installed copies offer this release from that moment, and show the notes up to the hidden comment `<!-- right-here macos=15.0 -->`. A Mac with an
-   older macOS than the comment names is not offered it. Write each item of the changelog so that it reads well in the app.
+   Installed copies offer this release from that moment. They read `release.json`, which the script attaches: the version, the changes, the oldest macOS and
+   the size of the DMG. A release without that file stops every update check. The script asks for it as an installed copy does, and says when it is wrong. 1.5.0
+   and 1.5.1 read GitHub's description of the release instead, up to the hidden comment `<!-- right-here macos=15.0 -->`. Write each item of the changelog so
+   that it reads well in the app.
 4. It puts a "superseded" banner on the release that `SUPERSEDES` names.
 5. It writes the new version and the DMG's checksum into `packaging/homebrew/right-here.rb`, and the tag and the checksum of GitHub's
    source archive of the tag into `rh.rb`.

@@ -9,6 +9,7 @@
 - **Work on the Desktop.** The same question gives the Desktop when it is in front of an open Finder window. It gave the window's folder.
 - **Find the permission of a Quick Action.** When macOS stops one, the alert names the line to allow under Automation, which is not Right Here's.
 - **Start agents from nushell.** When it is your login shell, Right Here finds your agents, and Terminal and iTerm2 start them. They showed an error about `&&`. WezTerm, kitty and Alacritty keep the window open when an agent fails.
+- **Check for updates from a shared network.** In an office or behind a proxy the check could fail, since GitHub answers one network address only 60 times an hour. Right Here now reads the newest version from a file of the release, which has no such limit.
 - **Read your choices before Set Up.** The first page of the window shows the full names of the terminal and the editor. macOS 15 cut them to three letters.
 
 ## 1.5.1 (2026-12-23)

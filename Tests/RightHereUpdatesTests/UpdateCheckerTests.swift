@@ -90,6 +90,7 @@ struct UpdateCheckerTests {
         #expect(allows("https://release-assets.githubusercontent.com/x"))
         #expect(allows("https://github.com/x"))
         #expect(!allows("http://github.com/x"))
+        #expect(!allows("https://api.github.com/x"))
         #expect(!allows("https://github.com.example.org/x"))
         #expect(!allows("https://examplegithubusercontent.com/x"))
         #expect(!allows("file:///etc/passwd"))

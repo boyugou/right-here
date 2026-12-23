@@ -80,8 +80,10 @@ REPO_URL="$(gh repo view --json url -q .url)"
 sed -i '' -E "s#\]\(([^):\#][^):]*)\)#](${REPO_URL}/blob/${TAG}/\1)#g" "$NOTES"
 [[ -s "$NOTES" ]] || fail "the CHANGELOG section of $VERSION is empty or missing"
 TITLE="${RELEASE_TITLE:-Right Here $VERSION}"
-# What every release says beside its own changes: who can run it and how to update. The comment, which GitHub does not show, ends the part that the app shows
-# (AppRelease.marker) and says which macOS the release needs, so that an older Mac is not offered it.
+CHANGES="$RELEASE_WORK/changes.md"
+cp "$NOTES" "$CHANGES"
+# What every release says beside its own changes: who can run it and how to update. Right Here 1.5 reads the notes through GitHub's API: the comment, which GitHub
+# does not show, ends the part that it shows and says which macOS the release needs. Later versions read release.json.
 MINIMUM_SYSTEM="$(sed -nE 's/^ *macOS: *"([0-9.]+)".*/\1/p' project.yml | head -n 1)"
 [[ "$MINIMUM_SYSTEM" =~ ^[0-9]+\.[0-9]+$ ]] || fail "no macOS deployment target in project.yml"
 printf '\n%s\n\n%s\n' "<!-- right-here macos=$MINIMUM_SYSTEM -->" "Needs a Mac with Apple silicon and macOS $MINIMUM_SYSTEM or later. From 1.5.0 on, Right Here updates itself: choose Right Here → Check for Updates…, or run \`rh update\`. From an older version, quit Right Here, replace the app with the one in the DMG and open it again." >> "$NOTES"
@@ -137,12 +139,25 @@ TEAM="$(team_of "$RELEASE_WORK/Right-Here-${PREVIOUS#v}.dmg")"
 
 # GitHub resolves /releases/latest/download/ by the exact asset name. The tap uses the versioned file.
 cp "$DMG" "$RELEASE_WORK/Right-Here.dmg"
+# What installed copies read to learn of this version (AppRelease).
+jq -n --arg version "$VERSION" --rawfile notes "$CHANGES" --arg macos "$MINIMUM_SYSTEM" --argjson size "$(stat -f %z "$DMG")" \
+  '{version: $version, notes: $notes, macos: $macos, size: $size}' > "$RELEASE_WORK/release.json"
 
 log "Tagging and publishing $TAG"
 check_source
 git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" tag -a "$TAG" "$SOURCE" -m "Right Here $VERSION"
 git push origin "$TAG"
-gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" "$SYMBOLS#Symbols for reading crash reports" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
+gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" "$SYMBOLS#Symbols for reading crash reports" \
+  "$RELEASE_WORK/release.json#For the update check of Right Here" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
+
+log "Asking for the newest version as an installed copy does"
+OFFERED=""
+for ((attempt = 0; attempt < 12; attempt++)); do
+  OFFERED="$(curl -fsSL "https://github.com/$REPOSITORY/releases/latest/download/release.json" | jq -r .version || true)"
+  [[ "$OFFERED" == "$VERSION" ]] && break
+  sleep 5
+done
+[[ "$OFFERED" == "$VERSION" ]] || echo "error: release.json of the newest release names version \"$OFFERED\"; going on" >&2
 
 if [[ -n "${SUPERSEDES:-}" ]]; then
   log "Marking $SUPERSEDES as superseded"
@@ -183,3 +198,4 @@ log "Publishing the matching website download and update guide"
 
 echo "published: $(gh release view "$TAG" --json url -q .url)"
 echo "$TAP has right-here and rh $VERSION. packaging/homebrew has them too: look at the change, commit it and push." >&2
+[[ "$OFFERED" == "$VERSION" ]] || fail "installed copies are not offered $VERSION: attach a right release.json to $TAG"

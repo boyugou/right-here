@@ -252,8 +252,16 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
 fi
 
 # A published version that has a newer one after it is updated from its window, as a person does it.
-NEWEST="$("$RH" update --check --json | plutil -extract newest raw -o - - || true)"
-[[ "$NEWEST" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || NEWEST=""
+NEWEST=""
+for _ in {1..5}; do
+  ANSWER="$("$RH" update --check --json || true)"
+  echo "$ANSWER"
+  # 1.5 asks GitHub's API, which answers one network address 60 times an hour. The machines of GitHub share theirs.
+  [[ "$ANSWER" == *updateAvailable* ]] && break
+  sleep 45
+done
+[[ "$ANSWER" == *updateAvailable* ]] || FAULTS+=("GitHub did not say which version is the newest")
+if [[ "$ANSWER" =~ \"newest\"\ *:\ *\"([0-9]+\.[0-9]+\.[0-9]+)\" ]]; then NEWEST="${BASH_REMATCH[1]}"; fi
 [[ -z "$NEWEST" ]] || "$RH" config set updates.check true
 
 log "The window"
