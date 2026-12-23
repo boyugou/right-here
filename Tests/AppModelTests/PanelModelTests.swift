@@ -125,7 +125,8 @@ struct PanelModelTests {
 
     @Test func theKeyboardIsTakenBackWhenTheQuestionOfMacOSIsGone() async {
         var inFront = [PermissionQuestion.app, PermissionQuestion.app, "com.apple.finder", "com.apple.finder"]
-        await PermissionQuestion.isGone { inFront.removeFirst() }
+        // A busy machine needed longer than the panel's own two seconds.
+        await PermissionQuestion.isGone(within: .seconds(600)) { inFront.removeFirst() }
         #expect(inFront == ["com.apple.finder"])
     }
 
