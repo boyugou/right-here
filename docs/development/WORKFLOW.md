@@ -29,6 +29,8 @@ The reasons and the measurements are in [ADR 0046](../decisions/0046-development
 
 - **Push in batches.** One push for one finished piece of work. A new push stops the run of the one before it.
 - **Go on while CI runs.** Do not wait for it. When it fails, fix that before anything else.
+- **CI is shared too.** The account has five macOS machines at a time for all its projects, and one push to `next` uses up to three. So the mutation check uses two, and a
+  check in Finder of an app that is built already (`-f desktop=<number of its run>`) is better than a new build.
 - **Do not repeat on this Mac what CI does.** The whole gate on this Mac is for a release and for a time without CI.
 
 ## Several sessions on one Mac

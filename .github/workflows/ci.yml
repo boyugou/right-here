@@ -184,6 +184,8 @@ jobs:
     if: ${{ inputs.mutations }}
     strategy:
       fail-fast: false
+      # An account has five macOS machines at a time, and its other projects need some of them.
+      max-parallel: 2
       matrix:
         part: [1, 2, 3, 4]
     runs-on: macos-26
