@@ -241,7 +241,7 @@ extension LocalizedMessage {
     public static var appClearSearch: LocalizedMessage { LocalizedMessage(.appClearSearch) }
     /// If Desktop or Documents syncs with iCloud, try a folder outside iCloud Drive.
     public static var appCloudFolderLocalHint: LocalizedMessage { LocalizedMessage(.appCloudFolderLocalHint) }
-    /// Or press %@ to find an action by name. This also works in iCloud Drive, including a synced Desktop or Documents folder.
+    /// Or press %1$@ to find an action by name. This also works in iCloud Drive, including a synced Desktop or Documents folder.
     public static func appCloudFolderPanel(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appCloudFolderPanel, [argument1]) }
     /// In iCloud Drive, including a synced Desktop or Documents folder, right-click the folder and choose Quick Actions.
     public static var appCloudFolderQuickActions: LocalizedMessage { LocalizedMessage(.appCloudFolderQuickActions) }
@@ -487,6 +487,8 @@ extension LocalizedMessage {
     public static func appOtherCopyBody(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appOtherCopyBody, [argument1]) }
     /// This is not the copy of Right Here to keep
     public static var appOtherCopyTitle: LocalizedMessage { LocalizedMessage(.appOtherCopyTitle) }
+    /// Press %1$@ in Finder and type a few letters to find these actions. To use another key, go to System Settings › Keyboard › Keyboard Shortcuts › Services.
+    public static func appPanelCaption(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appPanelCaption, [argument1]) }
     /// Pin
     public static var appPin: LocalizedMessage { LocalizedMessage(.appPin) }
     /// Pin a Folder…
@@ -939,7 +941,7 @@ extension LocalizedMessage {
     public static var doctorPanelNotRegistered: LocalizedMessage { LocalizedMessage(.doctorPanelNotRegistered) }
     /// switched off in System Settings › Keyboard
     public static var doctorPanelOff: LocalizedMessage { LocalizedMessage(.doctorPanelOff) }
-    /// press %@ in Finder
+    /// press %1$@ in Finder
     public static func doctorPanelReady(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.doctorPanelReady, [argument1]) }
     /// Changes that an AI assistant proposed wait for you: %@
     public static func doctorPendingWaiting(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.doctorPendingWaiting, [argument1]) }

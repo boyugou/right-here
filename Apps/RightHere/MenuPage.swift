@@ -43,6 +43,7 @@ struct MenuPage: View {
                 if model.canPreviewMenuSamples { MenuSamplePicker(model: model) }
                 menuContent
             }
+            if model.configIsThere, let key = model.panelKey { ActionPanelRow(key: key) }
             if let actions = model.quickActions {
                 QuickActionsRow(model: model, state: actions)
             }
@@ -94,6 +95,34 @@ struct MenuPage: View {
     private var emptyMenuMessage: LocalizationKey {
         if model.snapshot?.configHasErrors == true && !model.canPreviewMenuSamples { return .appMenuConfigError }
         return model.configIsThere ? .appMenuEmpty : .appMenuNeedsSetup
+    }
+}
+
+/// The key that opens the action panel (ADR 0045), which finds the same actions by name. macOS keeps the key, so it is changed in System Settings.
+private struct ActionPanelRow: View {
+    let key: String
+    @Environment(\.localizer) private var l10n
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: WindowSpacing.related) {
+            HStack(spacing: WindowSpacing.row) {
+                SectionSymbol(symbol: "magnifyingglass", size: 18)
+                Text(l10n.string(.appCheckPanel))
+                    .font(.body)
+                Spacer(minLength: WindowSpacing.related)
+                Text(key)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, WindowSpacing.card)
+            .frame(minHeight: 40)
+            .panel()
+            .accessibilityElement(children: .combine)
+            Text(l10n.render(.appPanelCaption(key)))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
