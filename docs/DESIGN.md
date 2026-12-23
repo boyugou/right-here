@@ -136,7 +136,7 @@ Verified on macOS 26.x (build as reported by `sw_vers`):
   `presentation_modes` in the service's entry of `NSServicesStatus` (the `pbs` preferences), with integers: the text "1" does nothing, and `FinderPreview` is the mode that
   counts for the submenu. Finder reads it when the list of services changes, so setup writes the switches before the files, and runs `pbs -flush` before `pbs -update` when the
   files stay the same. Switching one off removes its entry, which looks like one that was never on: `switched-on-services.json` says which were switched on, and each is
-  switched on once (`QuickActionSwitches`).
+  switched on once (`QuickActionSwitches`, [0048](decisions/0048-quick-actions-are-switched-on.md)).
 - The MCP server answers `initialize`, `tools/list` and `tools/call` over real stdio.
 - A failure alert shown by `rh run --alert` blocks on a window instead of crashing, when started outside Finder.
 - The whole chain a menu click uses works: the extension runs the runner script, which runs `rh`, which
@@ -200,7 +200,9 @@ Sourced:
 - A click in the menu of the real Finder reaches `rh` and does its work, and the first question of macOS about
   controlling a terminal can be answered: CI does both on macOS 15 and 26, in Terminal, iTerm2, Ghostty and
   Alacritty, with the tabs and splits of iTerm2 and Ghostty ([0044](decisions/0044-the-real-finder-in-ci.md),
-  [0047](decisions/0047-terminals-tried-in-ci.md)). The extension and `rh` log each step at notice level
+  [0047](decisions/0047-terminals-tried-in-ci.md)). For a Quick Action macOS holds its own
+  `WorkflowServiceRunner.xpc` responsible, so that is the Automation entry to allow
+  ([0048](decisions/0048-quick-actions-are-switched-on.md)). The extension and `rh` log each step at notice level
   (`log show --predicate 'subsystem == "com.boyugou.righthere.FinderExtension"'`, and
   `~/Library/Logs/right-here/rh.log`).
 
@@ -210,9 +212,6 @@ Open (to check on a real run, in the order they matter):
   them. `lstat` failing with `EACCES` or `EPERM` is treated as "there, but nothing is known" (it is neither
   rejected as a typo nor taken for a folder), and a terminal action on such an item stops with an error that
   names the permission, never opening the folder around it. Only a real click shows whether this happens.
-- Quick Actions that start an agent: which process macOS holds responsible for the Apple event (the
-  Services runner, not the Finder extension) and so which Automation entry has to be allowed. It cannot be
-  probed without a real invocation from Finder; `rh doctor --probe-launch` only covers the extension.
 
 ## 6. Actions and ids
 

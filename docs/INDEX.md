@@ -90,3 +90,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0045 A panel for the places where Finder shows no menu](decisions/0045-a-panel-where-finder-shows-no-menu.md)
 - [0046 Development on `next`, the gate in CI, and few releases](decisions/0046-development-on-next-gate-in-ci.md)
 - [0047 The real terminals are tried in CI](decisions/0047-terminals-tried-in-ci.md)
+- [0048 Setup switches the Quick Actions on in Finder](decisions/0048-quick-actions-are-switched-on.md)

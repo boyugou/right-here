@@ -98,7 +98,6 @@ show them, what is left is a terminal placement, and an agent in the folder coul
 
 ## Open
 
-- Which process macOS holds responsible when a Quick Action controls a terminal.
 - Agent detection and the doctor's look at the `PATH` when the login shell is nushell, elvish, xonsh or PowerShell: the
   lookup is written for POSIX shells and fish, so such a shell may answer nothing (the rows then say "unknown", never
   "missing"). Not tried with a real one yet.

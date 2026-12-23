@@ -332,6 +332,9 @@ System Settings, Privacy & Security, Automation. Or reset the question:
 tccutil reset AppleEvents com.boyugou.righthere.FinderExtension
 ```
 
+**For a Quick Action the question names "WorkflowServiceRunner.xpc".** That is the part of macOS that runs every Quick Action, and its line
+under Automation has the same name. Your answer counts for all Quick Actions on this Mac, not only for those of Right Here.
+
 ## An action says macOS did not let Right Here look at a folder
 
 Desktop, Documents, Downloads, iCloud Drive and some other folders are protected. A process needs your permission to look inside them.
