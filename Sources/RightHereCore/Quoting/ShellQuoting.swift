@@ -1,15 +1,17 @@
 import Foundation
 
-/// The family of shell syntax a piece of text will be read by.
-public enum ShellFlavor: String, Sendable, Codable, CaseIterable {
-    /// sh, bash, zsh, dash, ksh.
+/// The language of a login shell, where Right Here has to write more in it than a program and its words.
+public enum ShellFlavor: Sendable {
+    /// sh, bash, zsh, dash, ksh, and every shell that Right Here does not know.
     case posix
-    /// fish treats a backslash inside single quotes as an escape character.
     case fish
+    /// It has no `&&` (a line with one does not parse, and nothing of it runs), and it stops a line at the first command that fails.
+    case nushell
 
     public init(loginShellPath: String) {
         switch URL(fileURLWithPath: loginShellPath).lastPathComponent {
         case "fish": self = .fish
+        case "nu": self = .nushell
         default: self = .posix
         }
     }
@@ -30,16 +32,11 @@ public enum ShellQuoting {
         "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.,:+@/-".unicodeScalars
     )
 
-    /// Quote one word so the shell reads it back as exactly `value`.
-    public static func quote(_ value: String, for flavor: ShellFlavor = .posix) -> String {
+    /// Quote one word so a POSIX shell reads it back as exactly `value`.
+    public static func quote(_ value: String) -> String {
         if value.isEmpty { return "''" }
         if value.unicodeScalars.allSatisfy({ bareSafe.contains($0) }) { return value }
-        switch flavor {
-        case .posix:
-            return "'" + value.scalarReplacing(["'": "'\\''"]) + "'"
-        case .fish:
-            return "'" + value.scalarReplacing(["\\": "\\\\", "'": "\\'"]) + "'"
-        }
+        return "'" + value.scalarReplacing(["'": "'\\''"]) + "'"
     }
 
     /// One word of text a person pastes into a shell of their own (Copy Path's shell-quoted form), which may be csh or tcsh: they expand `!` (history) even
@@ -47,7 +44,7 @@ public enum ShellQuoting {
     /// outside the quotes, escaped (`'\!'`), which sh, bash, zsh, dash, ksh, fish and tcsh all read as `!` (measured on macOS 27.2). A line Right Here types into
     /// a terminal is written with `quoteTyped`, which no shell reads otherwise.
     public static func quotePasted(_ value: String) -> String {
-        let quoted = quote(value, for: .posix)
+        let quoted = quote(value)
         guard value.unicodeScalars.contains("!") else { return quoted }
         return quoted.scalarReplacing(["!": "'\\!'"])
     }
@@ -102,10 +99,20 @@ public enum ShellQuoting {
         return String(result)
     }
 
+    /// The line that goes to `folder` and runs `command` there, and runs nothing when the folder cannot be entered. `folder` is a word of `quoteTyped`.
+    ///
+    /// The login shell stands for the one that reads the line, which a terminal's own settings can change. Every shell goes on after a `;` but nushell, so it is
+    /// written only for a login shell that is nushell; one that a terminal's settings name says that it does not know `&&`, and runs nothing.
+    public static func typedLine(in folder: String, running command: String, loginShell: String) -> String {
+        "cd " + folder + (ShellFlavor(loginShellPath: loginShell) == .nushell ? "; " : " && ") + command
+    }
+
     /// What a terminal that starts a program (WezTerm, kitty, Alacritty) is given to type `line` in the login shell and then stay in it. A login, interactive shell
     /// (`-lic`) reads the person's PATH; csh and tcsh take `-l` only as their one option ("Unknown option: `-lic'", measured), so they get `-ic`, which reads their rc
-    /// file. The shell that stays is a login shell (`-l` alone).
+    /// file. The shell that stays is a login shell (`-l` alone). nushell does not get to an `exec` after a program that failed, so its window closed on the
+    /// message of an agent that could not start (measured with 0.118); its own `-e` runs a line and stays.
     public static func shellArguments(loginShell shell: String, typing line: String) -> [String] {
+        if ShellFlavor(loginShellPath: shell) == .nushell { return [shell, "-l", "-e", line] }
         let cshFamily = ["csh", "tcsh"].contains(URL(fileURLWithPath: shell).lastPathComponent)
         // A login shell's path has no backslash or control character; the POSIX form stands in if one ever did.
         return [shell, cshFamily ? "-ic" : "-lic", line + "; exec " + (quoteTyped(shell) ?? quote(shell)) + " -l"]

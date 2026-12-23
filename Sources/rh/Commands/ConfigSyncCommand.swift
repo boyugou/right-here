@@ -147,7 +147,7 @@ struct ConfigSyncCommand: ParsableCommand {
         /// `push` makes the last folder of the path and not its parents: what to do first when the parent is not there.
         static func parentAdvice(_ missing: ConfigSync.MissingParent) -> String {
             if let parent = missing.makeParent {
-                return "Next: make the parent folder first, `mkdir -p \(ShellQuoting.quote(parent, for: .posix))` (`push` creates only the last folder of the path), then `rh config sync push`."
+                return "Next: make the parent folder first, `mkdir -p \(ShellQuoting.quote(parent))` (`push` creates only the last folder of the path), then `rh config sync push`."
             }
             return "Next: the folder's parent is missing (is iCloud Drive on, or the drive mounted?): switch it on, or choose another folder with `rh config sync enable --folder <folder>`; `push` creates only the last folder of the path."
         }

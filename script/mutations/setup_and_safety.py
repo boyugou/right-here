@@ -243,7 +243,7 @@ MUTANTS = [
      "ShellQuoting.quoteTyped(directory)", "directory"),
     # 6. iTerm types the folder after cd
     ('iTerm types the folder after cd unquoted', 'Sources/RightHereCore/Terminals/ITermAdapter.swift',
-     'let quotedDir = "cd " + folder', 'let quotedDir = "cd " + directory'),
+     'guard let folder = ShellQuoting.quoteTyped(directory) else {', 'guard let folder = Optional(directory) else {'),
     # 7. deep link: the prompt (file names as @ mentions) is a query value
     ("a deep link carries the prompt, which holds file names, without percent-encoding", "Sources/RightHereCore/Planner/Planner.swift",
      r'''url += (url.contains("?") ? "&" : "?") + "\(parameter)=\(percentEncode(prompt))"''', r'''url += (url.contains("?") ? "&" : "?") + "\(parameter)=\(prompt)"'''),

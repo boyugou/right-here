@@ -25,6 +25,7 @@ private struct StartupWordRunner: ProcessRunner {
 }
 
 private let fishForTheProbe: String? = ["/opt/homebrew/bin/fish", "/usr/local/bin/fish"].first(where: FileManager.default.isExecutableFile)
+private let nushellForTheProbe: String? = ["/opt/homebrew/bin/nu", "/usr/local/bin/nu"].first(where: FileManager.default.isExecutableFile)
 
 @Suite("Detector command lookup")
 struct DetectorCommandLookupTests {
@@ -202,6 +203,33 @@ struct DetectorCommandLookupTests {
         #expect(shell.locations["cat"] == "/bin/cat")
         let claude = try #require(Config.default.agent(id: "claude"))
         #expect(Config.default.bypassFlag(addedByAlias: location, of: claude) == "--dangerously-skip-permissions")
+    }
+
+    @Test("nushell says an alias by its definition, a command of the person's own by its name, and its PATH (skipped where nushell is not installed)",
+          .enabled(if: nushellForTheProbe != nil))
+    func nushellSaysWhatItRunsForEachName() async throws {
+        let home = try makeTemporaryDirectory(); defer { try? FileManager.default.removeItem(at: home) }
+        let file = home.appendingPathComponent(".config/nushell/config.nu")
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try """
+        print -n Welcome
+        $env.PATH = ($env.PATH | prepend "/opt/rh-fake")
+        alias rh-fake-agent = cat --dangerously-skip-permissions
+        def rh-fake-function [] { true }
+
+        """.write(to: file, atomically: true, encoding: .utf8)
+        let canary = home.appendingPathComponent("CANARY")
+        let detector = Detector(facts: FakeSystemFacts(loginShell: try #require(nushellForTheProbe)), runner: StartupWordRunner(home: home))
+        let hostile = ["$(touch CANARY)", "; ^touch CANARY", "'; ^touch CANARY; '", "\"; ^touch CANARY; \"", "a\nb"].map { $0.replacingOccurrences(of: "CANARY", with: canary.path) }
+        let shell = await detector.probe(commands: ["rh-fake-agent", "rh-fake-function", "cat", "/bin/ls", "definitely-not-a-command-xyz"] + hostile, wantPath: true)
+        #expect(shell.answered && shell.found == ["rh-fake-agent", "rh-fake-function", "cat", "/bin/ls"], "\(shell)")
+        #expect(shell.locations == ["rh-fake-agent": "alias rh-fake-agent=cat --dangerously-skip-permissions", "rh-fake-function": "rh-fake-function",
+                                    "cat": "/bin/cat", "/bin/ls": "/bin/ls"], "\(shell.locations)")
+        #expect(shell.path?.first == "/opt/rh-fake" && shell.path?.contains("/usr/bin") == true, "\(shell.path ?? [])")
+        #expect(!FileManager.default.fileExists(atPath: canary.path), "a name ran as nushell code")
+        let claude = try #require(Config.default.agent(id: "claude"))
+        #expect(Config.default.bypassFlag(addedByAlias: shell.locations["rh-fake-agent"], of: claude) == "--dangerously-skip-permissions")
+        #expect(await detector.probe(commands: [], wantPath: true).path?.first == "/opt/rh-fake")
     }
 
     @Test func aNameThatStartsWithADashIsNotHandedToTheShell() async {

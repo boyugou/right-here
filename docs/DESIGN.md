@@ -318,8 +318,10 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    PowerShell keep that backslash, which is wrong text and runs nothing). A backslash cannot be written so (fish reads
    one inside single quotes), and a name with one is refused. The tests read every word back in sh, bash, zsh, dash, ksh,
    tcsh and fish, model a shell whose quotes take no escape, and run a real nushell where it is installed (CI installs it;
-   a second review, 2026-11-12). Under nushell and elvish, Terminal's and iTerm's `cd … && …` does not parse and runs
-   nothing. WezTerm, kitty and Alacritty start the login shell with `-lic`, which csh and tcsh refuse; they get `-ic`.
+   a second review, 2026-11-12). Terminal's and iTerm's `cd … && …` does not parse in nushell and elvish and runs
+   nothing. When the login shell is nushell the line has a `;`, after which nushell runs nothing if the folder could not be
+   entered. WezTerm, kitty and Alacritty start the login shell with `-lic`, which csh and tcsh refuse; they get `-ic`.
+   nushell gets `-l -e`, since it does not reach an `exec` after an agent that failed (measured with 0.118).
    A typed line is refused over 1023 bytes: a new session's tty keeps 1024 bytes of a line until the shell is ready
    and drops the rest, Return included (measured).
    Paths are cut at slash scalars, as the kernel cuts them, so a combining mark cannot hide a `..`.

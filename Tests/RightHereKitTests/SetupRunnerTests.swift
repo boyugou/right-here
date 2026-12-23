@@ -990,8 +990,10 @@ struct SetupRunnerTests {
         #expect(SetupAdvice.pathNeed(localBin: home, loginShell: "/bin/ksh").how.first == "Add this line to ~/.profile: export PATH=\"$HOME/.local/bin:$PATH\"")
         #expect(SetupAdvice.pathNeed(localBin: home, loginShell: "/bin/tcsh").how.first == "Add this line to ~/.tcshrc: set path = ($HOME/.local/bin $path)")
         #expect(SetupAdvice.pathNeed(localBin: home, loginShell: "/bin/csh").how.first == "Add this line to ~/.cshrc: set path = ($HOME/.local/bin $path)")
+        #expect(SetupAdvice.pathNeed(localBin: home, loginShell: "/opt/homebrew/bin/nu").how.first
+            == "Add this line to the file that `$nu.config-path` names in nushell: $env.PATH = ($env.PATH | prepend $\"($env.HOME)/.local/bin\")")
         // A shell that sets its PATH in a language of its own is not told to edit ~/.zshrc.
-        let nushell = SetupAdvice.pathNeed(localBin: home, loginShell: "/opt/homebrew/bin/nu").how
-        #expect(nushell.first == "Add $HOME/.local/bin to the PATH in the startup file of nu, your login shell." && !nushell.joined().contains("zshrc"), "\(nushell)")
+        let elvish = SetupAdvice.pathNeed(localBin: home, loginShell: "/opt/homebrew/bin/elvish").how
+        #expect(elvish.first == "Add $HOME/.local/bin to the PATH in the startup file of elvish, your login shell." && !elvish.joined().contains("zshrc"), "\(elvish)")
     }
 }

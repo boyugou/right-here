@@ -37,13 +37,7 @@ public struct ITermAdapter: TerminalAdapter {
         guard let folder = ShellQuoting.quoteTyped(directory) else {
             throw PlanError.refused(.refusalTypesFolderBackslash("iTerm", directory))
         }
-        let quotedDir = "cd " + folder
-        let line: String
-        if let typed {
-            line = quotedDir + " && " + typed
-        } else {
-            line = quotedDir
-        }
+        let line = typed.map { ShellQuoting.typedLine(in: folder, running: $0, loginShell: facts.loginShell) } ?? "cd " + folder
         try TerminalSession.requireFitsANewTTY(line, terminal: "iTerm")
         let placement = session.placement.configName
         return [.appleScript(AppleScriptStep(

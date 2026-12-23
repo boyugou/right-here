@@ -33,17 +33,16 @@ struct TerminalLaunchReviewTests {
         return try Planner(config: config, facts: facts).plan(.preset(id: "review", terminal: nil), context: HereContext(origin: .items, items: [URL(fileURLWithPath: file)]))
     }
 
-    /// WezTerm, kitty and Alacritty start the login shell themselves (`[shell, "-lic", line]`), and nushell takes `-lic` (its CLI lets the last flag of a
-    /// group take the value, `src/command.rs`), so here the shell that reads the line is known exactly.
+    /// WezTerm, kitty and Alacritty start the login shell themselves, so here the shell that reads the line is known exactly.
     @Test("a preset does not hand nushell a name whose apostrophe ends the quoting (the adapter starts the login shell itself)",
           arguments: ["wezterm", "kitty", "alacritty"])
     func apostropheThroughTheLoginShell(terminal: String) throws {
         let plan = try Self.presetPlan(terminal: terminal, loginShell: Self.nushell, file: "\(Self.folder)/\(Self.apostropheName)")
-        guard case .run(let step)? = plan.steps.first, let flag = step.arguments.firstIndex(where: { $0 == "-lic" || $0 == "-ic" }) else {
+        guard case .run(let step)? = plan.steps.first, let shell = step.arguments.firstIndex(of: Self.nushell), step.arguments[(shell + 1)...].prefix(2) == ["-l", "-e"] else {
             Issue.record("expected a start through the login shell, got \(plan.steps)"); return
         }
         // What nushell runs is what it reads outside its quotes: Right Here's own words, and nothing of the name.
-        #expect(outsideRawQuotes(step.arguments[flag + 1]) == "claude ; exec \(Self.nushell) -l", "\(terminal) would start \(Self.nushell) -lic with: \(step.arguments[flag + 1])")
+        #expect(outsideRawQuotes(step.arguments[shell + 3]) == "claude ", "\(terminal) would start \(Self.nushell) with: \(step.arguments[shell + 3])")
     }
 
     /// Ghostty, Terminal and iTerm run whatever shell their own configuration names (Ghostty's `command = nu`, a Terminal profile's command), which is

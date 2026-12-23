@@ -8,7 +8,7 @@ public struct LoginShellFacts: Sendable, Equatable {
     public var asked: Set<String>
     /// The commands it resolved, among those it was asked about.
     public var found: Set<String>
-    /// What `command -v` said of each command it resolved: a path, the definition of an alias (`alias claude='claude --flag'`; fish's: `alias claude=claude
+    /// What `command -v` said of each command it resolved: a path, the definition of an alias (`alias claude='claude --flag'`; fish's and nushell's: `alias claude=claude
     /// --flag`) or the name of a function.
     public var locations: [String: String]
     /// The folders of its `PATH`, in order; `nil` when it was not asked, or did not answer.
@@ -92,10 +92,18 @@ public struct Detector: Sendable {
                 + "if string match -q -- 'alias *' \"$d\"; printf '\\n%s\\001%s\\n' $n \"$d\"; else; printf '\\n%s\\001%s\\n' $n $n; end; "
                 + "else; set -l p (command -v -- $n 2>/dev/null); and printf '\\n%s\\001%s\\n' $n \"$p\"; end; end"
                 + (wantPath ? "; printf '\\n\\001rh-path\\001%s\\n' (string join : $PATH)" : "") + "; printf '\\n\\001rh-done\\001\\n'"
+        case .nushell:
+            // Its `-c` passes no operands on, so the names come in the environment. `which` says what it runs for a name: a program with its path, an alias,
+            // a command of nushell or of the person's own.
+            script = "for n in ($env.\(Self.namesVariable) | split row (char us)) { let w = (which $n); if ($w | length) > 0 { let f = ($w | first); "
+                + "let d = (if $f.type == 'alias' { $'alias ($n)=(scope aliases | where name == $n | get expansion | first)' } "
+                + "else if $f.type == 'external' { $f.path } else { $n }); print $\"\\n($n)\\u{1}($d)\" } }"
+                + (wantPath ? "; print $\"\\n\\u{1}rh-path\\u{1}([$env.PATH] | flatten | str join ':')\"" : "") + "; print \"\\n\\u{1}rh-done\\u{1}\""
         }
         // With `-c`, a POSIX shell takes the first operand as `$0`; fish has no such slot.
-        let operands = facts.shellFlavor == .posix ? ["rh-detect"] + sent : sent
-        let result = try? await runner.run(ProcessStep(executable: facts.loginShell, arguments: ["-lic", script] + operands), timeout: .seconds(10))
+        let operands = switch facts.shellFlavor { case .posix: ["rh-detect"] + sent; case .fish: sent; case .nushell: [String]() }
+        let environment = facts.shellFlavor == .nushell ? [Self.namesVariable: sent.joined(separator: "\u{1F}")] : [:]
+        let result = try? await runner.run(ProcessStep(executable: facts.loginShell, arguments: ["-lic", script] + operands, environment: environment), timeout: .seconds(10))
         guard let output = result?.standardOutput else { return LoginShellFacts() }
         var shell = Self.parse(output)
         shell.found = Set(shell.found.map { written[$0] ?? $0 })
@@ -107,6 +115,8 @@ public struct Detector: Sendable {
         return shell
     }
 
+    /// Carries the names to nushell, one unit separator between two.
+    private static let namesVariable = "RH_NAMES"
     static let pathMarker = "\u{01}rh-path\u{01}"
     /// The last line of what the script prints: its absence says the shell did not get to the end.
     static let doneMarker = "\u{01}rh-done\u{01}"

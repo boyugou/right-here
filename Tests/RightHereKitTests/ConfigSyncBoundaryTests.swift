@@ -326,7 +326,7 @@ struct ConfigSyncFolderTests {
             #expect(error == .folderUnreachable(target.path, makeParent: parent), "\(error)")
             let text = error.description
             #expect(text.contains("creates the last folder of the path only"), "\(text)")
-            #expect(text.contains("`mkdir -p \(ShellQuoting.quote(parent, for: .posix))`"), "\(text)")
+            #expect(text.contains("`mkdir -p \(ShellQuoting.quote(parent))`"), "\(text)")
         }
         #expect(!FileManager.default.fileExists(atPath: parent), "push made the parent")
         // Once the parent is there, the push makes the last folder.

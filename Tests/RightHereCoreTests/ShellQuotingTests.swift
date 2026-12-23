@@ -89,8 +89,8 @@ struct ShellQuotingJoiningMarkTests {
         // Words with a bare CR or LF survive printf but not a line-based split, so compare as NUL-separated records.
         let words = fuzzWords(count: 120, seed: UInt64(seed))
         for shell in ["/bin/sh", "/bin/bash", "/bin/zsh"] {
-            for style in [ShellQuoting.quote(_:for:), { (word: String, _: ShellFlavor) in ShellQuoting.backslashEscape(word) }] {
-                let command = "printf '%s\\0' " + words.map { style($0, .posix) }.joined(separator: " ")
+            for style in [ShellQuoting.quote, ShellQuoting.backslashEscape] {
+                let command = "printf '%s\\0' " + words.map(style).joined(separator: " ")
                 let output = try Shell.run(shell, command, in: directory)
                 #expect(output.split(separator: "\0", omittingEmptySubsequences: false).dropLast().map(String.init) == words, "seed \(seed), \(shell)")
             }
@@ -174,10 +174,6 @@ struct ShellQuotingTests {
         #expect(ShellQuoting.quote("it's") == "'it'\\''s'")
     }
 
-    @Test func fishEscapesBackslashAndQuote() {
-        #expect(ShellQuoting.quote("a\\b'c", for: .fish) == "'a\\\\b\\'c'")
-    }
-
     @Test("a real POSIX shell reads every quoted word back unchanged",
           arguments: ["/bin/sh", "/bin/bash", "/bin/zsh"], awkwardWords)
     func roundTrip(shell: String, word: String) throws {
@@ -191,14 +187,6 @@ struct ShellQuotingTests {
     func backslashRoundTrip(shell: String, word: String) throws {
         let command = "printf %s " + ShellQuoting.backslashEscape(word)
         #expect(try Shell.run(shell, command) == word)
-    }
-
-    @Test("fish quoting reads back unchanged (skipped where fish is not installed)",
-          .enabled(if: fishPath != nil), arguments: awkwardWords + markedWords)
-    func fishRoundTrip(word: String) throws {
-        let fish = try #require(fishPath)
-        let command = "printf %s " + ShellQuoting.quote(word, for: .fish)
-        #expect(try Shell.run(fish, command) == word)
     }
 
     /// nushell, elvish and PowerShell take no escape inside single quotes, so POSIX's `'\''` ends their quoting where a name says, and what follows runs; the
@@ -269,6 +257,34 @@ struct ShellQuotingTests {
     @Test func loginShellFlavor() {
         #expect(ShellFlavor(loginShellPath: "/bin/zsh") == .posix)
         #expect(ShellFlavor(loginShellPath: "/opt/homebrew/bin/fish") == .fish)
+        #expect(ShellFlavor(loginShellPath: "/opt/homebrew/bin/nu") == .nushell)
+    }
+
+    @Test func aTypedLineRunsNothingInAFolderItCannotEnter() {
+        for shell in ["/bin/zsh", "/bin/bash", "/opt/homebrew/bin/fish", "/bin/tcsh", "/opt/homebrew/bin/elvish"] {
+            #expect(ShellQuoting.typedLine(in: "/tmp/a", running: "claude", loginShell: shell) == "cd /tmp/a && claude")
+        }
+        // `&&` does not parse in nushell, which stops a line at the first command that fails.
+        #expect(ShellQuoting.typedLine(in: "/tmp/a", running: "claude", loginShell: "/opt/homebrew/bin/nu") == "cd /tmp/a; claude")
+    }
+
+    @Test("every shell that types a line enters the folder first, and runs nothing when it is gone", arguments: typingShells + [nushellPath].compactMap(\.self))
+    func aTypedLineInEveryShell(shell: String) throws {
+        let directory = try makeScratchDirectory().resolvingSymlinksInPath(); defer { try? FileManager.default.removeItem(at: directory) }
+        let folder = directory.appendingPathComponent("it's here")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        func run(in folder: URL) throws -> String {
+            try Shell.run(shell, ShellQuoting.typedLine(in: #require(ShellQuoting.quoteTyped(folder.path)), running: "/bin/pwd", loginShell: shell), in: directory)
+        }
+        #expect(try run(in: folder).trimmingCharacters(in: .newlines).hasSuffix("/it's here"))
+        #expect((try? run(in: directory.appendingPathComponent("gone")))?.contains("/") != true)
+    }
+
+    @Test func aShellThatATerminalStartsStaysAfterTheAgent() {
+        #expect(ShellQuoting.shellArguments(loginShell: "/bin/zsh", typing: "claude") == ["/bin/zsh", "-lic", "claude; exec /bin/zsh -l"])
+        #expect(ShellQuoting.shellArguments(loginShell: "/bin/tcsh", typing: "claude") == ["/bin/tcsh", "-ic", "claude; exec /bin/tcsh -l"])
+        // nushell would not get to the `exec` after an agent that failed.
+        #expect(ShellQuoting.shellArguments(loginShell: "/opt/homebrew/bin/nu", typing: "claude") == ["/opt/homebrew/bin/nu", "-l", "-e", "claude"])
     }
 }
 

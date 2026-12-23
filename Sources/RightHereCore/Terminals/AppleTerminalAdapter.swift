@@ -23,7 +23,7 @@ public struct AppleTerminalAdapter: TerminalAdapter {
         guard let folder = ShellQuoting.quoteTyped(directory) else {
             throw PlanError.refused(.refusalTypesFolderBackslash("Terminal", directory))
         }
-        let line = "cd " + folder + " && " + typed
+        let line = ShellQuoting.typedLine(in: folder, running: typed, loginShell: facts.loginShell)
         try TerminalSession.requireFitsANewTTY(line, terminal: "Terminal")
         return [.appleScript(AppleScriptStep(source: Self.script, arguments: [line], controls: "Terminal"))]
     }

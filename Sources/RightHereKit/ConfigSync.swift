@@ -66,7 +66,7 @@ public enum ConfigSyncError: Error, Equatable, CustomStringConvertible {
             "Not pushing: \(file) is a symbolic link that points nowhere. Remove it, then push again. Nothing was changed."
         case .folderUnreachable(let folder, let makeParent):
             "The sync folder \(folder) does not exist and cannot be created: `rh config sync push` creates the last folder of the path only, and its parent folder is missing. "
-                + (makeParent.map { "Create the parent first: `mkdir -p \(ShellQuoting.quote($0, for: .posix))`, then push again. Or choose another folder" }
+                + (makeParent.map { "Create the parent first: `mkdir -p \(ShellQuoting.quote($0))`, then push again. Or choose another folder" }
                     ?? "Is iCloud Drive on, or the drive mounted? Or choose another folder")
                 + " with `rh config sync enable --folder <folder>`."
         case .writeFailed(let reason):

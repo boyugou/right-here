@@ -19,7 +19,7 @@ read as a placeholder again): `{files}` is the selected files, as `@`-mentions r
 selected item (the folder's name when nothing is selected).
 
 The action id is `preset.<id>[@<terminal>]`. Running it types `<agent command> [<flag>] '<prompt>'` into a terminal in
-the folder, the prompt being one word quoted by `ShellQuoting.quote(_, for: .posix)`. The agent starts working on the
+the folder, the prompt being one word quoted by `ShellQuoting.quote`. The agent starts working on the
 prompt at once.
 
 The menu has an "Agent Presets" submenu (group `presets`). In the default menu it sits inside "More Agent Options",
