@@ -17,22 +17,18 @@ places() {
 }
 for p in Desktop/Desk Downloads/Loads Documents/Docs; do mkdir -p "$HOME/$p Demo"; printf 'n\n' > "$HOME/$p Demo/${p#*/}.txt"; done
 START="$(date '+%Y-%m-%d %H:%M:%S')"
-if [[ "$(sw_vers -productVersion)" == 15* ]] || true; then
-  "$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null
-  open "$DEMO"; sleep 6; look 01-after-setup
-  places 01
-  open "$INSTALLED"; sleep 10; look 02-app-open
-  sleep 15; look 03-app-open-later
-  killall RightHere; sleep 3; look 04-app-killed
-  sleep 40; look 05-later; places 05
-  open "$INSTALLED"; sleep 10; killall RightHere; sleep 3; look 06-opened-again
-  killall Finder; sleep 6; look 07-finder-again
-fi
-echo "== without a look before the app opens"
-"$RH" uninstall > /dev/null; rm -rf "$HOME/.config/right-here"; sleep 3; look 10-uninstalled
-"$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null; open "$INSTALLED"; sleep 8; killall RightHere; sleep 2; look 11-setup-open-kill
-places 11
-sleep 60; look 12-a-minute-later; places 12
-"$RH" doctor | grep -i "extension\|finder"
-log show --start "$START" --style compact --predicate 'subsystem BEGINSWITH "com.boyugou.righthere" OR (process == "Finder" OR process == "pkd" OR process == "RightHere" OR process == "FinderExtension") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-330 | tail -400 > "$OUT/log.txt"
+state() { echo "-- state $1 at $(date +%H:%M:%S)"; pluginkit -m -A -D -v -p com.apple.FinderSync -i com.boyugou.righthere.FinderExtension | cut -c1-150; pgrep -lf FinderExtension.appex | cut -c1-120; }
+# Exactly what left Finder without the menu once (run 51350977868)
+"$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null; state setup
+open "$INSTALLED"; sleep 8; state open; killall RightHere; sleep 2; state killed
+look 20-desktop "$HOME/Desktop/Desk Demo" Desk.txt
+look 21-downloads "$HOME/Downloads/Loads Demo" Loads.txt
+look 22-home
+"$RH" doctor > "$OUT/doctor-1.txt"; grep -i "extension\|finder" "$OUT/doctor-1.txt"
+sleep 60; look 23-later
+open "$INSTALLED"; sleep 10; shot 24-window; killall RightHere; sleep 2; look 25-app-opened-again
+"$RH" setup > /dev/null; sleep 3; look 26-setup-again
+killall Finder; sleep 6; look 27-finder-again
+"$RH" doctor > "$OUT/doctor-2.txt"
+log show --start "$START" --style compact --predicate 'subsystem BEGINSWITH "com.boyugou.righthere" OR process == "pkd" OR (process == "Finder" OR process == "RightHere" OR process == "FinderExtension" OR process == "runningboardd" OR process == "ExtensionFoundation") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-360 | tail -1500 > "$OUT/log.txt"
 exit 0
