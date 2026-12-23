@@ -65,6 +65,15 @@ struct PanelModelTests {
         #expect(stage.ran.count == 1)
     }
 
+    @Test("Going on takes back an action that waits for the answer", arguments: [false, true])
+    func anActionThatWaitsIsTakenBack(byTyping: Bool) async {
+        let stage = Stage(), model = stage.model()
+        model.choose()
+        if byTyping { model.query = "abs" } else { model.move(1) }
+        await model.look()
+        #expect(stage.ran.isEmpty && model.selected == "copy-path.absolute")
+    }
+
     @Test func anActionThatTheSelectionDoesNotHaveIsNotRun() async {
         let stage = Stage()
         stage.answer = .success(FinderState(selection: ["/Users/tester/code/a.txt"], frontWindowFolder: "/Users/tester/code"))
@@ -134,6 +143,15 @@ struct PanelModelTests {
         var looks = 0
         await PermissionQuestion.isGone(within: .milliseconds(60)) { looks += 1; return PermissionQuestion.app }
         #expect(looks > 1)
+    }
+
+    @Test func onlyAnotherAppInTheDockTakesThePanelAway() {
+        let finder = "com.apple.finder"
+        #expect(PermissionQuestion.isLeft(front: "com.example.editor", isInDock: true, start: finder))
+        #expect(!PermissionQuestion.isLeft(front: finder, isInDock: true, start: finder))
+        #expect(!PermissionQuestion.isLeft(front: PermissionQuestion.app, isInDock: false, start: finder))
+        #expect(!PermissionQuestion.isLeft(front: "com.example.menu", isInDock: false, start: finder))
+        #expect(!PermissionQuestion.isLeft(front: nil, isInDock: true, start: finder))
     }
 
     @Test func theKeysOfAnInputMethodAreItsOwn() {

@@ -59,9 +59,21 @@ struct PanelRegistrationTests {
     @Test func oneThatIsKnownIsLeftAsItIs() async throws {
         let mac = try Mac(); defer { try? FileManager.default.removeItem(at: mac.home) }
         let runner = Recorder()
-        #expect(try await mac.step(runner, registered: ["/build/RightHerePanel.app", mac.panel])?.outcome == .unchanged)
+        #expect(try await mac.step(runner, registered: [mac.panel])?.outcome == .unchanged)
         #expect(runner.said.isEmpty)
+    }
+
+    @Test func thePanelOfAnotherCopyIsTakenOut() async throws {
+        let mac = try Mac(); defer { try? FileManager.default.removeItem(at: mac.home) }
+        let runner = Recorder()
+        #expect(try await mac.step(runner, registered: ["/build/RightHerePanel.app", mac.panel], dryRun: true)?.outcome == .updated)
+        #expect(runner.said.isEmpty)
+        #expect(try await mac.step(runner, registered: ["/build/RightHerePanel.app", mac.panel])?.outcome == .updated)
+        #expect(runner.said == ["lsregister -u /build/RightHerePanel.app", "lsregister -f \(mac.panel)", "pbs -update"])
         #expect(try await mac.step(Recorder(), registered: ["/build/RightHerePanel.app"])?.outcome == .created, "another copy is not this one")
+        let two = try #require(mac.doctor(registered: ["/build/RightHerePanel.app", mac.panel]).panelCheck(key: "⇧⌘L"))
+        #expect(two.status == .warn && two.fix == .doctorFixExtensionClean)
+        #expect(two.detail == .doctorExtensionMultiple("2", "/build/RightHerePanel.app; \(mac.panel)"))
     }
 
     @Test func aTrialAndADryRunRegisterNothing() async throws {
@@ -103,7 +115,8 @@ struct PanelRegistrationTests {
         #expect(old.doctor(registered: []).panelCheck(key: "⇧⌘L") == nil)
     }
 
-    @Test("The key as macOS keeps it", arguments: [("@$l", "⇧⌘L"), ("@L", "⇧⌘L"), ("@^~$r", "⌃⌥⇧⌘R"), ("^ ", "⌃ "), ("@~5", "⌥⌘5"), ("", nil), ("l", nil)] as [(String, String?)])
+    @Test("The key as macOS keeps it", arguments: [("@$l", "⇧⌘L"), ("@L", "⇧⌘L"), ("@^~$r", "⌃⌥⇧⌘R"), ("^ ", "⌃ "), ("@~5", "⌥⌘5"), ("", nil), ("l", nil),
+                                                       ("\u{F708}", "F5"), ("@\u{F70F}", "⌘F12"), ("@~\u{F700}", "⌥⌘↑"), ("\u{F700}", nil)] as [(String, String?)])
     func keys(kept: String, shown: String?) {
         #expect(PanelKeyEquivalent.shown(kept) == shown)
         #expect(PanelKeyEquivalent.read([PanelKeyEquivalent.service: ["key_equivalent": kept]]) == shown)
@@ -123,5 +136,7 @@ struct PanelRegistrationTests {
         #expect(PanelKeyEquivalent.read(["another": ["key_equivalent": "@x"]]) == AppIdentity.panelKey)
         #expect(PanelKeyEquivalent.read([PanelKeyEquivalent.service: ["enabled_services_menu": true]]) == AppIdentity.panelKey)
         #expect(PanelKeyEquivalent.read([PanelKeyEquivalent.service: ["enabled_services_menu": false, "key_equivalent": "@$l"]]) == nil)
+        #expect(PanelKeyEquivalent.read([PanelKeyEquivalent.service: ["presentation_modes": ["ContextMenu": 0, "ServicesMenu": 0]]]) == nil)
+        #expect(PanelKeyEquivalent.read([PanelKeyEquivalent.service: ["presentation_modes": ["ContextMenu": 0, "ServicesMenu": 1]]]) == AppIdentity.panelKey)
     }
 }

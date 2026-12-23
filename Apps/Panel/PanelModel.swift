@@ -26,10 +26,14 @@ final class PanelModel {
     /// The row that Return runs.
     private(set) var selected: String?
     var query = "" {
-        didSet { if query != oldValue { show(keepingSelection: false) } }
+        didSet {
+            guard query != oldValue else { return }
+            waiting = nil
+            show(keepingSelection: false)
+        }
     }
 
-    /// The action chosen before Finder answered: it runs with the answer.
+    /// The action chosen before Finder answered: it runs with the answer, unless the person went on to another row or typed something else.
     private var waiting: String?
     private var search = ActionSearch(menu: [])
 
@@ -72,6 +76,7 @@ final class PanelModel {
 
     func move(_ step: Int) {
         guard let position = rows.firstIndex(where: { $0.actionID == selected }) else { return }
+        waiting = nil
         selected = rows[min(max(position + step, 0), rows.count - 1)].actionID
     }
 
@@ -124,6 +129,14 @@ enum PermissionQuestion {
         while front() == app, ContinuousClock.now < end {
             try? await Task.sleep(for: .milliseconds(20))
         }
+    }
+
+    /// Whether the person went to another app while the panel waited for Finder: then it closes, and does not take the keyboard from what they type there. macOS's
+    /// question is no such app, and neither is anything else without a place in the Dock.
+    /// - Parameter start: The app that was in front when the panel came, which is Finder.
+    static func isLeft(front: String?, isInDock: Bool, start: String?) -> Bool {
+        guard let front, let start else { return false }
+        return isInDock && front != start && front != app
     }
 }
 

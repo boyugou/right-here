@@ -411,9 +411,11 @@ final class SetupModel {
         if let check = await actions.restoreExtensionRegistration() { checks = checks.replacing(check) }
     }
 
-    /// The action panel after a new version was put in the place of an old one by hand, or an old one that had no panel: macOS does not know its service yet.
+    /// The action panel after a new version was put in the place of an old one by hand, or an old one that had no panel: macOS does not know its service yet. Or macOS
+    /// knows that of another copy as well, which has the same key.
     func restorePanelIfMissing() async {
-        guard !panelRestoreTried, canSetUp, configIsThere, check(.panel)?.detail?.key == .doctorPanelNotRegistered else { return }
+        guard !panelRestoreTried, canSetUp, configIsThere, let detail = check(.panel)?.detail?.key,
+              [.doctorPanelNotRegistered, .doctorExtensionMultiple].contains(detail) else { return }
         panelRestoreTried = true
         if let check = await actions.restorePanelRegistration() { checks = checks.replacing(check) }
     }

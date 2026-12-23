@@ -99,10 +99,11 @@ public enum ShellQuoting {
         return String(result)
     }
 
-    /// The line that goes to `folder` and runs `command` there, and runs nothing when the folder cannot be entered. `folder` is a word of `quoteTyped`.
+    /// The line that goes to `folder` and runs `command` there, and runs nothing when the login shell cannot enter the folder. `folder` is a word of `quoteTyped`.
     ///
-    /// The login shell stands for the one that reads the line, which a terminal's own settings can change. Every shell goes on after a `;` but nushell, so it is
-    /// written only for a login shell that is nushell; one that a terminal's settings name says that it does not know `&&`, and runs nothing.
+    /// A terminal's own settings can name another shell than the login shell, and nothing here can tell. nushell there says that it does not know `&&`, and runs nothing.
+    /// The other way round, with a login shell that is nushell and a terminal that runs zsh, the `;` lets zsh go on after a `cd` that failed. The planner looked at the
+    /// folder a moment before, so it would have to vanish in between, or be one that macOS lets Right Here enter and not the terminal.
     public static func typedLine(in folder: String, running command: String, loginShell: String) -> String {
         "cd " + folder + (ShellFlavor(loginShellPath: loginShell) == .nushell ? "; " : " && ") + command
     }

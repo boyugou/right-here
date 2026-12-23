@@ -26,9 +26,12 @@ public struct PanelRegistration: Sendable {
         facts.applicationCopies(bundleID: AppIdentity.panelBundleID).map(\.path)
     }
 
-    /// Also for a panel that is registered: after an update there can be another service in the same place.
+    /// Also for a panel that is registered: after an update there can be another service in the same place. Every other one is taken out: it offers the same key, and
+    /// macOS can start it in place of this one.
     public func register(in app: URL) async throws {
-        try await launchServices("-f", HostApp.panelURL(in: app).path)
+        let panel = HostApp.panelURL(in: app).path
+        for other in paths where other != panel { try? await launchServices("-u", other) }
+        try await launchServices("-f", panel)
         await readServicesAgain()
     }
 
@@ -62,7 +65,9 @@ public enum PanelKeyEquivalent {
 
     static func read(_ status: [String: Any]?) -> String? {
         guard let entry = status?[service] as? [String: Any] else { return AppIdentity.panelKey }
-        if entry["enabled_services_menu"] as? Bool == false { return nil }
+        // Two forms of the same switch. System Settings writes the second one for a Quick Action (docs/decisions/0048), and the first is in settings of older systems.
+        let switches = [entry["enabled_services_menu"], (entry["presentation_modes"] as? [String: Any])?["ServicesMenu"]]
+        if switches.contains(where: { ($0 as? NSNumber)?.boolValue == false }) { return nil }
         guard let key = entry["key_equivalent"] as? String else { return AppIdentity.panelKey }
         return shown(key)
     }
@@ -75,9 +80,15 @@ public enum PanelKeyEquivalent {
         return shown(letter.uppercased(), control: modifiers.contains("^"), option: modifiers.contains("~"), shift: shift, command: modifiers.contains("@"))
     }
 
-    /// A key that somebody presses, as `current` writes the one that is set. `nil` for a key without a modifier: that is typing.
+    /// A key that somebody presses, as `current` writes the one that is set. `nil` for a letter without a modifier: that is typing. A function key needs none.
     public static func shown(_ letter: String, control: Bool, option: Bool, shift: Bool, command: Bool) -> String? {
         let symbols = (control ? "⌃" : "") + (option ? "⌥" : "") + (shift ? "⇧" : "") + (command ? "⌘" : "")
-        return symbols.isEmpty || letter.isEmpty ? nil : symbols + letter.uppercased()
+        // AppKit's characters for the keys that write none (`NSF1FunctionKey` and its neighbors).
+        switch letter.unicodeScalars.first?.value {
+        case nil: return nil
+        case let code? where (0xF704...0xF726).contains(code): return symbols + "F\(code - 0xF703)"
+        case let code? where (0xF700...0xF703).contains(code): return symbols.isEmpty ? nil : symbols + ["↑", "↓", "←", "→"][Int(code - 0xF700)]
+        default: return symbols.isEmpty ? nil : symbols + letter.uppercased()
+        }
     }
 }

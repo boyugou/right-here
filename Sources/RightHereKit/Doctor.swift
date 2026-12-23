@@ -87,8 +87,13 @@ public struct Doctor: Sendable {
     /// The action panel: whether macOS knows its service, and the key that opens it. No row for an `rh` without an app that has a panel.
     func panelCheck(key: String? = PanelKeyEquivalent.current()) -> DoctorCheck? {
         guard let app = HostApp.locate(rhPath: rhPath ?? "", facts: facts), FileManager.default.fileExists(atPath: HostApp.panelURL(in: app).path) else { return nil }
-        guard PanelRegistration(facts: facts, runner: runner).isRegistered(in: app) else {
+        let registration = PanelRegistration(facts: facts, runner: runner)
+        guard registration.isRegistered(in: app) else {
             return DoctorCheck(.panel, status: .warn, detail: .doctorPanelNotRegistered, fix: .doctorFixRunSetup)
+        }
+        let known = registration.paths
+        guard known.count == 1 else {
+            return DoctorCheck(.panel, status: .warn, detail: .doctorExtensionMultiple(String(known.count), known.joined(separator: "; ")), fix: .doctorFixExtensionClean)
         }
         // Switched off, it is as the person wants it.
         guard let key else { return DoctorCheck(.panel, status: .ok, detail: .doctorPanelOff) }

@@ -375,11 +375,12 @@ public struct SetupRunner: Sendable {
         let panel = HostApp.panelURL(in: app).path
         guard FileManager.default.fileExists(atPath: panel) else { return SetupStep(.panel, .failed, detail: .refusalPathNotFound(panel)) }
         let registration = PanelRegistration(facts: facts, runner: runner)
-        if registration.isRegistered(in: app) { return SetupStep(.panel, .unchanged, detail: .doctorVerbatim(panel)) }
-        if dryRun { return SetupStep(.panel, .created, detail: .doctorVerbatim(panel)) }
+        if registration.paths == [panel] { return SetupStep(.panel, .unchanged, detail: .doctorVerbatim(panel)) }
+        let outcome: SetupStep.Outcome = registration.isRegistered(in: app) ? .updated : .created
+        if dryRun { return SetupStep(.panel, outcome, detail: .doctorVerbatim(panel)) }
         do {
             try await registration.register(in: app)
-            return SetupStep(.panel, .created, detail: .doctorVerbatim(panel))
+            return SetupStep(.panel, outcome, detail: .doctorVerbatim(panel))
         } catch {
             return SetupStep(.panel, .failed, detail: Self.detail(of: error))
         }
