@@ -5,7 +5,8 @@ Date: 2026-12-22. Status: decided.
 ## Decision
 
 `script/desktop_check.sh` installs the built or published app on a machine that GitHub hosts and does what a new person does: it presses Set Up in the
-window, chooses Open in Terminal, New File and Claude Code Here from the menu of the real Finder, answers macOS's questions, and uses the action panel.
+window, chooses Open in Terminal, New File, Claude Code Here, an agent preset and a Quick Action from the menus of the real Finder, answers macOS's questions,
+and uses the action panel.
 It keeps screenshots and the doctor's report. It fails when one of these does not do its work, when an empty window of Terminal stands beside the agent, and
 when the doctor finds a fault with the extension or the panel. The `desktop` job of `ci.yml` runs it on macOS 15 and
 macOS 26, on each push to `next` and when somebody asks for it with the `desktop` input.

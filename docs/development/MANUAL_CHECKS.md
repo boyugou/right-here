@@ -107,23 +107,12 @@ The doctor formats the relative time of the last action ("5 minutes ago") when i
 
 ## 4. Agent prompt presets (0012)
 
-This check needs a real Finder and a terminal that can run commands. The tests cover nothing here. They only plan.
+CI chooses Review for one file in the real Finder of macOS 15 and 26, and looks that the prompt names it. It also looks that a folder has no Agent
+Presets ([ADR 0044](../decisions/0044-the-real-finder-in-ci.md)). What is left needs a real agent:
 
-1. Select two files in a project folder and right-click. Open More Agent Options, then Agent Presets.
-   - The nested submenu shows Review, Explain and Write Tests.
-   - Click Review. A terminal opens in the folder and starts the agent.
-   - The agent has the prompt already sent. The prompt names both files as `@` mentions.
-2. Right-click the empty background of a folder window. The Agent Presets submenu is missing (the built-ins all name
-   files).
-3. Select a folder (and a second one). The Agent Presets submenu is missing. A preset that names files has nothing to
-   name.
-   - Only here does the menu ask the file system about the selection, from the sandboxed extension. Nobody has seen it
-     there.
-   - If the submenu still shows for a folder, the extension could not tell it is a folder.
-   - Clicking Review then fails with an alert that says to select files. The alert shows Right Here's icon, not a folder.
-   - Record which one happens in the decision record.
-   - A folder and a file together keep the submenu.
-4. Use a file with a space and an apostrophe in its name. It arrives as a single mention.
+1. Select two files in a project folder and choose Review. The agent has the prompt already sent, and it names both files as `@` mentions.
+2. Use a file with a space and an apostrophe in its name. It arrives as a single mention.
+3. Select a folder and a file together. The Agent Presets are there, and the prompt names the file.
 
 ## 5. The menu preview in the setup window
 
