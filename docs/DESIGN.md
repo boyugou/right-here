@@ -167,6 +167,12 @@ Verified on macOS 26.x (build as reported by `sw_vers`):
   `/usr/bin/git` starts the git in that folder's `usr/bin`. Right Here reads the link (or `DEVELOPER_DIR`) and looks for that git
   before it starts one: without Xcode or the Command Line Tools, `/usr/bin/git` has none (not measured here: no Mac without them).
 
+Seen in the real Finder of macOS 15 and macOS 26 on a CI machine ([0044](decisions/0044-the-real-finder-in-ci.md)):
+
+- The menu shows on the background of a folder, on a file, on a folder in the sidebar and under the toolbar button.
+- Quick Actions are in the menu of an item and not in the menu of a folder's empty background.
+- Once the app has been opened, `pluginkit -D` lists the extension twice at its one location.
+
 Sourced:
 
 - FinderSync is not deprecated in macOS 27 (SDK headers). It does not show menus in iCloud Drive,
@@ -199,8 +205,6 @@ Open (to check on a real run, in the order they matter):
   probed without a real invocation from Finder; `rh doctor --probe-launch` only covers the extension.
 - That the tab placement really lands in a tab: `rh doctor --probe-launch --placement tab` passes (the session
   ran in the right folder) but cannot tell a tab from a window.
-- The items, sidebar and toolbar menus (the container menu has been observed).
-- Whether Quick Actions appear on a folder's empty background.
 - A cold start of Terminal.app or Ghostty through AppleScript may open an extra startup window.
 
 ## 6. Actions and ids

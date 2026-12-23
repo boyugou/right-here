@@ -52,7 +52,7 @@
 
 **Distribution**
 
-- A notarized DMG is attached to each release on GitHub (the latest is `v1.4.6`).
+- A notarized DMG is attached to each release on GitHub (the latest is `v1.5.0`).
 - Homebrew, from the tap [boyugou/homebrew-tap](https://github.com/boyugou/homebrew-tap): `brew install --cask boyugou/tap/right-here`
   (the app, `rh` included) or `brew install boyugou/tap/rh` (the command-line tool alone, built from source with Xcode 26 or later), one or
   the other. Each release updates the tap, and the tap's CI installs both.
@@ -84,8 +84,6 @@ show them, what is left is a terminal placement, and an agent in the folder coul
 
 ## Open
 
-- Whether Quick Actions show on the empty part of a Finder window.
-- The menus of the toolbar and the sidebar on a real run.
 - Which process macOS holds responsible when a Quick Action controls a terminal.
 - Agent detection and the doctor's look at the `PATH` when the login shell is nushell, elvish, xonsh or PowerShell: the
   lookup is written for POSIX shells and fish, so such a shell may answer nothing (the rows then say "unknown", never
