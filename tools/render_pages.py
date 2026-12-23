@@ -837,6 +837,8 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <p data-i18n="doc.panel.p1"></p>
 <p data-i18n="doc.panel.p2"></p>
 <p data-i18n="doc.panel.find"></p>
+<p data-i18n="doc.panel.ask"></p>
+<p data-i18n="doc.panel.ask2"></p>
 <p data-i18n="doc.panel.p3"></p>
 <p data-i18n="doc.panel.p4"></p>
 </section>
