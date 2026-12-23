@@ -4,7 +4,8 @@
 //   pointer windows <app name>               prints how many ordinary windows it has on the screen
 //   pointer front                            prints the name of the app whose ordinary window is in front of all others
 //   pointer panel <app name>                 the same for a window in front of the ordinary ones: a dialog of macOS, the action panel
-//   pointer text <picture> <words> [<x>]    prints "x y" of the middle of these words in a picture of the whole screen, only where they begin right of x
+//   pointer text <picture> <words> [<x>]    prints "x y start" of these words in a picture of the whole screen: their middle, and where they start;
+//                                           left out is what starts within 60 points of x, the column of a menu that is looked past
 //   pointer move <x> <y> | click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift>
 import CoreGraphics
 import Foundation
@@ -43,17 +44,17 @@ func windows(arePanels: Bool = false) -> [(app: String, frame: CGRect)] {
 func windows(of app: String, arePanels: Bool = false) -> [CGRect] { windows(arePanels: arePanels).filter { $0.app == app }.map(\.frame) }
 
 /// The middle of some words in a picture of the screen, in the picture's pixels from its top left corner. A line that is nothing but the words comes
-/// before one that holds them, so "Allow" is not found in "Don't Allow". `left` leaves out what begins left of it, from 0 to 1: an entry of a submenu can have
-/// the name of one in the menu beside it.
-func place(of words: String, in picture: CGImage, rightOf left: Double) throws -> CGPoint? {
+/// before one that holds them, so "Allow" is not found in "Don't Allow". `column` leaves out what starts there, from 0 to 1: an entry of a submenu,
+/// which opens on either side, can have the name of one in the menu it belongs to.
+func place(of words: String, in picture: CGImage, outside column: ClosedRange<Double>) throws -> (middle: CGPoint, start: Double)? {
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
     request.usesLanguageCorrection = false
     try VNImageRequestHandler(cgImage: picture).perform([request])
-    let lines = (request.results ?? []).filter { $0.boundingBox.minX > left }.compactMap { $0.topCandidates(1).first }
+    let lines = (request.results ?? []).filter { !column.contains($0.boundingBox.minX) }.compactMap { $0.topCandidates(1).first }
     guard let line = lines.first(where: { $0.string == words }) ?? lines.first(where: { $0.string.contains(words) }),
           let range = line.string.range(of: words), let box = try line.boundingBox(for: range)?.boundingBox else { return nil }
-    return CGPoint(x: box.midX * Double(picture.width), y: (1 - box.midY) * Double(picture.height))
+    return (CGPoint(x: box.midX * Double(picture.width), y: (1 - box.midY) * Double(picture.height)), box.minX * Double(picture.width))
 }
 
 func usage() -> Never {
@@ -76,14 +77,16 @@ case "windows" where words.count == 2:
 case "front" where words.count == 1:
     print(windows().first?.app ?? "nothing")
 case "text" where words.count == 3 || words.count == 4 && numbers.count == 1:
+    let screen = CGDisplayBounds(CGMainDisplayID()).width
+    let passedOver = numbers.first.map { ($0 - 60) / screen...($0 + 60) / screen } ?? -2 ... -1
     guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: words[1]) as CFURL, nil), let picture = CGImageSourceCreateImageAtIndex(source, 0, nil),
-          let middle = try place(of: words[2], in: picture, rightOf: (numbers.first ?? 0) / CGDisplayBounds(CGMainDisplayID()).width) else {
+          let found = try place(of: words[2], in: picture, outside: passedOver) else {
         fputs("pointer: no \"\(words[2])\" in \(words[1])\n", stderr)
         exit(1)
     }
     // The picture has the pixels of the screen, and a click goes to a point.
-    let scale = Double(picture.width) / CGDisplayBounds(CGMainDisplayID()).width
-    print(Int(middle.x / scale), Int(middle.y / scale))
+    let scale = Double(picture.width) / screen
+    print(Int(found.middle.x / scale), Int(found.middle.y / scale), Int(found.start / scale))
 case "move" where numbers.count == 2:
     mouse(.mouseMoved, CGPoint(x: numbers[0], y: numbers[1]), .left)
 case "click" where numbers.count == 2:

@@ -45,14 +45,13 @@ read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder)
 
 # Waits for the agent, and answers what is asked before it can start: macOS's question about controlling the terminal, and iTerm2's about the network.
 agent_starts() { # case
-  local place
+  local x y
   for _ in {1..12}; do
     [[ ! -f "$STARTED" ]] || return 0
     screencapture -x "$OUT/question.png"
-    if place="$("$POINTER" text "$OUT/question.png" Allow 2>/dev/null)"; then
+    if read -r x y _ < <("$POINTER" text "$OUT/question.png" Allow 2>/dev/null); then
       cp "$OUT/question.png" "$OUT/$1-question.png"
-      # shellcheck disable=SC2086
-      "$POINTER" click $place
+      "$POINTER" click "$x" "$y"
     fi
     sleep 1
   done

@@ -54,17 +54,17 @@ echo "Finder window: $X $Y $WIDTH $HEIGHT"
 
 # Goes through the open menu: rests on each entry, which opens its submenu, and clicks the last one.
 through_menu() { # picture, entry, entry of its submenu...
-  local picture="$1" step=1 left=0
+  local picture="$1" step=1 parent=""
   shift
   while [[ $# -gt 1 ]]; do
-    click_words "$picture-$step" "$1" move "$left" || { close_menu; return 1; }
-    # A submenu opens beside its entry.
-    left="$CLICKED"
+    click_words "$picture-$step" "$1" move "$parent" || { close_menu; return 1; }
+    # The submenu opens beside its entry, on the side where there is room, and can have an entry of the same name as the menu.
+    parent="$COLUMN"
     sleep 1
     step=$((step + 1))
     shift
   done
-  click_words "$picture-$step" "$1" click "$left" || { close_menu; return 1; }
+  click_words "$picture-$step" "$1" click "$parent" || { close_menu; return 1; }
 }
 close_menu() { for _ in 1 2 3; do "$POINTER" key 53; done; }
 # Right-clicks the empty part of the folder's window and chooses.
