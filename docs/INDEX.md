@@ -86,3 +86,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0042 The Finder menu is one list, and its submenus are pages](decisions/0042-one-menu-list-with-pages.md)
 - [0043 The direct edition updates itself, and asks before it looks](decisions/0043-updates-in-the-app.md)
 - [0044 The real Finder is looked at on a CI machine](decisions/0044-the-real-finder-in-ci.md)
+- [0045 A panel for the places where Finder shows no menu](decisions/0045-a-panel-where-finder-shows-no-menu.md)
