@@ -19,7 +19,8 @@ class Rh < Formula
     args = ["--disable-sandbox", "-c", "release", "--product", "rh", "--arch", "arm64"]
     system "swift", "build", *args
     # Where the product lands depends on the toolchain's build system (Swift 6.4: .build/out/Products/Release).
-    bin.install "#{Utils.safe_popen_read("swift", "build", *args, "--show-bin-path").chomp}/rh"
+    products = Utils.safe_popen_read("swift", "build", *args, "--show-bin-path").chomp
+    bin.install "#{products}/rh"
     # The man page comes from the same argument definitions as `rh --help` (swift-argument-parser's plugin).
     mkdir "man"
     system "swift", "package", "--disable-sandbox", "plugin", "--allow-writing-to-directory", "man",
