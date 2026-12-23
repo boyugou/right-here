@@ -96,6 +96,26 @@ case "click" where numbers.count == 2:
     mouse(.mouseMoved, point, .left)
     mouse(.leftMouseDown, point, .left)
     mouse(.leftMouseUp, point, .left)
+case "double-click" where numbers.count == 2:
+    let point = CGPoint(x: numbers[0], y: numbers[1])
+    mouse(.mouseMoved, point, .left)
+    for state in [1, 2] {
+        for kind in [CGEventType.leftMouseDown, .leftMouseUp] {
+            let event = CGEvent(mouseEventSource: nil, mouseType: kind, mouseCursorPosition: point, mouseButton: .left)
+            event?.setIntegerValueField(.mouseEventClickState, value: Int64(state))
+            event?.post(tap: .cghidEventTap)
+            usleep(40_000)
+        }
+    }
+case "type" where words.count == 2:
+    for character in words[1] {
+        for isDown in [true, false] {
+            let event = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: isDown)
+            var units = Array(String(character).utf16)
+            event?.keyboardSetUnicodeString(stringLength: units.count, unicodeString: &units)
+            post(event)
+        }
+    }
 case "right-click" where numbers.count == 2:
     let point = CGPoint(x: numbers[0], y: numbers[1])
     mouse(.mouseMoved, point, .left)

@@ -70,6 +70,14 @@ struct OpenInTerminalIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("intent.param.savedFolder", defaultValue: "Saved Folder", table: "AppIntents"))
     var savedFolder: SavedFolderEntity?
 
+    static var parameterSummary: some ParameterSummary {
+        When(\.$savedFolder, .hasAnyValue) {
+            Summary("Open \(\.$savedFolder) in your terminal", table: "AppIntents")
+        } otherwise: {
+            Summary("Open \(\.$folder) in your terminal", table: "AppIntents") { \.$savedFolder }
+        }
+    }
+
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
         return try await Bundled.perform(.openTerminal(folder: path)) { Bundled.localizer.render(.intentDone($0), isolatingValues: true) }
@@ -88,6 +96,14 @@ struct StartAgentIntent: AppIntent {
 
     @Parameter(title: LocalizedStringResource("intent.param.savedFolder", defaultValue: "Saved Folder", table: "AppIntents"))
     var savedFolder: SavedFolderEntity?
+
+    static var parameterSummary: some ParameterSummary {
+        When(\.$savedFolder, .hasAnyValue) {
+            Summary("Start \(\.$agent) in \(\.$savedFolder)", table: "AppIntents")
+        } otherwise: {
+            Summary("Start \(\.$agent) in \(\.$folder)", table: "AppIntents") { \.$savedFolder }
+        }
+    }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
@@ -115,6 +131,14 @@ struct NewFileIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("intent.param.savedFolder", defaultValue: "Saved Folder", table: "AppIntents"))
     var savedFolder: SavedFolderEntity?
 
+    static var parameterSummary: some ParameterSummary {
+        When(\.$savedFolder, .hasAnyValue) {
+            Summary("Create \(\.$template) in \(\.$savedFolder)", table: "AppIntents")
+        } otherwise: {
+            Summary("Create \(\.$template) in \(\.$folder)", table: "AppIntents") { \.$savedFolder }
+        }
+    }
+
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
         return try await Bundled.perform(.newFile(template: template.id, folder: path)) { Bundled.localizer.render(.intentDone($0), isolatingValues: true) }
@@ -133,6 +157,14 @@ struct CopyPathIntent: AppIntent {
 
     @Parameter(title: LocalizedStringResource("intent.param.style", defaultValue: "Path Style", table: "AppIntents"), default: .absolute)
     var style: PathStyleChoice
+
+    static var parameterSummary: some ParameterSummary {
+        When(\.$savedFolder, .hasAnyValue) {
+            Summary("Copy \(\.$style) of \(\.$savedFolder)", table: "AppIntents")
+        } otherwise: {
+            Summary("Copy \(\.$style) of \(\.$item)", table: "AppIntents") { \.$savedFolder }
+        }
+    }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard let path = try Bundled.path(folder: item, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
