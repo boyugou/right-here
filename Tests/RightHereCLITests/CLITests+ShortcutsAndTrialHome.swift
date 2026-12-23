@@ -80,7 +80,7 @@ extension CLITests {
         try Data().write(to: pinned)
         let runner = IntentRunner(helper: rh.binary.path, runner: HarnessRunner(environment: rh.environment()), languages: [])
         let answer: String
-        do { answer = try await runner.perform(.startAgent(agent: "marker", folder: pinned.path)) } catch { answer = "\(error)" }
+        do { answer = "\(try await runner.perform(.startAgent(agent: "marker", folder: pinned.path)))" } catch { answer = "\(error)" }
         #expect(!FileManager.default.fileExists(atPath: around.appendingPathComponent("ran-marker").path), "the agent started in the folder around the saved folder: \(answer)")
     }
 

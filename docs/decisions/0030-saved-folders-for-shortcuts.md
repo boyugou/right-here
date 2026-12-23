@@ -1,7 +1,7 @@
 # 0030: A pinned or recent folder is a thing Shortcuts can pick
 
-Date: 2026-10-28. Status: decided; the Shortcuts side is unverified until someone runs it by hand, as the intents themselves are
-([ADR 0010](0010-app-intents.md)).
+Date: 2026-10-28. Status: decided. Picking a saved folder and running each of the four actions was tried in the Shortcuts app of macOS 15 and 26 on 2026-12-23
+([ADR 0010](0010-app-intents.md#checked)).
 
 ## Decision
 
@@ -58,7 +58,22 @@ that adds the flag) does whatever the folder it starts in tells it.
   folder leaves the recent ones. Asking every time would cost every automation of a pinned project a click, and a pinned folder is
   one the person chose.
 
+## What an action gives back (2026-12-23)
+
+Each action ended with a dialog, "Done:" and the summary of `rh`. The pictures of the first try in the real Shortcuts app showed what is wrong with that:
+
+- Shortcuts puts the dialog in front of everything and waits for a click before the next action. It covered the terminal window that the action had just opened. On
+  macOS 26 it was as high as the screen, with its button half under the Dock.
+- The summary is the English of the command line, in every language ("已完成：Create untitled.md").
+- A shortcut could do nothing with the new file or the path, since a dialog is no value.
+
+So Open in Terminal and Start AI Agent give nothing back and say nothing: their terminal window is the answer. Create New File gives back the file it made, by the
+name it really has, and says nothing: Finder or the editor shows it. Copy Path gives back the path as text and still says "Path copied.", since nothing else shows
+that anything happened; Shortcuts has a switch for it on the action's card. `IntentAnswer` reads both values from the plan that `rh run --json` says it ran.
+
+Translating the summary instead would have kept the dialog and its click.
+
 ## Not checked
 
-- Picking a saved folder in the Shortcuts app and running the action, and what the action's card looks like once a saved folder is set: `docs/development/MANUAL_CHECKS.md`, section 5, step 13.
+- What the card looks like once a saved folder is set, and what the next action receives from Create New File and Copy Path: `docs/development/MANUAL_CHECKS.md`, section 5, step 13.
 - The question Start AI Agent asks, as Shortcuts shows it.

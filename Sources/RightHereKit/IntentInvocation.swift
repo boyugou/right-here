@@ -161,7 +161,30 @@ public enum IntentCatalog {
     }
 }
 
-/// Starts the bundled `rh` for an intent and turns what it says into a short result.
+/// What an action made that the next one of a shortcut can use, read from the plan `rh run --json` says it ran.
+public struct IntentAnswer: Sendable, Equatable {
+    /// The file Create New File made, by the path it has: `rh` counts on (`untitled 2.md`) when a name is taken.
+    public var createdFile: String?
+    /// The text Copy Path put on the clipboard.
+    public var copiedText: String?
+
+    public init(createdFile: String? = nil, copiedText: String? = nil) {
+        self.createdFile = createdFile
+        self.copiedText = copiedText
+    }
+
+    init(plan: LaunchPlan) {
+        for step in plan.steps {
+            switch step {
+            case .createFile(let file): createdFile = file.path
+            case .copyToPasteboard(let text): copiedText = text
+            default: break
+            }
+        }
+    }
+}
+
+/// Starts the bundled `rh` for an intent and reads its answer.
 public struct IntentRunner: Sendable {
     public struct Failure: Error, LocalizedError, Equatable, LocalizedFailure {
         /// rh's own line, in English.
@@ -177,11 +200,7 @@ public struct IntentRunner: Sendable {
 
     /// What `rh run --json` writes: the plan on success, the reason's sentences on failure.
     private struct Answer: Decodable {
-        struct Plan: Decodable {
-            var summary: String
-        }
-
-        var plan: Plan?
+        var plan: LaunchPlan?
         var messages: [LocalizedMessage]?
     }
 
@@ -200,8 +219,9 @@ public struct IntentRunner: Sendable {
         self.languages = languages
     }
 
-    /// Runs the command; returns rh's one-line answer (`ok: ...`) or throws `Failure` with rh's own error text.
-    public func perform(_ command: IntentCommand) async throws -> String {
+    /// Runs the command; returns what it made, or throws `Failure` with rh's own error text.
+    @discardableResult
+    public func perform(_ command: IntentCommand) async throws -> IntentAnswer {
         // A Saved Folder travels as its path, and a pinned folder may have become a file since: `rh` reads a file as "the folder that holds it",
         // which would act in the folder around the one the person picked. A path the system will not let us look at is not known to be a file,
         // and goes on to `rh`, which says why it cannot act there.
@@ -231,8 +251,8 @@ public struct IntentRunner: Sendable {
         return Data(result.standardOutput.utf8)
     }
 
-    /// What an intent shows for what `rh run --json` wrote: the plan's summary, or a `Failure`.
-    public static func interpret(_ result: ProcessResult) throws -> String {
+    /// What `rh run --json` wrote, read: what the plan made, or a `Failure`.
+    public static func interpret(_ result: ProcessResult) throws -> IntentAnswer {
         if let limit = result.terminatedAfter {
             let stopped = ExecutionError.timedOut(step: "rh", seconds: Int(limit.components.seconds))
             throw Failure(text: stopped.localizedDescription, sentences: stopped.sentences)
@@ -244,9 +264,7 @@ public struct IntentRunner: Sendable {
             let silent = LocalizedMessage.appCommandStopped(String(result.status))
             throw Failure(text: Localizer.english.render(silent), sentences: answer?.messages ?? [silent])
         }
-        if let summary = answer?.plan?.summary { return summary }
-        let line = out.split(separator: "\n").last.map(String.init) ?? ""
-        return line.hasPrefix("ok: ") ? String(line.dropFirst(4)) : line
+        return answer?.plan.map(IntentAnswer.init(plan:)) ?? IntentAnswer()
     }
 
     /// The line in which `rh` says why it stopped. Before that it reports the problems it found in the config, one line

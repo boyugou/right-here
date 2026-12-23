@@ -1027,8 +1027,6 @@ extension LocalizedMessage {
     public static func intentConfirmWithoutAsking(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.intentConfirmWithoutAsking, [argument1, argument2]) }
     /// Path copied.
     public static var intentCopied: LocalizedMessage { LocalizedMessage(.intentCopied) }
-    /// Done: %@
-    public static func intentDone(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.intentDone, [argument1]) }
     /// Right Here could not do that: %@
     public static func intentFailed(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.intentFailed, [argument1]) }
     /// the item has no file location

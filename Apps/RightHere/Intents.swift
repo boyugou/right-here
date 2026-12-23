@@ -23,11 +23,14 @@ private enum Bundled {
         IntentRunner(helper: Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/rh").path, languages: localizer.languages)
     }
 
-    /// Runs the command and turns the outcome into a dialog, or an error Shortcuts shows as it is.
-    static func perform(_ command: IntentCommand, success: (String) -> String) async throws -> some IntentResult & ProvidesDialog {
+    /// Runs the command; a failure becomes an error Shortcuts shows as it is.
+    ///
+    /// Only Copy Path says that it is done. Shortcuts shows a dialog in front of everything and waits for a click before the next action, and the
+    /// other three end with a window of a terminal or of Finder, which the dialog covered (ADR 0030).
+    @discardableResult
+    static func perform(_ command: IntentCommand) async throws -> IntentAnswer {
         do {
-            let answer = try await runner.perform(command)
-            return .result(dialog: IntentDialog(stringLiteral: success(answer)))
+            return try await runner.perform(command)
         } catch {
             throw IntentFailure(text: Bundled.localizer.render(.intentFailed(Bundled.localizer.describe(error)), isolatingValues: true))
         }
@@ -35,10 +38,12 @@ private enum Bundled {
 
     static func path(of file: IntentFile) throws -> String {
         guard let url = file.fileURL, url.isFileURL else {
-            throw IntentFailure(text: Bundled.localizer.render(.intentFailed(Bundled.localizer.render(.intentNoFileLocation))))
+            throw noFileLocation
         }
         return url.path
     }
+
+    static var noFileLocation: IntentFailure { IntentFailure(text: localizer.render(.intentFailed(localizer.render(.intentNoFileLocation)))) }
 
     /// The folder an intent is given one of two ways: a saved folder (a pinned or recent one, picked from a list), or a file. The saved one
     /// wins when both are set, as it was picked by name. Neither is `nil`: the intent then asks for a saved folder (`needsValueError`), as
@@ -78,9 +83,10 @@ struct OpenInTerminalIntent: AppIntent {
         }
     }
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
-        return try await Bundled.perform(.openTerminal(folder: path)) { Bundled.localizer.render(.intentDone($0), isolatingValues: true) }
+        try await Bundled.perform(.openTerminal(folder: path))
+        return .result()
     }
 }
 
@@ -105,7 +111,7 @@ struct StartAgentIntent: AppIntent {
         }
     }
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
         // A shortcut can come from anyone, and Shortcuts asks nothing before it runs this action, as it does before a script: an agent that starts without asking
         // does whatever the folder it starts in tells it. Unless the person pinned the folder, they say yes to this start, with the agent and the folder named (ADR 0030).
@@ -114,7 +120,8 @@ struct StartAgentIntent: AppIntent {
             let question = Bundled.localizer.render(.intentConfirmWithoutAsking(agent.name, PathDisplay.abbreviatingHome(path, home: Bundled.home)), isolatingValues: true)
             try await requestConfirmation(actionName: .run, dialog: IntentDialog(stringLiteral: question))
         }
-        return try await Bundled.perform(.startAgent(agent: agent.id, folder: path)) { Bundled.localizer.render(.intentDone($0), isolatingValues: true) }
+        try await Bundled.perform(.startAgent(agent: agent.id, folder: path))
+        return .result()
     }
 }
 
@@ -139,9 +146,10 @@ struct NewFileIntent: AppIntent {
         }
     }
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult & ReturnsValue<IntentFile> {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
-        return try await Bundled.perform(.newFile(template: template.id, folder: path)) { Bundled.localizer.render(.intentDone($0), isolatingValues: true) }
+        guard let created = try await Bundled.perform(.newFile(template: template.id, folder: path)).createdFile else { throw Bundled.noFileLocation }
+        return .result(value: IntentFile(fileURL: URL(fileURLWithPath: created)))
     }
 }
 
@@ -166,9 +174,10 @@ struct CopyPathIntent: AppIntent {
         }
     }
 
-    func perform() async throws -> some IntentResult & ProvidesDialog {
+    func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         guard let path = try Bundled.path(folder: item, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
-        return try await Bundled.perform(.copyPath(style: style.pathStyle, path: path)) { _ in Bundled.localizer.string(.intentCopied) }
+        let copied = try await Bundled.perform(.copyPath(style: style.pathStyle, path: path)).copiedText ?? ""
+        return .result(value: copied, dialog: IntentDialog(stringLiteral: Bundled.localizer.string(.intentCopied)))
     }
 }
 

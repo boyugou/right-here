@@ -81,10 +81,10 @@ struct IntentInvocationTests {
     }
 
     @Test func theRunnerHandsRhThePersonsLanguages() async throws {
-        let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: "ok: Create unbenannt.md\n")])
+        let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: Self.ran(#"{"kind":"createFile","path":"/Users/me/notes/unbenannt 2.md","contents":""}"#))])
         let answer = try await IntentRunner(helper: "/Applications/Right Here.app/Contents/Helpers/rh", runner: runner, languages: ["de-DE"])
             .perform(.newFile(template: "md", folder: "/Users/me/notes"))
-        #expect(answer == "Create unbenannt.md")
+        #expect(answer == IntentAnswer(createdFile: "/Users/me/notes/unbenannt 2.md"))
         // And a limit below the app's own (60 seconds), so `rh` stops what it started and says so before it is stopped itself.
         #expect(runner.recorded.first?.arguments == ["run", "new-file.md", "--origin", "cli", "--json", "--language", "de-DE", "--time-limit", "50", "--", "/Users/me/notes"])
     }
@@ -139,14 +139,23 @@ struct IntentInvocationTests {
         let german = Localizer(languages: ["de"]).describe(failure)
         #expect(german == Localizer(languages: ["de"]).render(.refusalUnknownTerminal("nowhere"), isolatingValues: true, escapingValues: true))
         #expect(!german.contains("Unknown terminal"), Comment(rawValue: german))
-        // A success in JSON gives the plan's summary, as the text line did.
-        let ok = ProcessResult(status: 0, standardOutput: #"{"ok":true,"plan":{"action":"open.terminal","summary":"Open in Ghostty","steps":[]},"report":{}}"#)
-        #expect(try IntentRunner.interpret(ok) == "Open in Ghostty")
     }
 
-    @Test func rhsOwnWordsComeBackOnSuccessAndFailure() async throws {
-        let ok = ProcessResult(status: 0, standardOutput: "ok: Open in Ghostty\n")
-        #expect(try IntentRunner.interpret(ok) == "Open in Ghostty")
+    /// What `rh run --json` writes after a run with these steps.
+    private static func ran(_ steps: String) -> String {
+        #"{"ok":true,"plan":{"action":"any","summary":"Any","steps":[\#(steps)],"notices":[]},"report":{}}"#
+    }
+
+    /// Create New File and Copy Path hand what they made to the next action of the shortcut. Their dialogs gave `rh`'s English summary in every
+    /// language ("Done: Create untitled.md"), and a shortcut could do nothing with it.
+    @Test func whatAnActionMadeIsReadFromThePlanThatRan() throws {
+        func answer(_ steps: String) throws -> IntentAnswer { try IntentRunner.interpret(ProcessResult(status: 0, standardOutput: Self.ran(steps))) }
+        #expect(try answer(#"{"kind":"createFile","path":"/Users/me/a b.md","contents":"x"},{"kind":"reveal","paths":["/Users/me/a b.md"]}"#) == IntentAnswer(createdFile: "/Users/me/a b.md"))
+        #expect(try answer(#"{"kind":"copyToPasteboard","text":"~/a b"}"#) == IntentAnswer(copiedText: "~/a b"))
+        #expect(try answer(#"{"kind":"open","bundleID":"com.apple.Terminal","targets":["/Users/me"],"activate":true}"#) == IntentAnswer())
+    }
+
+    @Test func aFailureCarriesRhsOwnWords() async throws {
         let failed = ProcessResult(status: 1, standardError: "error: no terminal is installed\n")
         #expect(throws: IntentRunner.Failure(text: "error: no terminal is installed")) { try IntentRunner.interpret(failed) }
         let slow = ProcessResult(status: 15, terminatedAfter: .seconds(60))
@@ -221,11 +230,11 @@ struct IntentInvocationTests {
         try Data().write(to: file)
         let helper = "/Applications/Right Here.app/Contents/Helpers/rh"
         for command in [IntentCommand.openTerminal(folder: file.path), .startAgent(agent: "claude", folder: file.path), .newFile(template: "md", folder: file.path)] {
-            let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: "ok: started\n")])
+            let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: Self.ran(""))])
             _ = try? await IntentRunner(helper: helper, runner: runner, languages: []).perform(command)
             #expect(runner.recorded.isEmpty, "\(command) handed rh a file: \(runner.recorded.map(\.arguments))")
         }
-        let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: "ok: Copy path\n")])
-        #expect(try await IntentRunner(helper: helper, runner: runner, languages: []).perform(.copyPath(style: .absolute, path: file.path)) == "Copy path")
+        let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: Self.ran(#"{"kind":"copyToPasteboard","text":"proj"}"#))])
+        #expect(try await IntentRunner(helper: helper, runner: runner, languages: []).perform(.copyPath(style: .absolute, path: file.path)) == IntentAnswer(copiedText: "proj"))
     }
 }
