@@ -94,52 +94,20 @@ struct FirstRunChooser: View {
             }
 
             if let offer = model.offer {
-                choice(.appCheckTerminal) {
-                    applicationPicker(.appCheckTerminal, options: offer.terminals, selection: $model.selectedTerminal)
-                }
-                choice(.appCheckEditor) {
-                    applicationPicker(.appCheckEditor, options: offer.editors, selection: $model.selectedEditor)
-                }
-                choice(.appSetupAgents, hint: offer.loginShellAnswered ? .appSetupAgentsHint : nil) {
-                    VStack(alignment: .leading, spacing: WindowSpacing.row) {
-                        let found = offer.agents.filter(\.available)
-                        let missing = offer.agents.filter { !$0.available }
-                        if !offer.loginShellAnswered {
-                            Text(l10n.string(.appSetupShellSilent))
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                            if model.isRefreshing {
-                                ProgressRow(message: .appChecking)
-                            } else {
-                                Button(l10n.string(.appTryAgain)) { Task { await model.refresh() } }
-                                    .buttonStyle(.bordered)
-                            }
-                        }
-                        if !offer.loginShellAnswered || found.isEmpty {
-                            agentChoices(offer.agents)
-                        } else {
-                            agentChoices(found)
-                            let selectedMissing = missing.filter { model.selectedAgents.contains($0.id) }
-                            if !showMoreAgents && !selectedMissing.isEmpty {
-                                agentChoices(selectedMissing)
-                            }
-                            if !missing.isEmpty {
-                                DisclosureGroup(isExpanded: $showMoreAgents) {
-                                    VStack(alignment: .leading, spacing: WindowSpacing.related) {
-                                        Text(l10n.string(.appSetupNotFound))
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                        agentChoices(missing, quiet: true)
-                                    }
-                                    .padding(.top, WindowSpacing.related)
-                                } label: {
-                                    Text(l10n.string(.appMoreAgents)).font(.callout)
-                                }
-                            }
-                        }
+                // The rows that the page has after setup, so that a person finds what they chose where they chose it.
+                RowGroup(inset: WindowSpacing.card + SettingRow<EmptyView, EmptyView>.tileSize + WindowSpacing.group) {
+                    SettingRow(symbol: DefaultAppRole.terminal.symbol, title: l10n.string(.appCheckTerminal)) {
+                        applicationChoice(.appCheckTerminal, options: offer.terminals, selection: $model.selectedTerminal)
+                    } notes: {}
+                    SettingRow(symbol: DefaultAppRole.editor.symbol, title: l10n.string(.appCheckEditor)) {
+                        applicationChoice(.appCheckEditor, options: offer.editors, selection: $model.selectedEditor)
+                    } notes: {}
+                    SettingRow(symbol: SetupTab.agents.symbol, title: l10n.string(.appSetupAgents), holdsChoices: true) {
+                    } notes: {
+                        agentRow(offer)
                     }
                 }
+                .disabled(model.isWorking)
             } else {
                 ProgressRow(message: .appChecking)
             }
@@ -156,35 +124,80 @@ struct FirstRunChooser: View {
                     .modifier(DefaultButton(enabled: model.canSubmitFirstRun))
             }
         }
-        .padding(WindowSpacing.editor)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .panel()
     }
 
-    @ViewBuilder private func applicationPicker(_ title: LocalizationKey, options: [SetupOffer.Option], selection: Binding<String?>) -> some View {
-        if !options.isEmpty {
-            Picker(l10n.string(title), selection: Binding(get: { selection.wrappedValue ?? "" }, set: { selection.wrappedValue = $0 })) {
-                ForEach(options) { option in
-                    Group {
-                        if let icon = model.image(for: option.icon) {
-                            Label { Text(verbatim: option.name) } icon: { Image(nsImage: icon) }
-                        } else {
-                            Text(verbatim: option.name)
+    @ViewBuilder private func applicationChoice(_ title: LocalizationKey, options: [SetupOffer.Option], selection: Binding<String?>) -> some View {
+        if let chosen = options.first(where: { $0.id == selection.wrappedValue }) ?? options.first {
+            ChoiceMenu(shown: chosen.name, icon: model.image(for: chosen.icon), font: .body, accessibilityLabel: l10n.string(title)) {
+                Picker(selection: Binding(get: { selection.wrappedValue ?? "" }, set: { selection.wrappedValue = $0 })) {
+                    ForEach(options) { option in
+                        Group {
+                            if let icon = model.image(for: option.icon) {
+                                Label { Text(verbatim: option.name) } icon: { Image(nsImage: icon) }
+                            } else {
+                                Text(verbatim: option.name)
+                            }
                         }
+                        .tag(option.id)
                     }
-                    .tag(option.id)
+                } label: {
+                    EmptyView()
                 }
+                .pickerStyle(.inline)
             }
-            .pickerStyle(.menu)
-            .labelsHidden()
-            .fixedSize()
-            .accessibilityLabel(l10n.string(title))
-            .padding(.vertical, WindowSpacing.small)
         } else {
             Text(l10n.string(.appNoneFound))
-                .font(.callout)
                 .foregroundStyle(.secondary)
         }
+    }
+
+    private func agentRow(_ offer: SetupOffer) -> some View {
+        VStack(alignment: .leading, spacing: WindowSpacing.row) {
+            let found = offer.agents.filter(\.available)
+            let missing = offer.agents.filter { !$0.available }
+            if !offer.loginShellAnswered {
+                Text(l10n.string(.appSetupShellSilent))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if model.isRefreshing {
+                    ProgressRow(message: .appChecking)
+                } else {
+                    Button(l10n.string(.appTryAgain)) { Task { await model.refresh() } }
+                        .buttonStyle(.bordered)
+                }
+            }
+            if !offer.loginShellAnswered || found.isEmpty {
+                agentChoices(offer.agents)
+            } else {
+                agentChoices(found)
+                let selectedMissing = missing.filter { model.selectedAgents.contains($0.id) }
+                if !showMoreAgents && !selectedMissing.isEmpty {
+                    agentChoices(selectedMissing)
+                }
+                if !missing.isEmpty {
+                    DisclosureGroup(isExpanded: $showMoreAgents) {
+                        VStack(alignment: .leading, spacing: WindowSpacing.related) {
+                            Text(l10n.string(.appSetupNotFound))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                            agentChoices(missing, quiet: true)
+                        }
+                        .padding(.top, WindowSpacing.related)
+                    } label: {
+                        Text(l10n.string(.appMoreAgents)).font(.callout)
+                    }
+                }
+            }
+            if offer.loginShellAnswered {
+                Text(l10n.string(.appSetupAgentsHint))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.top, WindowSpacing.compact)
     }
 
     private func agentChoices(_ agents: [SetupOffer.Option], quiet: Bool = false) -> some View {
@@ -202,23 +215,6 @@ struct FirstRunChooser: View {
                 .frame(minHeight: 28)
             }
         }
-    }
-
-    private func choice<Content: View>(_ title: LocalizationKey, hint: LocalizationKey? = nil, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: WindowSpacing.related) {
-            Text(l10n.string(title))
-                .font(.callout.weight(.medium))
-            content()
-            if let hint {
-                Text(l10n.string(hint))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(l10n.string(title))
-        .disabled(model.isWorking)
     }
 }
 

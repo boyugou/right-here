@@ -10,12 +10,16 @@ import SwiftUI
 /// Which of the two apps a row is about.
 enum DefaultAppRole {
     case terminal, editor
+
+    var symbol: String { self == .terminal ? "terminal.fill" : "chevron.left.forwardslash.chevron.right" }
 }
 
 /// A row of the Overview's settings: its symbol and name at the leading edge, notes under the name, and its value at the trailing edge.
 struct SettingRow<Value: View, Notes: View>: View {
     let symbol: String?
     let title: String
+    /// Whether the notes are a list of choices: the symbol then stands beside the name and not in the middle of them.
+    var holdsChoices = false
     @ViewBuilder let value: () -> Value
     @ViewBuilder let notes: () -> Notes
 
@@ -23,7 +27,7 @@ struct SettingRow<Value: View, Notes: View>: View {
     static var tileSize: CGFloat { 22 }
 
     var body: some View {
-        HStack(alignment: .center, spacing: WindowSpacing.group) {
+        HStack(alignment: holdsChoices ? .top : .center, spacing: WindowSpacing.group) {
             if let symbol {
                 SectionSymbol(symbol: symbol, size: Self.tileSize)
             } else {
@@ -35,6 +39,7 @@ struct SettingRow<Value: View, Notes: View>: View {
                     .font(.body)
                 notes()
             }
+            .padding(.top, holdsChoices ? WindowSpacing.tight : .zero)
             .frame(maxWidth: .infinity, alignment: .leading)
             value()
                 .layoutPriority(1)
@@ -92,10 +97,9 @@ struct DefaultAppRow: View {
     @Environment(\.localizer) private var l10n
 
     private var title: LocalizationKey { role == .terminal ? .appCheckTerminal : .appCheckEditor }
-    private var symbol: String { role == .terminal ? "terminal.fill" : "chevron.left.forwardslash.chevron.right" }
 
     var body: some View {
-        SettingRow(symbol: symbol, title: l10n.string(title)) {
+        SettingRow(symbol: role.symbol, title: l10n.string(title)) {
             if let general = model.general {
                 chooser(general)
             } else if model.checks.isEmpty {
