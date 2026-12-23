@@ -53,6 +53,7 @@ Without them, the window shows the checks, folders and menu of the Mac that rend
 | `en --set-up` | just after Set Up: what it did, and the Finder extension still to turn on | site |
 | `ja --demo --tab menu --default-window` | the Finder menu page in Japanese | site |
 | `en --demo --tab menu --default-window` | the Finder menu page | README (`docs/images/setup-*.png`) |
+| `en --panel list --no-backdrop` | the action panel, 1232 px wide | site and README (`docs/images/panel-*.png`) |
 
 In these pictures an app's or a document's icon is a plain tile drawn by the preview (a coloured square with the app's
 initial, a page with the extension), never that app's own artwork, so the pictures look the same on any Mac.

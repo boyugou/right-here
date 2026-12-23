@@ -33,6 +33,7 @@
 #   ./script/preview_setup.sh out.png en --demo --tab menu --template notes  the page of one New File template (the demo's own templates: notes, script)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --app pulsar  the page of one app the config adds (the demo's own: tower, pulsar, tabby)
 #   ./script/preview_setup.sh out.png en --panel list        the action panel (also query, file, asking, notAllowed, nothing and noMatch)
+#   ./script/preview_setup.sh out.png en --panel list --no-backdrop  the same on a transparent background (the website's and the README's pictures)
 #   --long-titles gives the demo's presets, start option and templates titles that do not fit on one line, to look at how a line wraps.
 #   --empty gives the demo no pinned or recent folders, no repository and no recent changes of the config, to look at the empty lists.
 #   --wide draws a window 1400 points wide, where the header and the page stop growing and stand in the middle.
@@ -108,7 +109,7 @@ for ((i = 0; i < ${#args[@]}; i++)); do
       FLAGS+=(--app "${args[$i]:?preview_setup.sh: --app needs an app id}")
       ;;
     --details) TAB="checks" ;;
-    --older-copy | --repairing | --repaired | --dark | --onboarding | --first-run | --shell-silent | --failed-set-up | --location | --set-up | --picks-not-applied | --demo | --long-titles | --empty | --wide | --proposals | --switch-on | --edited | --gallery | --long-notice | --worktrees-failed | --config-unreadable | --minimum | --default-window | --large-text | --titlebar-ltr | --titlebar-rtl | --real-controls) FLAGS+=("$argument") ;;
+    --older-copy | --repairing | --repaired | --dark | --onboarding | --first-run | --shell-silent | --failed-set-up | --location | --set-up | --picks-not-applied | --demo | --long-titles | --empty | --wide | --proposals | --switch-on | --edited | --gallery | --long-notice | --worktrees-failed | --config-unreadable | --minimum | --default-window | --large-text | --titlebar-ltr | --titlebar-rtl | --real-controls | --no-backdrop) FLAGS+=("$argument") ;;
     --*) echo "preview_setup.sh: unknown option $argument" >&2; exit 2 ;;
     *) LANGUAGE="$argument" ;;
   esac

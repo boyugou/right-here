@@ -91,6 +91,11 @@ whether Right Here may control Finder: the panel needs that to know what is sele
 
 To use another key, open System Settings › Keyboard › Keyboard Shortcuts › Services and find **Right Here…**.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.png">
+  <img src="docs/images/panel-light.png" alt="The action panel. Below a search field are the actions: Open in Ghostty, Open in Visual Studio Code, Claude Code Here, Codex Here and more. The last line names the folder." width="560">
+</picture>
+
 ### Change the Finder menu
 
 1. Open Right Here and choose **Finder Menu**.

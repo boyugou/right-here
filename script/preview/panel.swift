@@ -3,7 +3,8 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-/// The action panel of the demo Mac, in one of its states, on a plain desktop.
+/// The action panel of the demo Mac, in one of its states: on a plain desktop, or on nothing at all for a page that has its own background
+/// (`--no-backdrop`, the website's and the README's pictures).
 @MainActor
 func renderPanel(_ state: String, to path: String) async {
     let facts = demoFacts()
@@ -31,7 +32,7 @@ func renderPanel(_ state: String, to path: String) async {
         .compositingGroup()
         .shadow(color: .black.opacity(0.25), radius: 24, y: 10)
         .padding(48)
-        .background(dark ? Color(white: 0.25) : Color(white: 0.8))
+        .background(flag("--no-backdrop") ? Color.clear : Color(white: dark ? 0.25 : 0.8))
         .environment(\.colorScheme, dark ? .dark : .light)
     let renderer = ImageRenderer(content: view)
     renderer.scale = 2
