@@ -35,10 +35,12 @@ New releases require Apple silicon and macOS 15.0 (Sequoia) or later.
 
 5. **Commit the cask and the formula.** The script writes the new version and checksums into `packaging/homebrew` and pushes both files
    to the tap, [boyugou/homebrew-tap](https://github.com/boyugou/homebrew-tap), whose CI then installs them as a person would. Look at
-   the change, commit it and push it. Change the "latest is" line of `ROADMAP.md` in the same commit.
+   the change, commit it and push it. Change the "latest is" line of `ROADMAP.md` in the same commit. End its title with `[skip ci]`: no
+   program changes, and the CI machines are shared.
 6. **Bring `main` back to `next`** (`git merge`), so that the next version starts from this one.
 7. **Update the screenshots.** They show the version in the sidebar of the window. Render them again ([`WEBSITE.md`](WEBSITE.md) lists the
-   flags): the three of the website, each light and dark, and the one of the README. Resize them to 800 px. Push `gh-pages`.
+   flags): the three of the website, each light and dark, and the one of the README. Resize them to 800 px. Push `gh-pages`. A patch that
+   changes nothing in the window keeps the pictures of the version before it.
 8. **Try the DMG on a new user account.** Open the app and press Set Up (with no config, the window asks first), or run `rh setup`. Then run
    `rh doctor --probe-launch`: a terminal window opens and closes, and macOS asks once whether Right Here may control it.
 
