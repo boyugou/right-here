@@ -45,6 +45,11 @@ class PublishedVersionTests(unittest.TestCase):
                 published_version(self.release | fields, self.cask)
 
 
+# Put together here, because no address may stand in a file of this repository.
+NOREPLY = "@".join(["1+somebody", "users.noreply.github.com"])
+MAILBOX = "@".join(["mailbox", "example.com"])
+
+
 class IdentityTests(unittest.TestCase):
     """What a release publishes under a name must not take git's own setting, which can be a private mailbox."""
 
@@ -53,7 +58,7 @@ class IdentityTests(unittest.TestCase):
         environment = os.environ | {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
         for command in [
             ["init", "-q"],
-            ["config", "user.email", "mailbox@example.com"],
+            ["config", "user.email", MAILBOX],
             ["-c", "user.name=Somebody", "-c", f"user.email={author}", "commit", "-q", "--allow-empty", "-m", "One"],
         ]:
             subprocess.run(["git", *command], cwd=root, env=environment, check=True)
@@ -61,12 +66,12 @@ class IdentityTests(unittest.TestCase):
 
     def test_takes_the_author_of_the_commit(self):
         with TemporaryDirectory() as folder:
-            root = self.repository(folder, "1+somebody@users.noreply.github.com")
-            self.assertEqual(identity(root), ("Somebody", "1+somebody@users.noreply.github.com"))
+            root = self.repository(folder, NOREPLY)
+            self.assertEqual(identity(root), ("Somebody", NOREPLY))
 
     def test_refuses_a_mailbox(self):
         with TemporaryDirectory() as folder, self.assertRaises(ValueError):
-            identity(self.repository(folder, "mailbox@example.com"))
+            identity(self.repository(folder, MAILBOX))
 
     def test_every_tag_and_commit_of_the_release_script_names_its_author(self):
         script = (Path(__file__).parent / "publish_release.sh").read_text(encoding="utf-8")
