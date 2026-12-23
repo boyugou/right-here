@@ -147,6 +147,41 @@ struct TerminalLaunchReviewTests {
         #expect(!branch.contains("tell current session"), "the line is typed into whichever session is current: \(branch)")
     }
 
+    /// The first experiment with the real iTerm2 (2026-12-23) found that no agent had ever started in it: the script set a variable `line`, a word of
+    /// AppleScript, and stopped there. A script cannot be run here, for that would start the terminal. What comes before its `tell` can.
+    @Test("a script for a terminal takes its arguments", arguments: ["Ghostty": GhosttyAdapter.script, "iTerm": ITermAdapter.script, "Terminal": AppleTerminalAdapter.script])
+    func aScriptTakesItsArguments(terminal: String, source: String) throws {
+        let start = try #require(source.range(of: "\n    tell application"), "the script of \(terminal) has no tell block")
+        let head = source[..<start.lowerBound]
+        #expect(head.hasPrefix("on run argv"), "\(head)")
+        let process = Process(), errors = Pipe()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        process.arguments = ["-e", head + "\nend run", "one", "two", "three"]
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = errors
+        try process.run()
+        let said = String(decoding: errors.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
+        process.waitUntilExit()
+        #expect(process.terminationStatus == 0, "\(terminal): \(said)")
+    }
+
+    /// `launch` comes before anything that would start the terminal with a window of its own, and the terminal comes to the front at the end.
+    @Test("a terminal starts without a window of its own", arguments: ["iTerm": ITermAdapter.script, "Terminal": AppleTerminalAdapter.script])
+    func aTerminalStartsWithoutAWindowOfItsOwn(terminal: String, source: String) throws {
+        let lines = source.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+        let tell = try #require(lines.firstIndex { $0.hasPrefix("tell application") })
+        #expect(lines[tell + 1] == "launch")
+        #expect(lines.suffix(3) == ["activate", "end tell", "end run"])
+    }
+
+    /// What iTerm made has the keyboard: a person who types to the agent must not type into the shell beside it.
+    @Test func itermSelectsWhatItMade() {
+        let lines = ITermAdapter.script.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+        let splits = lines.indices.filter { lines[$0] == "tell newSession" }
+        #expect(splits.count == 2 && splits.allSatisfy { lines[$0 + 1] == "select" })
+        #expect(lines.contains("tell newTab to select") && lines.contains("tell targetWindow to select"))
+    }
+
     // MARK: 4. `{dir}` inside a script that is not a shell's `-c`
 
     /// Hard rule 2 names AppleScript source as well as a shell. The parser warns about `{dir}` inside `sh -c "…"`; AppleScript's `-e` and `env -S` are
