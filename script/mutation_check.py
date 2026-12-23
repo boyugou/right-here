@@ -100,8 +100,8 @@ def run_tests(clone: pathlib.Path, only: list[str] = []) -> tuple[str, bool]:
     except subprocess.TimeoutExpired:
         os.killpg(process.pid, signal.SIGKILL)
         # The test helper that SwiftPM starts is in a process group of its own, so the group above does not reach it: it was found four hours later, orphaned, still holding the
-        # clone. Everything in the session goes.
-        subprocess.run(["pkill", "-KILL", "-s", str(process.pid)], check=False)
+        # clone. Its command names a test bundle inside the clone. (macOS's pkill cannot choose by session.)
+        subprocess.run(["pkill", "-KILL", "-f", str(clone)], check=False)
         output, _ = process.communicate()
         return output, True
     finally:
