@@ -138,7 +138,8 @@ jobs:
   # Installs the app on the machine, right-clicks in its Finder, runs actions from the panel and keeps the pictures (script/desktop_check.sh).
   desktop:
     needs: app
-    if: ${{ always() && (needs.app.result == 'success' && (inputs.desktop == 'built' || github.ref == 'refs/heads/next') || needs.app.result == 'skipped' && inputs.desktop) }}
+    # Not always(): such a job cannot be cancelled, and the next push waits for it.
+    if: ${{ !cancelled() && (needs.app.result == 'success' && (inputs.desktop == 'built' || github.ref == 'refs/heads/next') || needs.app.result == 'skipped' && inputs.desktop) }}
     strategy:
       fail-fast: false
       matrix:
