@@ -121,6 +121,7 @@
 <li><a href="#update" data-i18n="update.title">Update Right Here</a></li>
 <li><a href="#setup" data-i18n="doc.setup.title">Set up</a></li>
 <li><a href="#use" data-i18n="doc.use.title">Use it</a></li>
+<li><a href="#panel" data-i18n="d.panel.title">Action panel</a></li>
 <li><a href="#actions" data-i18n="d.actions.title">Actions</a></li>
 <li><a href="#config" data-i18n="d.config.title">Configure</a></li>
 <li><a href="#presets" data-i18n="d.presets.title">Agent presets</a></li>
@@ -199,7 +200,7 @@
 <li data-i18n="doc.setup.s2">It installs the runner script that Finder needs.</li>
 <li data-i18n="doc.setup.s3">It links <code>rh</code> into <code>~/.local/bin</code>.</li>
 <li data-i18n="doc.setup.s4">It installs the Quick Actions.</li>
-<li data-i18n="doc.setup.s5">It registers the Finder extension.</li>
+<li data-i18n="doc.setup.s5b">It registers the Finder extension and the action panel.</li>
 <li data-i18n="doc.setup.s6">It runs the checks of <code>rh doctor</code>.</li>
 </ol>
 <p data-i18n="doc.setup.again">You can run setup again at any time. It makes what is missing and updates what is out of date.</p>
@@ -266,9 +267,18 @@ rh pin ~/code/app             # pin a folder (rh pins and rh recents list them)
 rh doctor                     # check the setup
 rh doctor --probe-launch      # test a click: a terminal window opens and closes
 rh config sync status         # compare this Mac's config with the sync folder</code></pre>
-<p data-i18n="doc.use.icloud">Finder shows no extension menu in iCloud Drive. This includes a Desktop or Documents folder that iCloud syncs. Use the Quick Actions there. You can give them keyboard shortcuts in System Settings › Keyboard › Keyboard Shortcuts › Services.</p>
+<p data-i18n="doc.use.icloud2">Finder shows no extension menu in iCloud Drive. This includes a Desktop or Documents folder that iCloud syncs. Press ⇧⌘L there.</p>
+<p data-i18n="doc.use.quick">The main actions are also Quick Actions: right-click a file or a folder, then Quick Actions. You can give them keyboard shortcuts in System Settings › Keyboard › Keyboard Shortcuts › Services.</p>
 <p data-i18n="doc.use.menuPage">On the Finder Menu page, drag a line to move it, uncheck it to take it out, or add one. Reveal in Finder, the repository links and more forms of Copy Path are not in the menu at first. <code>rh menu --explain</code> says what the menu leaves out, and why.</p>
 <p data-i18n="doc.use.completion"><code>rh --generate-completion-script zsh</code> prints a completion script for your shell. It also takes <code>bash</code> and <code>fish</code>.</p>
+</section>
+
+<section id="panel" aria-labelledby="panel-h">
+<h2 id="panel-h" data-i18n="d.panel.title">Action panel</h2>
+<p data-i18n="doc.panel.p1">Press ⇧⌘L in Finder. The panel lists the actions of the Finder menu for the selected items. If nothing is selected, the actions use the open folder.</p>
+<p data-i18n="doc.panel.p2">Type a few letters, or use the arrow keys. Press Return to start the action. To close the panel, press Escape, or press ⇧⌘L again.</p>
+<p data-i18n="doc.panel.p3">The first time, macOS asks whether Right Here may control Finder. Choose Allow. The panel needs this permission to ask Finder what is selected.</p>
+<p data-i18n="doc.panel.p4">To use another key, open System Settings › Keyboard › Keyboard Shortcuts › Services and find “Right Here…”.</p>
 </section>
 
 <section id="actions" aria-labelledby="actions-h">
@@ -494,10 +504,18 @@ run_args = ["/usr/bin/open", "-n", "-b", "org.alacritty", "--args", "--working-d
 <h3 data-i18n="doc.t1.title">The Finder menu does not show</h3>
 <ul>
 <li data-i18n="doc.t1.a">If the extension is off, turn on Right Here in System Settings › General › Login Items &amp; Extensions › Finder. Or run <code>rh install --finder</code>.</li>
-<li data-i18n="doc.t1.b">In iCloud Drive, Finder shows no extension menus. Use right-click › Quick Actions there.</li>
+<li data-i18n="doc.t1.b2">In iCloud Drive, Finder shows no extension menus. Press ⇧⌘L there.</li>
 <li data-i18n="doc.t1.c">After a macOS update or a new copy of the app, run <code>rh setup</code>. It registers the extension again.</li>
 <li data-i18n="doc.t1.d">If two copies of Right Here.app are on the Mac, macOS registers neither. Move every copy except the one in Applications to the Trash. Then run <code>rh setup</code> again.</li>
 <li data-i18n="doc.t1.e">If <code>rh doctor</code> says that the extension crashed, attach the crash report that it names to a bug report.</li>
+</ul>
+<h3 data-i18n="doc.t11.title">⇧⌘L opens no panel</h3>
+<ul>
+<li data-i18n="doc.t11.a">Run <code>rh doctor</code> and find the line "Action panel". If it says "not registered", run <code>rh install --panel</code>.</li>
+<li data-i18n="doc.t11.b">If it says "switched off", open System Settings › Keyboard › Keyboard Shortcuts › Services and turn on “Right Here…”.</li>
+<li data-i18n="doc.t11.c">If another app uses the same key, choose another key for “Right Here…” in the same place.</li>
+<li data-i18n="doc.t11.d">If the panel says “Right Here needs your permission”, turn on Finder under Right Here in System Settings › Privacy &amp; Security › Automation.</li>
+<li data-i18n="doc.t11.e">If the panel says “No folder to work in”, open a folder in Finder. Recents, for example, is not a folder.</li>
 </ul>
 <h3 data-i18n="d.t2.title">I click an item and nothing happens</h3>
 <ul>
@@ -530,7 +548,7 @@ run_args = ["/usr/bin/open", "-n", "-b", "org.alacritty", "--args", "--working-d
 <li data-i18n="doc.t10.d">Another change of the config is in progress. Wait for it, and run <code>pull</code> again.</li>
 </ul>
 <h3 data-i18n="doc.t9.title">Remove Right Here</h3>
-<p data-i18n="doc.t9.body2"><code>rh uninstall</code> removes the runner script, the Quick Actions, the command link and the registration of the extension. It keeps your config. Then delete Right Here.app. With Homebrew, run <code>rh uninstall</code> first, then <code>brew uninstall --cask right-here</code>; adding <code>--zap</code> deletes your config too.</p>
+<p data-i18n="doc.t9.body3"><code>rh uninstall</code> removes the runner script, the Quick Actions, the command link, and the registration of the extension and of the action panel. It keeps your config. Then delete Right Here.app. With Homebrew, run <code>rh uninstall</code> first, then <code>brew uninstall --cask right-here</code>; adding <code>--zap</code> deletes your config too.</p>
 </section>
 </div>
 </main>

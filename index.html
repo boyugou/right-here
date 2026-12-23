@@ -155,7 +155,6 @@
 <article class="tile"><img class="tile-ico" src="assets/menu/new-file.png" width="16" height="16" alt=""><h3 data-i18n="home.what.newfile.title">New File</h3><p data-i18n="home.what.newfile.body2">Makes a text file, a Markdown file, a blank Word, Excel or PowerPoint document, or a file from your own template.</p></article>
 <article class="tile"><img class="tile-ico" src="assets/menu/copy-path.png" width="16" height="16" alt=""><h3 data-i18n="home.what.copy.title">Copy Path</h3><p data-i18n="home.what.copy.body4">Copies the path in the form that you need: full, from your home, from the git root, or as an <code>@</code> mention for an agent. Copy Repository Link, which you add on the Finder Menu page, copies the link to the file's page on GitHub, GitLab, Codeberg or Bitbucket.</p></article>
 </div>
-<p class="plain-note" data-i18n="home.what.quick2">The main actions are also Quick Actions: right-click, then Quick Actions. They work where Finder shows no menu from an extension, for example in iCloud Drive. You can give them keyboard shortcuts.</p>
 </div>
 </section>
 
@@ -250,6 +249,24 @@ Copy Path &gt;
 </div>
 </section>
 
+<section class="block" id="keyboard" aria-labelledby="keyboard-h">
+<div class="wrap">
+<div class="cols">
+<div>
+<h2 id="keyboard-h" data-i18n="home.panel.title">Find an action with the keyboard</h2>
+<p data-i18n="home.panel.body">Press ⇧⌘L in Finder. A panel lists the actions for the selected items, or for the open folder. Type a few letters and press Return.</p>
+<p data-i18n="home.panel.icloud">The panel also opens in iCloud Drive. Finder shows no Right Here menu there.</p>
+</div>
+<figure class="shot demo">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/panel-dark.png">
+<img src="assets/panel-light.png" width="616" height="486" loading="lazy" data-i18n-alt="home.panel.alt" alt="The action panel. Below a search field are the actions: Open in Ghostty, Open in Visual Studio Code, Claude Code Here, Codex Here and more. The last line names the folder.">
+</picture>
+</figure>
+</div>
+</div>
+</section>
+
 <section class="block" id="setup" aria-labelledby="setup-h">
 <div class="wrap">
 <h2 id="setup-h" data-i18n="home.setup.title2">Set up in four steps</h2>
@@ -310,9 +327,9 @@ Copy Path &gt;
 <div class="wrap">
 <h2 id="how-h" data-i18n="home.how.title">How a click works</h2>
 <p class="section-lead" data-i18n="home.how.lead">You can start an action in three ways. All three go through <code>rh</code>, which reads your config file.</p>
-<div class="flow" role="group" data-i18n-aria-label="home.how.diagram" aria-label="Diagram: the Finder menu, your terminal and AI assistants start actions through rh. rh reads your config file. Then it opens a terminal, an editor or an AI agent.">
+<div class="flow" role="group" data-i18n-aria-label="home.how.diagram2" aria-label="Diagram: Finder, your terminal and AI assistants start actions through rh. rh reads your config file. Then it opens a terminal, an editor or an AI agent.">
 <div class="flow-col">
-<div class="node"><span class="node-title" data-i18n="home.how.finder">Finder menu</span><span class="node-sub" data-i18n="home.how.finder.sub">You right-click.</span></div>
+<div class="node"><span class="node-title" data-i18n="home.how.finder2">Finder</span><span class="node-sub" data-i18n="home.how.finder.sub2">You right-click, or press ⇧⌘L.</span></div>
 <div class="node"><span class="node-title" data-i18n="home.how.shell">Your terminal</span><span class="node-sub" data-i18n="home.how.shell.sub">You type <code>rh run</code>.</span></div>
 <div class="node"><span class="node-title" data-i18n="home.how.ai">AI assistant</span><span class="node-sub" data-i18n="home.how.ai.sub">It uses a tool of the MCP server.</span></div>
 </div>

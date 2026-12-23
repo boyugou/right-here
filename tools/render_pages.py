@@ -362,9 +362,9 @@ def links(count):
         f'<span class="flow-link" style="--i: {i}"></span>' for i in range(count)) + "</div>"
 
 
-FLOW = f"""<div class="flow" role="group" data-i18n-aria-label="home.how.diagram">
+FLOW = f"""<div class="flow" role="group" data-i18n-aria-label="home.how.diagram2">
 <div class="flow-col">
-{node("home.how.finder", "home.how.finder.sub")}
+{node("home.how.finder2", "home.how.finder.sub2")}
 {node("home.how.shell", "home.how.shell.sub")}
 {node("home.how.ai", "home.how.ai.sub")}
 </div>
@@ -461,11 +461,28 @@ INDEX = f"""<main id="main">
 {tile("newfile", "new-file", body="body2")}
 {tile("copy", "copy-path", body="body4")}
 </div>
-<p class="plain-note" data-i18n="home.what.quick2"></p>
 </div>
 </section>
 
 __TRY__
+<section class="block" id="keyboard" aria-labelledby="keyboard-h">
+<div class="wrap">
+<div class="cols">
+<div>
+<h2 id="keyboard-h" data-i18n="home.panel.title"></h2>
+<p data-i18n="home.panel.body"></p>
+<p data-i18n="home.panel.icloud"></p>
+</div>
+<figure class="shot demo">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/panel-dark.png">
+<img src="assets/panel-light.png" width="616" height="486" loading="lazy" data-i18n-alt="home.panel.alt">
+</picture>
+</figure>
+</div>
+</div>
+</section>
+
 <section class="block" id="setup" aria-labelledby="setup-h">
 <div class="wrap">
 <h2 id="setup-h" data-i18n="home.setup.title2"></h2>
@@ -696,7 +713,8 @@ def trouble(title_key, *body_keys):
 
 # The order of docs/TROUBLESHOOTING.md on main, shortened to what most people meet.
 TROUBLE = "".join([
-    trouble("doc.t1.title", "doc.t1.a", "doc.t1.b", "doc.t1.c", "doc.t1.d", "doc.t1.e"),
+    trouble("doc.t1.title", "doc.t1.a", "doc.t1.b2", "doc.t1.c", "doc.t1.d", "doc.t1.e"),
+    trouble("doc.t11.title", "doc.t11.a", "doc.t11.b", "doc.t11.c", "doc.t11.d", "doc.t11.e"),
     trouble("d.t2.title", "doc.t2.a", "doc.t2.b", "doc.t2.c"),
     trouble("d.t3.title", "doc.t3.body"),
     trouble("d.t4.title", "doc.t4.body"),
@@ -706,7 +724,7 @@ TROUBLE = "".join([
     trouble("d.t8.title", "doc.t8.body"),
     '<h3 data-i18n="doc.t10.title"></h3>\n<p data-i18n="doc.t10.body"></p>\n'
     + items("doc.t10.a", "doc.t10.b", "doc.t10.c", "doc.t10.d") + "\n",
-    trouble("doc.t9.title", "doc.t9.body2"),
+    trouble("doc.t9.title", "doc.t9.body3"),
 ])
 
 DOCS = f"""<main id="main" class="wrap docs docs-guide">
@@ -722,6 +740,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <li><a href="#update" data-i18n="update.title"></a></li>
 <li><a href="#setup" data-i18n="doc.setup.title"></a></li>
 <li><a href="#use" data-i18n="doc.use.title"></a></li>
+<li><a href="#panel" data-i18n="d.panel.title"></a></li>
 <li><a href="#actions" data-i18n="d.actions.title"></a></li>
 <li><a href="#config" data-i18n="d.config.title"></a></li>
 <li><a href="#presets" data-i18n="d.presets.title"></a></li>
@@ -780,7 +799,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <li><a href="#ai-setup" data-i18n="doc.ai.title"></a></li>
 </ul>
 <p data-i18n="doc.setup.order"></p>
-{items("doc.setup.s1", "doc.setup.s2", "doc.setup.s3", "doc.setup.s4", "doc.setup.s5", "doc.setup.s6", tag="ol", cls="numbered")}
+{items("doc.setup.s1", "doc.setup.s2", "doc.setup.s3", "doc.setup.s4", "doc.setup.s5b", "doc.setup.s6", tag="ol", cls="numbered")}
 <p data-i18n="doc.setup.again"></p>
 <p data-i18n="doc.setup.config"></p>
 <p data-i18n="doc.setup.you"></p>
@@ -807,9 +826,18 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <h2 id="use-h" data-i18n="doc.use.title"></h2>
 <p data-i18n="doc.use.p1"></p>
 <pre><code>{USE}</code></pre>
-<p data-i18n="doc.use.icloud"></p>
+<p data-i18n="doc.use.icloud2"></p>
+<p data-i18n="doc.use.quick"></p>
 <p data-i18n="doc.use.menuPage"></p>
 <p data-i18n="doc.use.completion"></p>
+</section>
+
+<section id="panel" aria-labelledby="panel-h">
+<h2 id="panel-h" data-i18n="d.panel.title"></h2>
+<p data-i18n="doc.panel.p1"></p>
+<p data-i18n="doc.panel.p2"></p>
+<p data-i18n="doc.panel.p3"></p>
+<p data-i18n="doc.panel.p4"></p>
 </section>
 
 <section id="actions" aria-labelledby="actions-h">
@@ -966,6 +994,7 @@ PRIVACY = f"""<main id="main" class="wrap docs privacy">
 <section aria-labelledby="p-reads"><h2 id="p-reads" data-i18n="priv.reads.title"></h2>
 <ul>
 <li data-i18n="priv.reads.1"></li>
+<li data-i18n="priv.reads.panel"></li>
 <li data-i18n="priv.reads.2"></li>
 <li data-i18n="priv.reads.3"></li>
 </ul>
@@ -980,7 +1009,7 @@ PRIVACY = f"""<main id="main" class="wrap docs privacy">
 </ul></section>
 
 <section aria-labelledby="p-events"><h2 id="p-events" data-i18n="priv.events.title"></h2>
-<p data-i18n="priv.events.body"></p></section>
+<p data-i18n="priv.events.body2"></p></section>
 
 <section aria-labelledby="p-other"><h2 id="p-other" data-i18n="priv.other.title"></h2>
 <p data-i18n="priv.other.body"></p></section>
