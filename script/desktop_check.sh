@@ -25,12 +25,20 @@ mkdir -p "$OUT"
 
 log() { printf '\n==> %s\n' "$1"; }
 shot() { screencapture -x "$OUT/$1.png" || echo "no picture $1"; }
-# Takes a picture and clicks the words where they stand in it, so that no place of a button is written down here.
+# Takes a picture and clicks the words where they stand in it, so that no place of a button is written down here. Waits for them: the first start of the panel
+# took 0.7 seconds on one machine and 2.8 on another, and macOS asks its question after that.
 click_words() { # picture, words
   local x y
-  shot "$1"
-  read -r x y < <("$POINTER" text "$OUT/$1.png" "$2") || { echo "no \"$2\" to click in $1"; return 1; }
-  "$POINTER" click "$x" "$y"
+  for _ in {1..10}; do
+    shot "$1"
+    if read -r x y < <("$POINTER" text "$OUT/$1.png" "$2" 2>/dev/null); then
+      "$POINTER" click "$x" "$y"
+      return 0
+    fi
+    sleep 2
+  done
+  echo "no \"$2\" to click in $1"
+  return 1
 }
 FAULTS=()
 

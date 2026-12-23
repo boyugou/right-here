@@ -109,6 +109,14 @@ struct PanelRegistrationTests {
         #expect(PanelKeyEquivalent.read([PanelKeyEquivalent.service: ["key_equivalent": kept]]) == shown)
     }
 
+    /// The panel puts itself away when its own key is pressed again, also the key that the person chose.
+    @Test func aKeyPressIsWrittenLikeTheKeyThatIsSet() {
+        #expect(PanelKeyEquivalent.shown("L", control: false, option: false, shift: true, command: true) == PanelKeyEquivalent.read(nil))
+        #expect(PanelKeyEquivalent.shown("r", control: true, option: true, shift: true, command: true) == PanelKeyEquivalent.shown("@^~$r"))
+        #expect(PanelKeyEquivalent.shown("l", control: false, option: false, shift: false, command: false) == nil, "typing")
+        #expect(PanelKeyEquivalent.shown("", control: false, option: false, shift: false, command: true) == nil)
+    }
+
     @Test func withoutAChoiceOfThePersonItIsTheKeyOfTheApp() {
         #expect(PanelKeyEquivalent.service == "com.boyugou.righthere.Panel - Right Here… - showPanel")
         #expect(PanelKeyEquivalent.read(nil) == AppIdentity.panelKey)

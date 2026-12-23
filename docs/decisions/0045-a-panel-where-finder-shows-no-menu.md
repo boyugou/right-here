@@ -49,6 +49,7 @@ Not measured: the panel in a real iCloud Drive, for which a CI machine has no ac
 | After macOS's question no key did anything in the panel, on macOS 15 and 26. | The check itself. It sent Shift-Command-L and never let go of Shift and Command, so each later key was a Shift-Command key. | Each event of `script/desktop/pointer.swift` says which modifier keys are down. |
 | On macOS 26 no letter arrived in the search field, and Return ran the first action. | The panel gets the keyboard a moment after it is in front. SwiftUI's focus was asked for before that and was lost. | The panel makes the field its first responder when it becomes the key window (`ActionPanel.becomeKey`). |
 | On macOS 15 a panel could lose the keyboard 17 ms after it took it back. | The answer can arrive while macOS's question is still the frontmost app. | The panel waits until the question is gone, 2 seconds at most (`PermissionQuestion`). |
+| The key did not put an open panel away, on macOS 15 and 26. | While the panel has the keyboard, its key comes to the panel and not to Finder, and macOS calls no service for it. | The panel knows the key that is set and closes for it (`PanelKeyEquivalent`). |
 | "text" ran Open With TextEdit and not New File: Text Document. | The start of a title counted the same for a whole word and for a part of one. | A word that is typed to its end is closer (`ActionSearch`). |
 
 The first row stood here for some hours as a serious fault of the panel. The pictures had the answer from the start: the search field had the focus and

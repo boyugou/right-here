@@ -72,7 +72,12 @@ public enum PanelKeyEquivalent {
         guard let letter = key.last, !"@^~$".contains(letter) || key.count > 1 else { return nil }
         let modifiers = key.dropLast()
         let shift = modifiers.contains("$") || (letter.isUppercase && letter.isLetter)
-        let symbols = (modifiers.contains("^") ? "⌃" : "") + (modifiers.contains("~") ? "⌥" : "") + (shift ? "⇧" : "") + (modifiers.contains("@") ? "⌘" : "")
-        return symbols.isEmpty ? nil : symbols + letter.uppercased()
+        return shown(letter.uppercased(), control: modifiers.contains("^"), option: modifiers.contains("~"), shift: shift, command: modifiers.contains("@"))
+    }
+
+    /// A key that somebody presses, as `current` writes the one that is set. `nil` for a key without a modifier: that is typing.
+    public static func shown(_ letter: String, control: Bool, option: Bool, shift: Bool, command: Bool) -> String? {
+        let symbols = (control ? "⌃" : "") + (option ? "⌥" : "") + (shift ? "⇧" : "") + (command ? "⌘" : "")
+        return symbols.isEmpty || letter.isEmpty ? nil : symbols + letter.uppercased()
     }
 }

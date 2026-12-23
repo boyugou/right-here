@@ -135,6 +135,8 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 /// A panel that takes the keyboard while Finder stays the active app.
 final class ActionPanel: NSPanel {
     private let press: (PanelKey) -> Void
+    /// The key that opened the panel. While the panel has the keyboard, the key comes to it and not to Finder, so macOS does not call the service for it.
+    private let openingKey = PanelKeyEquivalent.current()
 
     init(view: PanelView, press: @escaping (PanelKey) -> Void) {
         self.press = press
@@ -183,11 +185,20 @@ final class ActionPanel: NSPanel {
         if event.type == .keyDown {
             let isComposing = (firstResponder as? NSTextView)?.hasMarkedText() ?? false
             let modifiers = event.modifierFlags.intersection([.command, .option, .control, .shift])
+            if let openingKey, Self.shown(event, modifiers).contains(openingKey) { return press(.close) }
             if modifiers.isSubset(of: [.control]), let key = PanelKey(code: event.keyCode, control: modifiers == .control, isComposing: isComposing) {
                 return press(key)
             }
         }
         super.sendEvent(event)
+    }
+
+    /// With the letter of the layout and with the one that the layout gives together with Command: a Russian one has Latin letters there.
+    private static func shown(_ event: NSEvent, _ modifiers: NSEvent.ModifierFlags) -> [String] {
+        [event.charactersIgnoringModifiers, event.characters(byApplyingModifiers: .command)].compactMap { $0 }.compactMap {
+            PanelKeyEquivalent.shown($0, control: modifiers.contains(.control), option: modifiers.contains(.option), shift: modifiers.contains(.shift),
+                                     command: modifiers.contains(.command))
+        }
     }
 
     private static func mask(radius: CGFloat) -> NSImage {
