@@ -34,15 +34,15 @@ After step 2, check two things:
 
 ## 2. Terminals that were never run
 
-WezTerm, kitty, Alacritty and iTerm2 are built in. Each one follows the terminal's own documentation (ADR 0025).
-None of them has been tried on a real Mac yet.
+WezTerm and kitty are built in. Each one follows the terminal's own documentation (ADR 0025). A CI machine cannot show their windows, since it has no
+OpenGL. Terminal, iTerm2, Ghostty and Alacritty are tried there ([ADR 0047](../decisions/0047-terminals-tried-in-ci.md)).
 
 For each one on your Mac, run `rh doctor --probe-launch`. Then check these by hand:
 
 - The window opens in the folder and runs the command.
 - A folder named `it's a "test"` works.
 - Closing the agent leaves a usable shell.
-- For kitty and Alacritty, the app quits with its last window. `rh` starts these two as a new process each time.
+- For kitty, the app quits with its last window. `rh` starts it as a new process each time.
 
 Warp gets the `warp://action/new_window?path=` link of its documentation (`new_tab` with a tab placement); it cannot start
 agents. With Warp installed, open these folders from the Finder menu, once with `terminal_placement = "window"` and once with
@@ -654,9 +654,9 @@ What only the installed app shows:
 
 ## 15. Pictures of the real Finder from CI
 
-`script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, right-clicks in its Finder, uses the action
-panel, opens the window, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). CI does this on each push to `next`. Start it yourself for the app
-of another branch, or for a published version:
+`script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, presses Set Up, chooses from the menu of the real Finder, uses the
+action panel, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). CI does this on each push to `next`. Start it yourself for the app
+of another branch, or for a published version. Then `script/desktop_terminals.sh` runs too, which starts agents in iTerm2, Ghostty and Alacritty (ADR 0047):
 
 ```sh
 gh workflow run ci.yml --ref <branch> -f desktop=built
@@ -668,5 +668,5 @@ gh run download <run id> --pattern 'desktop-*' --dir <empty folder>
 For a published version that is not the newest one, the script also installs the update from the window (section 14). Do this after each release, with the
 version before it.
 
-The run fails when `rh doctor` finds a fault with the Finder extension or the panel, and when the panel does not make a file in the open folder or does not
-copy the path of the selected file. Look at the pictures for the rest: the menu on the background of a folder, the menu on a file, the panel, and the window.
+The run fails when one of these does not do its work, and it says which. A version from before 1.6 fails for the empty window of Terminal beside an agent and
+for the names of the first page on macOS 15, which are known. Look at the pictures for what a script cannot judge: how the menu, the panel and the window look.

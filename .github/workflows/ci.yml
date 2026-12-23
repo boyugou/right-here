@@ -135,15 +135,18 @@ jobs:
           RH_HOME="$probe/home" RH_NO_UI=1 "$rh" run copy-path.git-relative --dry-run --json -- "$probe/probe.txt" |
             jq -e '.steps[0].text | endswith("/probe.txt")'
 
-  # Installs the app on the machine, right-clicks in its Finder, runs actions from the panel and keeps the pictures (script/desktop_check.sh).
+  # Installs the app on the machine, right-clicks in its Finder, runs actions from the panel and keeps the pictures (script/desktop_check.sh). When somebody
+  # asks for it, also the other terminals, which it downloads (script/desktop_terminals.sh).
   desktop:
     needs: app
     # Not always(): such a job cannot be cancelled, and the next push waits for it.
     if: ${{ !cancelled() && (needs.app.result == 'success' && (inputs.desktop == 'built' || github.ref == 'refs/heads/next') || needs.app.result == 'skipped' && inputs.desktop) }}
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         runner: [macos-15, macos-26]
+        check: ${{ fromJSON(inputs.desktop && '["check", "terminals"]' || '["check"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -158,6 +161,7 @@ jobs:
       - name: Take the pictures
         env:
           SOURCE: ${{ inputs.desktop || 'built' }}
+          CHECK: ${{ matrix.check }}
         run: |
           mkdir -p "$RUNNER_TEMP/app"
           cd "$RUNNER_TEMP/app"
@@ -172,11 +176,11 @@ jobs:
             hdiutil detach image
           fi
           cd "$GITHUB_WORKSPACE"
-          ./script/desktop_check.sh "$RUNNER_TEMP/app/Right Here.app" "$RUNNER_TEMP/pictures"
+          "./script/desktop_$CHECK.sh" "$RUNNER_TEMP/app/Right Here.app" "$RUNNER_TEMP/pictures"
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: desktop-${{ matrix.runner }}
+          name: desktop-${{ matrix.check }}-${{ matrix.runner }}
           path: ${{ runner.temp }}/pictures/
           retention-days: 7
 

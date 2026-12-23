@@ -1,9 +1,11 @@
 // Finds a window, moves the pointer, clicks and presses keys on the desktop of a CI machine. Used by script/desktop_check.sh only.
 //
 //   pointer window <app name>                prints "x y width height" of its frontmost window
+//   pointer windows <app name>               prints how many ordinary windows it has on the screen
+//   pointer front                            prints the name of the app whose ordinary window is in front of all others
 //   pointer panel <app name>                 the same for a window in front of the ordinary ones: a dialog of macOS, the action panel
 //   pointer text <picture> <words>          prints "x y" of the middle of these words in a picture of the whole screen
-//   pointer click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift>
+//   pointer move <x> <y> | click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift>
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -27,17 +29,18 @@ func mouse(_ type: CGEventType, _ point: CGPoint, _ button: CGMouseButton) {
     post(CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: point, mouseButton: button))
 }
 
-/// The frontmost window of an app. The list is in front-to-back order; layer 0 is that of ordinary windows and leaves out the desktop, menus and panels.
-func frontWindow(of app: String, isPanel: Bool = false) -> CGRect? {
+/// The windows on the screen, the frontmost first. Layer 0 is that of ordinary windows and leaves out the desktop, menus and panels.
+func windows(arePanels: Bool = false) -> [(app: String, frame: CGRect)] {
     let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
     let windows = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] ?? []
-    for window in windows where window[kCGWindowOwnerName as String] as? String == app && (window[kCGWindowLayer as String] as? Int == 0) != isPanel {
-        if let bounds = window[kCGWindowBounds as String] as? NSDictionary, let rect = CGRect(dictionaryRepresentation: bounds), rect.height > 100 {
-            return rect
-        }
+    return windows.compactMap { window in
+        guard let app = window[kCGWindowOwnerName as String] as? String, (window[kCGWindowLayer as String] as? Int == 0) != arePanels,
+              let bounds = window[kCGWindowBounds as String] as? NSDictionary, let rect = CGRect(dictionaryRepresentation: bounds), rect.height > 100 else { return nil }
+        return (app, rect)
     }
-    return nil
 }
+
+func windows(of app: String, arePanels: Bool = false) -> [CGRect] { windows(arePanels: arePanels).filter { $0.app == app }.map(\.frame) }
 
 /// The middle of some words in a picture of the screen, in the picture's pixels from its top left corner. A line that is nothing but the words comes
 /// before one that holds them, so "Allow" is not found in "Don't Allow".
@@ -53,7 +56,7 @@ func place(of words: String, in picture: CGImage) throws -> CGPoint? {
 }
 
 func usage() -> Never {
-    fputs("pointer: window <app>, panel <app>, text <picture> <words>, click <x> <y>, right-click <x> <y>, key <code> or chord <code> <modifiers>\n", stderr)
+    fputs("pointer: window <app>, windows <app>, front, panel <app>, text <picture> <words>, move <x> <y>, click <x> <y>, right-click <x> <y>, key <code> or chord <code> <modifiers>\n", stderr)
     exit(2)
 }
 
@@ -62,11 +65,15 @@ let numbers = words.dropFirst().compactMap { Double($0) }
 
 switch words.first {
 case "window" where words.count == 2, "panel" where words.count == 2:
-    guard let rect = frontWindow(of: words[1], isPanel: words[0] == "panel") else {
+    guard let rect = windows(of: words[1], arePanels: words[0] == "panel").first else {
         fputs("pointer: \(words[1]) has no window\n", stderr)
         exit(1)
     }
     print(Int(rect.minX), Int(rect.minY), Int(rect.width), Int(rect.height))
+case "windows" where words.count == 2:
+    print(windows(of: words[1]).count)
+case "front" where words.count == 1:
+    print(windows().first?.app ?? "nothing")
 case "text" where words.count == 3:
     guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: words[1]) as CFURL, nil), let picture = CGImageSourceCreateImageAtIndex(source, 0, nil),
           let middle = try place(of: words[2], in: picture) else {
@@ -76,6 +83,8 @@ case "text" where words.count == 3:
     // The picture has the pixels of the screen, and a click goes to a point.
     let scale = Double(picture.width) / CGDisplayBounds(CGMainDisplayID()).width
     print(Int(middle.x / scale), Int(middle.y / scale))
+case "move" where numbers.count == 2:
+    mouse(.mouseMoved, CGPoint(x: numbers[0], y: numbers[1]), .left)
 case "click" where numbers.count == 2:
     let point = CGPoint(x: numbers[0], y: numbers[1])
     mouse(.mouseMoved, point, .left)

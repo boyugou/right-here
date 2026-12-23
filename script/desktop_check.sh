@@ -4,60 +4,47 @@
 #
 #   ./script/desktop_check.sh <Right Here.app> <folder for the pictures>
 #
-# It installs the app in /Applications, sets it up, switches the Finder extension on, right-clicks in Finder and opens the window. It moves the
-# pointer and takes over the desktop, so it refuses to run anywhere but on a machine that GitHub hosts. It sends no Apple events: `open` shows
-# the folder, and the place to click comes from the list of windows. It checks what can be read (the doctor finds no fault, the action panel makes a file
-# and copies a path); the pictures are for a person to look at. docs/development/MANUAL_CHECKS.md says how to start it.
+# It does what a new person does: installs the app in /Applications, presses Set Up in its window, right-clicks in Finder and chooses from the menu, answers
+# macOS's questions, and uses the action panel. It moves the pointer and takes over the desktop, so it refuses to run anywhere but on a machine that GitHub
+# hosts. It sends no Apple events: `open` shows the folder, and the place to click comes from the list of windows and the words on the screen. It checks what can be
+# read: a terminal and an agent start in the folder, files are made, a path is copied, the doctor finds no fault. The pictures are for a person to look at.
+# docs/development/MANUAL_CHECKS.md says how to start it.
 
 set -euo pipefail
-
-if [[ "${GITHUB_ACTIONS:-}" != true || "${RUNNER_ENVIRONMENT:-}" != github-hosted ]]; then
-  echo "desktop_check.sh: only on a machine that GitHub hosts. It would take over this Mac's desktop." >&2
-  exit 2
-fi
-APP="${1:?usage: desktop_check.sh <Right Here.app> <folder for the pictures>}"
-OUT="${2:?usage: desktop_check.sh <Right Here.app> <folder for the pictures>}"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-INSTALLED="/Applications/Right Here.app"
-RH="$INSTALLED/Contents/Helpers/rh"
-POINTER="$(mktemp -d)/pointer"
-mkdir -p "$OUT"
-
-log() { printf '\n==> %s\n' "$1"; }
-shot() { screencapture -x "$OUT/$1.png" || echo "no picture $1"; }
-# Takes a picture and clicks the words where they stand in it, so that no place of a button is written down here. Waits for them: the first start of the panel
-# took 0.7 seconds on one machine and 2.8 on another, and macOS asks its question after that.
-click_words() { # picture, words
-  local x y
-  for _ in {1..10}; do
-    shot "$1"
-    if read -r x y < <("$POINTER" text "$OUT/$1.png" "$2" 2>/dev/null); then
-      "$POINTER" click "$x" "$y"
-      return 0
-    fi
-    sleep 2
-  done
-  echo "no \"$2\" to click in $1"
-  return 1
-}
-FAULTS=()
+source "$(dirname "${BASH_SOURCE[0]}")/desktop/common.sh"
 
 log "Installing"
 swiftc -O "$ROOT/script/desktop/pointer.swift" -o "$POINTER"
 ditto "$APP" "$INSTALLED"
 "$RH" --version
-# Setup ends with the doctor's checks, and some of them need a person: its exit code says so and is not a failure here.
-"$RH" setup --terminal terminal --editor xcode --agents none || echo "setup exit $?"
 
-log "A folder to click in"
+log "A folder to click in, and an agent"
 DEMO="$HOME/Right Here Demo"
 mkdir -p "$DEMO/Sources"
 printf 'Notes\n' > "$DEMO/Notes.txt"
 printf '# Read me\n' > "$DEMO/README.md"
+install_agent
 # Rows of a list are at known places.
 defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
 killall Finder || true
 sleep 5
+
+log "The first run: Set Up in the window"
+open "$INSTALLED"
+sleep 8
+click_words 00-first-run "Set Up" || FAULTS+=("the window of a new installation has no Set Up button")
+# The machines have no other editor. On macOS 15 a pop-up button of macOS showed "Tex..." here.
+"$POINTER" text "$OUT/00-first-run.png" TextEdit > /dev/null || FAULTS+=("the first run does not show the whole name of the editor")
+for _ in {1..20}; do [[ -f "$HOME/.config/right-here/config.toml" ]] && break; sleep 2; done
+sleep 10
+shot 00b-set-up
+[[ -f "$HOME/.config/right-here/config.toml" ]] || FAULTS+=("Set Up made no config file")
+grep -v '^#' "$HOME/.config/right-here/config.toml" | grep . | tee "$OUT/config.txt" || true
+"$RH" config get general.terminal || true
+# The window shows the names of the menu's entries too, and they are to be found in the menu.
+killall RightHere || FAULTS+=("Right Here did not run after its first setup")
+sleep 1
+
 open "$DEMO"
 # The extension starts with the first look at a folder, and warms up.
 sleep 8
@@ -65,12 +52,78 @@ shot 01-finder
 read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder)
 echo "Finder window: $X $Y $WIDTH $HEIGHT"
 
-log "Right-click on the background"
-"$POINTER" right-click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
+# Right-clicks the empty part of the folder's window and chooses an entry, or an entry of its submenu.
+FOLDER="$DEMO"
+choose() { # picture, entry, entry of the submenu
+  open "$FOLDER"
+  sleep 2
+  "$POINTER" right-click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
+  sleep 2
+  if [[ $# -eq 2 ]]; then
+    ! click_words "$1" "$2" || return 0
+  elif click_words "$1" "$2" move; then
+    sleep 1
+    ! click_words "$1-submenu" "$3" || return 0
+  fi
+  "$POINTER" key 53
+  "$POINTER" key 53
+  return 1
+}
+# Whether a shell has the folder as its own, some seconds after it was asked for.
+shell_in_folder() {
+  for _ in {1..15}; do
+    ! /usr/sbin/lsof -a -c zsh -c bash -d cwd -Fn 2>/dev/null | grep -qxF "n$FOLDER" || return 0
+    sleep 1
+  done
+  return 1
+}
+
+log "The Finder menu: a terminal in the folder"
+choose 02-menu-background "Open in Terminal" || FAULTS+=("the Finder menu has no Open in Terminal")
+shell_in_folder || FAULTS+=("Open in Terminal started no shell in the folder")
+shot 02b-terminal
+killall Terminal || true
+sleep 2
+
+log "The Finder menu: a new file, from a submenu"
+choose 02c-menu-new "New File" "Text Document" || FAULTS+=("the Finder menu has no New File with a Text Document")
+sleep 4
+shot 02d-new-file
+MADE="$(find "$DEMO" -maxdepth 1 -name '*.txt' ! -name Notes.txt)"
+echo "made: $MADE"
+[[ -f "$MADE" ]] || FAULTS+=("New File in the Finder menu made no text file")
+[[ ! -f "$MADE" ]] || rm "$MADE"
+
+log "The Finder menu: an agent, and macOS's question"
+choose 02e-menu-agent "Claude Code Here" || FAULTS+=("the Finder menu has no Claude Code Here")
 sleep 3
-shot 02-menu-background
-"$POINTER" key 53
-sleep 1
+click_words 02f-agent-question "Allow" || FAULTS+=("macOS did not ask whether the terminal may be controlled")
+for _ in {1..20}; do [[ -f "$STARTED" ]] && break; sleep 1; done
+shot 02g-agent
+[[ "$(head -n 1 "$STARTED" 2>/dev/null)" == "$DEMO" ]] || FAULTS+=("Claude Code Here did not start the agent in the folder")
+WINDOWS="$("$POINTER" windows Terminal)"
+[[ "$WINDOWS" == 1 ]] || FAULTS+=("Terminal has $WINDOWS windows after one agent was started in it")
+[[ "$("$POINTER" front)" == Terminal ]] || FAULTS+=("the window of the agent is not in front")
+killall Terminal || true
+sleep 2
+
+log "The Finder menu in Documents, which macOS protects"
+FOLDER="$HOME/Documents/Right Here Demo"
+mkdir -p "$FOLDER"
+choose 02h-menu-documents "Open in Terminal" || FAULTS+=("the Finder menu has no Open in Terminal in Documents")
+sleep 3
+shot 02i-documents-terminal
+shell_in_folder || FAULTS+=("Open in Terminal started no shell in a folder in Documents")
+choose 02j-menu-documents-new "New File" "Text Document" || FAULTS+=("the Finder menu has no New File in Documents")
+sleep 4
+shot 02k-documents-new-file
+[[ -n "$(find "$FOLDER" -name '*.txt')" ]] || FAULTS+=("New File made no text file in a folder in Documents")
+tail -n 5 "$HOME/Library/Logs/right-here/rh.log" || true
+killall Terminal || true
+sleep 2
+FOLDER="$DEMO"
+open "$DEMO"
+sleep 2
 
 log "Right-click on a file"
 "$POINTER" right-click $((X + 300)) $((Y + 95))
@@ -190,5 +243,4 @@ grep -qF '[ok] Finder extension: ' "$OUT/doctor.txt" || FAULTS+=("the doctor fin
 if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   grep -qF '[ok] Action panel: ' "$OUT/doctor.txt" || FAULTS+=("the doctor finds a fault with the action panel of a new installation")
 fi
-for fault in ${FAULTS[@]+"${FAULTS[@]}"}; do echo "error: $fault" >&2; done
-[[ ${#FAULTS[@]} -eq 0 ]]
+finish

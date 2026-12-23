@@ -7,6 +7,8 @@
 - **Choose your own key.** Change it in System Settings › Keyboard › Keyboard Shortcuts › Services. Checks shows the key that is set.
 - **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS refused to let Right Here control Finder. They answered that nothing was selected.
 - **Work on the Desktop.** The same question gives the Desktop when it is in front of an open Finder window. It gave the window's folder.
+- **One window for an agent.** When Terminal is not running, an agent starts in one window. An empty one opened beside it.
+- **Read your choices before Set Up.** The first page of the window shows the full names of the terminal and the editor. macOS 15 cut them to three letters.
 
 ## 1.5.0 (2026-12-22)
 

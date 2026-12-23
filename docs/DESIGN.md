@@ -192,12 +192,15 @@ Sourced:
   for its desktop app. Ghostty 1.3.1 supports AppleScript, with `new surface configuration`,
   `initial working directory` and `initial input`.
 
+- A click in the menu of the real Finder reaches `rh` and does its work, and the first question of macOS about
+  controlling a terminal can be answered: CI does both on macOS 15 and 26, in Terminal, iTerm2, Ghostty and
+  Alacritty, with the tabs and splits of iTerm2 and Ghostty ([0044](decisions/0044-the-real-finder-in-ci.md),
+  [0047](decisions/0047-terminals-tried-in-ci.md)). The extension and `rh` log each step at notice level
+  (`log show --predicate 'subsystem == "com.boyugou.righthere.FinderExtension"'`, and
+  `~/Library/Logs/right-here/rh.log`).
+
 Open (to check on a real run, in the order they matter):
 
-- A real Finder click reaching `rh`: the tag dispatch of the menu action. Everything after it is verified
-  (above). The extension and `rh` log each step at notice level (`log show --predicate 'subsystem ==
-  "com.boyugou.righthere.FinderExtension"'`, and `~/Library/Logs/right-here/rh.log`).
-- A first-ever Automation prompt on a system that has never allowed the control.
 - Items under Desktop, Documents and Downloads: whether `rh`, started through the runner script, may look at
   them. `lstat` failing with `EACCES` or `EPERM` is treated as "there, but nothing is known" (it is neither
   rejected as a typo nor taken for a folder), and a terminal action on such an item stops with an error that
@@ -205,9 +208,6 @@ Open (to check on a real run, in the order they matter):
 - Quick Actions that start an agent: which process macOS holds responsible for the Apple event (the
   Services runner, not the Finder extension) and so which Automation entry has to be allowed. It cannot be
   probed without a real invocation from Finder; `rh doctor --probe-launch` only covers the extension.
-- That the tab placement really lands in a tab: `rh doctor --probe-launch --placement tab` passes (the session
-  ran in the right folder) but cannot tell a tab from a window.
-- A cold start of Terminal.app or Ghostty through AppleScript may open an extra startup window.
 
 ## 6. Actions and ids
 

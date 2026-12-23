@@ -4,9 +4,10 @@ Date: 2026-12-22. Status: decided.
 
 ## Decision
 
-`script/desktop_check.sh` installs the built or published app on a machine that GitHub hosts, runs `rh setup`, right-clicks in the real
-Finder, uses the action panel and opens the window. It keeps screenshots and the doctor's report. It fails when the doctor finds a
-fault with the extension or the panel, when the panel makes no file or copies no path, and when the panel does not end. The `desktop` job of `ci.yml` runs it on macOS 15 and
+`script/desktop_check.sh` installs the built or published app on a machine that GitHub hosts and does what a new person does: it presses Set Up in the
+window, chooses Open in Terminal, New File and Claude Code Here from the menu of the real Finder, answers macOS's questions, and uses the action panel.
+It keeps screenshots and the doctor's report. It fails when one of these does not do its work, when an empty window of Terminal stands beside the agent, and
+when the doctor finds a fault with the extension or the panel. The `desktop` job of `ci.yml` runs it on macOS 15 and
 macOS 26, on each push to `next` and when somebody asks for it with the `desktop` input.
 
 It is the one place where the project moves a pointer. The script and its tool stop at once unless `GITHUB_ACTIONS` is `true` and
@@ -24,6 +25,10 @@ desktop protects that Mac. A hosted machine has no owner whose windows could be 
 The first run (2026-12-22, macOS 15 and macOS 26) showed the menu on the background of a folder, the menu on a file and the window. It also
 found a fault that no test and no used Mac had shown. On a new Mac the window opened with "Some checks need your attention",
 because macOS lists the extension twice at its one location once the app has been opened.
+
+At first the script ran `rh setup` and only looked at the menu. When it began to press Set Up and to choose from the menu (2026-12-23), it found that the first
+page showed the names of the terminal and the editor as "Ter…" and "Tex…" on macOS 15, and an empty window of Terminal beside each first agent
+([0047](0047-terminals-tried-in-ci.md)). The first question of macOS about controlling the terminal, which no Mac of ours could show again, is answered in each run.
 
 ## Alternatives
 
