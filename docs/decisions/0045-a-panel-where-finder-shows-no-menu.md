@@ -1,6 +1,6 @@
 # 0045: A panel for the places where Finder shows no menu
 
-Date: 2026-12-22. Status: accepted.
+Date: 2026-12-22. Status: accepted, built on `next/1.6`, not released: see the open fault.
 
 ## Decision
 
@@ -39,6 +39,22 @@ Measured on CI machines with macOS 15 and macOS 26, with a small app that does o
 | Letters typed before the panel is there | They go to Finder. |
 
 Not measured: the panel in a real iCloud Drive, for which a CI machine has no account. A service of Finder does not depend on the folder.
+
+## Open fault: no key reaches the panel after macOS's question
+
+The first time, macOS asks whether Right Here may control Finder. After the answer the panel is in front and shows the right thing, and no key reaches
+it, on macOS 15 and macOS 26, after "Allow" as after "Don't Allow". Escape does not close it and no action can be run. Every person meets this at the first use, so
+1.6 must not be released with it. No run has yet shown an action started from the panel in the real Finder.
+
+What is known (CI runs 51233692243, 51237726277 and 51239596876, 2026-12-22):
+
+- The process does not hang. A sample taken in that state shows its main thread waiting for events.
+- A click on the search field does not help. In a small app with the same kind of panel it does, so the difference is in the panel's own code. The cause is not known.
+- There is a race as well, seen in the small app on macOS 15. An answer can arrive while macOS's question is still the frontmost app. A panel that asks for the keyboard
+  at that moment has it for 17 ms and then loses it. Asking half a second later worked in each of the four cases tried. Waiting until Finder is the frontmost app again fits
+  the logs and has not been tried by itself.
+
+`script/desktop_check.sh` fails while the fault is there. The small app is on the local branch `experiment/keyboard`.
 
 ## Alternatives
 

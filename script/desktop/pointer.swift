@@ -2,9 +2,12 @@
 //
 //   pointer window <app name>                prints "x y width height" of its frontmost window
 //   pointer panel <app name>                 the same for a window in front of the ordinary ones: a dialog of macOS, the action panel
+//   pointer text <picture> <words>          prints "x y" of the middle of these words in a picture of the whole screen
 //   pointer click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift>
 import CoreGraphics
 import Foundation
+import ImageIO
+import Vision
 
 let environment = ProcessInfo.processInfo.environment
 guard environment["GITHUB_ACTIONS"] == "true", environment["RUNNER_ENVIRONMENT"] == "github-hosted" else {
@@ -33,8 +36,21 @@ func frontWindow(of app: String, isPanel: Bool = false) -> CGRect? {
     return nil
 }
 
+/// The middle of some words in a picture of the screen, in the picture's pixels from its top left corner. A line that is nothing but the words comes
+/// before one that holds them, so "Allow" is not found in "Don't Allow".
+func place(of words: String, in picture: CGImage) throws -> CGPoint? {
+    let request = VNRecognizeTextRequest()
+    request.recognitionLevel = .accurate
+    request.usesLanguageCorrection = false
+    try VNImageRequestHandler(cgImage: picture).perform([request])
+    let lines = (request.results ?? []).compactMap { $0.topCandidates(1).first }
+    guard let line = lines.first(where: { $0.string == words }) ?? lines.first(where: { $0.string.contains(words) }),
+          let range = line.string.range(of: words), let box = try line.boundingBox(for: range)?.boundingBox else { return nil }
+    return CGPoint(x: box.midX * Double(picture.width), y: (1 - box.midY) * Double(picture.height))
+}
+
 func usage() -> Never {
-    fputs("pointer: window <app>, panel <app>, click <x> <y>, right-click <x> <y>, key <code> or chord <code> <modifiers>\n", stderr)
+    fputs("pointer: window <app>, panel <app>, text <picture> <words>, click <x> <y>, right-click <x> <y>, key <code> or chord <code> <modifiers>\n", stderr)
     exit(2)
 }
 
@@ -48,6 +64,15 @@ case "window" where words.count == 2, "panel" where words.count == 2:
         exit(1)
     }
     print(Int(rect.minX), Int(rect.minY), Int(rect.width), Int(rect.height))
+case "text" where words.count == 3:
+    guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: words[1]) as CFURL, nil), let picture = CGImageSourceCreateImageAtIndex(source, 0, nil),
+          let middle = try place(of: words[2], in: picture) else {
+        fputs("pointer: no \"\(words[2])\" in \(words[1])\n", stderr)
+        exit(1)
+    }
+    // The picture has the pixels of the screen, and a click goes to a point.
+    let scale = Double(picture.width) / CGDisplayBounds(CGMainDisplayID()).width
+    print(Int(middle.x / scale), Int(middle.y / scale))
 case "click" where numbers.count == 2:
     let point = CGPoint(x: numbers[0], y: numbers[1])
     mouse(.mouseMoved, point, .left)

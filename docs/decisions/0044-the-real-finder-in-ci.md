@@ -5,7 +5,8 @@ Date: 2026-12-22. Status: decided.
 ## Decision
 
 `script/desktop_check.sh` installs the built or published app on a machine that GitHub hosts, runs `rh setup`, right-clicks in the real
-Finder and opens the window. It keeps screenshots and the doctor's report. The `desktop` job of `ci.yml` runs it on macOS 15 and
+Finder, uses the action panel and opens the window. It keeps screenshots and the doctor's report. It fails when the doctor finds a
+fault with the extension or the panel, when the panel makes no file or copies no path, and when the panel does not end. The `desktop` job of `ci.yml` runs it on macOS 15 and
 macOS 26, only when somebody asks for it with the `desktop` input.
 
 It is the one place where the project moves a pointer. The script and its tool stop at once unless `GITHUB_ACTIONS` is `true` and

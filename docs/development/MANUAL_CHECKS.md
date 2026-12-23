@@ -665,5 +665,8 @@ gh workflow run ci.yml -f desktop=1.5.0
 gh run download <run id> --pattern 'desktop-*' --dir <empty folder>
 ```
 
+For a published version that is not the newest one, the script also installs the update from the window (section 14). Do this after each release, with the
+version before it.
+
 The run fails when `rh doctor` finds a fault with the Finder extension or the panel, and when the panel does not make a file in the open folder or does not
 copy the path of the selected file. Look at the pictures for the rest: the menu on the background of a folder, the menu on a file, the panel, and the window.

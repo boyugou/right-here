@@ -29,6 +29,7 @@ cask "right-here" do
     "~/Library/Application Scripts/com.boyugou.righthere.FinderExtension",
     "~/Library/Containers/com.boyugou.righthere.FinderExtension",
     "~/Library/Logs/right-here",
+    "~/Library/Preferences/com.boyugou.righthere.Panel.plist",
     "~/Library/Preferences/com.boyugou.righthere.plist",
     "~/Library/Services/Right Here - *.workflow",
   ]
