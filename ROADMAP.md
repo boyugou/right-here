@@ -7,6 +7,8 @@
 - **[Right Here for Finder](https://apps.apple.com/app/id6840927510).** The Mac App Store edition opens selections, copies paths and creates documents with a system Save dialog. [Compare editions](docs/decisions/0037-two-macos-editions.md).
 - **The Finder menu.** Open in a terminal or an editor, Open With, start an agent, agent presets, New File and Copy Path. The extension builds
   the menu from prebuilt templates and does no network or other slow work.
+- **The action panel.** ⇧⌘L in Finder lists the same actions, to be found by typing. It works in iCloud Drive, where Finder shows no menu of an
+  extension ([ADR 0045](docs/decisions/0045-a-panel-where-finder-shows-no-menu.md)).
 - **`rh`.** The commands: run, actions, menu, agents, apps, pin, unpin, pins, recents, worktree, config, setup, init, install, uninstall, docs,
   doctor, finder, mcp and probe.
 - **`rh setup`.** One command does the whole first setup, and you can run it again at any time. Its report ends with what only you can do,

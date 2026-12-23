@@ -185,4 +185,4 @@ Tell the person these things, in a few lines, in this order:
    lists every setting. If they want the Finder menu and the window in a language other than their Mac's: `rh config set general.language
    <code>` (for example `zh-Hans`; `rh docs config` lists the codes).
 
-If the Finder menu does not show in a folder inside iCloud Drive, tell the person that right-click › Quick Actions works there.
+If the Finder menu does not show in a folder inside iCloud Drive, tell the person to press ⇧⌘L there: a panel lists the same actions.

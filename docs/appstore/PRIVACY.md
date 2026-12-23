@@ -35,6 +35,8 @@ date of the next check and the version you skipped in a small file `update.json`
 - The paths of the files and folders you select or right-click in Finder: when you choose a menu item, to hand them to
   the app you chose (for example a terminal or an editor), and when you or an AI assistant you connected ask what is
   selected (`rh finder`, the `right_here_finder_selection` tool).
+- The same paths when you open the action panel in the direct edition (⇧⌘L in Finder). It asks Finder what is selected, once macOS has asked you
+  whether Right Here may control Finder. The panel runs only while you see it and until the action it started is done.
 - Its own settings file, a plain-text configuration that you can read and edit.
 - Which of the supported apps are installed, and which agent commands your login shell finds (Right Here starts that
   shell the way a new terminal window does), to show only the menu items that can work. `rh doctor` also looks in the

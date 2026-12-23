@@ -18168,7 +18168,7 @@ enum Localizations {
         "nl": "Wachten op Finder…",
         "pl": "Oczekiwanie na Findera…",
         "pt-BR": "Aguardando o Finder…",
-        "ro": "Se așteaptă Finder…",
+        "ro": "Se așteaptă răspunsul de la Finder…",
         "ru": "Ожидание ответа Finder…",
         "ta": "Finder க்காகக் காத்திருக்கிறது…",
         "te": "Finder కోసం వేచి ఉంది…",

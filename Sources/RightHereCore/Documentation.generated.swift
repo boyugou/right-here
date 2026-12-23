@@ -190,7 +190,7 @@ Tell the person these things, in a few lines, in this order:
    lists every setting. If they want the Finder menu and the window in a language other than their Mac's: `rh config set general.language
    <code>` (for example `zh-Hans`; `rh docs config` lists the codes).
 
-If the Finder menu does not show in a folder inside iCloud Drive, tell the person that right-click › Quick Actions works there.
+If the Finder menu does not show in a folder inside iCloud Drive, tell the person to press ⇧⌘L there: a panel lists the same actions.
 """#,
         "troubleshooting": #"""
 # Troubleshooting
@@ -230,8 +230,8 @@ Find the line of `rh doctor` that matches what you see:
   An early version crashed in this way on macOS 26.5.1 (ADR 0019). Install the current release and look again. If the warning stays,
   attach the newest report to a bug report.
 - **The folder is inside iCloud Drive.** This includes a Desktop or Documents folder that syncs with iCloud. Finder shows no extension
-  menus there. Use the Quick Actions: right-click, then **Quick Actions**. You can give them keyboard shortcuts in System Settings,
-  Keyboard, Keyboard Shortcuts, Services.
+  menus there. Press ⇧⌘L for the action panel, which lists the same actions. The Quick Actions work there too: right-click a file or a
+  folder, then **Quick Actions**.
 - **The extension is registered from more than one place**, for example a build folder next to the installed app. Run
   `rh install --finder`. It removes the old copies. macOS drops an extension that is registered twice.
 - **It worked until a macOS update, or until you replaced the app.** Run `rh setup`, or `rh install --finder`. This registers the
@@ -240,6 +240,17 @@ Find the line of `rh doctor` that matches what you see:
   again.
 - **You run Right Here from a disk image or from Downloads.** The registration names the path of the app. When you eject the image or
   move the app, that path is gone. Move Right Here.app to Applications and run `rh install --finder` from there.
+
+## The action panel does not open
+
+⇧⌘L in Finder opens a panel with the actions of the Finder menu.
+
+- **Nothing happens.** `rh doctor` has a line "Action panel". If it says "not registered", run `rh install --panel`. If it says "switched off", switch
+  on **Right Here…** in System Settings, Keyboard, Keyboard Shortcuts, Services. If the line shows another key than ⇧⌘L, you chose that one there.
+- **Another app has the same key.** Choose another one for **Right Here…** in the same place.
+- **"Right Here needs your permission".** The panel asks Finder what is selected. Switch on **Finder** under Right Here in System Settings, Privacy &
+  Security, Automation.
+- **"No folder to work in".** The Finder window shows something that is no folder on this Mac, such as Recents or a network. Open a folder.
 
 ## An update does not install
 

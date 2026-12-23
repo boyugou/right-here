@@ -34,7 +34,7 @@ swift test                 # all unit tests; no test touches your home folder or
 5. registers the Finder extension and asks macOS to use it;
 6. runs the checks of `rh doctor`, and says what only you can do (turn on the extension in System Settings).
 
-`rh setup --dry-run` shows what it would do. `rh install --finder` (or `--scripts`, `--cli`, `--services`) does one step again.
+`rh setup --dry-run` shows what it would do. `rh install --finder` (or `--scripts`, `--cli`, `--services`, `--panel`) does one step again.
 `rh uninstall` removes everything except the config. The setup window runs the same code: with no config file, it first offers the choice of
 terminal, editor and agents.
 

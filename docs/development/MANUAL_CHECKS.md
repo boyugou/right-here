@@ -654,15 +654,16 @@ What only the installed app shows:
 
 ## 15. Pictures of the real Finder from CI
 
-`script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, right-clicks in its Finder, opens the
-window, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). Start it for the app of a branch, or for a published
+`script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, right-clicks in its Finder, uses the action
+panel, opens the window, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). Start it for the app of a branch, or for a published
 version:
 
 ```sh
 gh workflow run ci.yml --ref <branch> -f desktop=built
+gh workflow run ci.yml --ref <branch> -f desktop=<number of an earlier run>    # the app that run built, without the tests
 gh workflow run ci.yml -f desktop=1.5.0
 gh run download <run id> --pattern 'desktop-*' --dir <empty folder>
 ```
 
-The run fails when `rh doctor` finds a fault with the Finder extension. Look at the pictures for the rest: the menu on the background of a folder,
-the menu on a file, and the window.
+The run fails when `rh doctor` finds a fault with the Finder extension or the panel, and when the panel does not make a file in the open folder or does not
+copy the path of the selected file. Look at the pictures for the rest: the menu on the background of a folder, the menu on a file, the panel, and the window.

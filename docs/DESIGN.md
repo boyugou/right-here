@@ -42,6 +42,7 @@ repository must not be able to run commands because it was right-clicked).
  Finder right-click ──┐
  Finder toolbar ──────┤   FinderSync extension (sandboxed, thin)
  Quick Actions ───────┤        │ copy path: done in place
+ Action panel (⇧⌘L) ──┤        │
                       │        │ everything else: NSUserUnixTask
  Terminal, scripts ───┤        ▼
  MCP, AI agents ──────┴──►  rh  ──►  Planner (pure) ──► LaunchPlan ──► Executor
@@ -58,6 +59,7 @@ repository must not be able to run commands because it was right-clicked).
 | `rh` | The command-line tool (swift-argument-parser). |
 | `Apps/RightHere` | The app: setup and status window, with a preview of the Finder menu. Dormant otherwise. |
 | `Apps/FinderExtension` | The Finder Sync extension. Builds the menu and hands actions over. |
+| `Apps/Panel` | The action panel: a small app in `Contents/Helpers` that macOS starts for a key in Finder and that ends with the panel ([0045](decisions/0045-a-panel-where-finder-shows-no-menu.md)). |
 
 The key idea is the **launch plan**: planning turns an action, a context, the config and facts about the
 machine into plain data (`LaunchPlan`: open an app, open a URL, run AppleScript with arguments, copy to
@@ -176,7 +178,7 @@ Seen in the real Finder of macOS 15 and macOS 26 on a CI machine ([0044](decisio
 Sourced:
 
 - FinderSync is not deprecated in macOS 27 (SDK headers). It does not show menus in iCloud Drive,
-  including synced Desktop and Documents (Apple Developer Forums 737283). Quick Actions and Services are not affected, which is why they are a second surface.
+  including synced Desktop and Documents (Apple Developer Forums 737283). Quick Actions and Services are not affected, which is why the action panel is a service.
 - macOS 27 hides menu item images unless `preferredImageVisibility = .visible` is set (SDK header).
 - App Group naming is sharp on macOS 26 and 27: `cfprefsd` drops writes to a bare `group.*` domain, and
   Group Containers are protected from other teams (Apple documentation). Right Here uses no App Group.
@@ -262,6 +264,16 @@ An error in one setting leaves the rest of the menu visible. An unreadable confi
 the menu built without that file could give the wrong impression of its contents.
 [ADR 0035](decisions/0035-finder-menu-selection-preview.md) records the examples and [ADR 0042](decisions/0042-one-menu-list-with-pages.md) the list and its pages.
 [Manual checks](development/MANUAL_CHECKS.md) section 5 compares the preview with Finder.
+
+### The action panel
+
+⇧⌘L in Finder shows the same actions without the submenus ([0045](decisions/0045-a-panel-where-finder-shows-no-menu.md)). `ActionSearch` flattens the menu
+of `MenuBuilder`: the lines of the menu first, then what is in its submenus, each action once. Every word that is typed has to be found in the title, in the
+name of the submenu or in the action's id, which is English in every language; the start of a title comes before the start of a word, the first
+letters of the words, the middle of a word and the submenu. `PanelModel` holds the state: the list is there and can be typed in before Finder
+has said what is selected, and an action that is chosen in that time waits for the answer. It runs through `rh run --alert`, as a click does.
+
+Setup registers the panel with Launch Services (`PanelRegistration`); the doctor says whether macOS knows it and which key opens it.
 
 ## 8. Config
 
@@ -443,7 +455,7 @@ product there. The identifiers derive from `AppIdentity` in one place.
 | Risk | Mitigation |
 |---|---|
 | macOS updates break the extension. | Services and `rh` keep working; `rh doctor` detects and repairs. |
-| No menu in iCloud Drive. | Services and Quick Actions; documented. |
+| No menu in iCloud Drive. | The action panel lists the same actions there; Quick Actions work on an item. |
 | Automation prompt confusion. | `rh run --alert` explains and links to the Settings page. |
 | Config symlinked outside the sandbox exception. | `rh doctor` warns. |
 | Agent CLIs change flags. | Variants are data in one catalog; the adapter list is small. |
@@ -460,7 +472,7 @@ English in every language.
 
 The text of the macOS Automation prompt (`NSAppleEventsUsageDescription`, which Apple's hardened-runtime guidance
 asks for next to the apple-events entitlement, and App Review checks) is in `Localization/InfoPlist.xcstrings`.
-Xcode compiles that one catalog into a `.lproj` folder per language in both the app and the extension.
+Xcode compiles that one catalog into a `.lproj` folder per language in the app, the extension and the panel. For the panel macOS shows the app's text.
 
 ## 14. Status
 

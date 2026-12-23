@@ -104,7 +104,7 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Right Here vraagt Finder wat er is geselecteerd, en je terminal een venster te openen in de gekozen map en het gekozen commando uit te voeren, bijvoorbeeld je AI-agent."
+            "value": "Right Here vraagt Finder wat er is geselecteerd, en vraagt je terminal om een venster te openen in de gekozen map en het gekozen commando uit te voeren, bijvoorbeeld je AI-agent."
           }
         },
         "pl": {
@@ -134,7 +134,7 @@
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "எது தேர்ந்தெடுக்கப்பட்டுள்ளது என்று Right Here Finder ஐக் கேட்கிறது. நீங்கள் தேர்ந்தெடுத்த கோப்புறையில் ஒரு சாளரத்தைத் திறக்கவும், உங்கள் AI முகவர் போன்ற நீங்கள் தேர்ந்தெடுத்த கட்டளையை இயக்கவும் உங்கள் டெர்மினலைக் கேட்கிறது."
+            "value": "எது தேர்ந்தெடுக்கப்பட்டுள்ளது என்று Right Here Finder இடம் கேட்கிறது. நீங்கள் தேர்ந்தெடுத்த கோப்புறையில் ஒரு சாளரத்தைத் திறந்து, உங்கள் AI முகவர் போன்ற நீங்கள் தேர்ந்தெடுத்த கட்டளையை இயக்கும்படி உங்கள் டெர்மினலிடம் கேட்கிறது."
           }
         },
         "te": {

@@ -63,7 +63,7 @@ The following instructions apply to the direct download and Homebrew installatio
 
 Your terminal opens in that folder. When you first start an agent in your terminal, macOS may ask for permission. Choose **Allow**.
 
-**If the menu is missing**, open **Checks** in Right Here. In iCloud Drive, right-click the folder and choose **Quick Actions** if you have a folder action enabled.
+**If the menu is missing**, open **Checks** in Right Here. Finder shows no such menu in iCloud Drive. Press **⇧⌘L** there instead.
 This includes Desktop and Documents if they sync with iCloud. [Troubleshoot the Finder menu](docs/TROUBLESHOOTING.md#the-finder-menu-does-not-show).
 
 You can also [set up from a terminal](#use-the-command-line) or [set up with an AI assistant](docs/AGENT_SETUP.md).
@@ -82,6 +82,14 @@ Right Here adds a menu to Finder. Right-click a folder, a file or the empty part
 | **Copy Path** | Copies the path in the form that you need: full, from your home, from the git root, or as an `@` mention for an agent. |
 | **Reveal in Finder** | Selects the items in a Finder window. Not in the menu at first. |
 | **Repository link** | Copies or opens the page of the file on GitHub, GitLab, Codeberg or Bitbucket, at the commit that you have checked out. Not in the menu at first: see below. |
+
+### Find an action with the keyboard
+
+Press **⇧⌘L** in Finder. A panel lists the actions of the menu for the selected items, or for the open folder when nothing is selected. Type a
+few letters and press Return. It works in every folder, also in iCloud Drive, where Finder shows no Right Here menu. The first time, macOS asks
+whether Right Here may control Finder: the panel needs that to know what is selected.
+
+To use another key, open System Settings › Keyboard › Keyboard Shortcuts › Services and find **Right Here…**.
 
 ### Change the Finder menu
 

@@ -1,6 +1,6 @@
 # 0045: A panel for the places where Finder shows no menu
 
-Date: 2026-12-22. Status: decided, being built for 1.6.
+Date: 2026-12-22. Status: accepted.
 
 ## Decision
 
@@ -11,7 +11,8 @@ frontmost window when nothing is. The person types a few letters, presses Return
   panel. Nothing of Right Here stays running, as before.
 - **The key belongs to a service of the helper** (`NSServices` in its Info.plist, only in Finder, without input). macOS keeps the keys of
   services and lets the person change one in System Settings › Keyboard › Keyboard Shortcuts › Services.
-- **Finder says what is selected**, by an Apple event. macOS asks once whether Right Here may control Finder.
+- **Finder says what is selected**, by an Apple event (`FinderQuery`, which the assistant's tool uses too). macOS asks once whether Right Here may control
+  Finder. The list is shown at once and can be typed in; an action chosen before Finder has answered waits for the answer.
 - **The list is the Finder menu**, made by the same `MenuBuilder` and flattened by `ActionSearch`. There is no second list to keep. An
   action runs through `rh run`, as a click in the menu does.
 
@@ -36,6 +37,8 @@ Measured on CI machines with macOS 15 and macOS 26, with a small app that does o
 | Who asks for the permission? | The outer app: its name and its sentence are in the question. Without a sentence in the outer app macOS refuses and asks nothing. |
 | Finder's answer once it is allowed | 0.06 to 0.14 s |
 | Letters typed before the panel is there | They go to Finder. |
+
+Not measured: the panel in a real iCloud Drive, for which a CI machine has no account. A service of Finder does not depend on the folder.
 
 ## Alternatives
 

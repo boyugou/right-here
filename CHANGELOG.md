@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-### Fixed
-
-- Asking Finder what is selected (the MCP tool and `rh`) says that macOS refused to let Right Here control Finder. It answered that nothing was selected.
-- The same question gives the Desktop when the Desktop is in front of an open Finder window. It gave the window's folder.
+- **Find an action with the keyboard.** Press ⇧⌘L in Finder, type a few letters and press Return. The panel lists the actions of the Finder menu for the selected items or the open folder.
+- **Use Right Here in iCloud Drive.** Finder shows no Right Here menu there, also not in a synced Desktop or Documents folder. The panel works in all of them.
+- **Choose your own key.** Change it in System Settings › Keyboard › Keyboard Shortcuts › Services. Checks shows the key that is set.
+- **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS refused to let Right Here control Finder. They answered that nothing was selected.
+- **Work on the Desktop.** The same question gives the Desktop when it is in front of an open Finder window. It gave the window's folder.
 
 ## 1.5.0 (2026-12-22)
 
