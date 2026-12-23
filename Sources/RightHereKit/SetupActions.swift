@@ -17,25 +17,28 @@ public struct SetupActions: Sendable {
     private let helperPath: String
     private let app: URL?
     private let trialHome: URL?
+    private let servicesSettings: (any ServicesSettings)?
     private let lockTimeout: Duration
 
     /// - Parameters:
     ///   - helperPath: The `rh` that ships in the app: what the runner script and the Quick Actions run.
     ///   - app: The app that has the Finder extension (the one that is running).
+    ///   - servicesSettings: Where the Quick Actions are switched on (`SetupRunner`).
     ///   - lockTimeout: How long setup waits for another one that is running (`SetupRunner`).
     public init(facts: any SystemFacts = LiveSystemFacts(), paths: RHPaths? = nil, runner: any ProcessRunner = LiveProcessRunner(), helperPath: String,
-                app: URL? = nil, trialHome: URL? = LiveSystemFacts.homeOverride, lockTimeout: Duration = .seconds(120)) {
+                app: URL? = nil, trialHome: URL? = LiveSystemFacts.homeOverride, servicesSettings: (any ServicesSettings)? = nil, lockTimeout: Duration = .seconds(120)) {
         self.facts = facts
         self.paths = paths ?? RHPaths.current(facts: facts)
         self.runner = runner
         self.helperPath = helperPath
         self.app = app
         self.trialHome = trialHome
+        self.servicesSettings = servicesSettings
         self.lockTimeout = lockTimeout
     }
 
-    private var setup: SetupRunner {
-        SetupRunner(facts: facts, paths: paths, runner: runner, rhPath: helperPath, app: app, trialHome: trialHome, lockTimeout: lockTimeout)
+    private func setup(lockTimeout: Duration) -> SetupRunner {
+        SetupRunner(facts: facts, paths: paths, runner: runner, rhPath: helperPath, app: app, trialHome: trialHome, servicesSettings: servicesSettings, lockTimeout: lockTimeout)
     }
 
     /// Sets Right Here up, as `rh setup` does: the config file (made from `choices` and what is installed, only when there is none), the
@@ -49,7 +52,7 @@ public struct SetupActions: Sendable {
     private func run(_ request: SetupRequest, lockTimeout: Duration? = nil, progress: @Sendable (SetupPhase) async -> Void) async -> SetupResult {
         var request = request
         request.isForTheWindow = true
-        let setup = lockTimeout.map { SetupRunner(facts: facts, paths: paths, runner: runner, rhPath: helperPath, app: app, trialHome: trialHome, lockTimeout: $0) } ?? self.setup
+        let setup = setup(lockTimeout: lockTimeout ?? self.lockTimeout)
         do {
             let report = try await setup.run(request, progress: progress)
             let failure = report.steps.first { $0.outcome == .failed }?.detail
@@ -73,6 +76,14 @@ public struct SetupActions: Sendable {
     public func updateQuickActions() async -> SetupResult {
         // Another setup that holds the lock writes them itself; the person's change does not wait for it.
         await run(SetupRequest(pieces: [.services], createsConfig: false), lockTimeout: .zero, progress: { _ in })
+    }
+
+    /// Switches on the Quick Actions that a version before 1.5.1 installed: they were never seen in Finder's submenu. It does so once, and only where there are some.
+    public func switchOnInstalledQuickActions() async {
+        let installer = Installer(home: facts.homeDirectory)
+        guard trialHome == nil, let servicesSettings, !installer.installedServices().isEmpty,
+              !QuickActionSwitches(installer: installer, settings: servicesSettings).haveBeenSwitchedOn else { return }
+        _ = await updateQuickActions()
     }
 
     /// Opens the config file in the default text editor. A Mac with no config is told to choose first and press Set Up, which makes the file

@@ -30,7 +30,7 @@ enum SetupCommandSupport {
     static func runner(systemWide: Bool? = nil) throws -> SetupRunner {
         guard let rhPath = Installer.currentExecutablePath() else { throw Output.fail("error: cannot tell where rh is installed.") }
         let facts = LiveSystemFacts()
-        return SetupRunner(facts: facts, rhPath: rhPath, app: HostApp.locate(rhPath: rhPath, facts: facts), systemWide: systemWide)
+        return SetupRunner(facts: facts, rhPath: rhPath, app: HostApp.locate(rhPath: rhPath, facts: facts), systemWide: systemWide, servicesSettings: LiveServicesSettings())
     }
 
     static func run(_ request: SetupRequest, with runner: SetupRunner) async throws -> SetupReport {

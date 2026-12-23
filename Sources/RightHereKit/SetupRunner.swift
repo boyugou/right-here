@@ -60,7 +60,7 @@ public struct SetupRequest: Sendable, Equatable {
 ///
 /// It is the one implementation behind `rh setup`, `rh init`, `rh install` and the setup window. It opens no window and starts no
 /// terminal, it never touches System Settings, and what it changes for the whole Mac (the extension's registration, the Services
-/// cache) it changes only when `systemWide` says so: a trial under `RH_HOME` leaves that alone.
+/// cache, the switches of the Quick Actions) it changes only when `systemWide` says so: a trial under `RH_HOME` leaves that alone.
 /// What a setup is doing now, for a window that shows it while it runs: a full run takes seconds, and a button that only greys out for that long looks stuck.
 public enum SetupPhase: Sendable, Equatable {
     /// Another setup holds the lock, and this one waits for it to end.
@@ -90,6 +90,7 @@ public struct SetupRunner: Sendable {
     private let app: URL?
     private let trialHome: URL?
     private let systemWide: Bool
+    private let servicesSettings: (any ServicesSettings)?
     /// The language of the names of the Quick Actions; `nil`: the config's (`Config.localizer`).
     private let localizer: Localizer?
     private let settle: Duration
@@ -101,10 +102,12 @@ public struct SetupRunner: Sendable {
     ///   - app: The Right Here.app that has the Finder extension: the one that holds `rhPath`, or the installed one; `nil` when there is none.
     ///   - trialHome: The folder `RH_HOME` names, when it is set.
     ///   - systemWide: Whether what is registered for the whole Mac may be changed. By default, when there is no trial home.
+    ///   - servicesSettings: Where the Quick Actions are switched on. Left out, they are not: a test that does not say so never changes the settings of the Mac.
     ///   - lockTimeout: How long a setup waits for another one that is running (the setup window, `rh setup` in a terminal, an AI agent's)
     ///     before it gives up. A full run takes seconds: the extension is registered and given three to settle, and the doctor starts the login shell.
     public init(facts: any SystemFacts = LiveSystemFacts(), paths: RHPaths? = nil, runner: any ProcessRunner = LiveProcessRunner(), rhPath: String, app: URL?,
-                trialHome: URL? = LiveSystemFacts.homeOverride, systemWide: Bool? = nil, localizer: Localizer? = nil, settle: Duration = .seconds(3),
+                trialHome: URL? = LiveSystemFacts.homeOverride, systemWide: Bool? = nil, servicesSettings: (any ServicesSettings)? = nil, localizer: Localizer? = nil,
+                settle: Duration = .seconds(3),
                 lockTimeout: Duration = .seconds(120)) {
         self.facts = facts
         self.paths = paths ?? RHPaths.current(facts: facts)
@@ -113,6 +116,7 @@ public struct SetupRunner: Sendable {
         self.app = app
         self.trialHome = trialHome
         self.systemWide = systemWide ?? (trialHome == nil)
+        self.servicesSettings = servicesSettings
         self.localizer = localizer
         self.settle = settle
         self.lockTimeout = lockTimeout
@@ -333,15 +337,24 @@ public struct SetupRunner: Sendable {
         let config = loaded.config
         let specs = ActionRegistry(config: config, facts: facts, localizer: localizer ?? config.localizer).serviceSpecs(rhPath: rhPath)
         // What a Quick Action of the person's holds is not installed, and not counted: the doctor says which are left out, and why.
-        let names = ServiceWorkflow.distinct(specs).count - installer.heldByThePerson(specs).count
+        let held = installer.heldByThePerson(specs)
+        let placed = ServiceWorkflow.distinct(specs).filter { !held.contains(ServiceWorkflow.bundleName(for: $0)) }
+        let names = placed.count
         let detail = LocalizedMessage.doctorServicesOk(String(names))
-        if installer.servicesAreCurrent(specs) { return SetupStep(.services, .unchanged, detail: detail) }
+        // `rh install --finder` changes the registration also under a trial home, but the Quick Actions of a trial are not the Mac's.
+        let switches = systemWide && trialHome == nil ? servicesSettings.map { QuickActionSwitches(installer: installer, settings: $0) } : nil
+        let filesAreCurrent = installer.servicesAreCurrent(specs)
+        if filesAreCurrent, switches?.areCurrent(for: placed) != false { return SetupStep(.services, .unchanged, detail: detail) }
         let outcome: SetupStep.Outcome = installer.installedServices().isEmpty ? .created : .updated
         // Nothing is installed in a dry run, so it counts what would be (the sentence of the checks says "installed").
         if dryRun { return SetupStep(.services, outcome, detail: .doctorVerbatim("\(names) in all")) }
         do {
-            try installer.installServices(specs)
+            // First the switches: Finder reads them when the list of services changes, and not when they do. One that cannot be written is tried again by the next setup.
+            let switched = (try? switches?.update(for: placed)) ?? false
+            if !filesAreCurrent { try installer.installServices(specs) }
             if systemWide {
+                // With the same files the list has not changed, and Finder hears of the switches when it is made anew.
+                if switched { _ = try? await runner.run(ProcessStep(executable: "/System/Library/CoreServices/pbs", arguments: ["-flush"]), timeout: .seconds(20)) }
                 _ = try? await runner.run(ProcessStep(executable: "/System/Library/CoreServices/pbs", arguments: ["-update"]), timeout: .seconds(20))
             }
             return SetupStep(.services, outcome, detail: detail)

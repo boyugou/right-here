@@ -98,9 +98,9 @@ private final class Machine: Sendable {
         }
     }
 
-    func runner(app: URL?? = nil, trial: Bool = true, rhPath: String? = nil, lockTimeout: Duration = .seconds(120)) -> SetupRunner {
+    func runner(app: URL?? = nil, trial: Bool = true, rhPath: String? = nil, servicesSettings: (any ServicesSettings)? = nil, lockTimeout: Duration = .seconds(120)) -> SetupRunner {
         SetupRunner(facts: facts, paths: paths, runner: processRunner, rhPath: rhPath ?? rh, app: app ?? self.app,
-                    trialHome: trial ? home : nil, localizer: .english, settle: .zero, lockTimeout: lockTimeout)
+                    trialHome: trial ? home : nil, servicesSettings: servicesSettings, localizer: .english, settle: .zero, lockTimeout: lockTimeout)
     }
 
     func writeConfig(_ text: String, local: String? = nil) throws {
@@ -205,6 +205,40 @@ struct SetupRunnerTests {
         let second = try await runner.run(.setup())
         #expect(outcomes(second) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "finderExtension": .unchanged])
         #expect(machine.mutations.count == mutationsOfTheFirst, "the second run changed something: \(machine.mutations.dropFirst(mutationsOfTheFirst))")
+    }
+
+    /// Until 1.5.1 a new person's Quick Actions submenu in Finder was empty: macOS shows a new one only after it is switched on.
+    @Test func setupSwitchesTheQuickActionsOnBeforeFinderHearsOfThem() async throws {
+        let machine = try Machine(); defer { machine.cleanUp() }
+        let settings = FakeServicesSettings()
+        let runner = machine.runner(trial: false, servicesSettings: settings)
+        _ = try await runner.run(.setup())
+        let titles = Installer(home: machine.home).installedServices().count
+        #expect(titles > 0 && settings.shown.count == titles, "\(settings.shown)")
+        #expect(settings.shown.contains("Claude Code Here"))
+        #expect(machine.mutations.contains("pbs -update"))
+        let writes = settings.writes
+        let second = try await runner.run(.setup())
+        #expect(second.step(.services)?.outcome == .unchanged && settings.writes == writes)
+    }
+
+    @Test func whatAnOlderVersionInstalledIsSwitchedOnAndFinderIsTold() async throws {
+        let machine = try Machine(); defer { machine.cleanUp() }
+        _ = try await machine.runner(trial: false).run(.setup())
+        let before = machine.mutations.count
+        let settings = FakeServicesSettings()
+        let report = try await machine.runner(trial: false, servicesSettings: settings).run(.setup())
+        #expect(report.step(.services)?.outcome == .updated)
+        #expect(settings.shown.contains("Claude Code Here"))
+        #expect(Array(machine.mutations.dropFirst(before)) == ["pbs -flush", "pbs -update"], "the files are the same, so the list has to be made anew")
+    }
+
+    @Test func aTrialAndADryRunLeaveTheSwitchesAlone() async throws {
+        let machine = try Machine(); defer { machine.cleanUp() }
+        let settings = FakeServicesSettings()
+        _ = try await machine.runner(servicesSettings: settings).run(.setup())
+        _ = try await machine.runner(trial: false, servicesSettings: settings).run(.setup(dryRun: true))
+        #expect(settings.writes == 0)
     }
 
     @Test func aRunnerScriptThatPointsAtAnotherRhIsUpdatedAndALinkToAnotherRhIsReplaced() async throws {

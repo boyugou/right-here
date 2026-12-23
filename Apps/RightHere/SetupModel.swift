@@ -186,7 +186,8 @@ final class SetupModel {
     convenience init() {
         let facts = LiveSystemFacts()
         self.init(loader: SetupLoader(facts: facts, runner: LiveProcessRunner(), helperPath: Self.helper),
-                  actions: SetupActions(facts: facts, runner: LiveProcessRunner(), helperPath: Self.helper, app: Bundle.main.bundleURL),
+                  actions: SetupActions(facts: facts, runner: LiveProcessRunner(), helperPath: Self.helper, app: Bundle.main.bundleURL,
+                                        servicesSettings: LiveServicesSettings()),
                   updates: .ofThisApp(paths: RHPaths.current(facts: facts)),
                   facts: facts, helper: Self.helper)
     }
@@ -400,6 +401,13 @@ final class SetupModel {
         guard !extensionRestoreTried, canSetUp, configIsThere, check(.finderExtension)?.detail?.key == .doctorExtensionNotRegistered else { return }
         extensionRestoreTried = true
         if let check = await actions.restoreExtensionRegistration() { checks = checks.replacing(check) }
+    }
+
+    /// Quick Actions that a version before 1.5.1 installed are not in Finder's submenu, since nothing switched them on. An update from the window or with `rh update` does it
+    /// at its end; an app that was replaced by hand or by Homebrew does it at the window's first look.
+    func switchOnInstalledQuickActions() async {
+        guard canSetUp, configIsThere, !isWorking else { return }
+        await actions.switchOnInstalledQuickActions()
     }
 
     /// Sets Right Here up as `rh setup` does, with what the person chose: the config file (made from the choices, only because there is

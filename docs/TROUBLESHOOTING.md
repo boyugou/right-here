@@ -227,6 +227,9 @@ Run `rh install --services`, or press Install or Repair in the setup window. It 
 says when they differ from the config. A change made in the setup window updates them at once; after a change in the config file, with
 `rh config`, or of the language (`general.language`, or the system's when that is not set), run it again.
 
+macOS has a switch for each Quick Action. Setup switches a new one on, once. If one is installed and Finder does not list it, right-click a
+file, choose **Quick Actions → Customize…** and switch it on there. What you switch off there stays off, also after another setup.
+
 ## The config has a mistake
 
 Run `rh config validate --strict`. It lists each problem with its file and line, and suggests a replacement for a typo.

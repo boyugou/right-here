@@ -49,7 +49,7 @@ struct Update: AsyncParsableCommand {
         let app = rhPath.contains(".app/Contents/") ? HostApp.locate(rhPath: rhPath, facts: runtime.facts) : nil
         if finish {
             try RealHomeGuard.checkSystemWide()
-            await SetupActions(facts: runtime.facts, paths: runtime.paths, helperPath: rhPath, app: app).finishUpdate()
+            await SetupActions(facts: runtime.facts, paths: runtime.paths, helperPath: rhPath, app: app, servicesSettings: LiveServicesSettings()).finishUpdate()
             return
         }
         guard let release = try await UpdateChecker(store: UpdateRecordStore(paths: runtime.paths)).check(),

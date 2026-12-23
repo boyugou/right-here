@@ -125,6 +125,7 @@ struct SetupView: View {
             await model.finishUpdate()
             await model.refresh()
             await model.restoreExtensionIfMissing()
+            await model.switchOnInstalledQuickActions()
             // On its own: GitHub may take seconds to answer, and the watch of the extension does not wait for it.
             Task { await model.lookForUpdate() }
             await model.watchExtension()

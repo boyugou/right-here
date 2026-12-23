@@ -597,4 +597,12 @@ MUTANTS = [
      "bytes[12], bytes[13], bytes[14], bytes[15])).uuidString.lowercased()", "bytes[12], bytes[13], bytes[14], bytes[15])).uuidString"),
     ("the UUID of a crash report is compared in the case it was written in", "Sources/RightHereKit/ExtensionCrashes.swift",
      "return uuid.lowercased()", "return uuid"),
+    ("a Quick Action that the person switched off is switched on again", "Sources/RightHereKit/QuickActionSwitches.swift",
+     "let before = recorded() ?? [:]", "let before: [String: String] = [:]"),
+    ("a Quick Action that the person switched off is switched on under a new name", "Sources/RightHereKit/QuickActionSwitches.swift",
+     "if before[id] != nil {", "if renamed[id] != nil {"),
+    ("what the person settled about a Quick Action before is overwritten", "Sources/RightHereKit/QuickActionSwitches.swift",
+     "if entry[Self.modes] != nil ||", "if"),
+    ("a trial switches the Quick Actions of the Mac on", "Sources/RightHereKit/SetupRunner.swift",
+     "let switches = systemWide && trialHome == nil ?", "let switches = trialHome == nil || trialHome != nil ?"),
 ]
