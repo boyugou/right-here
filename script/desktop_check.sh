@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# EXPERIMENT, never merged: how often does Finder end up without the extension when the app is opened right after rh setup, and what brings it back?
+# EXPERIMENT, never merged: does Finder still have the extension after each way in which a new version comes to a Mac, and what prevents or repairs it?
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/desktop/common.sh"
 swiftc -O "$ROOT/script/desktop/pointer.swift" -o "$POINTER"
@@ -7,31 +7,43 @@ DEMO="$HOME/Right Here Demo"; mkdir -p "$DEMO"; printf 'n\n' > "$DEMO/Notes.txt"
 defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
 install_agent
 ID=com.boyugou.righthere.FinderExtension
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+APPEX="$INSTALLED/Contents/PlugIns/FinderExtension.appex"
 running() { pgrep -f FinderExtension.appex/Contents/MacOS > /dev/null; }
 records() { pluginkit -m -A -D -v -p com.apple.FinderSync -i $ID | cut -c1-150; }
 waits() { for ((i = 0; i < $1; i++)); do running && { echo "$2 after $i s"; return 0; }; sleep 1; done; echo "$2: NOT after $1 s"; return 1; }
-START="$(date '+%Y-%m-%d %H:%M:%S')"; BAD=0
-for round in $(seq 1 24); do
-  "$RH" uninstall > /dev/null 2>&1; rm -rf "$INSTALLED" "$HOME/.config/right-here"; sleep 1
-  killall Finder; sleep 4
-  ditto "$APP" "$INSTALLED"
-  "$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null
-  # 0 to 3.5 seconds between the setup and the first start of the app
-  pause="$(python3 -c "print(($round - 1) % 8 * 0.5)")"; sleep "$pause"
-  running && first=yes || first=no
-  open "$INSTALLED"; sleep 7; killall RightHere; sleep 1
-  open "$DEMO"; sleep 2
-  if running; then echo "ROUND $round pause $pause, running after setup: $first: ok"; continue; fi
-  BAD=$((BAD + 1)); echo "ROUND $round pause $pause, running after setup: $first: NO EXTENSION at $(date +%H:%M:%S)"; records
-  click_words "bad-$round-item" Notes.txt right-click; sleep 2; shot "bad-$round"; "$POINTER" key 53
-  waits 20 "  by itself" && continue
-  case $((BAD % 3)) in
-    1) pluginkit -e ignore -i $ID; sleep 1; pluginkit -e use -i $ID; waits 8 "  off and on" && continue ;;
-    2) pluginkit -a "$INSTALLED/Contents/PlugIns/FinderExtension.appex"; pluginkit -e use -i $ID; waits 8 "  registered again" && continue ;;
-    0) open "$INSTALLED"; waits 8 "  app opened again" && { killall RightHere; continue; } ;;
-  esac
-  killall Finder; sleep 3; open "$DEMO"; waits 8 "  Finder again"
+fresh() { "$RH" uninstall > /dev/null 2>&1; rm -rf "$INSTALLED" "$HOME/.config/right-here"; sleep 1; killall Finder; sleep 4; ditto "$APP" "$INSTALLED"; }
+setup() { "$RH" setup --terminal terminal --editor textedit --agents claude > /dev/null; }
+# A Mac on which everything has worked for a while, then the app is replaced by another copy, as an update does.
+replaced() {
+  fresh; setup; sleep 5; open "$INSTALLED"; sleep 6; killall RightHere; sleep 2
+  running || echo "  (no extension before the replacement)"
+  ditto "$APP" "$INSTALLED.new"; mv "$INSTALLED" "$HOME/old-$1.app"; mv "$INSTALLED.new" "$INSTALLED"
+}
+START="$(date '+%Y-%m-%d %H:%M:%S')"
+BAD="$(mktemp)"
+round=0
+for turn in 1 2 3 4 5; do
+  for way in setup-open launchservices-setup-open replaced-open window-update rh-update-open; do
+    round=$((round + 1))
+    case "$way" in
+      setup-open) fresh; setup; open "$INSTALLED" ;;
+      launchservices-setup-open) fresh; $LSREGISTER -f "$INSTALLED"; setup; open "$INSTALLED" ;;
+      replaced-open) replaced $round; open "$INSTALLED" ;;
+      window-update) replaced $round; open -n "$INSTALLED" --args --updated-from 1.5.0 ;;
+      rh-update-open) replaced $round; "$RH" update --finish; open "$INSTALLED" ;;
+    esac
+    sleep 12; open "$DEMO"; sleep 2
+    if running; then echo "ROUND $round $way: ok"; killall RightHere; sleep 1; continue; fi
+    echo "$way" >> "$BAD"; echo "ROUND $round $way: NO EXTENSION at $(date +%H:%M:%S)"; records
+    waits 15 "  by itself, with the window open" && { killall RightHere; continue; }
+    killall RightHere
+    # What the product's own restore does: it keeps the person's choice.
+    pluginkit -a "$APPEX"; waits 8 "  registered again, and nothing else" && continue
+    pluginkit -e use -i $ID; waits 8 "  then switched on" && continue
+    pluginkit -e ignore -i $ID; sleep 1; pluginkit -e use -i $ID; waits 8 "  then off and on"
+  done
 done
-echo "RESULT bad rounds: $BAD of 24"
-/usr/bin/log show --start "$START" --style compact --predicate 'process == "pkd" OR process == "lsd" AND eventMessage CONTAINS[c] "righthere" OR process == "Finder" AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync" OR eventMessage CONTAINS[c] "PlugIn")' 2>/dev/null | cut -c1-330 | tail -6000 > "$OUT/log.txt"
+for way in setup-open launchservices-setup-open replaced-open window-update rh-update-open; do echo "RESULT $way: $(grep -cx "$way" "$BAD") of 5 bad"; done
+/usr/bin/log show --start "$START" --style compact --predicate 'process == "pkd" OR process == "Finder" AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-330 | tail -6000 > "$OUT/log.txt"
 exit 0
