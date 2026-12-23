@@ -1,9 +1,14 @@
 """Check the public metadata that allows the site to advertise a release."""
 
 from copy import deepcopy
+import os
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
 import unittest
 
-from publish_site_release import published_version
+from publish_site_release import identity, published_version
 
 
 class PublishedVersionTests(unittest.TestCase):
@@ -38,6 +43,37 @@ class PublishedVersionTests(unittest.TestCase):
         for fields in [{"draft": True}, {"prerelease": True}, {"tag_name": "v1.2.3-beta"}]:
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 published_version(self.release | fields, self.cask)
+
+
+class IdentityTests(unittest.TestCase):
+    """What a release publishes under a name must not take git's own setting, which can be a private mailbox."""
+
+    def repository(self, folder: str, author: str) -> Path:
+        root = Path(folder)
+        environment = os.environ | {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+        for command in [
+            ["init", "-q"],
+            ["config", "user.email", "mailbox@example.com"],
+            ["-c", "user.name=Somebody", "-c", f"user.email={author}", "commit", "-q", "--allow-empty", "-m", "One"],
+        ]:
+            subprocess.run(["git", *command], cwd=root, env=environment, check=True)
+        return root
+
+    def test_takes_the_author_of_the_commit(self):
+        with TemporaryDirectory() as folder:
+            root = self.repository(folder, "1+somebody@users.noreply.github.com")
+            self.assertEqual(identity(root), ("Somebody", "1+somebody@users.noreply.github.com"))
+
+    def test_refuses_a_mailbox(self):
+        with TemporaryDirectory() as folder, self.assertRaises(ValueError):
+            identity(self.repository(folder, "mailbox@example.com"))
+
+    def test_every_tag_and_commit_of_the_release_script_names_its_author(self):
+        script = (Path(__file__).parent / "publish_release.sh").read_text(encoding="utf-8")
+        lines = [line for line in script.splitlines() if re.match(r"\s*git .*\b(tag -a|commit)\b", line)]
+        self.assertEqual(len(lines), 2)
+        for line in lines:
+            self.assertIn('-c user.email="$AUTHOR_EMAIL"', line)
 
 
 if __name__ == "__main__":

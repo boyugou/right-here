@@ -36,6 +36,14 @@ def published_version(release: dict, cask: str) -> str:
     return version
 
 
+def identity(root: Path) -> tuple[str, str]:
+    """Who the website's commit is by: the author of the checked-out commit. git's own setting can be a private mailbox, and the commit is public."""
+    name, email = output("git", "log", "-1", "--format=%an%n%ae", cwd=root).split("\n")
+    if not email.endswith("@users.noreply.github.com"):
+        raise ValueError("The author address of the checked-out commit is not GitHub's noreply one")
+    return name, email
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="generate and check the pages in a temporary checkout")
@@ -43,6 +51,7 @@ def main() -> None:
     parser.add_argument("--tap", help="Homebrew repository (default: the repository owner's homebrew-tap)")
     options = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    name, email = identity(root)
     repo = output("gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner", cwd=root)
     tap = options.tap or repo.split("/")[0] + "/homebrew-tap"
     with TemporaryDirectory(prefix="right-here-site-") as temporary:
@@ -77,8 +86,7 @@ def main() -> None:
         if options.dry_run:
             return
         subprocess.run(["git", "add", "--", *changes], cwd=site, check=True)
-        subprocess.run(["git", "-c", "user.name=" + output("git", "config", "user.name", cwd=root),
-                        "-c", "user.email=" + output("git", "config", "user.email", cwd=root),
+        subprocess.run(["git", "-c", f"user.name={name}", "-c", f"user.email={email}",
                         "commit", "-qm", f"Show the published Right Here {version} download"], cwd=site, check=True)
         subprocess.run(["git", "push", "origin", "HEAD:gh-pages"], cwd=site, check=True)
 

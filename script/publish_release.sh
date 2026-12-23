@@ -41,6 +41,10 @@ git fetch origin main --quiet
 SOURCE="$(git rev-parse HEAD)"
 [[ "$SOURCE" == "$(git rev-parse origin/main)" ]] || fail "HEAD is not what origin/main has: push (after the gate) or pull first"
 ./script/verify_version.py >&2
+# The tag and the tap's commit carry the noreply identity of the released commit: git's own setting can be a private mailbox, and a published tag stays.
+AUTHOR_NAME="$(git log -1 --format=%an "$SOURCE")"
+AUTHOR_EMAIL="$(git log -1 --format=%ae "$SOURCE")"
+[[ "$AUTHOR_EMAIL" == *@users.noreply.github.com ]] || fail "the author address of the commit to release is not GitHub's noreply one"
 command -v gh >/dev/null || fail "gh is not installed"
 gh auth status >/dev/null 2>&1 || fail "gh is not signed in"
 ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || fail "the tag $TAG exists"
@@ -128,7 +132,7 @@ cp "$DMG" "$RELEASE_WORK/Right-Here.dmg"
 
 log "Tagging and publishing $TAG"
 check_source
-git tag -a "$TAG" "$SOURCE" -m "Right Here $VERSION"
+git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" tag -a "$TAG" "$SOURCE" -m "Right Here $VERSION"
 git push origin "$TAG"
 gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
 
@@ -163,10 +167,7 @@ mkdir -p "$TAP_DIR/Casks" "$TAP_DIR/Formula"
 cp packaging/homebrew/right-here.rb "$TAP_DIR/Casks/right-here.rb"
 cp packaging/homebrew/rh.rb "$TAP_DIR/Formula/rh.rb"
 git -C "$TAP_DIR" add Casks/right-here.rb Formula/rh.rb
-# The tap's commits carry the noreply address of the commit that is released: git's own setting can be a private mailbox.
-AUTHOR_EMAIL="$(git log -1 --format=%ae "$TAG")"
-[[ "$AUTHOR_EMAIL" == *@users.noreply.github.com ]] || fail "the released commit's author address is not GitHub's noreply one: commit to $TAP by hand"
-git -C "$TAP_DIR" -c user.name="$(git log -1 --format=%an "$TAG")" -c user.email="$AUTHOR_EMAIL" commit --quiet -m "right-here and rh $VERSION"
+git -C "$TAP_DIR" -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" commit --quiet -m "right-here and rh $VERSION"
 git -C "$TAP_DIR" push --quiet origin HEAD
 
 log "Publishing the matching website download and update guide"
