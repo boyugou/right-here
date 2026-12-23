@@ -78,11 +78,8 @@ click_agent() { # case, name of the terminal's process
 placement() { # terminal, how the config spells the place, name of the terminal's process
   local before
   before="$("$POINTER" windows "$3")"
-  rm -f "$STARTED"
   "$RH" config set general.terminal_placement "$2" > /dev/null
-  "$RH" run agent.claude -- "$DEMO"
-  agent_starts "$1-$2" || true
-  look "$1-$2" "$3"
+  click_agent "$1-$2" "$3"
   [[ "$("$POINTER" windows "$3")" == "$before" ]] || FAULTS+=("$1-$2: a window opened and not a $2")
 }
 terminal() { # id, name of its process, name of its windows' owner

@@ -52,27 +52,47 @@ shot 01-finder
 read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder)
 echo "Finder window: $X $Y $WIDTH $HEIGHT"
 
-# Right-clicks the empty part of the folder's window and chooses an entry, or an entry of its submenu.
+# Goes through the open menu: rests on each entry, which opens its submenu, and clicks the last one.
+through_menu() { # picture, entry, entry of its submenu...
+  local picture="$1" step=1
+  shift
+  while [[ $# -gt 1 ]]; do
+    click_words "$picture-$step" "$1" move || { close_menu; return 1; }
+    sleep 1
+    step=$((step + 1))
+    shift
+  done
+  click_words "$picture-$step" "$1" || { close_menu; return 1; }
+}
+close_menu() { for _ in 1 2 3; do "$POINTER" key 53; done; }
+# Right-clicks the empty part of the folder's window and chooses.
 FOLDER="$DEMO"
-choose() { # picture, entry, entry of the submenu
+choose() { # picture, entries
   open "$FOLDER"
   sleep 2
   "$POINTER" right-click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
   sleep 2
-  if [[ $# -eq 2 ]]; then
-    ! click_words "$1" "$2" || return 0
-  elif click_words "$1" "$2" move; then
-    sleep 1
-    ! click_words "$1-submenu" "$3" || return 0
-  fi
-  "$POINTER" key 53
-  "$POINTER" key 53
-  return 1
+  through_menu "$@"
 }
+# The same on an item of the folder.
+choose_on() { # name of the item, picture, entries
+  local item="$1"
+  shift
+  open "$FOLDER"
+  sleep 2
+  click_words "$1-item" "$item" right-click || return 1
+  sleep 2
+  through_menu "$@"
+}
+agent_started() { for _ in {1..20}; do [[ ! -f "$STARTED" ]] || return 0; sleep 1; done; return 1; }
+quit_terminal() { killall Terminal sleep || true; sleep 2; rm -f "$STARTED"; }
 # Whether a shell has the folder as its own, some seconds after it was asked for.
 shell_in_folder() {
+  local folders
   for _ in {1..15}; do
-    ! /usr/sbin/lsof -a -c zsh -c bash -d cwd -Fn 2>/dev/null | grep -qxF "n$FOLDER" || return 0
+    # lsof fails when one of the two shells does not run at all.
+    folders="$(/usr/sbin/lsof -a -c zsh -c bash -d cwd -Fn 2>/dev/null || true)"
+    [[ $'\n'"$folders"$'\n' != *$'\n'"n$FOLDER"$'\n'* ]] || return 0
     sleep 1
   done
   return 1
@@ -125,12 +145,31 @@ FOLDER="$DEMO"
 open "$DEMO"
 sleep 2
 
-log "Right-click on a file"
-"$POINTER" right-click $((X + 300)) $((Y + 95))
+log "The Finder menu of a file: a prompt for the agent"
+rm -f "$STARTED"
+choose_on Notes.txt 03-menu-file "More Agent Options" "Agent Presets" Review || FAULTS+=("the Finder menu of a file has no Review among the Agent Presets")
+agent_started || FAULTS+=("an agent preset started no agent")
+cat "$STARTED" || true
+shot 03b-preset
+[[ "$(head -n 1 "$STARTED" 2>/dev/null)" == "$DEMO" ]] && grep -qF Notes.txt "$STARTED" || FAULTS+=("the agent preset does not name the selected file")
+quit_terminal
+
+log "The Finder menu of a folder has no presets, which are for files"
+! choose_on Sources 03c-menu-folder "More Agent Options" "Agent Presets" Review || FAULTS+=("the Finder menu of a folder offers the Agent Presets")
+quit_terminal
+
+log "A Quick Action that starts an agent"
+QUICK="$(plutil -extract NSServices.0.NSMenuItem.default raw "$HOME/Library/Services/Right Here - Claude Code Here.workflow/Contents/Info.plist" || true)"
+choose_on Sources 03d-quick-action "Quick Actions" "${QUICK:-Claude Code Here}" || FAULTS+=("Finder shows no Quick Action for the agent")
 sleep 3
-shot 03-menu-file
-"$POINTER" key 53
-sleep 1
+# Another program runs it, so macOS may ask again.
+if ! agent_started; then click_words 03e-quick-action-question Allow || true; fi
+agent_started || FAULTS+=("the Quick Action started no agent")
+shot 03f-quick-action
+[[ "$(head -n 1 "$STARTED" 2>/dev/null)" == "$DEMO/Sources" ]] || FAULTS+=("the Quick Action did not start the agent in the folder")
+quit_terminal
+open "$DEMO"
+sleep 2
 
 PANEL_LOG='subsystem == "com.boyugou.righthere.Panel"'
 press_panel_key() { "$POINTER" chord 37 cmd+shift; }
