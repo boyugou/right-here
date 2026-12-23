@@ -54,15 +54,17 @@ echo "Finder window: $X $Y $WIDTH $HEIGHT"
 
 # Goes through the open menu: rests on each entry, which opens its submenu, and clicks the last one.
 through_menu() { # picture, entry, entry of its submenu...
-  local picture="$1" step=1
+  local picture="$1" step=1 left=0
   shift
   while [[ $# -gt 1 ]]; do
-    click_words "$picture-$step" "$1" move || { close_menu; return 1; }
+    click_words "$picture-$step" "$1" move "$left" || { close_menu; return 1; }
+    # A submenu opens beside its entry.
+    left="$CLICKED"
     sleep 1
     step=$((step + 1))
     shift
   done
-  click_words "$picture-$step" "$1" || { close_menu; return 1; }
+  click_words "$picture-$step" "$1" click "$left" || { close_menu; return 1; }
 }
 close_menu() { for _ in 1 2 3; do "$POINTER" key 53; done; }
 # Right-clicks the empty part of the folder's window and chooses.
@@ -158,6 +160,7 @@ log "The Finder menu of a folder has no presets, which are for files"
 ! choose_on Sources 03c-menu-folder "More Agent Options" "Agent Presets" Review || FAULTS+=("the Finder menu of a folder offers the Agent Presets")
 quit_terminal
 
+# macOS leaves a new Quick Action out until it is switched on, which setup does. The menu itself has a line of the same name.
 log "A Quick Action that starts an agent"
 QUICK="$(plutil -extract NSServices.0.NSMenuItem.default raw "$HOME/Library/Services/Right Here - Claude Code Here.workflow/Contents/Info.plist" || true)"
 choose_on Sources 03d-quick-action "Quick Actions" "${QUICK:-Claude Code Here}" || FAULTS+=("Finder shows no Quick Action for the agent")
@@ -271,6 +274,13 @@ if [[ -n "$NEWEST" ]]; then
   sleep 3
   shot 13-menu-after-update
   "$POINTER" key 53
+  sleep 1
+  # What an older version installed is switched on by the update.
+  rm -f "$STARTED"
+  choose_on Sources 14-quick-action-after-update "Quick Actions" "${QUICK:-Claude Code Here}" || FAULTS+=("Finder shows no Quick Action after the update")
+  if ! agent_started; then click_words 14b-quick-action-question Allow || true; fi
+  agent_started || FAULTS+=("the Quick Action started no agent after the update")
+  quit_terminal
 fi
 
 log "What the doctor says"

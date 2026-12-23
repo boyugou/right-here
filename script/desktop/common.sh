@@ -17,12 +17,15 @@ log() { printf '\n==> %s\n' "$1"; }
 shot() { screencapture -x "$OUT/$1.png" || echo "no picture $1"; }
 # Takes a picture and clicks the words where they stand in it, so that no place of a button is written down here. Waits for them: the first start of the panel
 # took 0.7 seconds on one machine and 2.8 on another, and macOS asks its question after that. The pointer can also only rest on them, which opens a submenu.
-click_words() { # picture, words, what the pointer does there
+# CLICKED is where they stood.
+CLICKED=0
+click_words() { # picture, words, what the pointer does there, how far left they may begin
   local x y
   for _ in {1..10}; do
     shot "$1"
-    if read -r x y < <("$POINTER" text "$OUT/$1.png" "$2" 2>/dev/null); then
+    if read -r x y < <("$POINTER" text "$OUT/$1.png" "$2" "${4:-0}" 2>/dev/null); then
       "$POINTER" "${3:-click}" "$x" "$y"
+      CLICKED="$x"
       return 0
     fi
     sleep 2

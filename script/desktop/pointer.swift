@@ -4,7 +4,7 @@
 //   pointer windows <app name>               prints how many ordinary windows it has on the screen
 //   pointer front                            prints the name of the app whose ordinary window is in front of all others
 //   pointer panel <app name>                 the same for a window in front of the ordinary ones: a dialog of macOS, the action panel
-//   pointer text <picture> <words>          prints "x y" of the middle of these words in a picture of the whole screen
+//   pointer text <picture> <words> [<x>]    prints "x y" of the middle of these words in a picture of the whole screen, only where they begin right of x
 //   pointer move <x> <y> | click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift>
 import CoreGraphics
 import Foundation
@@ -43,20 +43,21 @@ func windows(arePanels: Bool = false) -> [(app: String, frame: CGRect)] {
 func windows(of app: String, arePanels: Bool = false) -> [CGRect] { windows(arePanels: arePanels).filter { $0.app == app }.map(\.frame) }
 
 /// The middle of some words in a picture of the screen, in the picture's pixels from its top left corner. A line that is nothing but the words comes
-/// before one that holds them, so "Allow" is not found in "Don't Allow".
-func place(of words: String, in picture: CGImage) throws -> CGPoint? {
+/// before one that holds them, so "Allow" is not found in "Don't Allow". `left` leaves out what begins left of it, from 0 to 1: an entry of a submenu can have
+/// the name of one in the menu beside it.
+func place(of words: String, in picture: CGImage, rightOf left: Double) throws -> CGPoint? {
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
     request.usesLanguageCorrection = false
     try VNImageRequestHandler(cgImage: picture).perform([request])
-    let lines = (request.results ?? []).compactMap { $0.topCandidates(1).first }
+    let lines = (request.results ?? []).filter { $0.boundingBox.minX > left }.compactMap { $0.topCandidates(1).first }
     guard let line = lines.first(where: { $0.string == words }) ?? lines.first(where: { $0.string.contains(words) }),
           let range = line.string.range(of: words), let box = try line.boundingBox(for: range)?.boundingBox else { return nil }
     return CGPoint(x: box.midX * Double(picture.width), y: (1 - box.midY) * Double(picture.height))
 }
 
 func usage() -> Never {
-    fputs("pointer: window <app>, windows <app>, front, panel <app>, text <picture> <words>, move <x> <y>, click <x> <y>, right-click <x> <y>, key <code> or chord <code> <modifiers>\n", stderr)
+    fputs("pointer: window <app>, windows <app>, front, panel <app>, text <picture> <words> [<x>], move <x> <y>, click <x> <y>, right-click <x> <y>, key <code> or chord <code> <modifiers>\n", stderr)
     exit(2)
 }
 
@@ -74,9 +75,9 @@ case "windows" where words.count == 2:
     print(windows(of: words[1]).count)
 case "front" where words.count == 1:
     print(windows().first?.app ?? "nothing")
-case "text" where words.count == 3:
+case "text" where words.count == 3 || words.count == 4 && numbers.count == 1:
     guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: words[1]) as CFURL, nil), let picture = CGImageSourceCreateImageAtIndex(source, 0, nil),
-          let middle = try place(of: words[2], in: picture) else {
+          let middle = try place(of: words[2], in: picture, rightOf: (numbers.first ?? 0) / CGDisplayBounds(CGMainDisplayID()).width) else {
         fputs("pointer: no \"\(words[2])\" in \(words[1])\n", stderr)
         exit(1)
     }
