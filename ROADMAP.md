@@ -66,7 +66,8 @@
 
 - Remove each protection in the changed files and see a test fail (the mutation check in CI).
 - Try the panel in a real iCloud Drive, for which a CI machine has no account.
-- Say on the website what works in iCloud Drive now, and make new pictures for the README and the website.
+- The website's text for 1.6 is in English on the branch `topic/site-1.6`. When the app's text no longer changes, translate the new keys into the other 29 languages.
+  Then make new pictures of the setup window (they show the version), set the date of the privacy policy, and publish.
 - After the release, let 1.5.0 update itself to it from its window, in CI.
 
 **After that:**

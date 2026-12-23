@@ -63,8 +63,8 @@ Right Here does not read the contents of your files.
 ## Apple events
 
 To open a window in your terminal or to start a command you chose, Right Here sends Apple events to that terminal,
-and to Finder when you or an AI assistant ask what is selected. macOS asks for your permission the first time, and
-you can withdraw it in System Settings, Privacy & Security, Automation.
+and to Finder when you open the action panel, or when you or an AI assistant ask what is selected. macOS asks for your
+permission the first time, and you can withdraw it in System Settings, Privacy & Security, Automation.
 
 ## Other apps you choose
 
