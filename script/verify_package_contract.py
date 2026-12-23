@@ -1,4 +1,4 @@
-"""Check the evaluated SwiftPM graph, the planning layer's platform boundary, and that one module alone makes network connections."""
+"""Check the evaluated SwiftPM graph, the planning layer's platform boundary, that one module alone makes network connections, and that CI runs every test target."""
 
 import json
 from pathlib import Path
@@ -66,6 +66,12 @@ def project_problems(project: str) -> list[str]:
     return problems
 
 
+def ci_problems(package: dict, workflow: str) -> list[str]:
+    """CI names the test targets one by one, so a new target is run there only when somebody adds it."""
+    tests = sorted(target["name"] for target in package["targets"] if target.get("type") == "test")
+    return [f"ci.yml never runs {name}. Add `swift test --filter {name}.`" for name in tests if f"--filter {name}." not in workflow]
+
+
 def network_uses(source: str) -> list[tuple[int, str]]:
     names = [(token.line, token.text) for token in tokenize(source) if token.kind == "id" and token.text in NETWORK_TYPES]
     return sorted(set(names) | set(imports(source, NETWORK_MODULES)))
@@ -115,6 +121,9 @@ def self_test() -> None:
     linked = f"targets:\n  {NETWORK_APP}:\n    dependencies:\n      - package: P\n        product: {NETWORK}\n"
     assert project_problems(linked) == []
     assert len(project_problems(linked + f"  StoreApp:\n    dependencies:\n      - package: P\n        product: {NETWORK}\n")) == 1
+    package["targets"].append({"name": "OneTests", "type": "test", "dependencies": []})
+    assert ci_problems(package, "swift test --filter OneTests.\n") == []
+    assert len(ci_problems(package, "swift test --filter TwoTests.\n")) == 1
     assert network_uses('import Foundation\nlet text = "URLSession"\n// URLSession\n') == []
     assert network_uses("import Network\nlet session = URLSession.shared") == [(1, "Network"), (2, "URLSession")]
     assert ui_imports('import Foundation\n// import AppKit\nlet text = "import SwiftUI"\n') == []
@@ -131,6 +140,7 @@ def main() -> int:
         for line, module in ui_imports(path.read_text(encoding="utf-8")):
             problems.append(f"{path.relative_to(ROOT)}:{line}: move {module} integration to the runtime layer.")
     problems += project_problems((ROOT / "project.yml").read_text(encoding="utf-8"))
+    problems += ci_problems(package, (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
     for folder in ("Sources", "Apps"):
         for path in sorted((ROOT / folder).rglob("*.swift")):
             if path.is_symlink() or path.is_relative_to(ROOT / "Sources" / NETWORK):
@@ -140,7 +150,7 @@ def main() -> int:
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    print("ok: macOS 15 SwiftPM floor, independent planning layer, and network code in one module")
+    print("ok: macOS 15 SwiftPM floor, independent planning layer, network code in one module, and every test target in CI")
     return 0
 
 

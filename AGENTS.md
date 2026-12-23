@@ -14,7 +14,7 @@ Read [docs/INDEX.md](docs/INDEX.md) for the architecture, user-facing guides and
 ## Work safely
 
 - Use RH_NO_UI and an empty login-shell home in CLI tests. Give every test that writes per-user files a trial RH_HOME. Use temporary directories and fake runners/facts. Never let tests act on the installed app, real home or Finder. Test RealHomeGuard without starting a process that would change the real home if the guard were removed.
-- Use the product's own launch probe for desktop checks. See [manual checks](docs/development/MANUAL_CHECKS.md) before running it. Do not drive other applications with shell-level Apple events or UI scripting.
+- Use the product's own launch probe for desktop checks. See [manual checks](docs/development/MANUAL_CHECKS.md) before running it. Do not drive other applications with shell-level Apple events or UI scripting. The one exception is `script/desktop_check.sh`, which moves the pointer on a throwaway CI machine and refuses to run anywhere else ([0044](docs/decisions/0044-the-real-finder-in-ci.md)).
 - For new config settings, check ConfigTrust and ConfigParity. For user-visible app/menu text, use the string catalog, numbered placeholders, and typed LocalizedMessage constructors. Translate all shipped languages and regenerate with script/compile_localizations.py. CLI and MCP output remains English.
 - Use WindowDesign for setup window styles and semantic navigation symbols. Render changed screens from sample data using `script/preview_setup.sh out.png en --demo`. Use --real-controls when changing native controls, and check light and dark appearance.
 - Use Sendable across actors. Add a regression test for each fix.

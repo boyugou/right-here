@@ -1,0 +1,27 @@
+# 0044: The real Finder is looked at on a CI machine
+
+Date: 2026-12-22. Status: decided.
+
+## Decision
+
+`script/desktop_check.sh` installs the built or published app on a machine that GitHub hosts, runs `rh setup`, right-clicks in the real
+Finder and opens the window. It keeps screenshots and the doctor's report. The `desktop` job of `ci.yml` runs it on macOS 15 and
+macOS 26, only when somebody asks for it with the `desktop` input.
+
+It is the one place where the project moves a pointer. The script and its tool stop at once unless `GITHUB_ACTIONS` is `true` and
+`RUNNER_ENVIRONMENT` is `github-hosted`. It sends no Apple events: `open` shows the folder, and the place to click comes from the list
+of windows.
+
+## Reason
+
+The tests cover the planning, the config and the window's model. No test shows the menu that Finder draws, because that needs an
+installed app, a switched-on extension and a click. Until now only a person at a Mac could look, and the rule against driving a
+desktop protects that Mac. A hosted machine has no owner whose windows could be disturbed, and it is deleted after the job.
+
+## Alternatives
+
+- **On a developer's Mac.** It would take over the desktop in use and replace the installed app.
+- **A virtual machine on a developer's Mac.** It is as safe, and needs an image of about 30 GB per macOS version that somebody keeps up
+  to date.
+- **In every CI run.** The pictures need a person to look at them, and a click on a desktop fails now and then for reasons that have
+  nothing to do with the app. A check that fails at random gets ignored.

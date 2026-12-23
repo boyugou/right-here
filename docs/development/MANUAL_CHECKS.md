@@ -651,3 +651,18 @@ What only the installed app shows:
    - It ends with "is installed". The Finder menu works without opening the app.
 7. Repeat step 1 with the app in a folder that your account cannot change.
    - The card offers the download page and no Install Update button.
+
+## 15. Pictures of the real Finder from CI
+
+`script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, right-clicks in its Finder, opens the
+window, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). Start it for the app of a branch, or for a published
+version:
+
+```sh
+gh workflow run ci.yml --ref <branch> -f desktop=built
+gh workflow run ci.yml -f desktop=1.5.0
+gh run download <run id> --pattern 'desktop-*' --dir <empty folder>
+```
+
+The run fails when the Finder extension is not switched on. Look at the pictures for the rest: the menu on the background of a folder,
+the menu on a file, and the window.
