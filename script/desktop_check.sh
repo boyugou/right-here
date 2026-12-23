@@ -34,5 +34,5 @@ echo "== without a look before the app opens"
 places 11
 sleep 60; look 12-a-minute-later; places 12
 "$RH" doctor | grep -i "extension\|finder"
-log show --start "$START" --style compact --predicate '(process == "Finder" OR process == "pkd" OR process == "RightHere" OR process == "FinderExtension") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-330 | tail -150 > "$OUT/log.txt"
+log show --start "$START" --style compact --predicate 'subsystem BEGINSWITH "com.boyugou.righthere" OR (process == "Finder" OR process == "pkd" OR process == "RightHere" OR process == "FinderExtension") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-330 | tail -400 > "$OUT/log.txt"
 exit 0
