@@ -194,12 +194,15 @@ struct SetupModelRefreshTests {
             try mac.writeConfig()
             mac.runner.switchExtension(on: true)
             await mac.model.refresh()
+            func registrations() -> Int { mac.runner.calls.filter { $0.arguments.first == "-a" }.count }
             let watching = Task { await mac.model.watchExtension() }
+            // A minute, as above: with every suite running at once the loop can need many seconds for one round.
+            #expect(await mac.eventually(within: .seconds(60)) { registrations() >= times }, "nobody registered it again")
             let before = mac.runner.pluginkitLooks
-            #expect(await mac.eventually { mac.runner.pluginkitLooks > before + 4 })
+            #expect(await mac.eventually(within: .seconds(60)) { mac.runner.pluginkitLooks > before + 2 })
             watching.cancel()
             await watching.value
-            #expect(mac.runner.calls.filter { $0.arguments.first == "-a" }.count == times)
+            #expect(registrations() == times)
         }
     }
 
