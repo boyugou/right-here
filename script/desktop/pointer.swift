@@ -15,7 +15,10 @@ guard environment["GITHUB_ACTIONS"] == "true", environment["RUNNER_ENVIRONMENT"]
     exit(2)
 }
 
-func post(_ event: CGEvent?) {
+/// Every event says which modifier keys are down. One that does not say it takes them from the event before: after Shift-Command-L each key was a Shift-Command
+/// key, so that Escape and Return did nothing in the action panel and a C sent Finder to its Computer window (docs/decisions/0045).
+func post(_ event: CGEvent?, _ modifiers: CGEventFlags = []) {
+    event?.flags = modifiers
     event?.post(tap: .cghidEventTap)
     usleep(120_000)
 }
@@ -88,12 +91,18 @@ case "key" where numbers.count == 1:
     post(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true))
     post(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: false))
 case "chord" where words.count == 3 && numbers.count == 1:
-    let names: [String: CGEventFlags] = ["cmd": .maskCommand, "shift": .maskShift, "alt": .maskAlternate, "ctrl": .maskControl]
-    let flags = words[2].split(separator: "+").compactMap { names[String($0)] }.reduce(into: CGEventFlags()) { $0.insert($1) }
-    for down in [true, false] {
-        let event = CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(numbers[0]), keyDown: down)
-        event?.flags = flags
-        post(event)
+    // As a person presses it: the modifier keys go down first and come up last.
+    let modifiers: [String: (code: CGKeyCode, flag: CGEventFlags)] = ["cmd": (55, .maskCommand), "shift": (56, .maskShift), "alt": (58, .maskAlternate), "ctrl": (59, .maskControl)]
+    let held = words[2].split(separator: "+").compactMap { modifiers[String($0)] }
+    var down: CGEventFlags = []
+    for key in held {
+        down.insert(key.flag)
+        post(CGEvent(keyboardEventSource: nil, virtualKey: key.code, keyDown: true), down)
+    }
+    for isDown in [true, false] { post(CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(numbers[0]), keyDown: isDown), down) }
+    for key in held.reversed() {
+        down.remove(key.flag)
+        post(CGEvent(keyboardEventSource: nil, virtualKey: key.code, keyDown: false), down)
     }
 default:
     usage()
