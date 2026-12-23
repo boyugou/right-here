@@ -18,6 +18,9 @@ swiftc -O "$ROOT/script/desktop/pointer.swift" -o "$POINTER"
 ditto "$APP" "$INSTALLED"
 "$RH" --version
 
+# The registration says that the extension is on also when macOS stopped it (docs/decisions/0049).
+extension_runs() { pgrep -f "$INSTALLED/Contents/PlugIns/FinderExtension.appex/" > /dev/null; }
+
 log "A folder to click in, and an agent"
 DEMO="$HOME/Right Here Demo"
 mkdir -p "$DEMO/Sources"
@@ -276,6 +279,7 @@ if [[ -n "$NEWEST" ]]; then
   [[ "$("$RH" --version)" == "$NEWEST" ]] || FAULTS+=("the update from the window did not install $NEWEST")
   sleep 10
   shot 12-updated
+  extension_runs || FAULTS+=("Finder does not run the extension after the update")
   open "$DEMO"
   sleep 5
   "$POINTER" right-click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
@@ -300,4 +304,17 @@ grep -qF '[ok] Finder extension: ' "$OUT/doctor.txt" || FAULTS+=("the doctor fin
 if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   grep -qF '[ok] Action panel: ' "$OUT/doctor.txt" || FAULTS+=("the doctor finds a fault with the action panel of a new installation")
 fi
+
+log "Set up on the command line, with the app opened at once"
+killall RightHere || true
+"$RH" uninstall
+rm -rf "$INSTALLED"
+sleep 2
+ditto "$APP" "$INSTALLED"
+"$RH" setup --terminal terminal --editor textedit --agents claude
+open "$INSTALLED"
+sleep 15
+open "$DEMO"
+sleep 2
+extension_runs || FAULTS+=("Finder does not run the extension when the app is opened right after rh setup")
 finish

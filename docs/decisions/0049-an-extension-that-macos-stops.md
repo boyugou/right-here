@@ -18,6 +18,8 @@ that Finder has. When the two are less than two seconds apart, macOS 15 does not
 
 Opening the app is what stops the extension, so the window is there each time it happens.
 
+[The check in the real Finder](0044-the-real-finder-in-ci.md) ends with `rh setup` and an opening right after it, and looks for the process.
+
 ## Evidence
 
 Measured on CI machines with version 1.5.1, on 2026-12-23. Each round removed Right Here, copied the app, ran `rh setup`, waited and opened the app.
