@@ -86,7 +86,7 @@ struct PanelView: View {
     @ViewBuilder private var content: some View {
         switch model.target {
         case .notAllowed:
-            message(symbol: "lock", title: localizer.string(.alertPermissionTitle), text: localizer.render(.alertPermissionMessage(Self.finderName))) {
+            message(symbol: "lock", title: localizer.string(.alertPermissionTitle), text: localizer.render(.alertPermissionMessage(AppIdentity.productName, Self.finderName))) {
                 Button(localizer.string(.alertOpenSettings), action: openSettings)
                     .buttonStyle(.borderedProminent)
             }

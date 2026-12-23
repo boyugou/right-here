@@ -42,12 +42,16 @@ public enum FailureAlert {
         app.appendingPathComponent("Contents/Resources/AppIcon.icns")
     }
 
-    public static func content(for error: any Error, action: String, localizer: Localizer = .english, app: URL? = nil) -> Content {
+    /// The part of macOS that runs every Quick Action. macOS holds it responsible for what `rh` does for one, so it stands under Automation, and not Right Here
+    /// (seen on macOS 15 and 26, docs/decisions/0048-quick-actions-are-switched-on.md).
+    static let quickActionRunner = "WorkflowServiceRunner.xpc"
+
+    public static func content(for error: any Error, action: String, origin: String? = nil, localizer: Localizer = .english, app: URL? = nil) -> Content {
         if let execution = error as? ExecutionError, case .automationDenied(let application) = execution {
             let target = application ?? localizer.string(.alertTheApp)
             return Content(
                 title: localizer.string(.alertPermissionTitle),
-                message: localizer.render(.alertPermissionMessage(target)),
+                message: localizer.render(.alertPermissionMessage(origin == HereContext.Origin.services.rawValue ? quickActionRunner : AppIdentity.productName, target)),
                 okTitle: localizer.string(.alertOk),
                 settingsTitle: localizer.string(.alertOpenSettings),
                 settingsURL: automationSettingsURL,

@@ -417,6 +417,15 @@ struct FailureAlertTests {
         #expect(content.settingsURL?.absoluteString == "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")
     }
 
+    /// Right Here is not in the list that the alert leads to when a Quick Action was refused.
+    @Test func aRefusedQuickActionNamesTheProgramThatStandsUnderAutomation() {
+        let error = ExecutionError.automationDenied(application: "Terminal")
+        for (origin, name) in [("services", "WorkflowServiceRunner.xpc"), ("items", "Right Here")] {
+            let message = FailureAlert.content(for: error, action: "agent.claude", origin: origin).message
+            #expect(message.hasPrefix("macOS blocked \(name) from controlling Terminal."), "\(message)")
+        }
+    }
+
     @Test func aPathMacOSWouldNotShowOffersTheFilesAndFoldersPage() {
         let content = FailureAlert.content(for: PlanError.unreadable("/Users/me/Documents/project"), action: "open.terminal")
         #expect(content.message.contains("/Users/me/Documents/project"))

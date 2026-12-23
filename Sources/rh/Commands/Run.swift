@@ -300,7 +300,7 @@ struct Run: AsyncParsableCommand {
         if FailureAlert.shouldShow(requested: alert, dryRun: dryRun) {
             let runtime = Runtime()
             let app = FailureAlert.app(rhPath: Installer.currentExecutablePath(), facts: runtime.facts)
-            let content = FailureAlert.content(for: error, action: action, localizer: runtime.config.localizer, app: app)
+            let content = FailureAlert.content(for: error, action: action, origin: context.origin, localizer: runtime.config.localizer, app: app)
             await MainActor.run { FailureAlert.show(content) }
         }
         // A script that asked for JSON gets JSON on stdout for a failure too, not only an empty stream and a message on stderr.

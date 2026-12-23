@@ -20,7 +20,7 @@ public enum ExecutionError: Error, Equatable, Sendable, LocalizedError, Localize
     public var sentences: [LocalizedMessage] {
         switch self {
         case .stepFailed(let index, let step, let message): [.refusalStepFailed(String(index + 1), step, message)]
-        case .automationDenied(let application?): [.alertPermissionMessage(application)]
+        case .automationDenied(let application?): [.alertPermissionMessage(AppIdentity.productName, application)]
         case .automationDenied(nil): [.refusalAutomationDenied]
         case .fileExists(let path): [.refusalFileExists(path)]
         case .timedOut(let step, let seconds): [.refusalTimedOut(step, String(seconds))]

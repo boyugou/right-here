@@ -13,8 +13,8 @@ extension LocalizedMessage {
     public static var alertOk: LocalizedMessage { LocalizedMessage(.alertOk) }
     /// Open System Settings
     public static var alertOpenSettings: LocalizedMessage { LocalizedMessage(.alertOpenSettings) }
-    /// macOS blocked Right Here from controlling %@. Allow it in System Settings › Privacy & Security › Automation, then try again.
-    public static func alertPermissionMessage(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.alertPermissionMessage, [argument1]) }
+    /// macOS blocked %1$@ from controlling %2$@. Allow it in System Settings › Privacy & Security › Automation, then try again.
+    public static func alertPermissionMessage(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.alertPermissionMessage, [argument1, argument2]) }
     /// Right Here needs your permission
     public static var alertPermissionTitle: LocalizedMessage { LocalizedMessage(.alertPermissionTitle) }
     /// the app
