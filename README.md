@@ -89,6 +89,9 @@ Press **⇧⌘L** in Finder. A panel lists the actions of the menu for the selec
 few letters and press Return. It works in every folder, also in iCloud Drive, where Finder shows no Right Here menu. The first time, macOS asks
 whether Right Here may control Finder: the panel needs that to know what is selected.
 
+The beginnings of the words are enough: "cch" finds Claude Code Here, and "vscode" finds Open in Visual Studio Code. A Chinese menu is found with pinyin
+too. When you choose a row that is not the first, the panel puts it first the next time you type the same letters.
+
 To use another key, open System Settings › Keyboard › Keyboard Shortcuts › Services and find **Right Here…**.
 
 <picture>

@@ -13,9 +13,12 @@ struct PanelModelTests {
         var answer: Result<FinderState, any Error> = .success(FinderState(selection: [], frontWindowFolder: "/Users/tester/code"))
         var ran: [(id: String, context: HereContext)] = []
         var contexts: [HereContext] = []
+        var memory = PanelMemory()
+        var timesRemembered = 0
 
         func model() -> PanelModel {
-            PanelModel(ask: { try self.answer.get() }, menu: { self.contexts.append($0); return Self.menu($0) }, run: { self.ran.append(($0, $1)) })
+            PanelModel(memory: memory, ask: { try self.answer.get() }, menu: { self.contexts.append($0); return Self.menu($0) }, run: { self.ran.append(($0, $1)) },
+                       remember: { self.memory = $0; self.timesRemembered += 1 })
         }
 
         /// A folder has a third action that a file has not.
@@ -100,6 +103,42 @@ struct PanelModelTests {
         model.move(1)
         model.choose()
         #expect(model.selected == nil)
+    }
+
+    @Test("The row that was chosen for the same letters is first the next time", arguments: [false, true])
+    func aChoiceIsRemembered(beforeTheAnswer: Bool) async {
+        let stage = Stage(), first = stage.model()
+        if !beforeTheAnswer { await first.look() }
+        first.query = "te"
+        #expect(first.rows.map(\.actionID) == ["new-file.txt", "open.terminal", "copy-path.absolute"])
+        first.move(1)
+        first.choose()
+        if beforeTheAnswer {
+            #expect(stage.timesRemembered == 0, "it has not run yet")
+            await first.look()
+        }
+        #expect(stage.ran.map(\.id) == ["open.terminal"])
+
+        let second = stage.model()
+        second.query = "te"
+        #expect(second.rows.map(\.actionID) == ["open.terminal", "new-file.txt", "copy-path.absolute"])
+        #expect(second.selected == "open.terminal")
+        await second.look()
+        second.choose()
+        #expect(stage.ran.map(\.id) == ["open.terminal", "open.terminal"])
+        #expect(stage.memory.action(for: "te") == "open.terminal", "taking it again does not forget it")
+        #expect(stage.timesRemembered == 1, "and there is nothing to write")
+    }
+
+    @Test func theFirstRowIsNothingToRemember() async {
+        let stage = Stage(), model = stage.model()
+        await model.look()
+        model.query = "abs"
+        model.choose()
+        model.query = ""
+        model.choose("copy-path.absolute")
+        #expect(stage.ran.count == 2)
+        #expect(stage.timesRemembered == 0)
     }
 
     @Test func theChosenRowStaysWhenTheAnswerComes() async {

@@ -47,20 +47,24 @@ public struct ActionSearch: Sendable, Equatable {
     }
 
     /// The rows in which every word of `query` is found, the closest first; rows that fit equally well stay in the list's order. All rows for an empty query.
-    public func rows(matching query: String) -> [Row] {
-        let words = Text.fold(String(query.prefix(Self.longestQuery))).split(whereSeparator: \.isWhitespace).map(String.init)
+    /// - Parameter remembered: The action the person chose for the same query before (`PanelMemory`). It is first when it is one of the rows that fit.
+    public func rows(matching query: String, remembered: String? = nil) -> [Row] {
+        let words = Self.words(query)
         guard !words.isEmpty else { return rows }
         var fitting: [(row: Row, distance: Int, position: Int)] = []
         for (position, text) in texts.enumerated() {
-            var distance = 0
-            var fits = true
-            for word in words {
-                guard let one = text.distance(to: word) else { fits = false; break }
-                distance += one
-            }
-            if fits { fitting.append((rows[position], distance, position)) }
+            if let distance = text.distance(to: words) { fitting.append((rows[position], distance, position)) }
         }
-        return fitting.sorted { ($0.distance, $0.position) < ($1.distance, $1.position) }.map(\.row)
+        var found = fitting.sorted { ($0.distance, $0.position) < ($1.distance, $1.position) }.map(\.row)
+        if let remembered, let position = found.firstIndex(where: { $0.actionID == remembered }) {
+            found.insert(found.remove(at: position), at: 0)
+        }
+        return found
+    }
+
+    /// What is typed, in the form it is compared in.
+    static func words(_ query: String) -> [String] {
+        Text.fold(String(query.prefix(longestQuery))).split(whereSeparator: \.isWhitespace).map(String.init)
     }
 
     /// What is typed is a few words; a pasted file is not worth a search at every key.
@@ -70,7 +74,6 @@ public struct ActionSearch: Sendable, Equatable {
     private struct Text: Sendable, Equatable {
         let title: String
         let titleWords: [String]
-        let initials: String
         let path: String
         let pathWords: [String]
         /// The id is English in every language of the menu: `terminal` finds the action in a Chinese one too.
@@ -79,7 +82,6 @@ public struct ActionSearch: Sendable, Equatable {
         init(_ row: Row) {
             title = Self.fold(row.title)
             titleWords = Self.words(title)
-            initials = String(titleWords.compactMap(\.first))
             path = Self.fold(row.path.joined(separator: " "))
             pathWords = Self.words(path)
             id = Self.fold(row.actionID)
@@ -95,18 +97,77 @@ public struct ActionSearch: Sendable, Equatable {
             text.split { !$0.isLetter && !$0.isNumber }.map(String.init)
         }
 
-        /// How far the row is from a word: smaller is closer, nil when the word is nowhere in it.
-        func distance(to word: String) -> Int? {
-            // A word that is typed to its end is closer than one that goes on: "text" is Text Document before TextEdit.
-            if titleWords.first == word { return 0 }
-            if title.hasPrefix(word) { return 1 }
-            if titleWords.contains(word) { return 2 }
-            if titleWords.contains(where: { $0.hasPrefix(word) }) { return 3 }
-            if word.count > 1, initials.hasPrefix(word) { return 4 }
-            if title.contains(word) { return 5 }
-            if pathWords.contains(where: { $0.hasPrefix(word) }) { return 6 }
-            if path.contains(word) { return 7 }
-            return id.contains(word) ? 8 : nil
+        /// Where a word was found, the closest first.
+        private enum Closeness: Int {
+            /// A word that is typed to its end is closer than one that goes on: "text" is Text Document before TextEdit.
+            case firstWord, startOfTitle, word, startOfWord
+            case runFromFirstWord, run, middleOfTitle
+            case latinRunFromFirstWord, latinRun
+            case startOfSubmenuWord, middleOfSubmenu, latinRunOfSubmenu
+            case id
+        }
+
+        /// How far the row is from all the words together, nil when one of them is nowhere in it.
+        func distance(to words: [String]) -> Int? {
+            // macOS needs 2 ms for the Latin letters of a whole menu, and 30 ms the first time: they are made for a row when its own letters do not answer.
+            lazy var latinTitle = Self.latin(title)
+            lazy var latinPath = Self.latin(path)
+            var sum = 0
+            for word in words {
+                let found = inTitle(word)
+                    ?? (Self.isRun(word, in: latinTitle, from: 0) ? .latinRunFromFirstWord : Self.isRun(word, in: latinTitle) ? .latinRun : nil)
+                    ?? inSubmenu(word)
+                    ?? (Self.isRun(word, in: latinPath) ? .latinRunOfSubmenu : id.contains(word) ? .id : nil)
+                guard let found else { return nil }
+                sum += found.rawValue
+            }
+            return sum
+        }
+
+        private func inTitle(_ word: String) -> Closeness? {
+            if titleWords.first == word { return .firstWord }
+            if title.hasPrefix(word) { return .startOfTitle }
+            if titleWords.contains(word) { return .word }
+            if titleWords.contains(where: { $0.hasPrefix(word) }) { return .startOfWord }
+            if Self.isRun(word, in: titleWords, from: 0) { return .runFromFirstWord }
+            if Self.isRun(word, in: titleWords) { return .run }
+            return title.contains(word) ? .middleOfTitle : nil
+        }
+
+        private func inSubmenu(_ word: String) -> Closeness? {
+            if pathWords.contains(where: { $0.hasPrefix(word) }) { return .startOfSubmenuWord }
+            return path.contains(word) ? .middleOfSubmenu : nil
+        }
+
+        /// Whether `typed` is made of the beginnings of words that follow each other: "cch" and "clcode" are Claude Code Here, "vsc" and "vscode" are
+        /// Open in Visual Studio Code.
+        private static func isRun(_ typed: String, in words: [String]) -> Bool {
+            words.indices.contains { isRun(typed, in: words, from: $0) }
+        }
+
+        private static func isRun(_ typed: String, in words: [String], from first: Int) -> Bool {
+            let typed = Array(typed)
+            /// How many letters the words so far can account for. Each word takes one or more.
+            var reached: Set<Int> = [0]
+            for word in words.dropFirst(first) {
+                var next: Set<Int> = []
+                for start in reached {
+                    let common = zip(typed[start...], word).prefix { $0 == $1 }.count
+                    if start + common == typed.count { return true }
+                    if common > 0 { next.formUnion(start + 1...start + common) }
+                }
+                guard !next.isEmpty else { return false }
+                reached = next
+            }
+            return false
+        }
+
+        /// The words of a title in another script as somebody types them on a Latin keyboard: 在终端中打开 is zai zhong duan zhong da kai, so "zhongduan" and "zd" find it.
+        /// Empty for a text that has Latin letters only.
+        private static func latin(_ text: String) -> [String] {
+            guard text.unicodeScalars.contains(where: { $0.value > 0x24F && $0.properties.isAlphabetic }),
+                  let latin = text.applyingTransform(.toLatin, reverse: false) else { return [] }
+            return words(fold(latin))
         }
     }
 }

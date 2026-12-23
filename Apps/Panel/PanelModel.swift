@@ -3,8 +3,8 @@ import Observation
 import RightHereCore
 import RightHereKit
 
-/// What the panel shows and what a key does in it. It asks Finder, builds the menu and starts an action only through the closures it is given, so a test can stand
-/// in for all three.
+/// What the panel shows and what a key does in it. It asks Finder, builds the menu, starts an action and keeps its memory only through the closures it is given, so a
+/// test can stand in for all of them.
 @MainActor
 @Observable
 final class PanelModel {
@@ -36,15 +36,20 @@ final class PanelModel {
     /// The action chosen before Finder answered: it runs with the answer, unless the person went on to another row or typed something else.
     private var waiting: String?
     private var search = ActionSearch(menu: [])
+    private var memory: PanelMemory
 
     private let ask: () async throws -> FinderState
     private let menu: (HereContext) -> [MenuNode]
     private let run: (String, HereContext) -> Void
+    private let remember: (PanelMemory) -> Void
 
-    init(ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode], run: @escaping (String, HereContext) -> Void) {
+    init(memory: PanelMemory = PanelMemory(), ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
+         run: @escaping (String, HereContext) -> Void, remember: @escaping (PanelMemory) -> Void = { _ in }) {
+        self.memory = memory
         self.ask = ask
         self.menu = menu
         self.run = run
+        self.remember = remember
         list(for: HereContext(origin: .panel, container: URL(fileURLWithPath: "/")))
     }
 
@@ -58,7 +63,7 @@ final class PanelModel {
             guard let id = waiting else { return }
             waiting = nil
             // The list for what is selected can lack what the list of a folder had.
-            if search.rows.contains(where: { $0.actionID == id }) { run(id, context) }
+            if search.rows.contains(where: { $0.actionID == id }) { start(id, context) }
         } catch ExecutionError.automationDenied {
             end(.notAllowed)
         } catch {
@@ -85,10 +90,17 @@ final class PanelModel {
         guard let id = id ?? selected, rows.contains(where: { $0.actionID == id }) else { return }
         selected = id
         switch target {
-        case .here(let context): run(id, context)
+        case .here(let context): start(id, context)
         case .asking: waiting = id
         case .nothing, .notAllowed, .failed: break
         }
+    }
+
+    private func start(_ id: String, _ context: HereContext) {
+        let before = memory
+        memory.learn(id, for: query, first: search.rows(matching: query).first?.actionID)
+        run(id, context)
+        if memory != before { remember(memory) }
     }
 
     /// What the list is for, as the panel names it: a file, a folder, or the first of several files and how many more there are.
@@ -112,7 +124,7 @@ final class PanelModel {
     }
 
     private func show(keepingSelection: Bool) {
-        rows = search.rows(matching: query)
+        rows = search.rows(matching: query, remembered: memory.action(for: query))
         if keepingSelection, rows.contains(where: { $0.actionID == selected }) { return }
         selected = rows.first?.actionID
     }

@@ -77,6 +77,51 @@ struct ActionSearchTests {
         #expect(chinese.rows(matching: "terminal").map(\.actionID) == ["open.terminal"])
     }
 
+    @Test("The beginnings of words that follow each other", arguments: [
+        ("cch", "agent.claude"), ("clco", "agent.claude"), ("codeh", "agent.claude"), ("vsc", "open.editor"), ("vscode", "open.editor"), ("oivsc", "open.editor"),
+        ("viscod", "open.editor"), ("clh", nil), ("vscodex", nil), ("cv", nil)
+    ])
+    func beginningsOfWords(query: String, found: String?) {
+        let menu = ActionSearch(menu: [action("agent.claude", "Claude Code Here"), action("open.editor", "Open in Visual Studio Code")])
+        #expect(menu.rows(matching: query).map(\.actionID) == (found.map { [$0] } ?? []))
+    }
+
+    @Test func theBeginningsOfWordsAreCloserFromTheFirstWordOnAndThanTheMiddleOfAWord() {
+        let menu = ActionSearch(menu: [action("1", "Discount"), action("2", "Open in Sublime Code"), action("3", "Super Code")])
+        #expect(menu.rows(matching: "sc").map(\.actionID) == ["3", "2", "1"])
+    }
+
+    @Test("A Chinese menu is found from a Latin keyboard", arguments: ["zhongduan", "zd", "zhd", "zhongd", "dakai", "zhong duan", "ZD", "terminal"])
+    func latinLetters(query: String) {
+        let chinese = ActionSearch(menu: [action("open.editor", "在编辑器里编辑"), submenu("拷贝路径", [action("copy-path.absolute", "绝对路径")]), action("open.terminal", "在终端中打开")])
+        #expect(chinese.rows(matching: query).map(\.actionID) == ["open.terminal"])
+    }
+
+    @Test func theNameOfAChineseSubmenuIsFoundFromALatinKeyboardToo() {
+        let chinese = ActionSearch(menu: [submenu("拷贝路径", [action("1", "绝对路径"), action("2", "文件名")]), action("3", "在终端中打开")])
+        #expect(chinese.rows(matching: "lj").map(\.actionID) == ["1", "2"], "the title before the submenu")
+        #expect(chinese.rows(matching: "kblj").map(\.actionID) == ["1", "2"])
+        #expect(chinese.rows(matching: "wjm").map(\.actionID) == ["2"])
+        #expect(chinese.rows(matching: "kblj wjm").map(\.actionID) == ["2"])
+    }
+
+    @Test func theSoundOfTheFirstCharactersIsCloserThanThatOfLaterOnes() {
+        let chinese = ActionSearch(menu: [action("1", "相对主文件夹的路径"), action("2", "文件名")])
+        #expect(chinese.rows(matching: "wj").map(\.actionID) == ["2", "1"])
+    }
+
+    @Test func aLatinNameInAChineseTitleIsCloserThanTheSoundOfItsCharacters() {
+        let chinese = ActionSearch(menu: [action("1", "在终端中打开"), action("2", "在 Zed 中打开")])
+        #expect(chinese.rows(matching: "z").map(\.actionID) == ["2", "1"])
+    }
+
+    @Test func whatWasChosenForTheseLettersIsFirstWhenItFits() {
+        #expect(search.rows(matching: "file", remembered: "new-file.md").map(\.actionID) == ["new-file.md", "new-file.txt"])
+        #expect(search.rows(matching: "file", remembered: "agent.claude").map(\.actionID) == ["new-file.txt", "new-file.md"], "it does not fit")
+        #expect(search.rows(matching: "file", remembered: "agent.gone").count == 2, "the menu has it no more")
+        #expect(search.rows(matching: "", remembered: "new-file.md").map(\.actionID) == search.rows.map(\.actionID), "without a word it is the menu's order")
+    }
+
     @Test func theInvisibleMarksAroundANameAreNotInTheWay() {
         let marked = ActionSearch(menu: [action("open.terminal", "Open in \u{2068}Ghostty\u{2069}")])
         #expect(marked.rows(matching: "open in ghostty").map(\.actionID) == ["open.terminal"])

@@ -259,6 +259,30 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   echo
   ! pgrep -l RightHerePanel || FAULTS+=("the action panel still runs after its action")
 
+  log "The action panel remembers a choice: another text file, twice"
+  text_files() { find "$DEMO" -maxdepth 1 -name '*.txt' | wc -l; }
+  BEFORE="$(text_files)"
+  press_panel_key
+  sleep 3
+  # f i l e: File Name is the first row, and Text Document of New File the second.
+  type_keys 3 34 37 14
+  sleep 1
+  shot 09c-panel-first-choice
+  "$POINTER" key 125
+  sleep 1
+  "$POINTER" key 36
+  sleep 4
+  press_panel_key
+  sleep 3
+  type_keys 3 34 37 14
+  sleep 1
+  shot 09d-panel-remembered
+  "$POINTER" key 36
+  sleep 4
+  cat "$HOME/.config/right-here/panel.json" | tee "$OUT/panel.json" || true
+  echo
+  [[ "$(text_files)" -eq $((BEFORE + 2)) ]] || FAULTS+=("the action panel did not remember the choice for the same letters")
+
   log "The action panel is put away: with its key, and with a click elsewhere"
   press_panel_key
   sleep 3

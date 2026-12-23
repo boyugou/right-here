@@ -26,6 +26,8 @@ public struct RHPaths: Sendable, Equatable {
     public var proposalsDirectory: URL { configDirectory.appendingPathComponent(".pending") }
     /// What the last check for a newer version found (`UpdateRecordStore`).
     public var updateFile: URL { configDirectory.appendingPathComponent("update.json") }
+    /// What the person chose in the action panel for what they typed (`PanelMemoryStore`).
+    public var panelFile: URL { configDirectory.appendingPathComponent("panel.json") }
     var updateLockFile: URL { configDirectory.appendingPathComponent(".update.lock") }
     /// The lock that one installation of an update at a time takes.
     public var installLockFile: URL { configDirectory.appendingPathComponent(".install.lock") }

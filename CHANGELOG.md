@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Find an action with the keyboard.** Press ⇧⌘L in Finder, type a few letters and press Return. The panel lists the actions of the Finder menu for the selected items or the open folder.
+- **Type less in the panel.** The beginnings of the words are enough, such as "vscode" for Open in Visual Studio Code, and pinyin finds the lines of a Chinese menu. When you choose a row that is not the first, it is first the next time you type the same letters.
 - **Use Right Here in iCloud Drive.** Finder shows no Right Here menu there, also not in a synced Desktop or Documents folder. The panel works in all of them.
 - **Choose your own key.** Change it in System Settings › Keyboard › Keyboard Shortcuts › Services. Checks shows the key that is set.
 - **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS refused to let Right Here control Finder. They answered that nothing was selected.

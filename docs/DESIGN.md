@@ -273,8 +273,9 @@ the menu built without that file could give the wrong impression of its contents
 
 ⇧⌘L in Finder shows the same actions without the submenus ([0045](decisions/0045-a-panel-where-finder-shows-no-menu.md)). `ActionSearch` flattens the menu
 of `MenuBuilder`: the lines of the menu first, then what is in its submenus, each action once. Every word that is typed has to be found in the title, in the
-name of the submenu or in the action's id, which is English in every language; the start of a title comes before the start of a word, the first
-letters of the words, the middle of a word and the submenu. `PanelModel` holds the state: the list is there and can be typed in before Finder
+name of the submenu or in the action's id, which is English in every language; the start of a title comes before the start of a word, the beginnings
+of words that follow each other, the middle of a word, the sound of a title in another script and the submenu. For letters that had another row chosen before, that row
+is first (`PanelMemory`, in `panel.json` beside the config, [0050](decisions/0050-the-panel-finds-what-a-person-means.md)). `PanelModel` holds the state: the list is there and can be typed in before Finder
 has said what is selected, and an action that is chosen in that time waits for the answer. It runs through `rh run --alert`, as a click does.
 
 Setup registers the panel with Launch Services (`PanelRegistration`); the doctor says whether macOS knows it and which key opens it.

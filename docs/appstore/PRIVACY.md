@@ -57,6 +57,9 @@ Right Here does not read the contents of your files.
   `right_here_bookmarks` tool, and what that assistant reads is handled under its own privacy practices. `rh unpin <folder>`
   removes a pin, and `rh recents --clear` empties the recent list (the Folders section does both). Config sync does not copy
   this file.
+- What you chose in the action panel of the direct edition when it was not the first row: the letters you typed and the name of the action, up to 50
+  of them, in a small file `panel.json` next to the settings file. It puts that row first the next time. Only your user account can read
+  the file, config sync does not copy it, and you can delete it at any time.
 - A small local log of recent actions and failures at `~/Library/Logs/right-here/rh.log`. It stays on your Mac, is
   never sent anywhere, and you can delete it at any time. Its size is limited and old entries are rotated out.
 

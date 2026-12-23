@@ -42,14 +42,20 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func show() {
         let facts = CachingSystemFacts()
-        let config = ConfigStore.load(paths: RHPaths.current(facts: facts)).config
+        let paths = RHPaths.current(facts: facts)
+        let config = ConfigStore.load(paths: paths).config
+        let memory = PanelMemoryStore(paths: paths)
         let builder = MenuBuilder(config: config, facts: facts, localizer: config.localizer.isolatingNames())
         let icons = IconProvider(facts: facts)
         let model = PanelModel(
+            memory: memory.read(),
             // As long as a person may take to answer macOS, which asks the first time.
             ask: { try await FinderQuery().current(timeout: .seconds(120)) },
             menu: builder.build,
-            run: { [weak self] id, context in self?.run(id, context) }
+            run: { [weak self] id, context in self?.run(id, context) },
+            remember: { [log] choices in
+                do { try memory.write(choices) } catch { log.error("the choice is not remembered: \(error.localizedDescription, privacy: .public)") }
+            }
         )
         let view = PanelView(model: model, icon: { icons.image(for: $0, side: PanelLayout.iconSide) }, localizer: config.localizer,
                              openSettings: { [weak self] in self?.openSettings() })

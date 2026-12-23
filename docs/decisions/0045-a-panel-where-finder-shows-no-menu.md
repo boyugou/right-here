@@ -14,7 +14,7 @@ frontmost window when nothing is. The person types a few letters, presses Return
 - **Finder says what is selected**, by an Apple event (`FinderQuery`, which the assistant's tool uses too). macOS asks once whether Right Here may control
   Finder. The list is shown at once and can be typed in; an action chosen before Finder has answered waits for the answer.
 - **The list is the Finder menu**, made by the same `MenuBuilder` and flattened by `ActionSearch`. There is no second list to keep. An
-  action runs through `rh run`, as a click in the menu does.
+  action runs through `rh run`, as a click in the menu does. How the search orders it is in [0050](0050-the-panel-finds-what-a-person-means.md).
 
 ## Reason
 
