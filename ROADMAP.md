@@ -19,7 +19,7 @@
   `rh setup`. The doctor lists the installed copies when there is more than one.
 - **Repository links**: Copy Repository Link and Open Repository Page give the selected item's page on GitHub, GitLab, Codeberg or
   Bitbucket at the checked-out commit, and refuse a commit that is not pushed or a file that is not in it
-  ([ADR 0033](docs/decisions/0033-links-to-the-git-host.md)). Add them with Edit Menu on the Finder Menu page.
+  ([ADR 0033](docs/decisions/0033-links-to-the-git-host.md)). Add them on the Finder Menu page.
 - **Quick Actions**, made from the config. The doctor notices when they differ from it.
 - **Shortcuts and Spotlight.** Four App Intents: Open in Terminal, Start AI Agent, Create New File and Copy Path. Each can take a
   pinned or recent folder picked from a list (a Saved Folder) instead of a folder given as a file. Start AI Agent asks first when the agent
@@ -28,6 +28,8 @@
   a click starts: it proposes the change, and you apply it.
 - **Agents in git worktrees**, pinned and recent folders, and agents that start without their permission prompts only when you turn that on.
 - **Config sync** through iCloud Drive or any folder. A pull asks before it takes a program from the folder.
+- **Updates.** The app replaces itself with a newer signed and notarized version, from its window or with `rh update`. It looks for one once a day
+  only after you say yes ([ADR 0043](docs/decisions/0043-updates-in-the-app.md)).
 - **30 languages** for the menu, the window, the alerts and the permission texts. They follow the Mac's language, or the one chosen on the
   Overview (`general.language`). Machines made the translations, and a second model has read each language against the English; a
   native speaker has not yet.

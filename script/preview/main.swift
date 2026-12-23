@@ -429,7 +429,7 @@ func demoSnapshot(_ facts: FakeSystemFacts) -> SetupSnapshot {
     return SetupSnapshot(
         checks: demoChecks(), menuExamples: demoMenuExamples(facts), general: general, agentOptions: demoAgentOptions(facts, general: general, bypass: flag("--switch-on")), presets: demoPresets(flag("--switch-on")), newFile: demoNewFile(facts), copyPath: demoCopyPath(), quickActions: demoQuickActions(facts), apps: apps, openWith: openWith, folders: folders,
         configFile: URL(fileURLWithPath: "\(demoHome)/.config/right-here/config.toml"), configProblems: [], mcpCommand: "rh",
-        home: URL(fileURLWithPath: demoHome), agentCommands: demoAgentCommands(general), checksForUpdates: value(of: "--update") == "ask" ? nil : true)
+        home: URL(fileURLWithPath: demoHome), agentCommands: demoAgentCommands(general), checksForUpdates: value(of: "--update") == "ask" || CommandLine.arguments.contains("--set-up") ? nil : true)
 }
 
 /// The states of an update, for `--update`.

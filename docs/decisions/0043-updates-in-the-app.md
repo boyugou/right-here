@@ -45,7 +45,7 @@ published. Those releases fix faults of the Finder menu. A person who has to com
   stays running, for a tool that somebody who never clicks does not need new.
 - **Installing without asking.** The app has permission to control terminals. A person should see that it changes.
 - **Homebrew only.** `brew upgrade` works for people who installed it that way. The cask now says `auto_updates true`, so Homebrew leaves
-  the app alone unless asked with `--greedy`.
+  the app alone unless its name is given.
 
 ## Evidence
 

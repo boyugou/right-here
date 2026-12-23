@@ -58,8 +58,8 @@ The installed app stays as it was when an update fails. The card on the Overview
   hour.
 - **There is no card, and the menu shows no update.** Right Here looks once a day, and only if you allowed it. `rh config get updates.check` says
   whether you did, and `rh update --check` asks now.
-- **You installed with Homebrew.** `rh update` works for the cask as well. Homebrew upgrades it only with `brew upgrade --greedy`. The formula
-  `rh`, which has no app, is updated with `brew upgrade rh`.
+- **You installed with Homebrew.** `rh update` works for the cask as well. Homebrew upgrades it when you name it (`brew upgrade --cask right-here`)
+  and leaves it alone otherwise. The formula `rh`, which has no app, is updated with `brew upgrade rh`.
 
 ## `rh setup` fails on my config file
 
