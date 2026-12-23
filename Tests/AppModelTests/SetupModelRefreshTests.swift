@@ -206,6 +206,20 @@ struct SetupModelRefreshTests {
         }
     }
 
+    /// The extension can stop some seconds after the window opened. With one early look, that was seen half a minute later.
+    @Test func anExtensionThatIsOnIsLookedAtSeveralTimesSoonAfterTheOpening() async throws {
+        let mac = try Mac(idleInterval: .seconds(3600)); defer { mac.cleanUp() }
+        try mac.writeConfig()
+        mac.runner.switchExtension(on: true)
+        await mac.model.refresh()
+        let before = mac.runner.pluginkitLooks
+        let watching = Task { await mac.model.watchExtension() }
+        #expect(await mac.eventually(within: .seconds(60)) { mac.runner.pluginkitLooks >= before + 5 }, "only \(mac.runner.pluginkitLooks - before) looks")
+        watching.cancel()
+        await watching.value
+        #expect(mac.runner.pluginkitLooks == before + 5, "after the early looks it waits for the long interval")
+    }
+
     @Test func aWindowThatIsClosedStopsTheLook() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         try mac.writeConfig()

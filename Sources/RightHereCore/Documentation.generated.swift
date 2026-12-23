@@ -225,6 +225,8 @@ Find the line of `rh doctor` that matches what you see:
   1. List the copies: `mdfind 'kMDItemCFBundleIdentifier == "com.boyugou.righthere"'`.
   2. Move every copy except the one in Applications to the Trash.
   3. Run `rh setup` again.
+- **"Switched on, but Finder does not run it".** On macOS 15 the system can stop the extension when Right Here is opened right after an installation. Open Right Here
+  and leave its window open for ten seconds: it starts the extension again. Restarting the Mac does the same.
 - **"This build of it crashed N times in the last week".** macOS keeps a report of each crash in
   `~/Library/Logs/DiagnosticReports/FinderExtension-<date>.ips`. A crashing extension leaves the Finder menu without Right Here's lines.
   An early version crashed in this way on macOS 26.5.1 (ADR 0019). Install the current release and look again. If the warning stays,

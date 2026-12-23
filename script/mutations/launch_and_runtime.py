@@ -578,7 +578,7 @@ MUTANTS = [
     ("a switched-on Finder extension that crashed is reported as healthy", "Sources/RightHereKit/Doctor.swift",
      "if let crashReports,\n", "if false, let crashReports,\n"),
     ("the whole doctor never looks at the extension's crash reports", "Sources/RightHereKit/Doctor.swift",
-     "crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory)))", "crashReports: nil))"),
+     "crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory), facts: facts))", "crashReports: nil))"),
     ("a crash of another build counts against the installed one", "Sources/RightHereKit/ExtensionCrashes.swift",
      "guard known.contains(uuid) else { continue }", "_ = known"),
     ("a crash report is opened where a named pipe of that name makes the doctor wait for a writer", "Sources/RightHereKit/ExtensionCrashes.swift",

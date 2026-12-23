@@ -507,6 +507,11 @@ public struct FinderExtensionManager: Sendable {
         self.environment = environment
     }
 
+    /// Whether Finder runs and the extension does not: Finder keeps the process of an extension that is switched on for as long as it runs itself.
+    static func isStopped(_ facts: any SystemFacts) -> Bool {
+        facts.isRunning(bundleID: "com.apple.finder") && !facts.isRunning(bundleID: AppIdentity.extensionBundleID)
+    }
+
     /// How long a look at the registration may take. It asks the same daemon as the calls that change it, and a daemon that is stuck made the window's first look,
     /// the doctor and the setup (which holds the setup lock) wait for ever.
     static let lookTimeout: Duration = .seconds(20)

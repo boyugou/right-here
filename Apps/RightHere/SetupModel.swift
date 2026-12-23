@@ -387,22 +387,23 @@ final class SetupModel {
     /// macOS did not keep) is noticed. A look is one `pluginkit` call, not the whole doctor; when the extension has just come on, one full refresh follows. It skips
     /// a look while the window cannot be seen, and while work the person started runs. It ends when the window is closed (the task is cancelled).
     ///
-    /// The first look comes soon: opening the app can be what stopped the extension (`SetupActions.startExtensionIfStopped`).
+    /// The first five looks come soon: opening the app can be what stopped the extension (`SetupActions.startExtensionIfStopped`), and one look can come before that
+    /// happens, or be given up for a refresh. Only a look that got its answer counts.
     func watchExtension() async {
-        var isFirst = true
+        var earlyLooks = 5
         while !Task.isCancelled {
             let waiting = summary.extensionNeedsSetup
-            try? await Task.sleep(for: waiting || isFirst ? pollInterval : idleInterval)
+            try? await Task.sleep(for: waiting || earlyLooks > 0 ? pollInterval : idleInterval)
             #if PREVIEW
             if simulated { return }
             #endif
             guard !Task.isCancelled, !isWorking, !isRefreshing, windowIsVisible() else { continue }
             // Before the first look has ended nothing is known, and the first look reads the extension itself.
             guard snapshot != nil else { continue }
-            isFirst = false
             let check = await actions.extensionCheck()
             // A refresh that is running, or that the person started meanwhile, has a newer look at the extension than this one.
             guard !Task.isCancelled, !isWorking, !isRefreshing else { continue }
+            earlyLooks -= 1
             checks = checks.replacing(check)
             if waiting, check.status == .ok { await refresh() }
             if check.status == .ok, extensionStarts < 3, canSetUp, configIsThere {

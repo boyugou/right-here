@@ -260,22 +260,19 @@ public struct SetupActions: Sendable {
     }
 
     /// Registers the Finder extension again when it is switched on and Finder does not run it. Opening the app registers the extension anew, and
-    /// on macOS 15 that can end the process in the moment in which Finder starts it, which Finder does not try again (docs/decisions/0049). It also asks macOS to use the
-    /// extension, since the registration alone was not seen to bring the process back; that is no choice made for the person, as only one that is switched on gets here.
+    /// on macOS 15 that can end the process in the moment in which Finder starts it, which Finder does not try again (docs/decisions/0049). Like `restoreExtensionRegistration`,
+    /// it leaves the person's choice as it is.
     /// - Parameter patience: How long the process may be gone before that counts: it is, for a moment, whenever the extension is registered or switched.
     /// - Returns: Whether it registered it again.
     @discardableResult
     public func startExtensionIfStopped(patience: Duration = .seconds(3)) async -> Bool {
-        guard trialHome == nil, let app, extensionIsStopped else { return false }
+        guard trialHome == nil, let app, FinderExtensionManager.isStopped(facts) else { return false }
         try? await Task.sleep(for: patience)
         let manager = FinderExtensionManager(runner: runner)
-        guard !Task.isCancelled, extensionIsStopped, await manager.status().state == .enabled else { return false }
-        try? await manager.register(appexPath: HostApp.extensionURL(in: app).path)
+        guard !Task.isCancelled, FinderExtensionManager.isStopped(facts), await manager.status().state == .enabled else { return false }
+        try? await manager.restore(appexPath: HostApp.extensionURL(in: app).path)
         return true
     }
-
-    /// Finder keeps the process of an extension that is switched on for as long as it runs itself.
-    private var extensionIsStopped: Bool { facts.isRunning(bundleID: "com.apple.finder") && !facts.isRunning(bundleID: AppIdentity.extensionBundleID) }
 
     /// The Finder extension's check alone, one `pluginkit` call: what the window looks at while it waits for the person to switch
     /// the extension on.

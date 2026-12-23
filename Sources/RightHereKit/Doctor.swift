@@ -73,7 +73,7 @@ public struct Doctor: Sendable {
         }
         checks += integrationChecks(shell, services: readsTheConfig)
         if let panel = panelCheck() { checks.append(panel) }
-        checks.append(await Self.extensionCheck(runner: runner, crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory)))
+        checks.append(await Self.extensionCheck(runner: runner, crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory), facts: facts))
         if let copies = copiesCheck() { checks.append(copies) }
         checks.append(Self.activityCheck(logFile: paths.logFile, language: language))
         if probeLaunch {
@@ -534,7 +534,10 @@ public struct Doctor: Sendable {
     /// would read the config and ask a login shell for the agents' commands each time.
     /// - Parameter crashReports: where macOS writes crash reports. Given, a switched-on extension that crashed since it was installed is a warning:
     ///   it is registered and enabled, and still shows no menu (ADR 0019). Left out, as the setup window's look every two seconds does while its first-run card waits, only `pluginkit` is asked.
-    public static func extensionCheck(runner: any ProcessRunner = LiveProcessRunner(), crashReports: URL? = nil, now: Date = Date()) async -> DoctorCheck {
+    /// - Parameter facts: Given, a switched-on extension that Finder does not run is a warning too (docs/decisions/0049). The window repairs that by itself.
+    /// - Parameter patience: How long the process may be gone before that counts: it is, for a moment, whenever the extension is registered or switched.
+    public static func extensionCheck(runner: any ProcessRunner = LiveProcessRunner(), crashReports: URL? = nil, now: Date = Date(), facts: (any SystemFacts)? = nil,
+                                      patience: Duration = .seconds(1)) async -> DoctorCheck {
         let status = await FinderExtensionManager(runner: runner).status()
         switch status.state {
         case .unanswered:
@@ -555,6 +558,13 @@ public struct Doctor: Sendable {
                let crashes = ExtensionCrashes.scan(in: crashReports, installedAfter: status.paths.first.flatMap(ExtensionCrashes.installDate(ofExtensionAt:)),
                                                    buildIDs: status.paths.first.flatMap(ExtensionCrashes.buildIDs(ofExtensionAt:)), now: now) {
                 return DoctorCheck(.finderExtension, status: .warn, detail: .doctorVerbatim(crashes.detail(now: now)), fix: .doctorVerbatim(ExtensionCrashes.fix))
+            }
+            if let facts, FinderExtensionManager.isStopped(facts) {
+                try? await Task.sleep(for: patience)
+                if FinderExtensionManager.isStopped(facts) {
+                    return DoctorCheck(.finderExtension, status: .warn, detail: .doctorVerbatim("switched on, but Finder does not run it, so its menu has no Right Here entries"),
+                                       fix: .doctorVerbatim("Open Right Here: its window starts the extension again after a few seconds."))
+                }
             }
             return DoctorCheck(.finderExtension, status: .ok, detail: status.paths.first.map(LocalizedMessage.doctorExtensionEnabled))
         }

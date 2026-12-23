@@ -396,7 +396,20 @@ struct StoppedExtensionTests {
     }
 
     @Test func oneThatFinderDoesNotRunIsRegisteredAgain() async {
-        #expect(await changes(running: ["com.apple.finder"]) == [["-a", HostApp.extensionURL(in: Self.app).path], ["-e", "use", "-i", AppIdentity.extensionBundleID]])
+        #expect(await changes(running: ["com.apple.finder"]) == [["-a", HostApp.extensionURL(in: Self.app).path]], "and not switched on: that is the person's choice")
+    }
+
+    /// `pluginkit` lists it as switched on, so the doctor said that all was well while Finder showed no menu.
+    @Test("The doctor says that Finder does not run it", arguments: [
+        (["com.apple.finder"], DoctorCheck.Status.warn), (["com.apple.finder", AppIdentity.extensionBundleID], .ok), ([], .ok)
+    ] as [([String], DoctorCheck.Status)])
+    func theDoctorSaysSo(running: [String], status: DoctorCheck.Status) async {
+        let listed = ProcessResult(status: 0, standardOutput: "+    com.boyugou.righthere.FinderExtension(1.5.1)\tA\t2026-12-23\t/nowhere/FinderExtension.appex\n")
+        var facts = FakeSystemFacts()
+        facts.runningApplications = Set(running)
+        let check = await Doctor.extensionCheck(runner: FakeProcessRunner(results: [listed]), facts: facts, patience: .zero)
+        #expect(check.status == status)
+        #expect((check.fix != nil) == (status == .warn))
     }
 
     @Test func everyOtherIsLeftAlone() async {
