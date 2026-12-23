@@ -79,6 +79,7 @@ struct Uninstall: AsyncParsableCommand {
             if existed { Output.print("Removed the runner script.") }
         }
         await attempt("Services") {
+            if LiveSystemFacts.homeOverride == nil { try? QuickActionSwitches(installer: installer, settings: LiveServicesSettings()).remove() }
             let services = installer.installedServices()
             guard !services.isEmpty else { return }
             try installer.removeServices()

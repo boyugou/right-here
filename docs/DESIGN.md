@@ -132,6 +132,11 @@ Verified on macOS 26.x (build as reported by `sw_vers`):
 - A generated Quick Action workflow (hand-built `Info.plist` and `document.wflow`, in Automator's
   workflow format) is registered by `pbs`, and runs through
   `/usr/bin/automator` into `rh`, creating a file in the selected folder.
+- macOS leaves a new Quick Action out of Finder's submenu until it is switched on (Quick Actions › Customize…), seen on macOS 15 and 26 on 2026-12-23. The switch is
+  `presentation_modes` in the service's entry of `NSServicesStatus` (the `pbs` preferences), with integers: the text "1" does nothing, and `FinderPreview` is the mode that
+  counts for the submenu. Finder reads it when the list of services changes, so setup writes the switches before the files, and runs `pbs -flush` before `pbs -update` when the
+  files stay the same. Switching one off removes its entry, which looks like one that was never on: `switched-on-services.json` says which were switched on, and each is
+  switched on once (`QuickActionSwitches`).
 - The MCP server answers `initialize`, `tools/list` and `tools/call` over real stdio.
 - A failure alert shown by `rh run --alert` blocks on a window instead of crashing, when started outside Finder.
 - The whole chain a menu click uses works: the extension runs the runner script, which runs `rh`, which
@@ -410,7 +415,8 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    is there, the record of what it wrote (`installed-services.txt`) names it, or its script is exactly the command a Quick Action of
    Right Here's runs (as every release wrote it). A Quick Action of the person's with that name (Finder's Duplicate of one, changed in
    Automator, or one made under a name Right Here had stopped using) is left as it is, never recorded, and named by the doctor
-   (`Installer.heldByThePerson`); a pulled config can choose titles, and a swap would delete what had the name.
+   (`Installer.heldByThePerson`); a pulled config can choose titles, and a swap would delete what had the name. Setup switches each of its Quick
+   Actions on in Finder once and never again (`QuickActionSwitches`): one that the person switched off stays off, and a trial leaves the switches alone.
 12. Files that any program of the person's can write and that Right Here reads on a click are read only once their size is known
    (`BoundedRead`): the state file each `rh run` reads (and the `rh pins` and `rh recents` that Shortcuts starts), and the probe
    request the Finder extension reads in its `init`, on the main thread. Saved-folder updates refuse unreadable or invalid documents
