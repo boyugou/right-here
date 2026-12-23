@@ -30,5 +30,5 @@ open "$INSTALLED"; sleep 10; shot 24-window; killall RightHere; sleep 2; look 25
 "$RH" setup > /dev/null; sleep 3; look 26-setup-again
 killall Finder; sleep 6; look 27-finder-again
 "$RH" doctor > "$OUT/doctor-2.txt"
-log show --start "$START" --style compact --predicate 'subsystem BEGINSWITH "com.boyugou.righthere" OR process == "pkd" OR (process == "Finder" OR process == "RightHere" OR process == "FinderExtension" OR process == "runningboardd" OR process == "ExtensionFoundation") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-360 | tail -1500 > "$OUT/log.txt"
+/usr/bin/log show --start "$START" --style compact --predicate 'subsystem BEGINSWITH "com.boyugou.righthere" OR process == "pkd" OR (process == "Finder" OR process == "RightHere" OR process == "FinderExtension" OR process == "runningboardd" OR process == "ExtensionFoundation") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "FinderSync")' 2>/dev/null | cut -c1-360 | tail -1500 > "$OUT/log.txt"
 exit 0
