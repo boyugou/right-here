@@ -3,7 +3,7 @@
 ## 1.5.1 (2026-12-23)
 
 - **Start agents in iTerm2.** An agent, a new tab and a split now open in iTerm2. They never did: Right Here could only open a window in a folder there.
-- **Find the Quick Actions in Finder.** Setup now switches them on, so they are in the Quick Actions submenu at once, also in iCloud Drive. macOS leaves new ones out of the submenu until somebody switches them on under Customize…, and nobody was told. After the update they are switched on once. One that you switch off stays off.
+- **Find the Quick Actions in Finder.** Setup now switches them on, so they are in the Quick Actions submenu at once, also in iCloud Drive. macOS leaves new ones out of the submenu until somebody switches them on under Customize…, and nobody was told. After the update they are switched on once. One that you switch off stays off. The first one that starts an agent makes macOS ask whether "WorkflowServiceRunner.xpc" may control the terminal: that is the part of macOS that runs Quick Actions.
 - **Type to the agent after a split.** The new half of a split window in iTerm2 has the keyboard.
 - **One window for an agent.** When Terminal is not running, an agent starts in one window. An empty one opened beside it.
 
