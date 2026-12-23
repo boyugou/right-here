@@ -193,16 +193,13 @@ struct UnboundedReadReviewTests {
     /// action: a Finder click, a Quick Action, a Shortcut, which waits for the JSON that comes after), and so does each `rh pins` and `rh recents` that Shortcuts
     /// starts to list the Saved Folders. The size is known before anything is read (`fstat`, as `BoundedRead` does for the config), so a file of a gigabyte
     /// is refused in microseconds. Reading it took 146 ms on the Mac this was written on (macOS 27.2, Apple silicon); an `open` and an `fstat` take well under a
-    /// millisecond, so 50 ms leaves room for a slow or busy machine either way.
+    /// millisecond. Measured in processor time, which waiting for a busy machine is no part of.
     @Test func aStateFileFarTooLargeIsRefusedWithoutBeingRead() throws {
         let directory = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let target = paths(in: directory)
         try sparseFile(at: target.stateFile, bytes: 1 << 30)
-        let clock = ContinuousClock()
-        let started = clock.now
-        #expect(throws: StateStoreError.self) { try StateStore.load(paths: target) }
-        let took = clock.now - started
-        #expect(took < .milliseconds(50), "a state file of 1 GB was read whole before its size was looked at (\(took))")
+        let took = processorSeconds { #expect(throws: StateStoreError.self) { try StateStore.load(paths: target) } }
+        #expect(took < 0.05, "a state file of 1 GB was read whole before its size was looked at (\(took) s)")
     }
 }

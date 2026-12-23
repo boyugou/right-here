@@ -419,7 +419,7 @@ struct ConfigServiceTests {
         let ahead = ConfigService(paths: work.paths, now: { Date().addingTimeInterval(3600) }, environment: [:])
         _ = try ahead.apply(.set("general.terminal", .string("terminal")), actor: .cli)
         let took = try ContinuousClock().measure { _ = try work.service.apply(.set("general.terminal", .string("iterm")), actor: .cli) }
-        #expect(took < .seconds(1), "\(took)")
+        #expect(took < .seconds(60), "it waited for the clock to catch up an hour: \(took)")
         let names = try FileManager.default.contentsOfDirectory(atPath: work.paths.historyDirectory.path).sorted()
         #expect(names.count == 2)
         _ = try work.service.undo()

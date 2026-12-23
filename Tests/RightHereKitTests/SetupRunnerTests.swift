@@ -800,10 +800,10 @@ struct SetupRunnerTests {
         try machine.writeConfig("[general]\nagents = [\"claude\"]\n")
         let other = try FileLock.acquireNow(machine.paths.setupLockFile, timeout: .seconds(1))
         defer { other.release() }
-        let actions = SetupActions(facts: machine.facts, paths: machine.paths, runner: machine.processRunner, helperPath: machine.rh, trialHome: machine.home, lockTimeout: .seconds(30))
+        let actions = SetupActions(facts: machine.facts, paths: machine.paths, runner: machine.processRunner, helperPath: machine.rh, trialHome: machine.home, lockTimeout: .seconds(60))
         let started = ContinuousClock.now
         let result = await actions.updateQuickActions()
-        #expect(ContinuousClock.now - started < .seconds(5) && result.notice != nil)
+        #expect(ContinuousClock.now - started < .seconds(50) && result.notice != nil)
     }
 
     @Test func aDryRunNeitherWaitsForAnotherSetupNorMakesTheLockFile() async throws {

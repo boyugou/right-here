@@ -258,11 +258,10 @@ struct ConfigSyncOversizeTests {
         }
         try f.write(text, to: f.remoteFile)
         try f.sync.enable(folder: f.remote.path)
-        let started = ContinuousClock.now
-        let report = try f.sync.status()
-        let elapsed = ContinuousClock.now - started
-        #expect(report.folderReachable && report.remote == .tooLarge(bytes: text.utf8.count))
-        #expect(elapsed < .seconds(3), "status took \(elapsed) for a copy past the limit")
+        var report: ConfigSync.Report?
+        let elapsed = try processorSeconds { report = try f.sync.status() }
+        #expect(report?.folderReachable == true && report?.remote == .tooLarge(bytes: text.utf8.count))
+        #expect(elapsed < 3.0, "status took \(elapsed) s for a copy past the limit")
     }
 
     @Test func aLocalConfigPastTheLimitIsNotReadEither() throws {

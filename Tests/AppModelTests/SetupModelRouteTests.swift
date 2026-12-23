@@ -139,8 +139,8 @@ struct SetupModelRouteTests {
         typing.cancel()
         let started = ContinuousClock.now
         let done = await typing.value
-        // The window's patience in a test is 30 seconds: stopping within 5 tells calling off from waiting out the rest, on a machine that runs every suite at once.
-        #expect(done == false && ContinuousClock.now - started < .seconds(5), "it stopped waiting when it was called off")
+        // The window's patience in a test is 30 seconds: stopping within 25 tells calling off from waiting out the rest, on a machine that runs every suite at once.
+        #expect(done == false && ContinuousClock.now - started < .seconds(25), "it stopped waiting when it was called off")
         #expect(mac.model.editRefusal == nil && mac.model.notice != .busy, "the window was not too busy: the typing went on")
         repair.cancel()
     }

@@ -85,8 +85,7 @@ extension CLITests {
     }
 
     /// `--time-limit` stops a step that runs past it, with what it started, and the answer is the catalog's sentence for a step that did not
-    /// finish. The margins are wide (a one-second limit on a twenty-second step), so no load makes it pass or fail by chance: without the limit
-    /// the step runs its twenty seconds and the run succeeds.
+    /// finish. Without the limit the step runs its twenty seconds and leaves a file, however busy the machine is.
     @Test func aRunWithATimeLimitStopsItsStepAndSaysSo() throws {
         let rh = try RH(config: """
         [general]
@@ -100,9 +99,8 @@ extension CLITests {
         """); defer { rh.cleanUp() }
         let folder = rh.configDirectory.appendingPathComponent("work")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let begun = ContinuousClock.now
         let stopped = try rh.run(["run", "open.terminal", "--json", "--time-limit", "1", "--", folder.path])
-        #expect(ContinuousClock.now - begun < .seconds(15), "the step ran its twenty seconds")
+        #expect(!FileManager.default.fileExists(atPath: folder.appendingPathComponent("late").path), "the step ran its twenty seconds")
         let answer = stopped.json as? [String: Any]
         let codes = (answer?["messages"] as? [[String: Any]])?.compactMap { $0["code"] as? String }
         #expect(answer?["ok"] as? Bool == false && codes == ["refusal.timedOut"], "\(stopped.standardOutput)")

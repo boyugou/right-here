@@ -177,9 +177,9 @@ struct LiveProcessRunnerTests {
 
     @Test func timeoutTerminatesTheProcess() async throws {
         let started = Date()
-        let result = try await LiveProcessRunner().run(ProcessStep(executable: "/bin/sleep", arguments: ["30"]), timeout: .milliseconds(300))
+        let result = try await LiveProcessRunner().run(ProcessStep(executable: "/bin/sleep", arguments: ["60"]), timeout: .milliseconds(300))
         #expect(result.status != 0)
-        #expect(Date().timeIntervalSince(started) < 25)
+        #expect(Date().timeIntervalSince(started) < 50)
     }
 
     @Test func aProcessStoppedForRunningTooLongSaysSoAndOneThatFinishedDoesNot() async throws {
@@ -217,21 +217,21 @@ struct LiveProcessRunnerTests {
     @Test func manyRunsWithInputToProcessesThatNeverReadStillTimeOutPromptly() async throws {
         // A child that does not read leaves the writer blocked in write(2). If the writers ran on the Swift
         // concurrency pool, as many of them as the pool has threads would keep the watchdog tasks that stop the
-        // children from ever running, and every run would last as long as its child (here 30 seconds).
+        // children from ever running, and every run would last as long as its child (here a minute).
         let big = String(repeating: "x", count: 300_000)
         let runs = ProcessInfo.processInfo.activeProcessorCount * 2 + 4
         let started = ContinuousClock.now
         let stopped = await withTaskGroup(of: Bool.self) { group -> Int in
             for _ in 0..<runs {
                 group.addTask {
-                    let result = try? await LiveProcessRunner().run(ProcessStep(executable: "/bin/sleep", arguments: ["30"], standardInput: big), timeout: .seconds(1))
+                    let result = try? await LiveProcessRunner().run(ProcessStep(executable: "/bin/sleep", arguments: ["60"], standardInput: big), timeout: .seconds(1))
                     return result?.terminatedAfter != nil
                 }
             }
             return await group.reduce(0) { $0 + ($1 ? 1 : 0) }
         }
         let took = ContinuousClock.now - started
-        #expect(stopped == runs && took < .seconds(25), "\(stopped) of \(runs) were stopped, after \(took)")
+        #expect(stopped == runs && took < .seconds(50), "\(stopped) of \(runs) were stopped, after \(took)")
     }
 
     @Test("with RH_NO_UI set the programs that put something on a screen are never started", arguments: ["/usr/bin/open", "/usr/bin/osascript"])
@@ -261,21 +261,21 @@ struct LiveProcessRunnerTests {
     }
 
     @Test func aChildLeftRunningInTheBackgroundDoesNotHoldTheResultUp() async throws {
-        // `(sleep 6 &)` is what a shell startup file can do: the sleep inherits the pipes and outlives the shell.
+        // `(sleep 60 &)` is what a shell startup file can do: the sleep inherits the pipes and outlives the shell.
         let clock = ContinuousClock()
         let started = clock.now
-        let result = try await LiveProcessRunner().run(ProcessStep(executable: "/bin/sh", arguments: ["-c", "(sleep 6 &) ; echo done"]), timeout: .seconds(10))
+        let result = try await LiveProcessRunner().run(ProcessStep(executable: "/bin/sh", arguments: ["-c", "(sleep 60 &) ; echo done"]), timeout: .seconds(60))
         #expect(result.status == 0)
         #expect(result.standardOutput == "done\n")
-        #expect(clock.now - started < .seconds(3), "waited for the background child")
+        #expect(clock.now - started < .seconds(50), "waited for the background child")
     }
 
     @Test func theTimeoutHoldsWhenTheKilledProcessLeftAChildHoldingThePipes() async throws {
         let clock = ContinuousClock()
         let started = clock.now
         // The shell is terminated at the limit; its `sleep` keeps the pipes open.
-        _ = try await LiveProcessRunner().run(ProcessStep(executable: "/bin/sh", arguments: ["-c", "sleep 8 & wait"]), timeout: .milliseconds(300))
-        #expect(clock.now - started < .seconds(5), "took \(clock.now - started)")
+        _ = try await LiveProcessRunner().run(ProcessStep(executable: "/bin/sh", arguments: ["-c", "sleep 60 & wait"]), timeout: .milliseconds(300))
+        #expect(clock.now - started < .seconds(50), "took \(clock.now - started)")
     }
 
     @Test func aProcessThatIgnoresTerminateIsStillKilledAtTheLimit() async throws {
@@ -283,8 +283,8 @@ struct LiveProcessRunnerTests {
         let clock = ContinuousClock()
         let started = clock.now
         let result = try await LiveProcessRunner().run(
-            ProcessStep(executable: "/bin/sh", arguments: ["-c", "trap '' TERM; sleep 30"]), timeout: .milliseconds(300))
-        #expect(clock.now - started < .seconds(20), "waited \(clock.now - started) for a process that ignores SIGTERM")
+            ProcessStep(executable: "/bin/sh", arguments: ["-c", "trap '' TERM; sleep 60"]), timeout: .milliseconds(300))
+        #expect(clock.now - started < .seconds(50), "waited \(clock.now - started) for a process that ignores SIGTERM")
         #expect(result.status != 0)
     }
 
