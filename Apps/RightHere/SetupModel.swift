@@ -47,6 +47,8 @@ final class SetupModel {
     var pendingLoosening: PendingLoosening?
     /// The extension's registration was restored once at this launch (`restoreExtensionIfMissing`), or found not missing.
     private var extensionRestoreTried = false
+    /// Finder was made to start the extension once at this launch (`watchExtension`).
+    private var extensionStartTried = false
     private var panelRestoreTried = false
     /// A worktree's removal waits for the person's yes to losing the files git ignores in it.
     var pendingIgnoredRemoval: PendingIgnoredRemoval?
@@ -384,21 +386,28 @@ final class SetupModel {
     /// status by itself once the person flips the switch in System Settings, and every half minute once it is on, so that switching it off again (or a repair that
     /// macOS did not keep) is noticed. A look is one `pluginkit` call, not the whole doctor; when the extension has just come on, one full refresh follows. It skips
     /// a look while the window cannot be seen, and while work the person started runs. It ends when the window is closed (the task is cancelled).
+    ///
+    /// The first look comes soon: opening the app can be what stopped the extension (`SetupActions.startExtensionIfStopped`).
     func watchExtension() async {
+        var isFirst = true
         while !Task.isCancelled {
             let waiting = summary.extensionNeedsSetup
-            try? await Task.sleep(for: waiting ? pollInterval : idleInterval)
+            try? await Task.sleep(for: waiting || isFirst ? pollInterval : idleInterval)
             #if PREVIEW
             if simulated { return }
             #endif
             guard !Task.isCancelled, !isWorking, !isRefreshing, windowIsVisible() else { continue }
             // Before the first look has ended nothing is known, and the first look reads the extension itself.
             guard snapshot != nil else { continue }
+            isFirst = false
             let check = await actions.extensionCheck()
             // A refresh that is running, or that the person started meanwhile, has a newer look at the extension than this one.
             guard !Task.isCancelled, !isWorking, !isRefreshing else { continue }
             checks = checks.replacing(check)
             if waiting, check.status == .ok { await refresh() }
+            if check.status == .ok, !extensionStartTried, canSetUp, configIsThere {
+                extensionStartTried = await actions.startExtensionIfStopped(patience: pollInterval)
+            }
         }
     }
 

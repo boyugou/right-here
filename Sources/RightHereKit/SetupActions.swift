@@ -259,6 +259,24 @@ public struct SetupActions: Sendable {
         if await manager.status().state == .enabled { await manager.restart(pause: pause) }
     }
 
+    /// Registers the Finder extension again when it is switched on and Finder does not run it. macOS 15 ends the extension's process, and does not start it again, when
+    /// the app is opened within two seconds of the registration; a new registration brings it back at once (docs/decisions/0049). Like `restoreExtensionRegistration`,
+    /// it leaves the person's choice as it is.
+    /// - Parameter patience: How long the process may be gone before that counts: it is, for a moment, whenever the extension is registered or switched.
+    /// - Returns: Whether it registered it again.
+    @discardableResult
+    public func startExtensionIfStopped(patience: Duration = .seconds(3)) async -> Bool {
+        guard trialHome == nil, let app, extensionIsStopped else { return false }
+        try? await Task.sleep(for: patience)
+        let manager = FinderExtensionManager(runner: runner)
+        guard !Task.isCancelled, extensionIsStopped, await manager.status().state == .enabled else { return false }
+        try? await manager.restore(appexPath: HostApp.extensionURL(in: app).path)
+        return true
+    }
+
+    /// Finder keeps the process of an extension that is switched on for as long as it runs itself.
+    private var extensionIsStopped: Bool { facts.isRunning(bundleID: "com.apple.finder") && !facts.isRunning(bundleID: AppIdentity.extensionBundleID) }
+
     /// The Finder extension's check alone, one `pluginkit` call: what the window looks at while it waits for the person to switch
     /// the extension on.
     public func extensionCheck() async -> DoctorCheck {

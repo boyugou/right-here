@@ -377,6 +377,37 @@ struct ExtensionRestoreTests {
     }
 }
 
+/// macOS 15 stops the extension for good when the app is opened right after the registration. A new registration starts it.
+@Suite("A Finder extension that macOS stopped")
+struct StoppedExtensionTests {
+    private static let app = URL(fileURLWithPath: "/Applications/Right Here.app")
+
+    /// The calls that change something, for an extension that `pluginkit` lists with `mark`.
+    private func changes(running: Set<String>, mark: String = "+", app: URL? = app, trialHome: URL? = nil) async -> [[String]] {
+        let listed = ProcessResult(status: 0, standardOutput: "\(mark)    com.boyugou.righthere.FinderExtension(1.5.1)\tA\t2026-12-23\t\(HostApp.extensionURL(in: Self.app).path)\n")
+        let runner = FakeProcessRunner(results: [listed, ProcessResult(status: 0)])
+        var facts = FakeSystemFacts()
+        facts.runningApplications = running
+        let actions = SetupActions(facts: facts, paths: RHPaths(environment: [:], home: URL(fileURLWithPath: "/nowhere")), runner: runner, helperPath: "/x/rh", app: app, trialHome: trialHome)
+        let did = await actions.startExtensionIfStopped(patience: .zero)
+        let calls = runner.recorded.map(\.arguments).filter { $0.first != "-m" }
+        #expect(did == !calls.isEmpty)
+        return calls
+    }
+
+    @Test func oneThatFinderDoesNotRunIsRegisteredAgain() async {
+        #expect(await changes(running: ["com.apple.finder"]) == [["-a", HostApp.extensionURL(in: Self.app).path]], "and not switched on: that is the person's choice")
+    }
+
+    @Test func everyOtherIsLeftAlone() async {
+        #expect(await changes(running: ["com.apple.finder", AppIdentity.extensionBundleID]).isEmpty)
+        #expect(await changes(running: []).isEmpty, "without Finder nobody runs it")
+        #expect(await changes(running: ["com.apple.finder"], mark: "-").isEmpty, "switched off by the person")
+        #expect(await changes(running: ["com.apple.finder"], app: nil).isEmpty)
+        #expect(await changes(running: ["com.apple.finder"], trialHome: URL(fileURLWithPath: "/tmp/trial")).isEmpty, "a trial leaves the Mac's registration alone")
+    }
+}
+
 /// Two New File runs that plan at the same moment (two clicks, a Quick Action and a Shortcut) both chose `untitled.md`. The exclusive create kept the first file
 /// safe, but the second run failed with "untitled.md already exists." (an independent review, 2026-11-13). It plans again and takes the next name.
 @Suite("New File when another run takes its name")

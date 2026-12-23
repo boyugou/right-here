@@ -146,7 +146,7 @@ struct Mac {
     /// `patience` is how long a change waits for the one that is being written. Tests wait long by default: on a machine that runs four suites at once a write
     /// of a moment takes seconds, and a change refused for that would be a failure of the machine, not of the code.
     init(helper: String? = nil, visible: Bool = true, pollInterval: Duration = .milliseconds(10), idleInterval: Duration = .milliseconds(10),
-         activationQuietPeriod: Duration = .zero, patience: Duration? = nil, trial: Bool = true, copies: [AppCopy] = [], app: URL? = nil) throws {
+         activationQuietPeriod: Duration = .zero, patience: Duration? = nil, trial: Bool = true, copies: [AppCopy] = [], app: URL? = nil, running: Set<String> = []) throws {
         let patience = patience ?? .seconds(30)
         home = try makeTemporaryDirectory()
         paths = RHPaths(environment: [:], home: home)
@@ -159,6 +159,7 @@ struct Mac {
             "com.microsoft.VSCode": URL(fileURLWithPath: "/Applications/Visual Studio Code.app")
         ])
         if !copies.isEmpty { facts.copies[AppIdentity.hostBundleID] = copies }
+        facts.runningApplications = running
         self.facts = facts
         let flag = Switch(visible)
         self.visible = flag

@@ -184,6 +184,25 @@ struct SetupModelRefreshTests {
         #expect(await mac.eventually { mac.model.summary.extensionNeedsSetup }, "the first-run card does not come back by itself when the extension is switched off")
     }
 
+    /// Opening the app can be what stopped the extension, and nothing but a new registration starts it again.
+    @Test func anExtensionThatFinderDoesNotRunIsRegisteredAgainOnce() async throws {
+        let app = try makeTemporaryDirectory().appendingPathComponent("Right Here.app")
+        defer { try? FileManager.default.removeItem(at: app.deletingLastPathComponent()) }
+        try FileManager.default.createDirectory(at: HostApp.extensionURL(in: app), withIntermediateDirectories: true)
+        for (running, times) in [(["com.apple.finder"], 1), (["com.apple.finder", AppIdentity.extensionBundleID], 0)] as [(Set<String>, Int)] {
+            let mac = try Mac(trial: false, app: app, running: running); defer { mac.cleanUp() }
+            try mac.writeConfig()
+            mac.runner.switchExtension(on: true)
+            await mac.model.refresh()
+            let watching = Task { await mac.model.watchExtension() }
+            let before = mac.runner.pluginkitLooks
+            #expect(await mac.eventually { mac.runner.pluginkitLooks > before + 4 })
+            watching.cancel()
+            await watching.value
+            #expect(mac.runner.calls.filter { $0.arguments.first == "-a" }.count == times)
+        }
+    }
+
     @Test func aWindowThatIsClosedStopsTheLook() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         try mac.writeConfig()
