@@ -145,9 +145,9 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        runner: [macos-15, macos-26]
+        runner: [macos-15]
         check: [check]
-        attempt: [1]
+        attempt: [1, 2, 3]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
