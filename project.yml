@@ -68,9 +68,16 @@ targets:
         LSApplicationCategoryType: public.app-category.utilities
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSHumanReadableCopyright: Licensed under the Apache License 2.0.
-        NSAppleEventsUsageDescription: "Right Here asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
+        NSAppleEventsUsageDescription: "Right Here asks Finder what is selected. It asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
     dependencies:
       - target: FinderExtension
+      - target: Panel
+        embed: true
+        link: false
+        codeSign: false
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
       - package: RightHerePackage
         product: RightHereCore
       - package: RightHerePackage
@@ -105,7 +112,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
-        NSAppleEventsUsageDescription: "Right Here asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
+        NSAppleEventsUsageDescription: "Right Here asks Finder what is selected. It asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
         NSExtension:
           NSExtensionPointIdentifier: com.apple.FinderSync
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FinderSyncExtension
@@ -118,6 +125,51 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.boyugou.righthere.FinderExtension
         CODE_SIGN_ENTITLEMENTS: Apps/FinderExtension/FinderExtension.entitlements
+
+  # The action panel: an app of its own, so that macOS can start it for a key without the window and a Dock icon.
+  Panel:
+    type: application
+    platform: macOS
+    sources:
+      - path: Apps/Panel
+        excludes:
+          - Generated-Info.plist
+      - path: Apps/RightHere/WindowDesign.swift
+      - path: Apps/RightHere/Spinner.swift
+      - path: Apps/FinderExtension/Assets.xcassets
+        buildPhase: resources
+      - path: Localization/InfoPlist.xcstrings
+        buildPhase: resources
+    info:
+      path: Apps/Panel/Generated-Info.plist
+      properties:
+        CFBundleName: RightHerePanel
+        CFBundleDisplayName: Right Here
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSAppleEventsUsageDescription: "Right Here asks Finder what is selected. It asks your terminal to open a window in the folder you picked and to run the command you chose, such as your AI agent."
+        # Without input types macOS offers the service when nothing is selected as well. The port is the program's name.
+        NSServices:
+          - NSMenuItem:
+              default: Right Here…
+            NSMessage: showPanel
+            NSPortName: RightHerePanel
+            NSKeyEquivalent:
+              default: L
+            NSRequiredContext:
+              NSApplicationIdentifier: com.apple.finder
+    dependencies:
+      - package: RightHerePackage
+        product: RightHereCore
+      - package: RightHerePackage
+        product: RightHereKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.boyugou.righthere.Panel
+        PRODUCT_NAME: RightHerePanel
+        CODE_SIGN_ENTITLEMENTS: Apps/RightHere/RightHere.entitlements
 
   RightHereStore:
     type: application

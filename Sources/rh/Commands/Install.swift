@@ -12,12 +12,13 @@ struct Install: AsyncParsableCommand {
           --scripts   the runner script the Finder extension uses to reach rh
           --cli       a link to rh in ~/.local/bin
           --services  Finder Services (Quick Actions) from [services] in the config
+          --panel     register the action panel of Right Here.app, which Shift-Command-L opens in Finder
           --finder    register the Finder extension of Right Here.app and ask macOS to use it
 
         Name at least one. Nothing here needs administrator rights, and each piece compares before it writes, so running it again \
         changes only what is out of date. With RH_HOME set, every per-user path (config, Services, runner script, command link) \
-        moves under that folder, to try an install without touching your own; --finder still registers the extension for the \
-        whole Mac, because you asked for it by name.
+        moves under that folder, to try an install without touching your own; --panel and --finder still register for the \
+        whole Mac, because you asked for them by name.
 
         --finder registers the extension (`pluginkit -a`) and asks macOS to use it (`pluginkit -e use`). macOS can still leave \
         the switch in System Settings off, and then it is yours to switch on: `rh doctor` says needs-user for it.
@@ -36,17 +37,21 @@ struct Install: AsyncParsableCommand {
     @Flag(help: "Register only the Finder extension, and ask macOS to use it.")
     var finder = false
 
+    @Flag(help: "Register only the action panel, which Shift-Command-L opens in Finder.")
+    var panel = false
+
     func run() async throws {
         var pieces: Set<SetupPiece> = []
         if scripts { pieces.insert(.runnerScript) }
         if cli { pieces.insert(.cliLink) }
         if services { pieces.insert(.services) }
+        if panel { pieces.insert(.panel) }
         if finder { pieces.insert(.finderExtension) }
         guard !pieces.isEmpty else {
-            throw ValidationError("Name what to install: --scripts, --cli, --services or --finder. To do everything, run `rh setup`.")
+            throw ValidationError("Name what to install: --scripts, --cli, --services, --panel or --finder. To do everything, run `rh setup`.")
         }
         // The extension's registration is for the whole Mac, which a trial under RH_HOME leaves alone unless it was asked for by name.
-        let runner = try SetupCommandSupport.runner(systemWide: finder ? true : nil)
+        let runner = try SetupCommandSupport.runner(systemWide: finder || panel ? true : nil)
         let report = try await SetupCommandSupport.run(SetupRequest(pieces: pieces, strict: true), with: runner)
         try SetupCommandSupport.finish(report, json: false, withTitle: false)
     }
@@ -93,9 +98,16 @@ struct Uninstall: AsyncParsableCommand {
             }
         }
         if LiveSystemFacts.homeOverride != nil {
-            Output.print("RH_HOME is set: the Finder extension's registration is system-wide and was left alone.")
+            Output.print("RH_HOME is set: the registrations of the Finder extension and the action panel are system-wide and were left alone.")
             if problems > 0 { throw Output.fail("\(problems) step(s) failed; run `rh uninstall` again once the cause is fixed.") }
             return
+        }
+        let panel = PanelRegistration(facts: runtime.facts)
+        for path in panel.paths {
+            await attempt("action panel") {
+                try await panel.unregister(path: path)
+                Output.print("Unregistered the action panel: \(path.withControlCharactersEscaped)")
+            }
         }
         let manager = FinderExtensionManager()
         for path in await manager.status().paths {

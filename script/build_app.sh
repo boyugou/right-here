@@ -83,6 +83,11 @@ cp -R "$BUILT_APP" "$APP"
 # Xcode registers its own build product with LaunchServices; a second registration of the same
 # Finder extension makes macOS drop it, so remove that one.
 "$LSREGISTER" -u "$BUILT_APP" >/dev/null 2>&1 || true
+# The panel too: Finder would offer the service of the build folder's copy.
+for panel in "$BUILT_APP/Contents/Helpers/RightHerePanel.app" "$DERIVED/Build/Products/$CONFIGURATION/RightHerePanel.app"; do
+  "$LSREGISTER" -u "$panel" >/dev/null 2>&1 || true
+done
+/System/Library/CoreServices/pbs -update >/dev/null 2>&1 || true
 mkdir -p "$APP/Contents/Helpers"
 cp "$RH_BINARY" "$APP/Contents/Helpers/rh"
 # The MIT license of a bundled dependency asks that its notice travels with binaries.
@@ -91,13 +96,14 @@ cp LICENSE NOTICE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
 
 log "Signing with: $IDENTITY"
 codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" "$APP/Contents/Helpers/rh"
+codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" --entitlements Apps/RightHere/RightHere.entitlements "$APP/Contents/Helpers/RightHerePanel.app"
 codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" --entitlements Apps/FinderExtension/FinderExtension.entitlements \
   "$APP/Contents/PlugIns/FinderExtension.appex"
 codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" --entitlements Apps/RightHere/RightHere.entitlements "$APP"
 
 log "Verifying"
 codesign --verify --deep --strict "$APP"
-bash script/verify_macos_target.sh "$APP" "$APP/Contents/PlugIns/FinderExtension.appex" "$APP/Contents/Helpers/rh"
+bash script/verify_macos_target.sh "$APP" "$APP/Contents/PlugIns/FinderExtension.appex" "$APP/Contents/Helpers/rh" "$APP/Contents/Helpers/RightHerePanel.app"
 # rh's alerts read the app's icon from this file (FailureAlert.iconFile): without it they show the icon of the Helpers folder.
 [[ -f "$APP/Contents/Resources/AppIcon.icns" ]] || { echo "error: $APP has no Contents/Resources/AppIcon.icns" >&2; exit 1; }
 codesign -d --entitlements - --xml "$APP/Contents/PlugIns/FinderExtension.appex" 2>/dev/null | plutil -p - | sed 's/^/    /'

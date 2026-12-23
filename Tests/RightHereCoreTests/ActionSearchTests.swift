@@ -22,6 +22,12 @@ struct ActionSearchTests {
 
     private func ids(_ query: String) -> [String] { search.rows(matching: query).map(\.actionID) }
 
+    @Test func theLinesOfTheMenuComeBeforeWhatIsInItsSubmenus() {
+        let mixed = ActionSearch(menu: [submenu("Open With", [action("open.app.zed", "Zed"), submenu("More", [action("open.app.nova", "Nova")])]), action("agent.claude", "Claude Code Here")])
+        #expect(mixed.rows.map(\.actionID) == ["agent.claude", "open.app.zed", "open.app.nova"])
+        #expect(mixed.rows.last?.path == ["Open With", "More"])
+    }
+
     @Test func everyActionIsARowInTheOrderOfTheMenu() {
         #expect(search.rows.map(\.actionID) == ["open.terminal", "agent.claude", "open.app.terminal", "open.app.zed", "new-file.txt", "new-file.md",
                                                 "copy-path.absolute", "copy-path.git-relative"])
@@ -62,6 +68,11 @@ struct ActionSearchTests {
         #expect(chinese.rows(matching: "打开").map(\.actionID) == ["open.terminal"])
         #expect(chinese.rows(matching: "路径").map(\.actionID) == ["copy-path.absolute"])
         #expect(chinese.rows(matching: "terminal").map(\.actionID) == ["open.terminal"])
+    }
+
+    @Test func theInvisibleMarksAroundANameAreNotInTheWay() {
+        let marked = ActionSearch(menu: [action("open.terminal", "Open in \u{2068}Ghostty\u{2069}")])
+        #expect(marked.rows(matching: "open in ghostty").map(\.actionID) == ["open.terminal"])
     }
 
     @Test func aPastedFileIsNotSearchedForWhole() {

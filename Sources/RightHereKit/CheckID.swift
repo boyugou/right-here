@@ -14,6 +14,8 @@ public enum CheckID: Hashable, Sendable {
     case finderMenu
     case finderRunner
     case services
+    /// The action panel.
+    case panel
     case cliLink
     case finderExtension
     /// More than one copy of the app is installed.
@@ -42,6 +44,7 @@ public enum CheckID: Hashable, Sendable {
         case .finderMenu: "finder.menu"
         case .finderRunner: "finder.runner"
         case .services: "services"
+        case .panel: "finder.panel"
         case .cliLink: "cli.link"
         case .finderExtension: "finder.extension"
         case .appCopies: "app.copies"
@@ -70,7 +73,7 @@ public enum CheckID: Hashable, Sendable {
         case .config, .terminalDefault, .editorDefault, .agents, .agent, .finderMenu, .finderActivity, .finderChain, .finderLaunch,
              .syncFolder, .syncRemote, .syncState, .syncCommands, .syncConflict:
             true
-        case .pending, .claudeLink, .finderRunner, .services, .cliLink, .finderExtension, .appCopies, .git:
+        case .pending, .claudeLink, .finderRunner, .services, .panel, .cliLink, .finderExtension, .appCopies, .git:
             false
         }
     }
@@ -88,6 +91,7 @@ public enum CheckID: Hashable, Sendable {
         case .finderMenu: .appCheckMenu
         case .finderRunner: .appCheckRunner
         case .services: .appCheckServices
+        case .panel: .appCheckPanel
         case .cliLink: .appCheckCLI
         case .finderExtension: .appCheckExtension
         case .appCopies: .appCheckCopies

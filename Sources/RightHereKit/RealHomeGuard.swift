@@ -48,7 +48,7 @@ public enum RealHomeGuard {
         throw Refusal()
     }
 
-    /// Throws before the Finder extension's registration, which is for the whole Mac, is changed by a process a test started: a trial home is a folder,
+    /// Throws before the registration of the Finder extension or of the action panel, which is for the whole Mac, is changed by a process a test started: a trial home is a folder,
     /// and the registration is not in it (CLAUDE.md: tests never register anything).
     public static func checkSystemWide(environment: [String: String] = ProcessInfo.processInfo.environment) throws {
         guard environment["RH_NO_UI"] != nil else { return }

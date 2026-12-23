@@ -47,6 +47,7 @@ final class SetupModel {
     var pendingLoosening: PendingLoosening?
     /// The extension's registration was restored once at this launch (`restoreExtensionIfMissing`), or found not missing.
     private var extensionRestoreTried = false
+    private var panelRestoreTried = false
     /// A worktree's removal waits for the person's yes to losing the files git ignores in it.
     var pendingIgnoredRemoval: PendingIgnoredRemoval?
     /// Counts the answers to a held change: a no, and a yes that was made. The field that raised the question takes its text from the config when this changes (`FieldDraft.answered`): what was
@@ -211,6 +212,12 @@ final class SetupModel {
         checks.first { $0.id == id }
     }
 
+    /// The key that opens the action panel in Finder; `nil` when macOS does not know the panel or the person switched it off.
+    var panelKey: String? {
+        guard let detail = check(.panel)?.detail, detail.key == .doctorPanelReady else { return nil }
+        return detail.arguments.first
+    }
+
     private var menuExample: MenuExample? { snapshot?.menuExamples[menuSample] }
     var canPreviewMenuSamples: Bool { menuExample != nil }
 
@@ -222,6 +229,7 @@ final class SetupModel {
         } else {
             local = nodes.isEmpty ? .appNoFolderMenuItems : .appAllSetHint
         }
+        if let panelKey { return [local, .appCloudFolderPanel(panelKey)] }
         guard let quickActions else { return [local] }
         if quickActions.hasFolderAction { return [local, .appCloudFolderQuickActions] }
         return nodes.isEmpty ? [local] : [local, .appCloudFolderLocalHint]
@@ -400,6 +408,13 @@ final class SetupModel {
         guard !extensionRestoreTried, canSetUp, configIsThere, check(.finderExtension)?.detail?.key == .doctorExtensionNotRegistered else { return }
         extensionRestoreTried = true
         if let check = await actions.restoreExtensionRegistration() { checks = checks.replacing(check) }
+    }
+
+    /// The action panel after a new version was put in the place of an old one by hand, or an old one that had no panel: macOS does not know its service yet.
+    func restorePanelIfMissing() async {
+        guard !panelRestoreTried, canSetUp, configIsThere, check(.panel)?.detail?.key == .doctorPanelNotRegistered else { return }
+        panelRestoreTried = true
+        if let check = await actions.restorePanelRegistration() { checks = checks.replacing(check) }
     }
 
     /// Sets Right Here up as `rh setup` does, with what the person chose: the config file (made from the choices, only because there is

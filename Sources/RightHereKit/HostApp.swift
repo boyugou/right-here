@@ -15,6 +15,10 @@ public enum HostApp {
         app.appendingPathComponent("Contents/PlugIns/\(AppIdentity.extensionBundleName)")
     }
 
+    public static func panelURL(in app: URL) -> URL {
+        app.appendingPathComponent("Contents/Helpers/\(AppIdentity.panelBundleName)")
+    }
+
     /// Whether `rhPath` is a program that a build left in a folder of the project (SwiftPM's `.build`, Xcode's `DerivedData`). The
     /// runner script and the Quick Actions that point at it stop working when the build folder is cleaned.
     public static func isBuildProduct(_ rhPath: String) -> Bool {

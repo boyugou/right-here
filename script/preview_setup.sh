@@ -32,6 +32,7 @@
 #   ./script/preview_setup.sh out.png en --demo --tab agents --variant claude/opus  the page of one start option of an agent (the demo's own: opus)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --template notes  the page of one New File template (the demo's own templates: notes, script)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --app pulsar  the page of one app the config adds (the demo's own: tower, pulsar, tabby)
+#   ./script/preview_setup.sh out.png en --panel list        the action panel (also query, file, asking, notAllowed, nothing and noMatch)
 #   --long-titles gives the demo's presets, start option and templates titles that do not fit on one line, to look at how a line wraps.
 #   --empty gives the demo no pinned or recent folders, no repository and no recent changes of the config, to look at the empty lists.
 #   --wide draws a window 1400 points wide, where the header and the page stop growing and stand in the middle.
@@ -98,6 +99,10 @@ for ((i = 0; i < ${#args[@]}; i++)); do
       i=$((i + 1))
       case "${args[$i]:-}" in available|downloading|untrusted|offline|newest|ask) FLAGS+=(--update "${args[$i]}") ;; *) echo "preview_setup.sh: --update needs available, downloading, untrusted, offline, newest or ask" >&2; exit 2 ;; esac
       ;;
+    --panel)
+      i=$((i + 1))
+      case "${args[$i]:-}" in list|query|file|asking|notAllowed|nothing|noMatch) FLAGS+=(--panel "${args[$i]}") ;; *) echo "preview_setup.sh: --panel needs list, query, file, asking, notAllowed, nothing or noMatch" >&2; exit 2 ;; esac
+      ;;
     --app)
       i=$((i + 1))
       FLAGS+=(--app "${args[$i]:?preview_setup.sh: --app needs an app id}")
@@ -150,6 +155,9 @@ for file in "$ROOT/Apps/RightHere/"*.swift; do
   case "$(basename "$file")" in RightHereApp.swift | Intents.swift) continue ;; esac
   ln -sf "$file" "$PREVIEW/Sources/preview/$(basename "$file")"
 done
+for file in PanelModel PanelView; do
+  ln -sf "$ROOT/Apps/Panel/$file.swift" "$PREVIEW/Sources/preview/$file.swift"
+done
 # The Finder menu's own glyphs, which main.swift registers by name (the app finds them in its asset catalog), and the
 # icon the window's header shows (this executable has none of its own).
 ln -sfn "$ROOT/Apps/FinderExtension/Assets.xcassets" "$PREVIEW/Assets.xcassets"
@@ -171,7 +179,7 @@ cat > "$STANDIN/Generic.app/Contents/Info.plist" <<'PLIST'
 <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>
 PLIST
-cp "$ROOT/script/preview/main.swift" "$PREVIEW/Sources/preview/main.swift"
+cp "$ROOT/script/preview/main.swift" "$ROOT/script/preview/panel.swift" "$PREVIEW/Sources/preview/"
 
 cd "$PREVIEW"
 if ! swift build > "$PREVIEW/build.log" 2>&1; then

@@ -306,6 +306,7 @@ func demoChecks() -> [DoctorCheck] {
         DoctorCheck(.finderRunner, status: .ok, detail: .doctorRunnerOk("\(appContents)/Helpers/rh")),
         DoctorCheck(.services, status: .ok, detail: .doctorServicesOk("7")),
         DoctorCheck(.cliLink, status: .ok, detail: .doctorVerbatim("~/.local/bin/rh")),
+        DoctorCheck(.panel, status: .ok, detail: .doctorPanelReady("⇧⌘L")),
         DoctorCheck(.finderExtension, status: .ok, detail: .doctorExtensionEnabled("\(appContents)/PlugIns/FinderExtension.appex")),
         DoctorCheck(.finderActivity, status: .ok, detail: .doctorActivityContainer("agent.claude", ago(300)))
     ]
@@ -479,6 +480,7 @@ func gallery() -> [DoctorCheck] {
         DoctorCheck(.services, status: .warn, detail: .doctorServicesDiffer("12", "3", "1"), fix: .doctorFixRunSetup),
         DoctorCheck(.cliLink, status: .warn, detail: .doctorCliNotOnPath("~/.local/bin/rh"), fix: .doctorFixCliPath("~/.local/bin")),
         // Ok, so that the window shows the list of checks and not the first-run card (a row that is not ok would show the card).
+        DoctorCheck(.panel, status: .ok, detail: .doctorPanelReady("⇧⌘L")),
         DoctorCheck(.finderExtension, status: .ok, detail: .doctorExtensionEnabled("\(appContents)/PlugIns/FinderExtension.appex")),
         DoctorCheck(.appCopies, status: .warn, detail: .doctorAppCopies("2", "0.3.7 (/Applications), 0.3.2 (~/Applications)"), fix: .doctorFixAppCopies("/Applications/Right Here.app")),
         DoctorCheck(.finderActivity, status: .ok, detail: .doctorActivityContainer("agent.claude", ago(300))),
@@ -565,8 +567,9 @@ func previewAccent(dark: Bool) -> Color {
 
 @MainActor
 func render(to path: String) async {
-    let model = SetupModel()
     registerMenuGlyphs()
+    if let state = value(of: "--panel") { return await renderPanel(state, to: path) }
+    let model = SetupModel()
     let tab = SetupTab(rawValue: value(of: "--tab") ?? "overview") ?? .overview
     // The canned pictures are the ones the website shows: no app's or document's own icon in them.
     if ["--demo", "--first-run", "--set-up", "--failed-set-up", "--location", "--picks-not-applied"].contains(where: flag) { SetupModel.drawIcon = standInIcon }

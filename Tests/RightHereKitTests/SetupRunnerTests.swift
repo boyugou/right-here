@@ -36,6 +36,7 @@ private final class Machine: Sendable {
         try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: rh)
         app = home.appendingPathComponent("Applications/Right Here.app")
         try FileManager.default.createDirectory(at: HostApp.extensionURL(in: app), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: HostApp.panelURL(in: app), withIntermediateDirectories: true)
         state.withLock { $0.registered = registered; $0.enabled = enabled }
     }
 
@@ -47,7 +48,8 @@ private final class Machine: Sendable {
         FakeSystemFacts(homeDirectory: home, directories: [home.path],
                         applications: ["com.mitchellh.ghostty": URL(fileURLWithPath: "/Applications/Ghostty.app"),
                                        "com.microsoft.VSCode": URL(fileURLWithPath: "/Applications/Visual Studio Code.app"),
-                                       "com.apple.Terminal": URL(fileURLWithPath: "/System/Applications/Utilities/Terminal.app")],
+                                       "com.apple.Terminal": URL(fileURLWithPath: "/System/Applications/Utilities/Terminal.app"),
+                                       AppIdentity.panelBundleID: HostApp.panelURL(in: app)],
                         variables: ["PATH": "/usr/bin:/bin"])
     }
 
@@ -134,7 +136,7 @@ struct SetupRunnerTests {
         let machine = try Machine(); defer { machine.cleanUp() }
         let report = try await machine.runner().run(.setup())
         #expect(report.ok)
-        #expect(outcomes(report) == ["config": .created, "runnerScript": .created, "cliLink": .created, "services": .created, "finderExtension": .skipped])
+        #expect(outcomes(report) == ["config": .created, "runnerScript": .created, "cliLink": .created, "services": .created, "panel": .skipped, "finderExtension": .skipped])
         let installer = Installer(home: machine.home)
         #expect(FileManager.default.fileExists(atPath: machine.paths.configFile.path))
         #expect(installer.runnerScriptIsCurrent(rhPath: machine.rh))
@@ -189,7 +191,7 @@ struct SetupRunnerTests {
         _ = try await runner.run(.setup())
         let before = machine.configText
         let second = try await runner.run(.setup())
-        #expect(outcomes(second) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "finderExtension": .skipped])
+        #expect(outcomes(second) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "panel": .skipped, "finderExtension": .skipped])
         #expect(machine.configText == before)
         #expect(second.ok)
     }
@@ -203,7 +205,7 @@ struct SetupRunnerTests {
         #expect(machine.mutations.contains("pbs -update"))
         let mutationsOfTheFirst = machine.mutations.count
         let second = try await runner.run(.setup())
-        #expect(outcomes(second) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "finderExtension": .unchanged])
+        #expect(outcomes(second) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "panel": .unchanged, "finderExtension": .unchanged])
         #expect(machine.mutations.count == mutationsOfTheFirst, "the second run changed something: \(machine.mutations.dropFirst(mutationsOfTheFirst))")
     }
 
@@ -368,7 +370,7 @@ struct SetupRunnerTests {
         let report = try await machine.runner().run(.setup(choices: SetupChoices(terminal: "terminal", editor: "zed", agents: ["claude", "codex"])))
         #expect(!report.ok)
         // The other steps are not the config's: they still run.
-        #expect(outcomes(report) == ["config": .failed, "runnerScript": .created, "cliLink": .created, "services": .skipped, "finderExtension": .skipped])
+        #expect(outcomes(report) == ["config": .failed, "runnerScript": .created, "cliLink": .created, "services": .skipped, "panel": .skipped, "finderExtension": .skipped])
         let detail = try #require(report.step(.config)?.detail?.english())
         #expect(detail.contains(machine.paths.configFile.path) && detail.contains("line 2: TOML syntax error: table header not closed"), "\(detail)")
         #expect(detail.hasSuffix("so setup left it as it is and made nothing from it"), "\(detail)")
@@ -544,7 +546,7 @@ struct SetupRunnerTests {
     @Test func aDryRunWritesNothingAndStartsNothingThatChangesAnything() async throws {
         let machine = try Machine(); defer { machine.cleanUp() }
         let report = try await machine.runner(trial: false).run(.setup(choices: SetupChoices(terminal: "terminal"), dryRun: true))
-        #expect(outcomes(report) == ["config": .created, "runnerScript": .created, "cliLink": .created, "services": .created, "finderExtension": .created])
+        #expect(outcomes(report) == ["config": .created, "runnerScript": .created, "cliLink": .created, "services": .created, "panel": .unchanged, "finderExtension": .created])
         #expect(machine.mutations.isEmpty, "\(machine.mutations)")
         #expect(!FileManager.default.fileExists(atPath: machine.paths.configDirectory.path))
         #expect(Installer(home: machine.home).installedServices().isEmpty)
@@ -722,7 +724,7 @@ struct SetupRunnerTests {
             let reports = try await [first, second]
             #expect(reports.allSatisfy { $0.ok }, "round \(round)")
             let waited = try #require(reports.first { outcomes($0)["config"] == .unchanged }, "round \(round): both made the config")
-            #expect(outcomes(waited) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "finderExtension": .skipped], "round \(round)")
+            #expect(outcomes(waited) == ["config": .unchanged, "runnerScript": .unchanged, "cliLink": .unchanged, "services": .unchanged, "panel": .skipped, "finderExtension": .skipped], "round \(round)")
             #expect(reports.filter { outcomes($0)["config"] == .created }.count == 1, "round \(round)")
             #expect(Installer(home: machine.home).installedServices().count == 6, "round \(round)")
         }
@@ -866,7 +868,7 @@ struct SetupRunnerTests {
         #expect(json["dryRun"] as? Bool == false)
         #expect(json["trialHome"] as? String == machine.home.path)
         let steps = try #require(json["steps"] as? [[String: Any]])
-        #expect(steps.map { $0["id"] as? String } == ["config", "runnerScript", "cliLink", "services", "finderExtension"])
+        #expect(steps.map { $0["id"] as? String } == ["config", "runnerScript", "cliLink", "services", "panel", "finderExtension"])
         #expect(steps.first?["outcome"] as? String == "created")
         #expect((steps.first?["text"] as? String)?.hasPrefix("Config file: created (") == true)
         for key in ["configEdits", "warnings", "needsUser", "next", "checks", "chosen"] { #expect(json[key] != nil, "\(key) is missing") }
@@ -884,7 +886,7 @@ struct SetupRunnerTests {
         #expect(json["dryRun"] as? Bool == true && json["ok"] as? Bool == false)
         let steps = try #require(json["steps"] as? [[String: Any]])
         let words = Dictionary(uniqueKeysWithValues: steps.map { ($0["id"] as? String ?? "", $0["outcome"] as? String ?? "") })
-        #expect(words == ["config": "would-create", "runnerScript": "would-create", "cliLink": "would-fail", "services": "would-create", "finderExtension": "skipped"], "\(words)")
+        #expect(words == ["config": "would-create", "runnerScript": "would-create", "cliLink": "would-fail", "services": "would-create", "panel": "skipped", "finderExtension": "skipped"], "\(words)")
         for step in steps {
             let text = step["text"] as? String ?? ""
             let word = step["outcome"] as? String ?? ""
@@ -894,7 +896,7 @@ struct SetupRunnerTests {
         // The same steps of a real run keep the words of what was done.
         let real = try await machine.runner().run(.setup())
         let realWords = try #require((try JSONSerialization.jsonObject(with: JSONEncoder().encode(real)) as? [String: Any])?["steps"] as? [[String: Any]]).map { $0["outcome"] as? String ?? "" }
-        #expect(realWords == ["created", "created", "failed", "created", "skipped"], "\(realWords)")
+        #expect(realWords == ["created", "created", "failed", "created", "skipped", "skipped"], "\(realWords)")
     }
 
     @Test func onlyWhatWouldChangeSomethingOrFailGetsAWouldInTheDryRun() {

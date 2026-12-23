@@ -14,6 +14,13 @@ public enum AppIdentity {
     public static let extensionBundleID = bundleIDPrefix + ".FinderExtension"
 
     public static let extensionBundleName = "FinderExtension.appex"
+    /// The action panel, an app of its own in the app's `Contents/Helpers`.
+    public static let panelBundleID = bundleIDPrefix + ".Panel"
+    public static let panelBundleName = "RightHerePanel.app"
+    /// What the Services menu calls it (`NSMenuItem` in project.yml).
+    public static let panelServiceTitle = "Right Here…"
+    /// The key of the panel's service as a person reads it (`NSKeyEquivalent` in project.yml: a capital letter is the key with Shift).
+    public static let panelKey = "⇧⌘L"
     /// The script the Finder extension runs outside its sandbox; it hands over to `rh run`.
     public static let runnerScriptName = "rh-run"
 

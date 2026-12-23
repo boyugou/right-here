@@ -290,6 +290,27 @@ struct EditingFlowTests {
         #expect(stubborn.runner.calls.filter { $0.arguments.first == "-a" }.count == 1, "asked again at every look")
     }
 
+    /// A version with the action panel that was put in the place of one without it by hand: macOS does not know the panel until the window's first look registers it.
+    @Test func theActionPanelIsRegisteredOnceOnAMacThatWasSetUp() async throws {
+        let app = try makeTemporaryDirectory().appendingPathComponent("Right Here.app")
+        defer { try? FileManager.default.removeItem(at: app.deletingLastPathComponent()) }
+        try FileManager.default.createDirectory(at: HostApp.panelURL(in: app), withIntermediateDirectories: true)
+        let helper = app.appendingPathComponent("Contents/Helpers/rh").path
+        func registrations(_ mac: Mac) -> Int { mac.runner.calls.filter { $0.executable.hasSuffix("/lsregister") }.count }
+        let firstRun = try Mac(helper: helper, app: app); defer { firstRun.cleanUp() }
+        await firstRun.model.refresh()
+        await firstRun.model.restorePanelIfMissing()
+        #expect(registrations(firstRun) == 0, "a first run is the person's Set Up")
+        let mac = try Mac(helper: helper, app: app); defer { mac.cleanUp() }
+        try mac.writeConfig("[general]\nterminal = \"ghostty\"\n")
+        await mac.model.refresh()
+        #expect(mac.model.check(.panel)?.status == .warn)
+        #expect(mac.model.panelKey == nil, "a key that does nothing is not shown")
+        await mac.model.restorePanelIfMissing()
+        await mac.model.restorePanelIfMissing()
+        #expect(registrations(mac) == 1)
+    }
+
     /// Apply is held to the files its card was drawn for: with no card drawn, nothing is made.
     @Test func applyWithNoCardDrawnMakesNothing() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }

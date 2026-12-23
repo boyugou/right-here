@@ -22,7 +22,8 @@ public struct ActionSearch: Sendable, Equatable {
     public let rows: [Row]
     private let texts: [Text]
 
-    /// Every action of `menu` once, in the menu's order. One that is both a line of the menu and in a submenu is shown as the line.
+    /// Every action of `menu` once: the lines of the menu itself, then what is in its submenus, each in the menu's order. A submenu of a dozen apps would
+    /// otherwise stand before the lines that a person put below it. An action that is both a line and in a submenu is shown as the line.
     public init(menu: [MenuNode]) {
         var found: [Row] = []
         var positions: [String: Int] = [:]
@@ -41,11 +42,11 @@ public struct ActionSearch: Sendable, Equatable {
             }
         }
         add(menu, path: [], icon: nil)
-        rows = found
-        texts = found.map(Text.init)
+        rows = found.filter(\.path.isEmpty) + found.filter { !$0.path.isEmpty }
+        texts = rows.map(Text.init)
     }
 
-    /// The rows in which every word of `query` is found, the closest first; rows that fit equally well stay in the menu's order. All rows for an empty query.
+    /// The rows in which every word of `query` is found, the closest first; rows that fit equally well stay in the list's order. All rows for an empty query.
     public func rows(matching query: String) -> [Row] {
         let words = Text.fold(String(query.prefix(Self.longestQuery))).split(whereSeparator: \.isWhitespace).map(String.init)
         guard !words.isEmpty else { return rows }
@@ -85,7 +86,9 @@ public struct ActionSearch: Sendable, Equatable {
         }
 
         static func fold(_ text: String) -> String {
-            text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+            // The marks that keep a name in one piece in a right-to-left title are not something anybody types.
+            String(String.UnicodeScalarView(text.unicodeScalars.filter { !(0x2066...0x2069).contains($0.value) }))
+                .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
         }
 
         private static func words(_ text: String) -> [String] {

@@ -130,6 +130,7 @@ struct SetupModelUpdateTests {
             #expect(FileManager.default.fileExists(atPath: runnerScript.path))
             let changes = mac.runner.calls.filter { $0.executable == "/usr/bin/pluginkit" && $0.arguments.first != "-m" }.map { $0.arguments.prefix(2).joined(separator: " ") }
             #expect(changes.first?.hasPrefix("-a ") == true)
+            #expect(mac.runner.calls.contains { $0.executable.hasSuffix("/lsregister") && $0.arguments == ["-f", HostApp.panelURL(in: bundle).path] }, "the new version's panel")
             #expect(Array(changes.dropFirst()) == (wasOn ? ["-e ignore", "-e use"] : []), "the person's choice stays theirs")
         }
     }

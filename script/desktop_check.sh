@@ -63,10 +63,70 @@ shot 03-menu-file
 "$POINTER" key 53
 sleep 1
 
+PANEL_LOG='subsystem == "com.boyugou.righthere.Panel"'
+press_panel_key() { "$POINTER" chord 37 cmd+shift; }
+type_keys() { for code in "$@"; do "$POINTER" key "$code"; done; }
+# macOS's question whether Right Here may control Finder: "Don't Allow" is on the left, "Allow" on the right.
+answer() { # left or right
+  local x y width height
+  read -r x y width height < <("$POINTER" panel UserNotificationCenter || "$POINTER" window UserNotificationCenter) || { echo "macOS asked nothing"; return 0; }
+  echo "macOS's question: $x $y $width $height"
+  if [[ "$1" == left ]]; then "$POINTER" click $((x + width / 4)) $((y + height - 30)); else "$POINTER" click $((x + width * 3 / 4)) $((y + height - 30)); fi
+}
+
+# A published version may be from before the panel.
+if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
+  log "The action panel, refused by the person"
+  "$POINTER" click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
+  sleep 1
+  press_panel_key
+  sleep 4
+  shot 04-panel-question
+  answer left
+  sleep 2
+  shot 05-panel-refused
+  "$POINTER" key 53
+  sleep 1
+
+  log "The action panel for the folder: a new text file"
+  tccutil reset AppleEvents
+  press_panel_key
+  sleep 4
+  answer right
+  sleep 2
+  shot 06-panel-folder
+  # t e x t
+  type_keys 17 14 7 17
+  sleep 1
+  shot 07-panel-typed
+  "$POINTER" key 36
+  sleep 4
+  ls "$DEMO" | tee "$OUT/folder.txt"
+
+  log "The action panel for a file: its path"
+  open "$DEMO"
+  sleep 2
+  "$POINTER" click $((X + 300)) $((Y + 95))
+  sleep 1
+  press_panel_key
+  sleep 3
+  shot 08-panel-file
+  # a b s
+  type_keys 0 11 1
+  sleep 1
+  shot 09-panel-file-typed
+  "$POINTER" key 36
+  sleep 3
+  pbpaste | tee "$OUT/copied.txt"
+  echo
+  /usr/bin/log show --last 5m --style compact --predicate "$PANEL_LOG" | tee "$OUT/panel-log.txt"
+  pgrep -l RightHerePanel && echo "the panel still runs"
+fi
+
 log "The window"
 open "$INSTALLED"
 sleep 6
-shot 04-window
+shot 10-window
 
 log "What the doctor says"
 "$RH" doctor > "$OUT/doctor.txt" || echo "doctor exit $?"

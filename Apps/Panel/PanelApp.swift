@@ -1,0 +1,199 @@
+import AppKit
+import OSLog
+import RightHereCore
+import RightHereKit
+import SwiftUI
+
+/// The action panel. macOS starts this program for the key of its service (`NSServices` in project.yml), and it ends when the panel is gone and the action has
+/// run (docs/decisions/0045-a-panel-where-finder-shows-no-menu.md).
+@main
+enum PanelApp {
+    @MainActor static func main() {
+        let controller = PanelController()
+        let app = NSApplication.shared
+        app.setActivationPolicy(.accessory)
+        app.delegate = controller
+        withExtendedLifetime(controller) { app.run() }
+    }
+}
+
+@MainActor
+final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
+    private let log = Logger(subsystem: AppIdentity.panelBundleID, category: "panel")
+    private let started = ContinuousClock.now
+    private var wasCalled = false
+    private var panel: ActionPanel?
+    private var model: PanelModel?
+    /// The actions under way. macOS asks for a permission in the name of the program that started `rh`, so this one stays until they are done.
+    private var running = 0
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.servicesProvider = self
+        NSApp.mainMenu = Self.menu()
+        show()
+    }
+
+    /// The service. Nothing comes with it: a selection in Finder is asked for, so that the key also works when there is none.
+    @objc func showPanel(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        // The call that started the program arrives when its panel is there already.
+        defer { wasCalled = true }
+        if !wasCalled, ContinuousClock.now - started < .seconds(3) { return }
+        if panel == nil { show() } else { close() }
+    }
+
+    private func show() {
+        let facts = CachingSystemFacts()
+        let config = ConfigStore.load(paths: RHPaths.current(facts: facts)).config
+        let builder = MenuBuilder(config: config, facts: facts, localizer: config.localizer.isolatingNames())
+        let icons = IconProvider(facts: facts)
+        let model = PanelModel(
+            // As long as a person may take to answer macOS, which asks the first time.
+            ask: { try await FinderQuery().current(timeout: .seconds(120)) },
+            menu: builder.build,
+            run: { [weak self] id, context in self?.run(id, context) }
+        )
+        let view = PanelView(model: model, icon: { icons.image(for: $0, side: PanelLayout.iconSide) }, localizer: config.localizer,
+                             openSettings: { [weak self] in self?.openSettings() })
+        let panel = ActionPanel(view: view) { [weak self] key in self?.press(key) }
+        panel.delegate = self
+        self.model = model
+        self.panel = panel
+        panel.makeKeyAndOrderFront(nil)
+        log.notice("panel in front \(String(describing: ContinuousClock.now - self.started), privacy: .public) after the start, \(model.rows.count, privacy: .public) actions")
+        Task {
+            await model.look()
+            log.notice("Finder's answer \(String(describing: ContinuousClock.now - self.started), privacy: .public) after the start: \(model.target.name, privacy: .public)")
+            // macOS's question took the keyboard.
+            if self.panel === panel, panel.isVisible { panel.makeKeyAndOrderFront(nil) }
+        }
+    }
+
+    private func press(_ key: PanelKey) {
+        switch key {
+        case .move(let step): model?.move(step)
+        case .choose: model?.choose()
+        case .close: close()
+        }
+    }
+
+    private func run(_ id: String, _ context: HereContext) {
+        running += 1
+        close()
+        log.notice("action \(id, privacy: .public), \(context.items.count, privacy: .public) items")
+        let helper = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent(AppIdentity.cliName).path
+        Task {
+            do {
+                // `rh` shows its own alert when the action fails (`--alert`).
+                let result = try await LiveProcessRunner().run(ProcessStep(executable: helper, arguments: RunnerArguments.run(actionID: id, context: context)))
+                log.notice("action \(id, privacy: .public) ended with \(result.status, privacy: .public)")
+            } catch {
+                log.error("rh did not start: \(error.localizedDescription, privacy: .public)")
+                NSSound.beep()
+            }
+            running -= 1
+            endIfDone()
+        }
+    }
+
+    private func openSettings() {
+        if let url = FailureAlert.automationSettingsURL { NSWorkspace.shared.open(url) }
+        close()
+    }
+
+    private func close() {
+        panel?.delegate = nil
+        panel?.orderOut(nil)
+        panel = nil
+        model = nil
+        endIfDone()
+    }
+
+    private func endIfDone() {
+        if panel == nil, running == 0 { NSApp.terminate(nil) }
+    }
+
+    /// A click elsewhere puts the panel away, as it does a menu. macOS's question about Finder is no such click.
+    func windowDidResignKey(_ notification: Notification) {
+        if model?.target != .asking { close() }
+    }
+
+    /// Never seen (the program has no menu bar): it gives the search field its keys, such as Command-V and Command-A.
+    private static func menu() -> NSMenu {
+        let edit = NSMenu()
+        for (action, key) in [(Selector(("undo:")), "z"), (#selector(NSText.cut(_:)), "x"), (#selector(NSText.copy(_:)), "c"), (#selector(NSText.paste(_:)), "v"),
+                              (#selector(NSText.selectAll(_:)), "a")] {
+            edit.addItem(withTitle: "", action: action, keyEquivalent: key)
+        }
+        let menu = NSMenu()
+        menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
+        return menu
+    }
+}
+
+/// A panel that takes the keyboard while Finder stays the active app.
+final class ActionPanel: NSPanel {
+    private let press: (PanelKey) -> Void
+
+    init(view: PanelView, press: @escaping (PanelKey) -> Void) {
+        self.press = press
+        let hosting = NSHostingView(rootView: view)
+        let size = hosting.fittingSize
+        super.init(contentRect: NSRect(origin: .zero, size: size), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+        isReleasedWhenClosed = false
+        isOpaque = false
+        backgroundColor = .clear
+        hasShadow = true
+        level = .floating
+        collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary, .transient]
+        animationBehavior = .utilityWindow
+        let background = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
+        background.material = .menu
+        background.state = .active
+        background.maskImage = Self.mask(radius: PanelLayout.cornerRadius)
+        hosting.frame = background.bounds
+        hosting.autoresizingMask = [.width, .height]
+        background.addSubview(hosting)
+        contentView = background
+        if let area = (NSScreen.main ?? NSScreen.screens.first)?.visibleFrame {
+            setFrameOrigin(NSPoint(x: (area.midX - size.width / 2).rounded(), y: (area.maxY - area.height * 0.2 - size.height).rounded()))
+        }
+    }
+
+    override var canBecomeKey: Bool { true }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown {
+            let isComposing = (firstResponder as? NSTextView)?.hasMarkedText() ?? false
+            let modifiers = event.modifierFlags.intersection([.command, .option, .control, .shift])
+            if modifiers.isSubset(of: [.control]), let key = PanelKey(code: event.keyCode, control: modifiers == .control, isComposing: isComposing) {
+                return press(key)
+            }
+        }
+        super.sendEvent(event)
+    }
+
+    private static func mask(radius: CGFloat) -> NSImage {
+        let side = 2 * radius + 1
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            NSColor.black.setFill()
+            NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius).fill()
+            return true
+        }
+        image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
+        image.resizingMode = .stretch
+        return image
+    }
+}
+
+private extension PanelModel.Target {
+    /// For the log, which does not say what is selected.
+    var name: String {
+        switch self {
+        case .asking: "none"
+        case .here(let context): "\(context.items.count) items"
+        case .nothing: "no folder"
+        case .notAllowed: "not allowed"
+        case .failed: "failed"
+        }
+    }
+}

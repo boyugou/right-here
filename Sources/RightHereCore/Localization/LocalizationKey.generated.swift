@@ -105,6 +105,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appCheckLastAction = "app.checkLastAction"
     case appCheckLaunch = "app.checkLaunch"
     case appCheckMenu = "app.checkMenu"
+    case appCheckPanel = "app.checkPanel"
     case appCheckPending = "app.checkPending"
     case appCheckRunner = "app.checkRunner"
     case appCheckServices = "app.checkServices"
@@ -122,6 +123,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appClearRecents = "app.clearRecents"
     case appClearSearch = "app.clearSearch"
     case appCloudFolderLocalHint = "app.cloudFolderLocalHint"
+    case appCloudFolderPanel = "app.cloudFolderPanel"
     case appCloudFolderQuickActions = "app.cloudFolderQuickActions"
     case appCommandStopped = "app.commandStopped"
     case appConfigApply = "app.configApply"
@@ -320,6 +322,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appSetupPhaseConfig = "app.setupPhaseConfig"
     case appSetupPhaseExtension = "app.setupPhaseExtension"
     case appSetupPhaseLink = "app.setupPhaseLink"
+    case appSetupPhasePanel = "app.setupPhasePanel"
     case appSetupPhaseRunner = "app.setupPhaseRunner"
     case appSetupPhaseServices = "app.setupPhaseServices"
     case appSetupPhaseWaiting = "app.setupPhaseWaiting"
@@ -467,6 +470,9 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case doctorGitMissing = "doctor.gitMissing"
     case doctorGitOk = "doctor.gitOk"
     case doctorMenuEmpty = "doctor.menu.empty"
+    case doctorPanelNotRegistered = "doctor.panel.notRegistered"
+    case doctorPanelOff = "doctor.panel.off"
+    case doctorPanelReady = "doctor.panel.ready"
     case doctorPendingWaiting = "doctor.pending.waiting"
     case doctorProbeDenied = "doctor.probe.denied"
     case doctorProbeNoAnswer = "doctor.probe.noAnswer"
@@ -526,6 +532,12 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case menuNewWord = "menu.newWord"
     case menuOpenIn = "menu.openIn"
     case newFileBaseName = "newFile.baseName"
+    case panelAsking = "panel.asking"
+    case panelNoAnswer = "panel.noAnswer"
+    case panelNoFolder = "panel.noFolder"
+    case panelNoFolderFix = "panel.noFolderFix"
+    case panelNoMatch = "panel.noMatch"
+    case panelSearch = "panel.search"
     case presetExplain = "preset.explain"
     case presetReview = "preset.review"
     case presetTests = "preset.tests"
@@ -679,7 +691,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     /// How many arguments the English text takes: its `%@` placeholders, or the highest `%n$@`.
     public var arity: Int {
         switch self {
-        case .alertPermissionMessage, .appAgentBypassConfirmTitle, .appAgentEdited, .appAgentFoundAt, .appAgentOptionsFor, .appAgentRemoveArgument, .appAgentStartsWithoutAsking, .appAppAlreadyAvailable, .appAppNameTaken, .appAppNotFound, .appAppTurnedOff, .appBypassConfirmMessage, .appBypassKeepsAsking, .appBypassNoFlag, .appBypassOwnSetting, .appChooseNotInstalled, .appCommandStopped, .appConfigBy, .appConfigTabLocal, .appConfigTabShared, .appFirstFinderAction, .appHelpMenu, .appLanguageSystem, .appMenuEditedAdded, .appMenuEditedMoved, .appMenuEditedRemoved, .appMenuRemoveItem, .appNeedAttentionCount, .appNewFileShowTemplate, .appNotARepository, .appOlderCopyOpen, .appOlderCopyTitle, .appOtherCopyBody, .appPinFolder, .appPlacementNoSplits, .appPlacementWindowOnly, .appQuickActionRemoveItem, .appRemoveDetachedWorktreeMessage, .appRemoveIgnoredMessage, .appRemoveWorktreeMessage, .appRemoveWorktreeNamed, .appRepairLeft, .appTerminalAutomatic, .appTerminalNoAgents, .appUnpinFolder, .appVersion, .appWorktreeBranch, .appWorktreeRemoved, .configCannotBeEdited, .configEditedMeanwhile, .configLockUnavailable, .configNoConfig, .configReadOnly, .configReplaceLockUnavailable, .configWouldBeInvalid, .copyPathTitleFormat, .doctorAgentNotFound, .doctorAgentUnknown, .doctorAppNotInstalled, .doctorClaudeLinkMissing, .doctorCliMissing, .doctorCliNotOnPath, .doctorCliPathUnknown, .doctorConfigMissing, .doctorConfigOverlay, .doctorConfigSymlink, .doctorConfigWarnings, .doctorExtensionEnabled, .doctorFixAgentRemove, .doctorFixAgentsAdd, .doctorFixAppCopies, .doctorFixCliPath, .doctorFixProbeAllow, .doctorFixProbeUnsupported, .doctorFixServicesHeld, .doctorPendingWaiting, .doctorProbeDenied, .doctorRunnerOk, .doctorRunnerStale, .doctorRunnerTargetMissing, .doctorServicesOk, .doctorSyncCommandsMore, .doctorSyncFolderUnreachable, .doctorSyncStateUnreadable, .doctorVerbatim, .installNotALink, .installOnAnotherVolume, .intentDone, .intentFailed, .menuAgentDesktop, .menuAgentHere, .menuAgentLink, .menuNewFile, .menuOpenIn, .refusalAgentDesktopAppNotInstalled, .refusalAgentNoDesktopLink, .refusalAgentNoTerminalLink, .refusalCannotRunCommandsYet, .refusalCopyPathControlCharacter, .refusalCopyPathHiddenCharacter, .refusalCopyPathMentionEscape, .refusalCopyPathMentionMisread, .refusalDanglingLink, .refusalDidYouMean, .refusalFileExists, .refusalKnown, .refusalNoRunArgs, .refusalNotAFolder, .refusalPathNotFound, .refusalPresetShellSyntax, .refusalPresetPrompt, .refusalPresetsAdd, .refusalPromptTooLong, .refusalRepositoryGitFailed, .refusalRepositoryNotInCommit, .refusalRepositoryNotInRepository, .refusalRepositoryNotPushed, .refusalRepositoryNotRead, .refusalRepositoryPushesElsewhere, .refusalRepositorySeveralRemotes, .refusalRepositorySubmodule, .refusalRepositoryUnreadableRemote, .refusalRepositoryWiki, .refusalTemplatesReplace, .refusalUnknownAgent, .refusalUnknownApp, .refusalUnknownPreset, .refusalUnknownTemplate, .refusalUnknownTerminal, .refusalUnreadable, .refusalUnsafeFolder, .refusalUnsafeText, .refusalWarpLink, .refusalWorktreeLink, .setupNoConfigToRepair, .updateAvailable, .updateDone, .updateInstalled, .updateMenuEntry, .updateNewest: 1
+        case .alertPermissionMessage, .appAgentBypassConfirmTitle, .appAgentEdited, .appAgentFoundAt, .appAgentOptionsFor, .appAgentRemoveArgument, .appAgentStartsWithoutAsking, .appAppAlreadyAvailable, .appAppNameTaken, .appAppNotFound, .appAppTurnedOff, .appBypassConfirmMessage, .appBypassKeepsAsking, .appBypassNoFlag, .appBypassOwnSetting, .appChooseNotInstalled, .appCloudFolderPanel, .appCommandStopped, .appConfigBy, .appConfigTabLocal, .appConfigTabShared, .appFirstFinderAction, .appHelpMenu, .appLanguageSystem, .appMenuEditedAdded, .appMenuEditedMoved, .appMenuEditedRemoved, .appMenuRemoveItem, .appNeedAttentionCount, .appNewFileShowTemplate, .appNotARepository, .appOlderCopyOpen, .appOlderCopyTitle, .appOtherCopyBody, .appPinFolder, .appPlacementNoSplits, .appPlacementWindowOnly, .appQuickActionRemoveItem, .appRemoveDetachedWorktreeMessage, .appRemoveIgnoredMessage, .appRemoveWorktreeMessage, .appRemoveWorktreeNamed, .appRepairLeft, .appTerminalAutomatic, .appTerminalNoAgents, .appUnpinFolder, .appVersion, .appWorktreeBranch, .appWorktreeRemoved, .configCannotBeEdited, .configEditedMeanwhile, .configLockUnavailable, .configNoConfig, .configReadOnly, .configReplaceLockUnavailable, .configWouldBeInvalid, .copyPathTitleFormat, .doctorAgentNotFound, .doctorAgentUnknown, .doctorAppNotInstalled, .doctorClaudeLinkMissing, .doctorCliMissing, .doctorCliNotOnPath, .doctorCliPathUnknown, .doctorConfigMissing, .doctorConfigOverlay, .doctorConfigSymlink, .doctorConfigWarnings, .doctorExtensionEnabled, .doctorFixAgentRemove, .doctorFixAgentsAdd, .doctorFixAppCopies, .doctorFixCliPath, .doctorFixProbeAllow, .doctorFixProbeUnsupported, .doctorFixServicesHeld, .doctorPanelReady, .doctorPendingWaiting, .doctorProbeDenied, .doctorRunnerOk, .doctorRunnerStale, .doctorRunnerTargetMissing, .doctorServicesOk, .doctorSyncCommandsMore, .doctorSyncFolderUnreachable, .doctorSyncStateUnreadable, .doctorVerbatim, .installNotALink, .installOnAnotherVolume, .intentDone, .intentFailed, .menuAgentDesktop, .menuAgentHere, .menuAgentLink, .menuNewFile, .menuOpenIn, .refusalAgentDesktopAppNotInstalled, .refusalAgentNoDesktopLink, .refusalAgentNoTerminalLink, .refusalCannotRunCommandsYet, .refusalCopyPathControlCharacter, .refusalCopyPathHiddenCharacter, .refusalCopyPathMentionEscape, .refusalCopyPathMentionMisread, .refusalDanglingLink, .refusalDidYouMean, .refusalFileExists, .refusalKnown, .refusalNoRunArgs, .refusalNotAFolder, .refusalPathNotFound, .refusalPresetShellSyntax, .refusalPresetPrompt, .refusalPresetsAdd, .refusalPromptTooLong, .refusalRepositoryGitFailed, .refusalRepositoryNotInCommit, .refusalRepositoryNotInRepository, .refusalRepositoryNotPushed, .refusalRepositoryNotRead, .refusalRepositoryPushesElsewhere, .refusalRepositorySeveralRemotes, .refusalRepositorySubmodule, .refusalRepositoryUnreadableRemote, .refusalRepositoryWiki, .refusalTemplatesReplace, .refusalUnknownAgent, .refusalUnknownApp, .refusalUnknownPreset, .refusalUnknownTemplate, .refusalUnknownTerminal, .refusalUnreadable, .refusalUnsafeFolder, .refusalUnsafeText, .refusalWarpLink, .refusalWorktreeLink, .setupNoConfigToRepair, .updateAvailable, .updateDone, .updateInstalled, .updateMenuEntry, .updateNewest: 1
         case .appAgentBypassConfirmMessage, .appBypassByAlias, .appChoiceShared, .appOlderCopyBody, .appSavedFoldersReadFailed, .appSavedFoldersTooLarge, .configCannotBeUsed, .configTooLarge, .doctorActivityCli, .doctorActivityContainer, .doctorActivityItems, .doctorActivityServices, .doctorActivitySidebar, .doctorActivityToolbar, .doctorAgentOk, .doctorAppFallback, .doctorAppCopies, .doctorExtensionMultiple, .doctorFixAgentLauncher, .doctorSyncCommandsOwn, .doctorSyncCommandsPending, .doctorSyncConflict, .intentConfirmWithoutAsking, .menuAgentIn, .menuAgentVariant, .refusalAgentArgumentBackslash, .refusalAgentVariantBackslash, .refusalLaunchFirstArgument, .refusalNotATerminal, .refusalPresetLauncher, .refusalPresetPermissionFlag, .refusalPresetTooManyFiles, .refusalPresetFileName, .refusalPresetFolderName, .refusalPresetItemName, .refusalRepositoryGitError, .refusalRepositoryOutside, .refusalRepositoryUnknownHost, .refusalTerminalNotEditor, .refusalTimedOut, .refusalTypesFolderBackslash, .refusalUnknownVariant, .refusalWorktreeHoldsOthers, .refusalWorktreeIgnoredFiles, .setupConfigUnusable, .setupServicesConfigUnusable, .updateErrorSystem: 2
         case .doctorAgentAliasBypass, .doctorAgentBypass, .doctorServicesDiffer, .doctorServicesHeld, .menuAgentVariantIn, .refusalStepFailed, .refusalTerminalTooOld, .refusalTypedLineTooLong: 3
         case .doctorProbeRan, .refusalPresetNoPromptArgument: 4

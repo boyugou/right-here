@@ -72,6 +72,7 @@ public struct Doctor: Sendable {
             if claudeLinkIsOffered() { checks.append(claudeLinkCheck()) }
         }
         checks += integrationChecks(shell, services: readsTheConfig)
+        if let panel = panelCheck() { checks.append(panel) }
         checks.append(await Self.extensionCheck(runner: runner, crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory)))
         if let copies = copiesCheck() { checks.append(copies) }
         checks.append(Self.activityCheck(logFile: paths.logFile, language: language))
@@ -81,6 +82,17 @@ public struct Doctor: Sendable {
             checks.append(await chainCheck())
         }
         return (checks, shell)
+    }
+
+    /// The action panel: whether macOS knows its service, and the key that opens it. No row for an `rh` without an app that has a panel.
+    func panelCheck(key: String? = PanelKeyEquivalent.current()) -> DoctorCheck? {
+        guard let app = HostApp.locate(rhPath: rhPath ?? "", facts: facts), FileManager.default.fileExists(atPath: HostApp.panelURL(in: app).path) else { return nil }
+        guard PanelRegistration(facts: facts, runner: runner).isRegistered(in: app) else {
+            return DoctorCheck(.panel, status: .warn, detail: .doctorPanelNotRegistered, fix: .doctorFixRunSetup)
+        }
+        // Switched off, it is as the person wants it.
+        guard let key else { return DoctorCheck(.panel, status: .ok, detail: .doctorPanelOff) }
+        return DoctorCheck(.panel, status: .ok, detail: .doctorPanelReady(key))
     }
 
     /// More than one copy of the app in the Applications folders: Spotlight opens any of them, and an old one has none of what the new one has (a person

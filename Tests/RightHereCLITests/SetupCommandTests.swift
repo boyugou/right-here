@@ -17,10 +17,10 @@ struct SetupCommandTests {
         let rh = try RH(trialHome: true); defer { rh.cleanUp() }
         let first = try rh.run(["setup", "--json"])
         #expect(first.status == 0, "\(first.standardError)")
-        #expect(try steps(first) == ["config": "created", "runnerScript": "created", "cliLink": "created", "services": "created", "finderExtension": "skipped"])
+        #expect(try steps(first) == ["config": "created", "runnerScript": "created", "cliLink": "created", "services": "created", "panel": "skipped", "finderExtension": "skipped"])
         let second = try rh.run(["setup", "--json"])
         #expect(second.status == 0, "\(second.standardError)")
-        #expect(try steps(second) == ["config": "unchanged", "runnerScript": "unchanged", "cliLink": "unchanged", "services": "unchanged", "finderExtension": "skipped"])
+        #expect(try steps(second) == ["config": "unchanged", "runnerScript": "unchanged", "cliLink": "unchanged", "services": "unchanged", "panel": "skipped", "finderExtension": "skipped"])
     }
 
     @Test func theTextSaysWhatWasDoneAndWhatToRunNext() throws {
@@ -179,13 +179,13 @@ struct SetupCommandTests {
         #expect(report["dryRun"] as? Bool == true)
         let listed = try #require(report["steps"] as? [[String: Any]])
         let words = try steps(result)
-        #expect(words == ["config": "would-create", "runnerScript": "would-create", "cliLink": "would-create", "services": "would-create", "finderExtension": "skipped"], "\(words)")
+        #expect(words == ["config": "would-create", "runnerScript": "would-create", "cliLink": "would-create", "services": "would-create", "panel": "skipped", "finderExtension": "skipped"], "\(words)")
         for step in listed {
             let text = step["text"] as? String ?? ""
             #expect(text.contains("would") == (step["outcome"] as? String ?? "").hasPrefix("would-"), "a dry run changed nothing, but a step says: \(text)")
         }
         let real = try rh.run(["setup", "--json", "--terminal", "terminal", "--editor", "textedit", "--agents", "none"])
-        #expect(try steps(real).values.sorted() == ["created", "created", "created", "created", "skipped"])
+        #expect(try steps(real).values.sorted() == ["created", "created", "created", "created", "skipped", "skipped"])
     }
 
     @Test func aDryRunThatWouldFailSaysSoWithStatusOneAndDoesNotCallItFinished() throws {
@@ -228,7 +228,7 @@ struct SetupCommandTests {
             }
             // Whichever came second found everything in place; a third run changes nothing.
             let third = try rh.run(flags)
-            #expect(try steps(third) == ["config": "unchanged", "runnerScript": "unchanged", "cliLink": "unchanged", "services": "unchanged", "finderExtension": "skipped"], "round \(round)")
+            #expect(try steps(third) == ["config": "unchanged", "runnerScript": "unchanged", "cliLink": "unchanged", "services": "unchanged", "panel": "skipped", "finderExtension": "skipped"], "round \(round)")
             let configs = try results.map { try steps($0)["config"] }
             #expect(configs.filter { $0 == "created" }.count == 1, "round \(round): \(configs)")
         }
@@ -248,7 +248,7 @@ struct SetupCommandTests {
         other.release()
         let result = waiting.finish()
         #expect(result.status == 0, "\(result.standardError)")
-        #expect(try steps(result) == ["config": "created", "runnerScript": "created", "cliLink": "created", "services": "created", "finderExtension": "skipped"])
+        #expect(try steps(result) == ["config": "created", "runnerScript": "created", "cliLink": "created", "services": "created", "panel": "skipped", "finderExtension": "skipped"])
         // A dry run has no turn to wait for.
         let blocker = try FileLock.acquireNow(paths.setupLockFile, timeout: .seconds(1))
         defer { blocker.release() }

@@ -205,6 +205,8 @@ extension LocalizedMessage {
     public static var appCheckLaunch: LocalizedMessage { LocalizedMessage(.appCheckLaunch) }
     /// Finder menu
     public static var appCheckMenu: LocalizedMessage { LocalizedMessage(.appCheckMenu) }
+    /// Action panel
+    public static var appCheckPanel: LocalizedMessage { LocalizedMessage(.appCheckPanel) }
     /// Changes to approve
     public static var appCheckPending: LocalizedMessage { LocalizedMessage(.appCheckPending) }
     /// Finder runner script
@@ -239,6 +241,8 @@ extension LocalizedMessage {
     public static var appClearSearch: LocalizedMessage { LocalizedMessage(.appClearSearch) }
     /// If Desktop or Documents syncs with iCloud, try a folder outside iCloud Drive.
     public static var appCloudFolderLocalHint: LocalizedMessage { LocalizedMessage(.appCloudFolderLocalHint) }
+    /// Or press %@ to find an action by name. This also works in iCloud Drive, including a synced Desktop or Documents folder.
+    public static func appCloudFolderPanel(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appCloudFolderPanel, [argument1]) }
     /// In iCloud Drive, including a synced Desktop or Documents folder, right-click the folder and choose Quick Actions.
     public static var appCloudFolderQuickActions: LocalizedMessage { LocalizedMessage(.appCloudFolderQuickActions) }
     /// It did not finish (exit status %@).
@@ -635,6 +639,8 @@ extension LocalizedMessage {
     public static var appSetupPhaseExtension: LocalizedMessage { LocalizedMessage(.appSetupPhaseExtension) }
     /// Linking the rh command…
     public static var appSetupPhaseLink: LocalizedMessage { LocalizedMessage(.appSetupPhaseLink) }
+    /// Registering the action panel…
+    public static var appSetupPhasePanel: LocalizedMessage { LocalizedMessage(.appSetupPhasePanel) }
     /// Writing the runner script…
     public static var appSetupPhaseRunner: LocalizedMessage { LocalizedMessage(.appSetupPhaseRunner) }
     /// Making the Quick Actions…
@@ -929,6 +935,12 @@ extension LocalizedMessage {
     public static var doctorGitOk: LocalizedMessage { LocalizedMessage(.doctorGitOk) }
     /// empty for a folder: no entry is left with this config
     public static var doctorMenuEmpty: LocalizedMessage { LocalizedMessage(.doctorMenuEmpty) }
+    /// not registered; its key does nothing in Finder
+    public static var doctorPanelNotRegistered: LocalizedMessage { LocalizedMessage(.doctorPanelNotRegistered) }
+    /// switched off in System Settings › Keyboard
+    public static var doctorPanelOff: LocalizedMessage { LocalizedMessage(.doctorPanelOff) }
+    /// press %@ in Finder
+    public static func doctorPanelReady(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.doctorPanelReady, [argument1]) }
     /// Changes that an AI assistant proposed wait for you: %@
     public static func doctorPendingWaiting(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.doctorPendingWaiting, [argument1]) }
     /// macOS refused to let Right Here control %@
@@ -1047,6 +1059,18 @@ extension LocalizedMessage {
     public static func menuOpenIn(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.menuOpenIn, [argument1]) }
     /// untitled
     public static var newFileBaseName: LocalizedMessage { LocalizedMessage(.newFileBaseName) }
+    /// Waiting for Finder…
+    public static var panelAsking: LocalizedMessage { LocalizedMessage(.panelAsking) }
+    /// Finder did not answer
+    public static var panelNoAnswer: LocalizedMessage { LocalizedMessage(.panelNoAnswer) }
+    /// No folder to work in
+    public static var panelNoFolder: LocalizedMessage { LocalizedMessage(.panelNoFolder) }
+    /// Open a folder in Finder or select a file, then try again.
+    public static var panelNoFolderFix: LocalizedMessage { LocalizedMessage(.panelNoFolderFix) }
+    /// No matching actions
+    public static var panelNoMatch: LocalizedMessage { LocalizedMessage(.panelNoMatch) }
+    /// Search actions
+    public static var panelSearch: LocalizedMessage { LocalizedMessage(.panelSearch) }
     /// Explain
     public static var presetExplain: LocalizedMessage { LocalizedMessage(.presetExplain) }
     /// Review

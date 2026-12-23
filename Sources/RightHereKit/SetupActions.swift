@@ -228,6 +228,13 @@ public struct SetupActions: Sendable {
         return await extensionCheck()
     }
 
+    /// Registers the running app's action panel again and says whether macOS knows it then; `nil` when the app has none.
+    public func restorePanelRegistration() async -> DoctorCheck? {
+        guard let app else { return nil }
+        try? await PanelRegistration(facts: facts, runner: runner).register(in: app)
+        return Doctor(facts: facts, paths: paths, loaded: ConfigStore.load(paths: paths), runner: runner, rhPath: helperPath).panelCheck()
+    }
+
     /// The first thing a new version does after it took the place of the old one: it writes the runner script and the Quick Actions as this version has them, and has Finder load
     /// this version's extension. macOS forgets the extension of an app that was replaced, and its process goes on with the old version's code until it ends. Whether the
     /// person uses the extension stays their choice.
@@ -235,6 +242,7 @@ public struct SetupActions: Sendable {
     public func finishUpdate(pause: Duration = .seconds(1)) async {
         _ = await run(SetupRequest(pieces: [.runnerScript, .services], createsConfig: false), progress: { _ in })
         guard let app else { return }
+        try? await PanelRegistration(facts: facts, runner: runner).register(in: app)
         let manager = FinderExtensionManager(runner: runner)
         try? await manager.restore(appexPath: HostApp.extensionURL(in: app).path)
         if await manager.status().state == .enabled { await manager.restart(pause: pause) }

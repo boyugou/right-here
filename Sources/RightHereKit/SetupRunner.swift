@@ -150,6 +150,7 @@ public struct SetupRunner: Sendable {
             case .cliLink: report.steps.append(cliLinkStep(installer, dryRun: request.dryRun))
             case .services:
                 report.steps.append(await servicesStep(installer, dryRun: request.dryRun, planned: planned, configReported: report.step(.config)?.outcome == .failed))
+            case .panel: report.steps.append(await panelStep(dryRun: request.dryRun, strict: request.strict))
             case .finderExtension: report.steps.append(await finderExtensionStep(strict: request.strict, dryRun: request.dryRun))
             }
         }
@@ -165,7 +166,7 @@ public struct SetupRunner: Sendable {
             var rows = examined.checks
             report.shell = examined.shell
             // What a trial says about the Finder extension and the copies of the app is what this Mac says, not what the trial did.
-            if !systemWide { rows.removeAll { $0.id == .finderExtension || $0.id == .appCopies } }
+            if !systemWide { rows.removeAll { $0.id == .finderExtension || $0.id == .panel || $0.id == .appCopies } }
             report.checks = rows
             report.needsUser += SetupAdvice.needsUser(checks: rows, config: problem == nil ? loaded.config : nil, facts: facts)
         }
@@ -347,6 +348,27 @@ public struct SetupRunner: Sendable {
             return SetupStep(.services, outcome, detail: detail)
         } catch {
             return SetupStep(.services, .failed, detail: Self.detail(of: error))
+        }
+    }
+
+    private func panelStep(dryRun: Bool, strict: Bool) async -> SetupStep {
+        guard systemWide else {
+            return SetupStep(.panel, .skipped, detail: .doctorVerbatim("RH_HOME is set, and the panel's registration is for the whole Mac, so a trial leaves it alone"))
+        }
+        guard let app else {
+            if strict { return SetupStep(.panel, .failed, detail: .installAppNotFound) }
+            return SetupStep(.panel, .skipped, detail: .doctorVerbatim("Right Here.app is not installed. Quick Actions work without it"))
+        }
+        let panel = HostApp.panelURL(in: app).path
+        guard FileManager.default.fileExists(atPath: panel) else { return SetupStep(.panel, .failed, detail: .refusalPathNotFound(panel)) }
+        let registration = PanelRegistration(facts: facts, runner: runner)
+        if registration.isRegistered(in: app) { return SetupStep(.panel, .unchanged, detail: .doctorVerbatim(panel)) }
+        if dryRun { return SetupStep(.panel, .created, detail: .doctorVerbatim(panel)) }
+        do {
+            try await registration.register(in: app)
+            return SetupStep(.panel, .created, detail: .doctorVerbatim(panel))
+        } catch {
+            return SetupStep(.panel, .failed, detail: Self.detail(of: error))
         }
     }
 

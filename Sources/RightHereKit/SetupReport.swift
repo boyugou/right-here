@@ -7,6 +7,7 @@ public enum SetupPiece: String, CaseIterable, Sendable, Encodable {
     case runnerScript
     case cliLink
     case services
+    case panel
     case finderExtension
 
     /// What the setup window calls it.
@@ -16,6 +17,7 @@ public enum SetupPiece: String, CaseIterable, Sendable, Encodable {
         case .runnerScript: .appCheckRunner
         case .cliLink: .appSetupCommandLink
         case .services: .appCheckServices
+        case .panel: .appCheckPanel
         case .finderExtension: .appCheckExtension
         }
     }
@@ -27,6 +29,7 @@ public enum SetupPiece: String, CaseIterable, Sendable, Encodable {
         case .runnerScript: .appSetupPhaseRunner
         case .cliLink: .appSetupPhaseLink
         case .services: .appSetupPhaseServices
+        case .panel: .appSetupPhasePanel
         case .finderExtension: .appSetupPhaseExtension
         }
     }
@@ -38,6 +41,7 @@ public enum SetupPiece: String, CaseIterable, Sendable, Encodable {
         case .runnerScript: "Runner script"
         case .cliLink: "Command link"
         case .services: "Quick Actions"
+        case .panel: "Action panel"
         case .finderExtension: "Finder extension"
         }
     }
