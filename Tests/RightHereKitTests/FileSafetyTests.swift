@@ -377,7 +377,7 @@ struct ExtensionRestoreTests {
     }
 }
 
-/// macOS 15 stops the extension for good when the app is opened right after the registration. A new registration starts it.
+/// macOS 15 can stop the extension for good when the app is opened. A new registration starts it.
 @Suite("A Finder extension that macOS stopped")
 struct StoppedExtensionTests {
     private static let app = URL(fileURLWithPath: "/Applications/Right Here.app")

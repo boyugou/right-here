@@ -259,8 +259,8 @@ public struct SetupActions: Sendable {
         if await manager.status().state == .enabled { await manager.restart(pause: pause) }
     }
 
-    /// Registers the Finder extension again when it is switched on and Finder does not run it. macOS 15 ends the extension's process, and does not start it again, when
-    /// the app is opened within two seconds of the registration; a new registration brings it back at once (docs/decisions/0049). Like `restoreExtensionRegistration`,
+    /// Registers the Finder extension again when it is switched on and Finder does not run it. Opening the app registers the extension anew, and
+    /// on macOS 15 that can end the process in the moment in which Finder starts it, which Finder does not try again (docs/decisions/0049). Like `restoreExtensionRegistration`,
     /// it leaves the person's choice as it is.
     /// - Parameter patience: How long the process may be gone before that counts: it is, for a moment, whenever the extension is registered or switched.
     /// - Returns: Whether it registered it again.
