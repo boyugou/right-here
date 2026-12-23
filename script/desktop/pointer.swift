@@ -77,8 +77,10 @@ case "windows" where words.count == 2:
 case "front" where words.count == 1:
     print(windows().first?.app ?? "nothing")
 case "text" where words.count == 3 || words.count == 4 && numbers.count == 1:
-    let screen = CGDisplayBounds(CGMainDisplayID()).width
-    let passedOver = numbers.first.map { ($0 - 60) / screen...($0 + 60) / screen } ?? -2 ... -1
+    let screen = Double(CGDisplayBounds(CGMainDisplayID()).width)
+    // Without a column, one that is not on the screen.
+    let column: Double = numbers.first ?? -1000
+    let passedOver: ClosedRange<Double> = ((column - 60) / screen)...((column + 60) / screen)
     guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: words[1]) as CFURL, nil), let picture = CGImageSourceCreateImageAtIndex(source, 0, nil),
           let found = try place(of: words[2], in: picture, outside: passedOver) else {
         fputs("pointer: no \"\(words[2])\" in \(words[1])\n", stderr)
