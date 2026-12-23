@@ -148,7 +148,7 @@ def footer(scripts=("site.js",)):
 
 # The date of this version of the privacy policy: the "Effective date" of docs/appstore/PRIVACY.md on main.
 # Change it here when the policy text changes, and run this script again.
-POLICY_DATE = "2026-10-16"
+POLICY_DATE = "2026-12-22"
 
 RHMENU = (ROOT / "tools/rh-menu-output.txt").read_text(encoding="utf-8").rstrip("\n")
 MENU = json.loads((ROOT / "tools/rh-menu-output.json").read_text(encoding="utf-8"))
@@ -485,7 +485,7 @@ __TRY__
 </picture>
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/setup-done-dark.png">
-<img src="assets/setup-done-light.png" width="800" height="691" loading="lazy" data-i18n-alt="home.setup.done.alt2">
+<img src="assets/setup-done-light.png" width="800" height="575" loading="lazy" data-i18n-alt="home.setup.done.alt2">
 </picture>
 </div>
 <figcaption data-i18n="home.setup.caption"></figcaption>
@@ -566,7 +566,7 @@ __TRY__
 <article class="card"><h3 data-i18n="home.safety.2.title"></h3><p data-i18n="home.safety.2.body"></p></article>
 <article class="card"><h3 data-i18n="home.safety.3.title2"></h3><p data-i18n="home.safety.3.body2"></p></article>
 <article class="card"><h3 data-i18n="home.safety.4.title"></h3><p data-i18n="home.safety.4.body"></p></article>
-<article class="card"><h3 data-i18n="home.safety.5.title"></h3><p data-i18n="home.safety.5.body"></p></article>
+<article class="card"><h3 data-i18n="home.safety.5.title2"></h3><p data-i18n="home.safety.5.body2"></p></article>
 <article class="card"><h3 data-i18n="home.safety.6.title2"></h3><p data-i18n="home.safety.6.body2"></p></article>
 </div>
 </div>
@@ -755,7 +755,8 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <h2 id="update-h" data-i18n="update.title"></h2>
 <div class="release-links">{LATEST_VERSION}{RELEASE_NOTES}</div>
 <p data-i18n="update.compare"></p>
-<h3><bdi dir="ltr">Right Here.app</bdi></h3>
+<p data-i18n="update.inApp"></p>
+<h3 data-i18n="update.older"></h3>
 <div class="update-methods">
 <div class="dmg-update">
 <h4><bdi dir="ltr">DMG</bdi></h4>
@@ -807,7 +808,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <p data-i18n="doc.use.p1"></p>
 <pre><code>{USE}</code></pre>
 <p data-i18n="doc.use.icloud"></p>
-<p data-i18n="doc.use.selectionPreview"></p>
+<p data-i18n="doc.use.menuPage"></p>
 <p data-i18n="doc.use.completion"></p>
 </section>
 
@@ -891,7 +892,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 {items("doc.sync.rule1", "doc.sync.rule2", "doc.sync.rule3", "doc.sync.rule4")}
 <h3 data-i18n="doc.sync.h3"></h3>
 <p data-i18n="doc.sync.p8"></p>
-{items("doc.sync.c1", "doc.sync.c2", "doc.sync.c3", "doc.sync.c4", "doc.sync.c5b", "doc.sync.c6")}
+{items("doc.sync.c1", "doc.sync.c2", "doc.sync.c3", "doc.sync.c4", "doc.sync.c5b", "doc.sync.c6", "doc.sync.c7")}
 <p data-i18n="doc.sync.p10"></p>
 <p data-i18n="doc.sync.p9"></p>
 <p data-i18n="doc.sync.p6"></p>
@@ -950,13 +951,17 @@ PRIVACY = f"""<main id="main" class="wrap docs privacy">
 <div class="doc-body">
 <h1 data-i18n="priv.title"></h1>
 <p class="note"><span data-i18n="priv.effective"></span> <time datetime="{POLICY_DATE}">{POLICY_DATE}</time></p>
-<p class="lead" data-i18n="priv.intro"></p>
+<p class="lead" data-i18n="priv.intro2"></p>
 
 <section aria-labelledby="p-store"><h2 id="p-store">Right Here for Finder</h2>
 <p data-i18n="priv.store.body"></p></section>
 
 <section aria-labelledby="p-collect"><h2 id="p-collect" data-i18n="priv.collect.title"></h2>
-<p data-i18n="priv.collect.body"></p></section>
+<p data-i18n="priv.collect.body2"></p></section>
+
+<section aria-labelledby="p-updates"><h2 id="p-updates" data-i18n="priv.updates.title"></h2>
+<p data-i18n="priv.updates.p1"></p>
+<p data-i18n="priv.updates.p2"></p></section>
 
 <section aria-labelledby="p-reads"><h2 id="p-reads" data-i18n="priv.reads.title"></h2>
 <ul>
@@ -1009,7 +1014,7 @@ assert REDUCED in DEMO, "assets/demo.svg no longer has the rule that stops its a
 for name, tk, dk, body, scripts in [
     ("index.html", "meta.home.title", "meta.home.description2", INDEX, ("site.js", "menu.js")),
     ("docs.html", "meta.docs.title", "meta.docs.description2", DOCS, ("site.js",)),
-    ("privacy.html", "meta.privacy.title", "meta.privacy.description", PRIVACY, ("site.js",)),
+    ("privacy.html", "meta.privacy.title", "meta.privacy.description2", PRIVACY, ("site.js",)),
 ]:
     body = body.replace("__TRY__", try_section())
     page = head(name, tk, dk) + header() + body + footer(scripts)
