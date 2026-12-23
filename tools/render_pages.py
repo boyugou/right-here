@@ -459,7 +459,7 @@ INDEX = f"""<main id="main">
 {tile("agent", "more-agents", body="body2")}
 {tile("preset", "more-agents", title="title2", body="body2")}
 {tile("newfile", "new-file", body="body2")}
-{tile("copy", "copy-path", body="body3")}
+{tile("copy", "copy-path", body="body4")}
 </div>
 <p class="plain-note" data-i18n="home.what.quick2"></p>
 </div>
@@ -824,7 +824,7 @@ DOCS = f"""<main id="main" class="wrap docs docs-guide">
 <tr><td><code>open.app.&lt;app&gt;</code></td><td data-i18n="doc.actions.app"></td></tr>
 <tr><td><code>agent.claude</code></td><td data-i18n="doc.actions.agent"></td></tr>
 <tr><td><code>preset.review</code></td><td data-i18n="doc.actions.preset"></td></tr>
-<tr><td><code>copy-path.git-relative</code></td><td data-i18n="doc.actions.copy2"></td></tr>
+<tr><td><code>copy-path.git-relative</code></td><td data-i18n="doc.actions.copy3"></td></tr>
 <tr><td><code>new-file.md</code></td><td data-i18n="doc.actions.newfile"></td></tr>
 <tr><td><code>reveal</code></td><td data-i18n="doc.actions.reveal"></td></tr>
 <tr><td><code>repository.copy-link</code></td><td data-i18n="doc.actions.repoCopy"></td></tr>
