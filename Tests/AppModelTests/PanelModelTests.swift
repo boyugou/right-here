@@ -15,10 +15,13 @@ struct PanelModelTests {
         var contexts: [HereContext] = []
         var memory = PanelMemory()
         var timesRemembered = 0
+        var agents = ["claude", "codex"].map { AgentRequest.Agent(id: $0, name: $0, title: "Ask \($0)") }
+        var refusal: String?
+        var sent: [(request: PanelModel.Request, context: HereContext)] = []
 
         func model() -> PanelModel {
-            PanelModel(memory: memory, ask: { try self.answer.get() }, menu: { self.contexts.append($0); return Self.menu($0) }, run: { self.ran.append(($0, $1)) },
-                       remember: { self.memory = $0; self.timesRemembered += 1 })
+            PanelModel(memory: memory, agents: agents, ask: { try self.answer.get() }, menu: { self.contexts.append($0); return Self.menu($0) }, refuse: { _, _ in self.refusal },
+                       run: { self.ran.append(($0, $1)) }, send: { self.sent.append(($0, $1)) }, remember: { self.memory = $0; self.timesRemembered += 1 })
         }
 
         /// A folder has a third action that a file has not.
@@ -98,11 +101,103 @@ struct PanelModelTests {
         #expect(model.selected == "new-file.txt")
         model.query = "path"
         #expect(model.selected == "copy-path.absolute")
+    }
+
+    @Test func withoutAnAgentNothingMatches() async {
+        let stage = Stage()
+        stage.agents = []
+        let model = stage.model()
+        await model.look()
         model.query = "nothing like it"
-        #expect(model.rows.isEmpty && model.selected == nil)
+        #expect(model.rows.isEmpty && model.selected == nil && !model.isRequest)
         model.move(1)
         model.choose()
-        #expect(model.selected == nil)
+        #expect(model.selected == nil && stage.ran.isEmpty && stage.sent.isEmpty)
+    }
+
+    @Test("A sentence that is no action goes to an agent", arguments: [false, true])
+    func aRequest(beforeTheAnswer: Bool) async {
+        let stage = Stage()
+        stage.answer = .success(FinderState(selection: ["/Users/tester/code/a.txt"], frontWindowFolder: "/Users/tester/code"))
+        let model = stage.model()
+        if !beforeTheAnswer { await model.look() }
+        model.query = " what does\nthis do? "
+        #expect(model.isRequest && model.rows.map(\.title) == ["Ask claude", "Ask codex"])
+        #expect(model.selected == "claude")
+        model.choose()
+        if beforeTheAnswer {
+            #expect(stage.sent.isEmpty, "nobody knows yet what it is for")
+            await model.look()
+        }
+        #expect(stage.sent.map(\.request) == [PanelModel.Request(agent: "claude", text: "what does this do?")])
+        #expect(stage.sent.first?.context.items.map(\.path) == ["/Users/tester/code/a.txt"])
+        #expect(stage.ran.isEmpty && stage.timesRemembered == 0, "what somebody asks is not kept")
+    }
+
+    @Test func oneWordIsNotSentByOneReturn() async {
+        let stage = Stage(), model = stage.model()
+        await model.look()
+        model.query = "terminla"
+        #expect(model.isRequest && model.selected == nil)
+        model.choose()
+        #expect(stage.sent.isEmpty, "a mistyped action starts no agent")
+        #expect(model.selected == "claude", "and the key was not pressed for nothing")
+        model.query = "terminlal"
+        #expect(model.selected == nil, "another word is not sent by one Return either")
+        model.choose()
+        model.choose()
+        #expect(stage.sent.map(\.request.text) == ["terminlal"])
+    }
+
+    @Test func anArrowGoesToAnAgentForOneWord() async {
+        let stage = Stage(), model = stage.model()
+        await model.look()
+        model.query = "summarize"
+        model.move(1)
+        model.choose()
+        #expect(stage.sent.map(\.request) == [PanelModel.Request(agent: "claude", text: "summarize")])
+    }
+
+    @Test func theAgentThatWasPickedStaysWhileTyping() async {
+        let model = Stage().model()
+        await model.look()
+        model.query = "what is"
+        model.move(1)
+        model.query = "what is this"
+        #expect(model.selected == "codex")
+        model.query = "path"
+        #expect(!model.isRequest && model.selected == "copy-path.absolute")
+        model.query = "path of what"
+        #expect(model.selected == "claude", "and not after an action was looked for")
+        model.query = "path?"
+        #expect(model.selected == nil, "one word again, and nobody went to a row")
+        model.move(-1)
+        #expect(model.selected == "codex")
+    }
+
+    @Test func aRequestThatCannotBeSentStaysWithItsReason() async {
+        let stage = Stage(), model = stage.model()
+        stage.refusal = "It has a backslash."
+        await model.look()
+        model.query = #"what is \d+"#
+        model.choose()
+        #expect(model.refusal == "It has a backslash." && stage.sent.isEmpty)
+        #expect(model.query == #"what is \d+"#)
+        model.query = "what is this"
+        #expect(model.refusal == nil)
+        stage.refusal = nil
+        model.choose()
+        #expect(stage.sent.count == 1)
+    }
+
+    @Test func withoutAFolderNobodyIsAsked() async {
+        let stage = Stage()
+        stage.answer = .success(FinderState(selection: [], frontWindowFolder: nil))
+        let model = stage.model()
+        model.query = "what is this"
+        model.choose()
+        await model.look()
+        #expect(model.target == .nothing && !model.isRequest && model.rows.isEmpty && stage.sent.isEmpty)
     }
 
     @Test("The row that was chosen for the same letters is first the next time", arguments: [false, true])
@@ -197,6 +292,7 @@ struct PanelModelTests {
         #expect(PanelKey(code: 125, isComposing: false) == .move(1))
         #expect(PanelKey(code: 45, control: true, isComposing: false) == .move(1))
         #expect(PanelKey(code: 45, isComposing: false) == nil, "the letter n")
+        #expect(PanelKey(code: 36, isComposing: false, isRepeat: true) == .held && PanelKey(code: 125, isComposing: false, isRepeat: true) == .move(1))
         #expect(PanelKey(code: 53, isComposing: false) == .close)
         for code: UInt16 in [36, 53, 125, 126] { #expect(PanelKey(code: code, isComposing: true) == nil) }
     }

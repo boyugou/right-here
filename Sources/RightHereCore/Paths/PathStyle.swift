@@ -34,7 +34,7 @@ public enum PathStyle: String, Sendable, Codable, CaseIterable {
 }
 
 /// What keeps an AI agent from reading a mention as the item it names (`PathRenderer.mentionProblem`).
-public enum MentionProblem: Sendable, Equatable {
+public enum MentionProblem: Error, Sendable, Equatable {
     /// A line break or another control character, a key press where the mention is pasted.
     case controlCharacter
     /// A character that shows nothing or changes how the text reads.
@@ -43,6 +43,16 @@ public enum MentionProblem: Sendable, Equatable {
     case escape
     /// The agent would read another item: a `#` in the name, or white space at either end of the path.
     case misread
+
+    /// The sentence that follows the one naming the item.
+    var aboutAName: LocalizedMessage {
+        switch self {
+        case .controlCharacter: .refusalNameControlCharacter
+        case .hiddenCharacter: .refusalNameMisleadingCharacter
+        case .escape: .refusalNameBackslash
+        case .misread: .refusalNameMentionMisread
+        }
+    }
 }
 
 public struct PathRenderer: Sendable {
@@ -146,6 +156,18 @@ public struct PathRenderer: Sendable {
         let scalars = path.unicodeScalars
         if scalars.contains("#") || scalars.first?.properties.isWhitespace == true || scalars.last?.properties.isWhitespace == true { return .misread }
         return nil
+    }
+
+    /// How a request to an agent names `url`: its mention, or its path in quotes when an agent would take the mention for another item (`"docs/C#.md"`). The agent then
+    /// opens the file itself. The other problems stay: they are about characters that cannot be typed or seen.
+    func named(_ url: URL, relativeTo base: URL) -> Result<String, MentionProblem> {
+        switch mentionProblem(url, relativeTo: base) {
+        case nil: return .success(render(url, style: .aiMention, relativeTo: base))
+        case .misread?:
+            let path = mentionPath(url.lexicallyNormalized, path: facts.onDiskPath(url.lexicallyNormalized), relativeTo: base)
+            return path.unicodeScalars.contains("\"") ? .failure(.misread) : .success("\"\(path)\"")
+        case let problem?: return .failure(problem)
+        }
     }
 
     /// POSIX single quotes read identically in sh, bash, zsh and fish unless the text has a backslash (fish takes one

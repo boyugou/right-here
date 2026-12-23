@@ -12,8 +12,10 @@ public enum RunnerArguments {
 
     /// For a chosen menu action: `run --alert <id> --origin <origin> [--container <folder>] -- <items>`.
     /// The `--` keeps any item (a file whose name starts with a dash) from being read as an option.
-    public static func run(actionID: String, context: HereContext) -> [String] {
+    /// - Parameter prompt: What the person asks an agent in the panel. One argument with its option, so that no text is read as an option of its own.
+    public static func run(actionID: String, context: HereContext, prompt: String? = nil) -> [String] {
         var arguments = ["run", "--alert", actionID, "--origin", context.origin.rawValue]
+        if let prompt { arguments.append("--prompt=" + prompt) }
         if let container = context.container { arguments += ["--container", container.path] }
         arguments.append("--")
         arguments += context.items.prefix(maxItems).map(\.path)

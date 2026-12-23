@@ -45,14 +45,23 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let paths = RHPaths.current(facts: facts)
         let config = ConfigStore.load(paths: paths).config
         let memory = PanelMemoryStore(paths: paths)
-        let builder = MenuBuilder(config: config, facts: facts, localizer: config.localizer.isolatingNames())
+        let localizer = config.localizer.isolatingNames()
+        let builder = MenuBuilder(config: config, facts: facts, localizer: localizer)
+        let planner = Planner(config: config, facts: facts)
         let icons = IconProvider(facts: facts)
         let model = PanelModel(
             memory: memory.read(),
+            agents: ActionRegistry(config: config, facts: facts, localizer: localizer).agentsToAsk(),
             // As long as a person may take to answer macOS, which asks the first time.
             ask: { try await FinderQuery().current(timeout: .seconds(120)) },
             menu: builder.build,
+            // The plan is made here first, and by `rh` again: a request that cannot be sent is still in the panel to be changed.
+            refuse: { request, context in
+                do { _ = try planner.plan(request: request.text, to: request.agent, context: context) } catch { return config.localizer.describe(error) }
+                return nil
+            },
             run: { [weak self] id, context in self?.run(id, context) },
+            send: { [weak self] request, context in self?.run(ActionRef.agent(id: request.agent, variant: nil, launcher: nil).id, context, asking: request.text) },
             remember: { [log] choices in
                 do { try memory.write(choices) } catch { log.error("the choice is not remembered: \(error.localizedDescription, privacy: .public)") }
             }
@@ -86,18 +95,19 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Without the permission there is one thing to do, and its button looks like the one that Return presses.
         case .choose: if model?.target == .notAllowed { openSettings() } else { model?.choose() }
         case .close: close("a key")
+        case .held: break
         }
     }
 
-    private func run(_ id: String, _ context: HereContext) {
+    private func run(_ id: String, _ context: HereContext, asking prompt: String? = nil) {
         running += 1
         close("an action")
-        log.notice("action \(id, privacy: .public), \(context.items.count, privacy: .public) items")
+        log.notice("action \(id, privacy: .public), \(context.items.count, privacy: .public) items\(prompt == nil ? "" : ", with a request", privacy: .public)")
         let helper = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent(AppIdentity.cliName).path
         Task {
             do {
                 // `rh` shows its own alert when the action fails (`--alert`).
-                let result = try await LiveProcessRunner().run(ProcessStep(executable: helper, arguments: RunnerArguments.run(actionID: id, context: context)))
+                let result = try await LiveProcessRunner().run(ProcessStep(executable: helper, arguments: RunnerArguments.run(actionID: id, context: context, prompt: prompt)))
                 log.notice("action \(id, privacy: .public) ended with \(result.status, privacy: .public)")
             } catch {
                 log.error("rh did not start: \(error.localizedDescription, privacy: .public)")
@@ -204,7 +214,7 @@ final class ActionPanel: NSPanel {
             let isComposing = (firstResponder as? NSTextView)?.hasMarkedText() ?? false
             let modifiers = event.modifierFlags.intersection([.command, .option, .control, .shift])
             if let openingKey, Self.shown(event, modifiers).contains(openingKey) { return press(.close) }
-            if modifiers.isSubset(of: [.control]), let key = PanelKey(code: event.keyCode, control: modifiers == .control, isComposing: isComposing) {
+            if modifiers.isSubset(of: [.control]), let key = PanelKey(code: event.keyCode, control: modifiers == .control, isComposing: isComposing, isRepeat: event.isARepeat) {
                 return press(key)
             }
         }

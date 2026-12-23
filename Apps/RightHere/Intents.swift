@@ -6,7 +6,8 @@ import RightHereKit
 // Actions for Shortcuts and Spotlight that do not depend on the Finder extension. Each one only runs the
 // bundled `rh` with an argument vector (`rh run <action id> --origin cli -- <path>`); the argument building
 // and the validation of ids and paths are in RightHereKit (`IntentCommand`) and have tests. There is no
-// free-text command parameter anywhere: an agent and a template are picked from what `rh` lists.
+// free-text command parameter anywhere: an agent and a template are picked from what `rh` lists. The one text is
+// what an agent is asked, which `rh` types as one quoted word (ADR 0051).
 //
 // What the intents are called is read by the system by key from this app's bundle: titles, descriptions and parameter
 // names from `AppIntents.xcstrings` (each resource names its table, written out because the build reads these
@@ -103,11 +104,18 @@ struct StartAgentIntent: AppIntent {
     @Parameter(title: LocalizedStringResource("intent.param.savedFolder", defaultValue: "Saved Folder", table: "AppIntents"))
     var savedFolder: SavedFolderEntity?
 
+    @Parameter(title: LocalizedStringResource("intent.param.prompt", defaultValue: "Prompt", table: "AppIntents"),
+               description: LocalizedStringResource("intent.param.promptDescription", defaultValue: "What to ask the agent. Leave it empty to start without a request.", table: "AppIntents"))
+    var prompt: String?
+
     static var parameterSummary: some ParameterSummary {
         When(\.$savedFolder, .hasAnyValue) {
-            Summary("Start \(\.$agent) in \(\.$savedFolder)", table: "AppIntents")
+            Summary("Start \(\.$agent) in \(\.$savedFolder)", table: "AppIntents") { \.$prompt }
         } otherwise: {
-            Summary("Start \(\.$agent) in \(\.$folder)", table: "AppIntents") { \.$savedFolder }
+            Summary("Start \(\.$agent) in \(\.$folder)", table: "AppIntents") {
+                \.$savedFolder
+                \.$prompt
+            }
         }
     }
 
@@ -115,12 +123,12 @@ struct StartAgentIntent: AppIntent {
         guard let path = try Bundled.path(folder: folder, saved: savedFolder) else { throw $savedFolder.needsValueError(Bundled.askForFolder) }
         // A shortcut can come from anyone, and Shortcuts asks nothing before it runs this action, as it does before a script: an agent that starts without asking
         // does whatever the folder it starts in tells it. Unless the person pinned the folder, they say yes to this start, with the agent and the folder named (ADR 0030).
-        if IntentCatalog.startsWithoutAsking(agent.id, agentsJSON: await Bundled.runner.output(["agents", "--json"])),
+        if IntentCatalog.startsWithoutAsking(agent.id, prompt: prompt, agentsJSON: await Bundled.runner.output(["agents", "--json"])),
            !IntentCatalog.isPinned(path, pinsJSON: await Bundled.runner.output(["pins", "--json"])) {
             let question = Bundled.localizer.render(.intentConfirmWithoutAsking(agent.name, PathDisplay.abbreviatingHome(path, home: Bundled.home)), isolatingValues: true)
             try await requestConfirmation(actionName: .run, dialog: IntentDialog(stringLiteral: question))
         }
-        try await Bundled.perform(.startAgent(agent: agent.id, folder: path))
+        try await Bundled.perform(.startAgent(agent: agent.id, folder: path, prompt: prompt))
         return .result()
     }
 }

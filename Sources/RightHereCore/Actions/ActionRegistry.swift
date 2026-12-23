@@ -229,7 +229,7 @@ public struct ActionRegistry: Sendable {
     }
 
     /// The agent's own app icon when that app is installed, else a terminal symbol.
-    private func icon(of agent: AgentDescriptor) -> Icon {
+    func icon(of agent: AgentDescriptor) -> Icon {
         agent.iconBundleID.flatMap { facts.applicationURL(bundleID: $0) != nil ? Icon.app($0) : nil } ?? .symbol("terminal")
     }
 

@@ -14,6 +14,13 @@ struct RunnerArgumentsTests {
         ])
     }
 
+    @Test func aRequestIsOneArgumentWithItsOption() {
+        let context = HereContext(origin: .panel, items: [URL(fileURLWithPath: "/Users/me/a.md")])
+        #expect(RunnerArguments.run(actionID: "agent.claude", context: context, prompt: "--json -- what's this?") == [
+            "run", "--alert", "agent.claude", "--origin", "panel", "--prompt=--json -- what's this?", "--", "/Users/me/a.md"
+        ])
+    }
+
     @Test func aBackgroundClickHasNoItemsAndEndsAtTheDoubleDash() {
         let context = HereContext(origin: .container, container: URL(fileURLWithPath: "/Users/me/code"))
         #expect(RunnerArguments.run(actionID: "open.terminal", context: context) == [

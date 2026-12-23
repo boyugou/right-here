@@ -7,19 +7,36 @@ import SwiftUI
 /// (`--no-backdrop`, the website's and the README's pictures).
 @MainActor
 func renderPanel(_ state: String, to path: String) async {
-    let facts = demoFacts()
+    var facts = demoFacts()
     let folder = "\(demoHome)/Code/project"
+    // The plan of a request looks whether they are there.
+    facts.directories.formUnion([folder, "\(folder)/src"])
+    facts.files.formUnion(["\(folder)/src/main.swift", "\(folder)/README.md"])
     let answer: Result<FinderState, any Error> = switch state {
-    case "file": .success(FinderState(selection: ["\(folder)/src/main.swift", "\(folder)/README.md"], frontWindowFolder: folder))
+    case "file", "request", "refused": .success(FinderState(selection: ["\(folder)/src/main.swift", "\(folder)/README.md"], frontWindowFolder: folder))
     case "notAllowed": .failure(ExecutionError.automationDenied(application: "Finder"))
     case "nothing": .success(FinderState(selection: [], frontWindowFolder: nil))
     default: .success(FinderState(selection: [], frontWindowFolder: folder))
     }
     let builder = MenuBuilder(config: demoConfig(bypass: false), facts: facts, localizer: .system)
-    let model = PanelModel(ask: { try answer.get() }, menu: builder.build, run: { _, _ in })
+    let planner = Planner(config: demoConfig(bypass: false), facts: facts)
+    let agents = ActionRegistry(config: demoConfig(bypass: false), facts: facts, localizer: .system).agentsToAsk()
+    let model = PanelModel(
+        agents: state == "noMatch" ? [] : agents, ask: { try answer.get() }, menu: builder.build,
+        refuse: { request, context in
+            do { _ = try planner.plan(request: request.text, to: request.agent, context: context) } catch { return Localizer.system.describe(error) }
+            return nil
+        },
+        run: { _, _ in }
+    )
     if state != "asking" { await model.look() }
     if state == "query" { model.query = "fi" }
-    if state == "noMatch" { model.query = "print" }
+    if state == "noMatch" || state == "word" { model.query = "print" }
+    if state == "request" { model.query = "Does the README still describe what this does? List every sentence that is no longer true and say where the code differs." }
+    if state == "refused" {
+        model.query = #"Replace \t with spaces in these"#
+        model.choose()
+    }
     requireNothingOfThisMac(model.rows.map(\.title))
 
     let icons = IconProvider(facts: facts)

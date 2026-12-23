@@ -77,6 +77,7 @@ Right Here adds a menu to Finder. Right-click a folder, a file or the empty part
 | **Open in a terminal** | Opens the folder in Ghostty, Terminal, iTerm2, WezTerm, kitty, Alacritty, Warp, cmux, or a terminal that you add. Agents start in all of them but Warp and cmux. |
 | **Open in an editor** | Opens the folder or the files in VS Code, Cursor, Zed, Xcode or another editor. |
 | **Start an AI agent** | Starts Claude Code, Codex, Gemini CLI or another agent in the folder. Your login shell runs it, with your `PATH` and aliases. |
+| **Ask an agent** | Starts an agent with your own words and the selected items. Press ⇧⌘L and type a sentence. |
 | **Agent presets** | Starts an agent with a prompt that names the selected files: Review, Explain, a test plan, or your own. |
 | **New File** | Makes a text file, a Markdown file, a blank Word, Excel or PowerPoint document, or a file from your own template. |
 | **Copy Path** | Copies the path in the form that you need: full, from your home, from the git root, or as an `@` mention for an agent. |
@@ -93,6 +94,14 @@ The beginnings of the words are enough: "cch" finds Claude Code Here, and "vscod
 too. When you choose a row that is not the first, the panel puts it first the next time you type the same letters.
 
 To use another key, open System Settings › Keyboard › Keyboard Shortcuts › Services and find **Right Here…**.
+
+### Ask an agent about the selected files
+
+Select files, press **⇧⌘L** and type what you want in your own words, such as "put these notes on one page". When no action has these words, the panel offers your
+agents. Return starts the first one in your terminal, with your request and the names of the selected items. The agent keeps its
+permission prompts on, even if you switched them off in Right Here.
+
+From a terminal: `rh run agent.claude --prompt "Compare these" a.md b.md`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/panel-dark.png">
@@ -232,7 +241,7 @@ To let an assistant set Right Here up, give it [`docs/AGENT_SETUP.md`](docs/AGEN
 
 - **File names are data.** Right Here passes paths to apps as arguments, never as shell text. Where a name must be typed into a shell, one tested function writes it so that zsh, bash, fish, tcsh, nushell and PowerShell all read it as it is.
 - **A terminal only gets folders.** A terminal runs a file that it gets, so Right Here never gives it one.
-- **Agents keep their permission prompts** unless you switch them off, and a preset keeps them even then. An alias of your shell that adds
+- **Agents keep their permission prompts** unless you switch them off. A preset and a request of your own keep them even then. An alias of your shell that adds
   an agent's flag to skip them switches them off for every start; `rh doctor` names such an alias.
 - **You approve what starts.** Through the MCP tools, an AI assistant proposes a change of what a click starts; it does not make it. A config from a sync folder that would start something new is pulled only with your yes to the list it shows.
 - **Your own Quick Actions stay yours.** Right Here never replaces or removes a Quick Action it did not write.

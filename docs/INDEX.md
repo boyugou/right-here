@@ -93,3 +93,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0048 Setup switches the Quick Actions on in Finder](decisions/0048-quick-actions-are-switched-on.md)
 - [0049 The window starts a Finder extension that macOS stopped](decisions/0049-an-extension-that-macos-stops.md)
 - [0050 The panel's search knows abbreviations, pinyin and what was chosen before](decisions/0050-the-panel-finds-what-a-person-means.md)
+- [0051 Ask an agent from the panel, in your own words](decisions/0051-ask-an-agent-from-the-panel.md)

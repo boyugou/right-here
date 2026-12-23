@@ -3163,6 +3163,378 @@
         }
       }
     },
+    "intent.param.prompt": {
+      "comment": "Name of an optional action parameter in Shortcuts: the text that the AI agent starts with.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "الموجّه"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "প্রম্পট"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Προτροπή"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prompt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پرامپت"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הנחיה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "प्रॉम्प्ट"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プロンプト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "프롬프트"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "प्रॉम्प्ट"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gesaan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Prompt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Промпт"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ப்ராம்ப்ட்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ప్రాంప్ట్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "พรอมต์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "İstem"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Промпт"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "پرامپٹ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lời nhắc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "提示词"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "提示詞"
+          }
+        }
+      }
+    },
+    "intent.param.promptDescription": {
+      "comment": "Explains the parameter Prompt of the Shortcuts action Start AI Agent.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ما تريد أن تطلبه من الوكيل. اتركه فارغًا للبدء بدون طلب."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এজেন্টকে কী করতে বলবেন। অনুরোধ ছাড়া শুরু করতে এটি খালি রাখুন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Was der Agent tun soll. Leer lassen, um ohne Anfrage zu starten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Τι να ζητηθεί από τον πράκτορα. Αφήστε το κενό για έναρξη χωρίς αίτημα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What to ask the agent. Leave it empty to start without a request."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Qué pedir al agente. Déjalo vacío para iniciarlo sin una petición."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "آنچه از عامل می‌خواهید. برای شروع بدون درخواست، خالی بگذارید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce qu’il faut demander à l’agent. Laissez vide pour démarrer sans demande."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "מה לבקש מהסוכן. יש להשאיר ריק כדי להפעיל בלי בקשה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एजेंट से क्या करवाना है। बिना अनुरोध के शुरू करने के लिए इसे खाली छोड़ें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Apa yang diminta kepada agen. Biarkan kosong untuk memulai tanpa permintaan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Che cosa chiedere all’agente. Lascia vuoto per avviarlo senza una richiesta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントに依頼する内容。空のままにすると、依頼なしで起動します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트에 요청할 내용입니다. 비워 두면 요청 없이 시작합니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एजंटला काय सांगायचे आहे. विनंतीशिवाय सुरू करण्यासाठी रिकामे ठेवा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Perkara yang diminta daripada ejen. Biarkan kosong untuk bermula tanpa permintaan."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wat je de agent wilt vragen. Laat dit leeg om zonder verzoek te starten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O co zapytać agenta. Zostaw puste, aby uruchomić go bez prośby."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O que pedir ao agente. Deixe em branco para iniciar sem um pedido."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ce să cereți agentului. Lăsați gol pentru a porni fără o solicitare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Что попросить у агента. Оставьте пустым, чтобы запустить его без запроса."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "முகவரிடம் என்ன கேட்க வேண்டும். கோரிக்கை இல்லாமல் தொடங்க இதைக் காலியாக விடுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ఏజెంట్‌ను ఏమి అడగాలి. అభ్యర్థన లేకుండా ప్రారంభించడానికి దీన్ని ఖాళీగా వదిలేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "สิ่งที่จะขอให้เอเจนต์ทำ เว้นว่างไว้เพื่อเริ่มโดยไม่มีคำขอ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajandan ne isteneceği. İsteksiz başlatmak için boş bırakın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Що попросити в агента. Залиште порожнім, щоб запустити його без запиту."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ایجنٹ سے کیا کروانا ہے۔ درخواست کے بغیر شروع کرنے کے لیے اسے خالی چھوڑ دیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Điều cần yêu cầu tác tử. Để trống để khởi chạy mà không có yêu cầu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "要让智能体做的事。留空则直接启动，不带请求。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "要請代理程式做的事。留空則直接啟動，不帶請求。"
+          }
+        }
+      }
+    },
     "intent.param.savedFolder": {
       "comment": "Name of an action parameter: a pinned or recent folder, picked from a list, instead of a folder given as a file.",
       "extractionState": "manual",

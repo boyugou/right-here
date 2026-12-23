@@ -283,6 +283,29 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   echo
   [[ "$(text_files)" -eq $((BEFORE + 2)) ]] || FAULTS+=("the action panel did not remember the choice for the same letters")
 
+  log "The action panel asks an agent about a file"
+  quit_terminal
+  open "$DEMO"
+  sleep 2
+  "$POINTER" click $((X + 300)) $((Y + 95))
+  sleep 1
+  press_panel_key
+  sleep 3
+  # w h a t   i s   t h i s
+  type_keys 13 4 0 17 49 34 1 49 17 4 34 1
+  sleep 1
+  shot 09e-panel-request
+  "$POINTER" key 36
+  # The panel is another program than the menu's, so macOS asks once more about the terminal.
+  if ! agent_started; then click_words 09f-panel-request-question Allow || true; fi
+  agent_started || FAULTS+=("the action panel started no agent with a request")
+  shot 09g-panel-request-agent
+  tee "$OUT/request.txt" < "$STARTED" || true
+  [[ "$(sed -n 2p "$STARTED" 2>/dev/null)" == "what is this @Notes.txt" ]] || FAULTS+=("the agent did not get the request with the selected file")
+  quit_terminal
+  open "$DEMO"
+  sleep 2
+
   log "The action panel is put away: with its key, and with a click elsewhere"
   press_panel_key
   sleep 3

@@ -25,29 +25,53 @@ final class PanelModel {
     private(set) var longestList = 0
     /// The row that Return runs.
     private(set) var selected: String?
+    /// Whether what is typed is no action, so that the rows are the agents that can be asked to do it (docs/decisions/0051).
+    private(set) var isRequest = false
+    /// Why the agent was not asked. The panel stays, so that what was typed is not lost.
+    private(set) var refusal: String?
     var query = "" {
         didSet {
             guard query != oldValue else { return }
             waiting = nil
+            refusal = nil
             show(keepingSelection: false)
         }
     }
 
     /// The action chosen before Finder answered: it runs with the answer, unless the person went on to another row or typed something else.
     private var waiting: String?
+    /// Whether the person went to the selected row: they go on typing to that agent.
+    private var isPicked = false
     private var search = ActionSearch(menu: [])
     private var memory: PanelMemory
 
+    /// The agents that take a request, the first one in the order of the config first.
+    let agents: [AgentRequest.Agent]
     private let ask: () async throws -> FinderState
     private let menu: (HereContext) -> [MenuNode]
+    private let refuse: (Request, HereContext) -> String?
     private let run: (String, HereContext) -> Void
+    private let send: (Request, HereContext) -> Void
     private let remember: (PanelMemory) -> Void
 
-    init(memory: PanelMemory = PanelMemory(), ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
-         run: @escaping (String, HereContext) -> Void, remember: @escaping (PanelMemory) -> Void = { _ in }) {
+    /// What an agent is asked, on one line.
+    struct Request: Equatable {
+        var agent: String
+        var text: String
+    }
+
+    /// - Parameters:
+    ///   - refuse: Why the agent cannot be asked this for what is selected, in the person's language, or nil.
+    ///   - send: Starts the agent with the request.
+    init(memory: PanelMemory = PanelMemory(), agents: [AgentRequest.Agent] = [], ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
+         refuse: @escaping (Request, HereContext) -> String? = { _, _ in nil }, run: @escaping (String, HereContext) -> Void,
+         send: @escaping (Request, HereContext) -> Void = { _, _ in }, remember: @escaping (PanelMemory) -> Void = { _ in }) {
         self.memory = memory
+        self.agents = agents
         self.ask = ask
         self.menu = menu
+        self.refuse = refuse
+        self.send = send
         self.run = run
         self.remember = remember
         list(for: HereContext(origin: .panel, container: URL(fileURLWithPath: "/")))
@@ -62,8 +86,8 @@ final class PanelModel {
             list(for: context)
             guard let id = waiting else { return }
             waiting = nil
-            // The list for what is selected can lack what the list of a folder had.
-            if search.rows.contains(where: { $0.actionID == id }) { start(id, context) }
+            // The list for what is selected can lack what the list of a folder had, and can have an action where there was none.
+            if (isRequest ? rows : search.rows).contains(where: { $0.actionID == id }) { start(id, context) }
         } catch ExecutionError.automationDenied {
             end(.notAllowed)
         } catch {
@@ -80,13 +104,21 @@ final class PanelModel {
     }
 
     func move(_ step: Int) {
-        guard let position = rows.firstIndex(where: { $0.actionID == selected }) else { return }
+        guard !rows.isEmpty else { return }
         waiting = nil
+        refusal = nil
+        isPicked = true
+        // Nothing is selected yet when one word fits no action: the first key down is then on the first row.
+        let position = rows.firstIndex { $0.actionID == selected } ?? (step > 0 ? -1 : rows.count)
         selected = rows[min(max(position + step, 0), rows.count - 1)].actionID
     }
 
-    /// Return, or a click on a row.
+    /// Return, or a click on a row. With one word that fits no action nothing is selected yet: the first Return goes to the first agent, and the second one asks it.
     func choose(_ id: String? = nil) {
+        if id == nil, selected == nil, isRequest {
+            selected = rows.first?.actionID
+            return
+        }
         guard let id = id ?? selected, rows.contains(where: { $0.actionID == id }) else { return }
         selected = id
         switch target {
@@ -97,6 +129,12 @@ final class PanelModel {
     }
 
     private func start(_ id: String, _ context: HereContext) {
+        if isRequest {
+            let request = Request(agent: id, text: AgentRequest.line(query))
+            refusal = refuse(request, context)
+            if refusal == nil { send(request, context) }
+            return
+        }
         let before = memory
         memory.learn(id, for: query, first: search.rows(matching: query).first?.actionID)
         run(id, context)
@@ -125,8 +163,19 @@ final class PanelModel {
 
     private func show(keepingSelection: Bool) {
         rows = search.rows(matching: query, remembered: memory.action(for: query))
-        if keepingSelection, rows.contains(where: { $0.actionID == selected }) { return }
-        selected = rows.first?.actionID
+        isRequest = rows.isEmpty && canAsk && !agents.isEmpty && !AgentRequest.line(query).isEmpty
+        if isRequest { rows = agents.map { ActionSearch.Row(actionID: $0.id, title: $0.title, icon: $0.icon) } }
+        if keepingSelection || (isRequest && isPicked), rows.contains(where: { $0.actionID == selected }) { return }
+        isPicked = false
+        // One word that fits no action is most likely a mistyped one, and Return would start an agent with it.
+        selected = isRequest && !AgentRequest.isSentence(query) ? nil : rows.first?.actionID
+    }
+
+    private var canAsk: Bool {
+        switch target {
+        case .asking, .here: true
+        case .nothing, .notAllowed, .failed: false
+        }
     }
 }
 
@@ -159,16 +208,18 @@ enum PanelKey: Equatable {
     case move(Int)
     case choose
     case close
+    /// Return that is held down. The panel takes it, so that one long press does not select an agent and start it as well.
+    case held
 
     /// - Parameter isComposing: an input method is putting a character together (Chinese, Japanese, Korean): its arrows, Return and Escape are not the panel's.
-    init?(code: UInt16, control: Bool = false, isComposing: Bool) {
+    init?(code: UInt16, control: Bool = false, isComposing: Bool, isRepeat: Bool = false) {
         guard !isComposing else { return nil }
         switch (code, control) {
         case (125, false), (45, true): self = .move(1) // down, Control-N
         case (126, false), (35, true): self = .move(-1) // up, Control-P
         case (121, false): self = .move(8) // Page Down
         case (116, false): self = .move(-8) // Page Up
-        case (36, false), (76, false): self = .choose // Return, Enter
+        case (36, false), (76, false): self = isRepeat ? .held : .choose // Return, Enter
         case (53, false): self = .close // Escape
         default: return nil
         }

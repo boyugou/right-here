@@ -9,6 +9,9 @@ struct IntentInvocationTests {
         let folder = "/Users/me/my code/-rf; touch x"
         #expect(try IntentCommand.openTerminal(folder: folder).arguments() == ["run", "open.terminal", "--origin", "cli", "--json", "--", folder])
         #expect(try IntentCommand.startAgent(agent: "claude", folder: folder).arguments() == ["run", "agent.claude", "--origin", "cli", "--json", "--", folder])
+        #expect(try IntentCommand.startAgent(agent: "claude", folder: folder, prompt: "--safe\nWhat is new? ").arguments()
+            == ["run", "agent.claude", "--origin", "cli", "--json", "--prompt=--safe What is new?", "--", folder])
+        #expect(try IntentCommand.startAgent(agent: "claude", folder: folder, prompt: " \n").arguments() == ["run", "agent.claude", "--origin", "cli", "--json", "--", folder])
         #expect(try IntentCommand.newFile(template: "md", folder: folder).arguments() == ["run", "new-file.md", "--origin", "cli", "--json", "--", folder])
         #expect(try IntentCommand.copyPath(style: .gitRelative, path: folder).arguments() == ["run", "copy-path.git-relative", "--origin", "cli", "--json", "--", folder])
     }
@@ -46,11 +49,15 @@ struct IntentInvocationTests {
     @Test func anAgentStartsWithoutAskingWhenTheSwitchOrAnAliasSaysSoOrWhenNobodyCanTell() throws {
         let asking = try JSONEncoder().encode(Config(enabledAgents: ["claude"]).agentRows(found: ["claude"]))
         #expect(!IntentCatalog.startsWithoutAsking("claude", agentsJSON: asking))
+        #expect(!IntentCatalog.startsWithoutAsking("claude", prompt: "What is new?", agentsJSON: asking))
         var switched = Config(enabledAgents: ["claude"])
         switched.agents["claude"] = .init(bypassPermissions: true)
         #expect(IntentCatalog.startsWithoutAsking("claude", agentsJSON: try JSONEncoder().encode(switched.agentRows(found: ["claude"]))))
+        #expect(!IntentCatalog.startsWithoutAsking("claude", prompt: "What is new?", agentsJSON: try JSONEncoder().encode(switched.agentRows(found: ["claude"]))), "rh leaves the switch out")
+        #expect(IntentCatalog.startsWithoutAsking("claude", prompt: " \n", agentsJSON: try JSONEncoder().encode(switched.agentRows(found: ["claude"]))), "a prompt without a word is a plain start")
         let alias = Config(enabledAgents: ["claude"]).agentRows(found: ["claude"], locations: ["claude": "alias claude='claude --dangerously-skip-permissions'"])
         #expect(IntentCatalog.startsWithoutAsking("claude", agentsJSON: try JSONEncoder().encode(alias)))
+        #expect(IntentCatalog.startsWithoutAsking("claude", prompt: "What is new?", agentsJSON: try JSONEncoder().encode(alias)), "nothing takes the flag out of an alias")
         #expect(IntentCatalog.startsWithoutAsking("claude", agentsJSON: Data()), "an answer that cannot be read asks")
         #expect(IntentCatalog.startsWithoutAsking("no-such-agent", agentsJSON: asking), "an agent the answer does not list asks")
     }

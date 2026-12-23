@@ -6,7 +6,8 @@ import RightHereCore
 /// a `--` for paths, so no text of the person's is ever parsed by a shell or read as an option.
 public enum IntentCommand: Sendable, Equatable {
     case openTerminal(folder: String)
-    case startAgent(agent: String, folder: String)
+    /// - Parameter prompt: What the agent is asked, in the words of whoever made the shortcut.
+    case startAgent(agent: String, folder: String, prompt: String? = nil)
     case newFile(template: String, folder: String)
     case copyPath(style: PathStyle, path: String)
 
@@ -31,8 +32,9 @@ public enum IntentCommand: Sendable, Equatable {
         switch self {
         case .openTerminal(let folder):
             return try Self.run("open.terminal", path: folder, options: options)
-        case .startAgent(let agent, let folder):
-            return try Self.run("agent." + Self.word(agent), path: folder, options: options)
+        case .startAgent(let agent, let folder, let prompt):
+            // One argument with its option, so that no text is an option of its own.
+            return try Self.run("agent." + Self.word(agent), path: folder, options: options + (Self.request(prompt).map { ["--prompt=" + $0] } ?? []))
         case .newFile(let template, let folder):
             return try Self.run("new-file." + Self.word(template), path: folder, options: options)
         case .copyPath(let style, let path):
@@ -40,10 +42,16 @@ public enum IntentCommand: Sendable, Equatable {
         }
     }
 
+    /// What an agent is asked, as one line: the text an earlier action of the shortcut made can have line breaks. Nil without a word in it, and the agent then
+    /// starts plain. `IntentCatalog.startsWithoutAsking` reads the prompt here too, since a plain start is the one that can go without permission prompts.
+    static func request(_ prompt: String?) -> String? {
+        prompt.map(AgentRequest.line).flatMap { $0.isEmpty ? nil : $0 }
+    }
+
     /// The folder an intent acts in, for the three that take one; Copy Path takes a file as well.
     public var folder: String? {
         switch self {
-        case .openTerminal(let folder), .startAgent(_, let folder), .newFile(_, let folder): folder
+        case .openTerminal(let folder), .startAgent(_, let folder, _), .newFile(_, let folder): folder
         case .copyPath: nil
         }
     }
@@ -106,9 +114,10 @@ public enum IntentCatalog {
     /// Whether `rh agents --json` says the agent starts without asking: the config switches its permission prompts off, or the alias its command is in the login
     /// shell adds the flag that does. An answer that cannot be read, or that does not list the agent, is taken as yes: the question it leads to costs a click, and
     /// its absence an agent that does whatever the folder it starts in tells it.
-    public static func startsWithoutAsking(_ agent: String, agentsJSON data: Data) -> Bool {
+    /// - Parameter prompt: The prompt of the action. With a request `rh` leaves the config's switch out; the flag of an alias it cannot (ADR 0051).
+    public static func startsWithoutAsking(_ agent: String, prompt: String? = nil, agentsJSON data: Data) -> Bool {
         guard let rows = try? JSONDecoder().decode([AgentRow].self, from: data), let row = rows.first(where: { $0.id == agent }) else { return true }
-        return row.bypassPermissions || row.bypassArgumentFromAlias != nil
+        return (row.bypassPermissions && IntentCommand.request(prompt) == nil) || row.bypassArgumentFromAlias != nil
     }
 
     /// Whether `rh pins --json` lists `path`: a folder the person pinned is one they chose to work in. Compared as written but for a slash at the end, and never

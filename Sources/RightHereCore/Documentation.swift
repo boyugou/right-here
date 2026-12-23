@@ -80,6 +80,12 @@ public enum Documentation {
       prompt contains the names of the files.
     - `--arg <argument>` adds one argument after the command of the agent. You can repeat it. It works for an agent
       or a preset.
+    - `--prompt <text>` starts an agent with what you ask, in your own words, about the items you name:
+      `rh run agent.claude --prompt "Compare these" a.md b.md`. The agent gets the text and an `@` mention of each item,
+      50 at most, and starts at once. It is for an agent in a terminal (`agent.<id>`, `agent.<id>@<terminal>`), and it
+      keeps the permission prompts on, as a preset does.
+      - The text is one line without a backslash, and does not start with a dash.
+      - Braces are plain text. The placeholders of a preset (`{files}`) mean nothing here.
 
     ## Pinned and recent folders
 

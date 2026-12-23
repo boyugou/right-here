@@ -108,7 +108,7 @@ enough.
 
 The doctor formats the relative time of the last action ("5 minutes ago") when it runs, in the locale of the process.
 
-## 4. Agent prompt presets (0012)
+## 4. Agent prompt presets and requests (0012, 0051)
 
 CI chooses Review for one file in the real Finder of macOS 15 and 26, and looks that the prompt names it. It also looks that a folder has no Agent
 Presets ([ADR 0044](../decisions/0044-the-real-finder-in-ci.md)). What is left needs a real agent:
@@ -116,6 +116,14 @@ Presets ([ADR 0044](../decisions/0044-the-real-finder-in-ci.md)). What is left n
 1. Select two files in a project folder and choose Review. The agent has the prompt already sent, and it names both files as `@` mentions.
 2. Use a file with a space and an apostrophe in its name. It arrives as a single mention.
 3. Select a folder and a file together. The Agent Presets are there, and the prompt names the file.
+
+CI types a request in the action panel for one file, and looks that a stand-in for the agent gets it. What is left needs a person:
+
+1. Select three files, press ⇧⌘L and type a request of two or three lines with your usual input method. The field grows, and the last action rows make room.
+   Return while a character is being composed sends nothing.
+2. Press Return. The agent works on the three files, and it asks before it changes one.
+3. Paste a text with a backslash and press Return. The panel stays, says why, and still has the text.
+4. In Shortcuts, give Start AI Agent a prompt that an earlier action made. The agent gets it as one line.
 
 ## 5. The menu preview in the setup window
 

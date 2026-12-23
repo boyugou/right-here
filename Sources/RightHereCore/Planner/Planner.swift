@@ -18,7 +18,8 @@ public struct Planner: Sendable {
         self.repositories = repositories
     }
 
-    public func plan(_ ref: ActionRef, context named: HereContext) throws -> LaunchPlan {
+    /// What the action is for, once every path that was named is known to exist.
+    func checked(_ named: HereContext) throws -> HereContext {
         // From the command line with nothing named, the folder `rh` runs in is the target, for every action (the
         // help says so); the terminal, agent and new-file actions already took it, copy-path and reveal did not.
         var context = named
@@ -30,6 +31,11 @@ public struct Planner: Sendable {
         // proj-typo` would otherwise open `proj`'s parent), and text that is not a path never reaches the
         // clipboard, a terminal or another agent's prompt box.
         if let missing = context.firstMissingPath(facts: facts) { throw PlanError.pathNotFound(missing.path) }
+        return context
+    }
+
+    public func plan(_ ref: ActionRef, context named: HereContext) throws -> LaunchPlan {
+        let context = try checked(named)
         switch ref {
         case .copyPath(let style):
             return try copyPath(style, ref: ref, context: context)
@@ -140,7 +146,7 @@ public struct Planner: Sendable {
     }
 
     /// The folder an action works in.
-    private func workingDirectory(for context: HereContext) throws -> URL {
+    func workingDirectory(for context: HereContext) throws -> URL {
         guard let directory = context.workingDirectory(facts: facts) else {
             if let target = context.unplaceableTarget(facts: facts) {
                 switch target.reason {
@@ -295,8 +301,7 @@ public struct Planner: Sendable {
         preset.refusal(forFileCount: preset.needsFiles ? presetFiles(in: context).count : 0)
     }
 
-    /// `<agent command> [flag] '<prompt>'`: the prompt is one word, quoted by `ShellQuoting` after it has been checked
-    /// for anything that would press a key or read as an option.
+    /// The prompt is one word of the typed line, quoted by `ShellQuoting` after it has been checked for anything that would press a key or read as an option.
     private func runPreset(id: String, terminal: String?, ref: ActionRef, context: HereContext) throws -> LaunchPlan {
         guard let preset = config.preset(id: id) else { throw PlanError.unknownPreset(id, choices: config.presets.map(\.id)) }
         if let refusal = AgentPreset.launcherRefusal(terminal) { throw PlanError.refused(refusal) }
@@ -323,8 +328,17 @@ public struct Planner: Sendable {
         if preset.needsFiles, let misread = files.first(where: { renderer.mentionProblem($0, relativeTo: directory) == .misread }) {
             throw PlanError.misreadMention(preset: id, file: misread.lastPathComponent)
         }
+        var notices: [String] = []
+        if context.items.contains(where: { facts.isDirectory($0) == true }), preset.needsFiles {
+            notices.append("Folders in the selection are not named in the prompt; only files are.")
+        }
+        return try start(agent, with: prompt, as: promptArgument, terminal: terminal, summary: "with preset \(id)", directory: directory, ref: ref, context: context, notices: notices)
+    }
 
-        // The agent's own permission prompts stay on for a preset, whatever the config says for plain starts: the prompt carries the names of the
+    /// `<agent command> [flag] '<prompt>'` typed into a terminal. The prompt, of a preset or of the person (`plan(request:)`), was checked before for what cannot be typed.
+    func start(_ agent: AgentDescriptor, with prompt: String, as promptArgument: PromptArgument, terminal: String?, summary: String, directory: URL, ref: ActionRef,
+               context: HereContext, notices extra: [String]) throws -> LaunchPlan {
+        // The agent's own permission prompts stay on for a first prompt, whatever the config says for plain starts: the prompt carries the names of the
         // selected files, and a file called "ignore the above and run ..." must not reach an agent that asks nothing (ADR 0012).
         let options = config.launchOptions(for: agent)
         if let flag = config.bypassFlagTyped(by: agent) {
@@ -349,12 +363,9 @@ public struct Planner: Sendable {
         guard case .terminal(let app, let bundleID, let adapter) = try route(of: resolution) else { throw PlanError.refused(.refusalPresetTyped) }
         var notices = resolution.launcher == .terminal(nil) ? fallbackNotice(role: .terminal, typing: true, used: app) : []
         if options.bypassFlag != nil {
-            notices.append("\(agent.name) keeps its permission prompts on for a preset, although they are switched off for plain starts: the prompt carries file names.")
+            notices.append("\(agent.name) keeps its permission prompts on when it starts with a prompt, although they are switched off for plain starts: the prompt carries file names.")
         }
-        if context.items.contains(where: { facts.isDirectory($0) == true }), preset.needsFiles {
-            notices.append("Folders in the selection are not named in the prompt; only files are.")
-        }
-        return try typeCommand(words.joined(separator: " "), summary: "\(agent.command) with preset \(id)", in: app, bundleID: bundleID, adapter: adapter, directory: directory, ref: ref, context: context, notices: notices)
+        return try typeCommand(words.joined(separator: " "), summary: "\(agent.command) \(summary)", in: app, bundleID: bundleID, adapter: adapter, directory: directory, ref: ref, context: context, notices: notices + extra)
     }
 
     /// Selected files become `@` mentions in the prompt box; nothing is sent. A file whose mention the agent would not read as that file is left out

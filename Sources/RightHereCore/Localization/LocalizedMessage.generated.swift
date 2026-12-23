@@ -1061,6 +1061,10 @@ extension LocalizedMessage {
     public static func menuOpenIn(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.menuOpenIn, [argument1]) }
     /// untitled
     public static var newFileBaseName: LocalizedMessage { LocalizedMessage(.newFileBaseName) }
+    /// Ask %@
+    public static func panelAskAgent(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.panelAskAgent, [argument1]) }
+    /// The agent starts in your terminal and works on what is named below.
+    public static var panelAskNote: LocalizedMessage { LocalizedMessage(.panelAskNote) }
     /// Waiting for Finder…
     public static var panelAsking: LocalizedMessage { LocalizedMessage(.panelAsking) }
     /// Finder did not answer
@@ -1073,6 +1077,8 @@ extension LocalizedMessage {
     public static var panelNoMatch: LocalizedMessage { LocalizedMessage(.panelNoMatch) }
     /// Search actions
     public static var panelSearch: LocalizedMessage { LocalizedMessage(.panelSearch) }
+    /// Search actions or ask %@
+    public static func panelSearchOrAsk(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.panelSearchOrAsk, [argument1]) }
     /// Explain
     public static var presetExplain: LocalizedMessage { LocalizedMessage(.presetExplain) }
     /// Review
@@ -1217,6 +1223,14 @@ extension LocalizedMessage {
     public static func refusalRepositoryUnreadableRemote(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.refusalRepositoryUnreadableRemote, [argument1]) }
     /// Remote "%@" is the wiki of a repository: Right Here makes links to the files of a repository, not to the pages of a wiki.
     public static func refusalRepositoryWiki(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.refusalRepositoryWiki, [argument1]) }
+    /// %@ cannot be named in a request to an agent.
+    public static func refusalRequestItemName(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.refusalRequestItemName, [argument1]) }
+    /// The command or the arguments of %@ may switch its permission prompts off. A request to an agent keeps them on, because it carries file names. Take the option out of the command, or ask another agent.
+    public static func refusalRequestPermissions(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.refusalRequestPermissions, [argument1]) }
+    /// This request cannot be typed into a terminal.
+    public static var refusalRequestPrompt: LocalizedMessage { LocalizedMessage(.refusalRequestPrompt) }
+    /// Too many items are selected: %1$@. A request to an agent names at most %2$@.
+    public static func refusalRequestTooManyItems(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.refusalRequestTooManyItems, [argument1, argument2]) }
     /// Step %1$@ (%2$@) failed: %3$@
     public static func refusalStepFailed(_ argument1: String, _ argument2: String, _ argument3: String) -> LocalizedMessage { LocalizedMessage(.refusalStepFailed, [argument1, argument2, argument3]) }
     /// A %@ in the config replaces the built-in ones.

@@ -230,7 +230,7 @@ repository.copy-link         repository.open-page
 the grammar. Agents come with variants (`agent.claude.continue`, `agent.codex.last`) and launchers: a
 terminal id, `default`, `link` (the agent's own deep link) or `desktop` (its desktop app). A preset
 (`preset.review`, config `[[preset]]`) sends a prompt template filled in from the selection to its agent as the
-first argument ([0012](decisions/0012-agent-presets.md)).
+first argument ([0012](decisions/0012-agent-presets.md)). `--prompt` does the same with the person's own words ([0051](decisions/0051-ask-an-agent-from-the-panel.md)).
 
 ## 7. Menu
 
@@ -277,6 +277,10 @@ name of the submenu or in the action's id, which is English in every language; t
 of words that follow each other, the middle of a word, the sound of a title in another script and the submenu. For letters that had another row chosen before, that row
 is first (`PanelMemory`, in `panel.json` beside the config, [0050](decisions/0050-the-panel-finds-what-a-person-means.md)). `PanelModel` holds the state: the list is there and can be typed in before Finder
 has said what is selected, and an action that is chosen in that time waits for the answer. It runs through `rh run --alert`, as a click does.
+
+A text that fits no action can be sent to an agent, with the selected items ([0051](decisions/0051-ask-an-agent-from-the-panel.md)). The rows are then the agents
+of `ActionRegistry.agentsToAsk`. `Planner.plan(request:to:in:context:)` makes the plan twice: in the panel, which shows a refusal and keeps the text, and in
+`rh run --prompt`, which runs it.
 
 Setup registers the panel with Launch Services (`PanelRegistration`); the doctor says whether macOS knows it and which key opens it.
 
@@ -340,7 +344,8 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    a redirection, an assignment or a wrapper before the program, another case), is not started by one; a command whose words depend on something that is not in it (`$x`, `$(…)`, `{a,b}`, a quote that is never closed, an escape of `$'…'` that bash and zsh read differently, a NUL) is refused for a
    preset as well, since the flag may be behind it; the reading is compared with what `/bin/zsh` and `/bin/bash` make of a thousand generated lines (`ShellWordsRealShellTests`). Presets
    are sent when the agent starts, and a file name becomes part of the instruction the agent reads, so they are for
-   folders the person trusts; the built-ins are read-only only in their wording.
+   folders the person trusts; the built-ins are read-only only in their wording. What a person asks in the panel or with `--prompt` ([0051](decisions/0051-ask-an-agent-from-the-panel.md))
+   goes through the same checks and the same typed line, and the agent keeps its permission prompts there too.
 3. The sandbox stays on for the extension. What it cannot do is done by `rh` through the runner script,
    which only the user can install and which passes on only the shapes the extension sends (`run --alert <action>
    --origin <origin> [--container <folder>] -- <items>` and the two probes) and builds the command from the parts it
@@ -425,7 +430,8 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    (including unknown keys and wrong field types) before mutation, and refuse an encoded write above the readable limit. The window,
    CLI and MCP report a failed read instead of presenting an empty list; see [0034](decisions/0034-reconcile-the-window-on-current-main.md).
 13. Shortcuts runs an app's actions without asking, so Start AI Agent asks before an agent that starts without asking starts in a
-   folder the person did not pin; see [0030](decisions/0030-saved-folders-for-shortcuts.md).
+   folder the person did not pin; see [0030](decisions/0030-saved-folders-for-shortcuts.md). With a prompt the switch of the config does not
+   count, since `rh` leaves it out of such a start ([0051](decisions/0051-ask-an-agent-from-the-panel.md)). The flag of an alias still does.
 14. Right Here connects to one place, GitHub, and only after the person said yes (`updates.check`) or asked at that moment. An assistant
    can propose that setting and not make it, and a pull from the sync folder that brings it waits for a yes. The request names no account, no version and no Mac. An answer is not trusted: the version in
    it must be three numbers, every address is made from it, and a redirect is followed only over HTTPS to a host of GitHub. A downloaded

@@ -9,6 +9,7 @@ extension Localizer {
     func agentVariantIn(_ agent: String, _ variant: String, terminal: String) -> String { render(.menuAgentVariantIn(agent, variant, terminal), isolatingValues: isolatesNames) }
     func agentDesktop(_ agent: String) -> String { render(.menuAgentDesktop(agent), isolatingValues: isolatesNames) }
     func agentLink(_ agent: String) -> String { render(.menuAgentLink(agent), isolatingValues: isolatesNames) }
+    func askAgent(_ agent: String) -> String { render(.panelAskAgent(agent), isolatingValues: isolatesNames) }
     func newFile(_ templateTitle: String) -> String { render(.menuNewFile(templateTitle), isolatingValues: isolatesNames) }
 
     var newFileGroup: String { string(.groupNewFile) }

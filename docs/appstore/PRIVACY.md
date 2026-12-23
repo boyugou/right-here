@@ -59,7 +59,8 @@ Right Here does not read the contents of your files.
   this file.
 - What you chose in the action panel of the direct edition when it was not the first row: the letters you typed and the name of the action, up to 50
   of them, in a small file `panel.json` next to the settings file. It puts that row first the next time. Only your user account can read
-  the file, config sync does not copy it, and you can delete it at any time.
+  the file, config sync does not copy it, and you can delete it at any time. What you ask an AI agent in the panel is not stored: Right Here
+  hands it to the agent in your terminal, whose shell may keep it in its history like any other command.
 - A small local log of recent actions and failures at `~/Library/Logs/right-here/rh.log`. It stays on your Mac, is
   never sent anywhere, and you can delete it at any time. Its size is limited and old entries are rotated out.
 

@@ -98570,6 +98570,378 @@
         }
       }
     },
+    "panel.askAgent": {
+      "comment": "A row in the action panel, shown when what was typed is no action. %@ is the name of an AI agent, such as Claude Code. Choosing the row starts the agent with the typed words as its first message: a question or a task.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اطلب من %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@-কে জিজ্ঞাসা করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ fragen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ερώτηση: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pedir a %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "از %@ بخواهید"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Demander à %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "לבקש מ־%@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ से पूछें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tanya %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiedi a %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@に依頼"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@에 요청"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ला विचारा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tanya %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Vraag het %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zapytaj: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pedir a %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Întrebați %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Спросить %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ இடம் கேள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ను అడగండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ถาม %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Şuna sor: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Запитати %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "‏%@ سے پوچھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hỏi %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "交给 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "交給 %@"
+          }
+        }
+      }
+    },
+    "panel.askNote": {
+      "comment": "One quiet sentence in the action panel below the rows 'Ask Claude Code', 'Ask Codex'. The last line of the panel, below it, names the selected file, files or folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "يبدأ الوكيل في الوحدة الطرفية لديك ويعمل على ما هو مذكور أدناه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এজেন্ট আপনার টার্মিনালে শুরু হয় এবং নিচে উল্লেখ করা আইটেম নিয়ে কাজ করে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Agent startet in deinem Terminal und arbeitet mit dem, was unten genannt ist."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ο πράκτορας ξεκινά στο τερματικό σας και εργάζεται με όσα αναφέρονται παρακάτω."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent starts in your terminal and works on what is named below."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "El agente se inicia en tu terminal y trabaja con lo que se indica abajo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عامل در ترمینال شما شروع می‌شود و روی آنچه در پایین آمده کار می‌کند."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’agent démarre dans votre terminal et travaille sur ce qui est indiqué ci-dessous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "הסוכן מופעל במסוף שלך ועובד על מה שמצוין למטה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एजेंट आपके टर्मिनल में शुरू होता है और नीचे बताए गए आइटम पर काम करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agen dimulai di terminal Anda dan mengerjakan yang disebutkan di bawah."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "L’agente si avvia nel tuo terminale e lavora su ciò che è indicato sotto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "エージェントはターミナルで起動し、下に表示されている項目を扱います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "에이전트가 터미널에서 시작되어 아래에 표시된 항목을 다룹니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एजंट तुमच्या टर्मिनलमध्ये सुरू होतो आणि खाली दिलेल्या गोष्टींवर काम करतो."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ejen bermula dalam terminal anda dan mengerjakan apa yang dinamakan di bawah."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De agent start in je terminal en werkt aan wat hieronder staat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agent uruchomi się w terminalu i zajmie się tym, co podano poniżej."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O agente é iniciado no seu terminal e trabalha no que está indicado abaixo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Agentul pornește în terminalul dvs. și lucrează cu ceea ce este indicat mai jos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Агент запустится в вашем терминале и займётся тем, что указано ниже."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "முகவர் உங்கள் டெர்மினலில் தொடங்கி, கீழே குறிப்பிடப்பட்டுள்ளவற்றில் வேலை செய்யும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ఏజెంట్ మీ టెర్మినల్‌లో ప్రారంభమై, కింద పేర్కొన్న వాటిపై పని చేస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เอเจนต์จะเริ่มในเทอร์มินัลของคุณและทำงานกับสิ่งที่ระบุด้านล่าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ajan terminalinizde başlar ve aşağıda adı geçen öğeler üzerinde çalışır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Агент запуститься у вашому терміналі й працюватиме з тим, що вказано нижче."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ایجنٹ آپ کے ٹرمینل میں شروع ہوتا ہے اور نیچے بتائی گئی چیزوں پر کام کرتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tác tử khởi chạy trong terminal của bạn và làm việc với những gì được nêu bên dưới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "智能体会在你的终端中启动，处理下方所示的项目。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "代理程式會在你的終端機中啟動，處理下方所示的項目。"
+          }
+        }
+      }
+    },
     "panel.asking": {
       "comment": "Shown with a spinner at the foot of the action panel while Finder's answer takes long, most often because macOS is asking for permission.",
       "extractionState": "manual",
@@ -99682,6 +100054,192 @@
           "stringUnit": {
             "state": "translated",
             "value": "搜尋動作"
+          }
+        }
+      }
+    },
+    "panel.searchOrAsk": {
+      "comment": "Placeholder and accessibility label of the search field in the action panel. %@ is the name of an AI agent, such as Claude Code: a sentence that is no action is sent to it.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ابحث عن إجراء أو اطلب من %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "অ্যাকশন খুঁজুন বা %@-কে জিজ্ঞাসা করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Aktionen suchen oder %@ fragen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Αναζητήστε ενέργειες ή ρωτήστε: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search actions or ask %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar acciones o pedir algo a %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "کنشی را جستجو کنید یا از %@ بخواهید"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Rechercher une action ou demander à %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "חיפוש פעולות או בקשה מ־%@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "क्रिया खोजें या %@ से पूछें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cari tindakan atau tanya %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerca azioni o chiedi a %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アクションを検索、または%@に依頼"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "동작 검색 또는 %@에 요청"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "क्रिया शोधा किंवा %@ ला विचारा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cari tindakan atau tanya %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zoek taken of vraag het %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Szukaj czynności lub zapytaj: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Buscar ações ou pedir algo a %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Căutați acțiuni sau întrebați %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Найти действие или спросить %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "செயல்களைத் தேடு அல்லது %@ இடம் கேள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "చర్యలను వెతకండి లేదా %@ను అడగండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ค้นหาการทำงานหรือถาม %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Eylem arayın veya şuna sorun: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Знайти дію або запитати %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ایکشن تلاش کریں یا %@ سے پوچھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tìm tác vụ hoặc hỏi %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "搜索操作，或告诉 %@ 要做什么"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "搜尋動作，或告訴 %@ 要做什麼"
           }
         }
       }
@@ -113074,6 +113632,750 @@
           "stringUnit": {
             "state": "translated",
             "value": "遠端儲存庫「%@」是某個儲存庫的 Wiki：Right Here 產生的是儲存庫中檔案的連結，而不是 Wiki 頁面的連結。"
+          }
+        }
+      }
+    },
+    "refusal.request.itemName": {
+      "comment": "Why an AI agent was not started with the words that the person typed. %@ is the name of a selected file or folder, quoted. One of the refusal.name.* sentences follows and says why.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن ذكر %@ في طلب موجّه إلى وكيل."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এজেন্টের কাছে পাঠানো অনুরোধে %@-এর নাম উল্লেখ করা যায় না।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ kann in einer Anfrage an einen Agenten nicht genannt werden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Το στοιχείο %@ δεν μπορεί να αναφερθεί σε αίτημα προς πράκτορα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cannot be named in a request to an agent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ no se puede nombrar en una petición a un agente."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "نام %@ را نمی‌توان در درخواست از عامل آورد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ne peut pas être nommé dans une demande à un agent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אי אפשר לציין את %@ בבקשה לסוכן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एजेंट को दिए अनुरोध में %@ का नाम नहीं लिया जा सकता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ tidak dapat disebut dalam permintaan kepada agen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ non può essere nominato in una richiesta a un agente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@の名前は、エージェントへの依頼に含めることができません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 항목의 이름은 에이전트 요청에 넣을 수 없습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "एजंटला दिलेल्या विनंतीमध्ये %@ चे नाव देता येत नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ tidak boleh dinamakan dalam permintaan kepada ejen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ kan niet worden genoemd in een verzoek aan een agent."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elementu %@ nie można wymienić w prośbie do agenta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ não pode ser citado em um pedido a um agente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ nu poate fi numit într-o solicitare către un agent."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Объект %@ нельзя упомянуть в запросе к агенту."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "முகவருக்கான கோரிக்கையில் %@ என்ற உருப்படியைக் குறிப்பிட முடியாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ఏజెంట్‌కు పంపే అభ్యర్థనలో %@ అంశాన్ని పేర్కొనలేము."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ระบุ %@ ในคำขอถึงเอเจนต์ไม่ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ öğesinin adı bir ajana gönderilen isteğe yazılamaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Елемент %@ не можна назвати в запиті до агента."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ایجنٹ کو دی گئی درخواست میں %@ کا نام نہیں لیا جا سکتا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Không thể ghi tên %@ vào yêu cầu gửi tác tử."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "无法在给智能体的请求中写入 %@ 的名称。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "無法在給代理程式的請求中寫入 %@ 的名稱。"
+          }
+        }
+      }
+    },
+    "refusal.request.permissions": {
+      "comment": "Why an AI agent was not started with the words that the person typed. %@ is the agent's name. Permission prompts: the agent asks before it changes a file or runs a command.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "قد يوقف أمر %@ أو وسيطاته طلبات الإذن الخاصة به. عند توجيه طلب إلى وكيل تبقى طلبات الإذن مفعّلة لأن النص يحمل أسماء ملفات. أزل هذا الخيار من الأمر، أو اطلب من وكيل آخر."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@-এর কমান্ড বা আর্গুমেন্ট অনুমতি চাওয়ার প্রশ্ন বন্ধ করে দিতে পারে। এজেন্টকে অনুরোধ পাঠালে এই প্রশ্ন চালু থাকে, কারণ অনুরোধে ফাইলের নাম থাকে। কমান্ড থেকে বিকল্পটি সরিয়ে দিন অথবা অন্য এজেন্টকে জিজ্ঞাসা করুন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Der Befehl oder die Argumente von %@ schalten möglicherweise die Berechtigungsabfragen ab. Bei einer Anfrage bleiben sie eingeschaltet, weil sie Dateinamen enthält. Entferne die Option aus dem Befehl oder frage einen anderen Agenten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Η εντολή ή τα ορίσματα του %@ ίσως απενεργοποιούν τις ερωτήσεις άδειας. Σε ένα αίτημα προς πράκτορα παραμένουν ενεργές, επειδή περιέχει ονόματα αρχείων. Αφαιρέστε την επιλογή από την εντολή ή ρωτήστε άλλον πράκτορα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The command or the arguments of %@ may switch its permission prompts off. A request to an agent keeps them on, because it carries file names. Take the option out of the command, or ask another agent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Es posible que el comando o los argumentos de %@ desactiven sus solicitudes de permiso. En una petición a un agente siguen activadas, porque contiene nombres de archivos. Quita la opción del comando o pídeselo a otro agente."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ممکن است فرمان یا آرگومان‌های %@ پرسش‌های مجوز آن را خاموش کند. هنگام درخواست از عامل، این پرسش‌ها روشن می‌مانند، چون متن شامل نام فایل‌هاست. آن گزینه را از فرمان بردارید یا از عامل دیگری بخواهید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "La commande ou les arguments de %@ désactivent peut-être ses demandes d’autorisation. Avec une demande à un agent, elles restent activées, car celle-ci contient des noms de fichiers. Retirez l’option de la commande ou adressez-vous à un autre agent."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ייתכן שהפקודה או הארגומנטים של %@ מכבים את בקשות ההרשאה שלו. בבקשה לסוכן הן נשארות פעילות, כי היא מכילה שמות קבצים. אפשר להסיר את האפשרות מהפקודה או לבקש מסוכן אחר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ का कमांड या उसके आर्ग्युमेंट अनुमति के सवाल बंद कर सकते हैं। एजेंट को अनुरोध देने पर ये सवाल चालू रहते हैं, क्योंकि अनुरोध में फ़ाइलों के नाम होते हैं। कमांड से वह विकल्प हटाएँ या किसी दूसरे एजेंट से पूछें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Perintah atau argumen %@ mungkin mematikan permintaan izinnya. Saat agen diberi permintaan, permintaan izin tetap aktif karena teksnya memuat nama file. Hapus opsi itu dari perintah, atau tanya agen lain."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Il comando o gli argomenti di %@ potrebbero disattivare le sue richieste di autorizzazione. In una richiesta a un agente restano attive, perché contiene nomi di file. Togli l’opzione dal comando o chiedi a un altro agente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@のコマンドまたは引数が、許可の確認をオフにする可能性があります。依頼にはファイル名が含まれるため、許可の確認はオンのままにします。コマンドからそのオプションを外すか、別のエージェントに依頼してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@의 명령이나 인수가 권한 확인을 끌 수 있습니다. 요청에는 파일 이름이 포함되므로 권한 확인을 켜 둡니다. 명령에서 해당 옵션을 빼거나 다른 에이전트에 요청하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ची कमांड किंवा अर्ग्युमेंट परवानगीचे प्रश्न बंद करू शकतात. एजंटला विनंती देताना हे प्रश्न चालू राहतात, कारण विनंतीमध्ये फाइलची नावे असतात. कमांडमधून तो पर्याय काढा किंवा दुसऱ्या एजंटला विचारा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Perintah atau argumen %@ mungkin mematikan gesaan kebenarannya. Apabila ejen diberi permintaan, gesaan itu kekal hidup kerana teksnya mengandungi nama fail. Buang pilihan itu daripada perintah, atau tanya ejen lain."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "De opdracht of de argumenten van %@ schakelen mogelijk de toestemmingsvragen uit. Bij een verzoek aan een agent blijven die aan, omdat er bestandsnamen in staan. Haal de optie uit de opdracht of vraag het een andere agent."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Polecenie lub argumenty agenta %@ mogą wyłączać jego pytania o zgodę. Przy prośbie do agenta pozostają one włączone, ponieważ zawiera ona nazwy plików. Usuń tę opcję z polecenia albo zapytaj innego agenta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O comando ou os argumentos de %@ podem desativar os pedidos de permissão. Em um pedido a um agente, eles continuam ativados, porque o texto contém nomes de arquivos. Tire a opção do comando ou peça a outro agente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Comanda sau argumentele agentului %@ pot dezactiva întrebările sale de permisiune. La o solicitare către un agent acestea rămân activate, deoarece conține nume de fișiere. Scoateți opțiunea din comandă sau întrebați alt agent."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Команда или аргументы %@ могут отключать запросы разрешений. При запросе к агенту они остаются включёнными, потому что в нём есть имена файлов. Уберите этот параметр из команды или обратитесь к другому агенту."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ இன் கட்டளை அல்லது அளவுருக்கள் அனுமதிக் கேள்விகளை நிறுத்தக்கூடும். முகவருக்குக் கோரிக்கை அனுப்பும்போது அவை இயக்கத்திலேயே இருக்கும், ஏனெனில் அதில் கோப்புப் பெயர்கள் உள்ளன. கட்டளையிலிருந்து அந்த விருப்பத்தை நீக்குங்கள் அல்லது வேறு முகவரிடம் கேளுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ కమాండ్ లేదా ఆర్గ్యుమెంట్‌లు అనుమతి ప్రశ్నలను ఆపివేయవచ్చు. ఏజెంట్‌కు అభ్యర్థన పంపినప్పుడు అవి ఆన్‌లోనే ఉంటాయి, ఎందుకంటే అభ్యర్థనలో ఫైళ్ల పేర్లు ఉంటాయి. కమాండ్ నుండి ఆ ఎంపికను తీసివేయండి లేదా మరో ఏజెంట్‌ను అడగండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "คำสั่งหรืออาร์กิวเมนต์ของ %@ อาจปิดการถามสิทธิ์ เมื่อส่งคำขอถึงเอเจนต์ การถามสิทธิ์จะยังเปิดอยู่ เพราะคำขอมีชื่อไฟล์ ให้นำตัวเลือกนั้นออกจากคำสั่ง หรือถามเอเจนต์อื่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ komutu veya argümanları izin sorularını kapatıyor olabilir. Bir ajana istek gönderildiğinde bu sorular açık kalır, çünkü istek dosya adları içerir. Seçeneği komuttan çıkarın veya başka bir ajana sorun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Команда або аргументи %@ можуть вимикати запити дозволів. Під час запиту до агента вони залишаються ввімкненими, бо він містить імена файлів. Приберіть цей параметр із команди або зверніться до іншого агента."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ممکن ہے %@ کی کمانڈ یا اس کے آرگیومنٹس اجازت کے سوالات بند کر دیں۔ ایجنٹ کو درخواست دیتے وقت یہ سوالات آن رہتے ہیں، کیونکہ درخواست میں فائلوں کے نام ہوتے ہیں۔ کمانڈ سے وہ آپشن ہٹا دیں یا کسی دوسرے ایجنٹ سے پوچھیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Lệnh hoặc đối số của %@ có thể tắt lời hỏi quyền. Khi gửi yêu cầu cho tác tử, lời hỏi quyền vẫn bật vì yêu cầu có chứa tên tệp. Hãy bỏ tùy chọn đó khỏi lệnh hoặc hỏi tác tử khác."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 的命令或参数可能会关闭其权限提示。向智能体提出请求时，权限提示会保持开启，因为请求中包含文件名。请从命令中去掉该选项，或交给其他智能体。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 的指令或參數可能會關閉其權限提示。向代理程式提出請求時，權限提示會保持開啟，因為請求中包含檔案名稱。請從指令中移除該選項，或交給其他代理程式。"
+          }
+        }
+      }
+    },
+    "refusal.request.prompt": {
+      "comment": "Why an AI agent was not started with the words that the person typed in the action panel or gave to a shortcut. One of the refusal.prompt.* sentences follows and says why.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يمكن كتابة هذا الطلب في وحدة طرفية."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "এই অনুরোধ টার্মিনালে টাইপ করা যায় না।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Diese Anfrage kann nicht in ein Terminal eingegeben werden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Αυτό το αίτημα δεν μπορεί να πληκτρολογηθεί σε τερματικό."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request cannot be typed into a terminal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Esta petición no se puede escribir en una terminal."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "این درخواست را نمی‌توان در ترمینال تایپ کرد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cette demande ne peut pas être saisie dans un terminal."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "אי אפשר להקליד את הבקשה הזאת במסוף."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "यह अनुरोध टर्मिनल में टाइप नहीं किया जा सकता।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permintaan ini tidak dapat diketik ke terminal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Questa richiesta non può essere digitata in un terminale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "この依頼はターミナルに入力できません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "이 요청은 터미널에 입력할 수 없습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ही विनंती टर्मिनलमध्ये टाइप करता येत नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Permintaan ini tidak boleh ditaip ke dalam terminal."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dit verzoek kan niet in een terminal worden getypt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tej prośby nie można wpisać do terminala."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Este pedido não pode ser digitado em um terminal."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Această solicitare nu poate fi tastată într-un terminal."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Этот запрос нельзя ввести в терминал."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "இந்தக் கோரிக்கையை டெர்மினலில் தட்டச்சு செய்ய முடியாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ఈ అభ్యర్థనను టెర్మినల్‌లో టైప్ చేయలేము."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "พิมพ์คำขอนี้ลงในเทอร์มินัลไม่ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Bu istek bir terminale yazılamaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Цей запит не можна ввести в термінал."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "یہ درخواست ٹرمینل میں ٹائپ نہیں کی جا سکتی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Không thể gõ yêu cầu này vào terminal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此请求无法输入到终端中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "此請求無法輸入到終端機中。"
+          }
+        }
+      }
+    },
+    "refusal.request.tooManyItems": {
+      "comment": "Why an AI agent was not started with the words that the person typed. %1$@ and %2$@ are numbers.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "عدد العناصر المحددة كبير جدًا: %1$@. يذكر الطلب الموجّه إلى وكيل %2$@ على الأكثر."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "অনেক বেশি আইটেম নির্বাচন করা হয়েছে: %1$@। এজেন্টের কাছে পাঠানো অনুরোধে সর্বাধিক %2$@টি আইটেমের নাম থাকে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zu viele Objekte sind ausgewählt: %1$@. Eine Anfrage an einen Agenten nennt höchstens %2$@."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Είναι επιλεγμένα πάρα πολλά στοιχεία: %1$@. Ένα αίτημα προς πράκτορα αναφέρει το πολύ %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many items are selected: %1$@. A request to an agent names at most %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Hay demasiados elementos seleccionados: %1$@. Una petición a un agente nombra como máximo %2$@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "تعداد موارد انتخاب‌شده بیش از حد زیاد است: %1$@. درخواست از عامل حداکثر %2$@ مورد را نام می‌برد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trop d’éléments sont sélectionnés : %1$@. Une demande à un agent en nomme au plus %2$@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "נבחרו יותר מדי פריטים: %1$@. בקשה לסוכן מציינת לכל היותר %2$@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "बहुत ज़्यादा आइटम चुने गए हैं: %1$@। एजेंट को दिए अनुरोध में ज़्यादा से ज़्यादा %2$@ आइटम के नाम होते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terlalu banyak item yang dipilih: %1$@. Permintaan kepada agen menyebut paling banyak %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sono selezionati troppi elementi: %1$@. Una richiesta a un agente ne nomina al massimo %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "選択されている項目が多すぎます（%1$@個）。エージェントへの依頼に含められるのは最大%2$@個です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "선택한 항목이 너무 많습니다(%1$@개). 에이전트 요청에는 최대 %2$@개까지 넣을 수 있습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "खूप जास्त आयटम निवडले आहेत: %1$@. एजंटला दिलेल्या विनंतीमध्ये जास्तीत जास्त %2$@ आयटमची नावे असतात."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Terlalu banyak item dipilih: %1$@. Permintaan kepada ejen menamakan paling banyak %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Er zijn te veel onderdelen geselecteerd: %1$@. Een verzoek aan een agent noemt er hoogstens %2$@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zaznaczono za dużo elementów: %1$@. Limit w prośbie do agenta: %2$@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Há itens demais selecionados: %1$@. Um pedido a um agente cita no máximo %2$@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Sunt selectate prea multe articole: %1$@. O solicitare către un agent numește cel mult %2$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Выбрано слишком много объектов: %1$@. Максимум для запроса к агенту: %2$@."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "அதிகமான உருப்படிகள் தேர்ந்தெடுக்கப்பட்டுள்ளன: %1$@. முகவருக்கான கோரிக்கையில் அதிகபட்சம் %2$@ உருப்படிகளைக் குறிப்பிடலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "చాలా ఎక్కువ అంశాలు ఎంచుకోబడ్డాయి: %1$@. ఏజెంట్‌కు పంపే అభ్యర్థనలో గరిష్ఠంగా %2$@ అంశాలను పేర్కొనవచ్చు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เลือกรายการมากเกินไป: %1$@ คำขอถึงเอเจนต์ระบุได้สูงสุด %2$@ รายการ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Çok fazla öğe seçili: %1$@. Bir ajana gönderilen istekte en fazla %2$@ öğe yer alır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Вибрано забагато елементів: %1$@. Максимум для запиту до агента: %2$@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "بہت زیادہ آئٹمز منتخب ہیں: %1$@۔ ایجنٹ کو دی گئی درخواست میں زیادہ سے زیادہ %2$@ آئٹمز کے نام ہوتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Đã chọn quá nhiều mục: %1$@. Một yêu cầu gửi tác tử nêu tối đa %2$@ mục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "所选项目过多：%1$@ 个。给智能体的请求最多包含 %2$@ 个。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "所選項目過多：%1$@ 個。給代理程式的請求最多包含 %2$@ 個。"
           }
         }
       }

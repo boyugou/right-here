@@ -309,6 +309,34 @@ extension CLITests {
         }
     }
 
+    @Test func aRequestFromThePanelIsTypedAsOneWord() throws {
+        let rh = try RH(); defer { rh.cleanUp() }
+        let folder = rh.configDirectory.appendingPathComponent("my folder")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let file = folder.appendingPathComponent("a.md")
+        try "x".write(to: file, atomically: true, encoding: .utf8)
+        // What looks like options, and what would be one of the shell, stays text.
+        let request = "say --json; echo `id` $HOME"
+        var arguments = RunnerArguments.run(actionID: "agent.claude@terminal", context: HereContext(origin: .panel, items: [file]), prompt: request)
+        arguments.insert(contentsOf: ["--dry-run", "--json"], at: 1)
+        let result = try rh.run(arguments)
+        #expect(result.status == 0, "\(result.standardError)")
+        let steps = (result.json as? [String: Any])?["steps"] as? [[String: Any]]
+        let line = (steps?.first?["arguments"] as? [String])?.first
+        #expect(line?.hasSuffix(" && claude '\(request) @a.md'") == true, "\(result.standardOutput)")
+    }
+
+    @Test("--prompt goes with an agent in a terminal, and with nothing that it would do nothing for", arguments: [
+        (["copy-path.name"], "none"), (["preset.review"], "prompt of its own"), (["agent.claude.continue"], "new session"), (["agent.claude@desktop"], "@desktop"),
+        (["agent.claude@link"], "@link"), (["agent.claude", "--safe"], "--safe"), (["agent.claude", "--bypass-permissions"], "--bypass-permissions")
+    ])
+    func aPromptThatDoesNotApplyIsAnError(arguments: [String], reason: String) throws {
+        let rh = try RH(); defer { rh.cleanUp() }
+        let result = try rh.run(["run"] + arguments + ["--prompt", "what is this", "--dry-run", "--container", "/tmp"])
+        #expect(result.status == 64)
+        #expect(result.standardError.contains("--prompt") && result.standardError.contains(reason), Comment(rawValue: result.standardError))
+    }
+
     @Test func theCommandAServiceRunsIsAcceptedByRh() throws {
         let rh = try RH(); defer { rh.cleanUp() }
         let folder = rh.configDirectory.appendingPathComponent("a service folder")

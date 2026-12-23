@@ -16,6 +16,7 @@ struct Run: AsyncParsableCommand {
           rh run agent.claude.continue@ghostty ~/code/project
           rh run new-file.md --container ~/notes
           rh run agent.claude --worktree ~/code/project/src   start it in a new git worktree, in src
+          rh run agent.claude --prompt "Compare these" a.md b.md   start it with a request about two files
 
         Use --dry-run to see exactly what would happen without doing it.
         """
@@ -49,6 +50,9 @@ struct Run: AsyncParsableCommand {
 
     @Option(name: .customLong("arg"), parsing: .unconditionalSingleValue, help: "An extra argument for the AI agent, typed after its command (can be repeated). For an agent or a preset.")
     var extraArgs: [String] = []
+
+    @Option(name: .customLong("prompt"), parsing: .unconditional, help: "What to ask the AI agent, in your own words. It starts at once with this text and a mention of each item you name, and keeps its permission prompts on. For an agent (agent.<id> or agent.<id>@<terminal>).")
+    var prompt: String?
 
     @Option(name: .customLong("language"), help: "The language a new file's name is made in, most preferred first (repeat the option). Without it the command line uses English and a request from Finder uses the system's languages. Languages the app does not have fall back to English.")
     var languages: [String] = []
@@ -121,11 +125,19 @@ struct Run: AsyncParsableCommand {
         do {
             let repositories = try await RepositoryReader.read(for: ref, context: here, facts: runtime.facts)
             planner = Planner(config: config, facts: runtime.facts, localizer: localizer, repositories: repositories)
-            plan = try planner.plan(ref, context: here)
+            plan = try makePlan(planner, ref, here)
         } catch {
             try await fail(error)
         }
-        try await present(plan, replanning: { try planner.plan(ref, context: here) }, ref: ref, config: config, here: here, runtime: runtime)
+        try await present(plan, replanning: { try makePlan(planner, ref, here) }, ref: ref, config: config, here: here, runtime: runtime)
+    }
+
+    /// The plan of the action, or of an agent with what `--prompt` asks it (`checkOptions` lets that through for an agent in a terminal only).
+    private func makePlan(_ planner: Planner, _ ref: ActionRef, _ here: HereContext) throws -> LaunchPlan {
+        guard let prompt, case .agent(let id, _, let launcher) = ref else { return try planner.plan(ref, context: here) }
+        var terminal: String?
+        if case .terminal(let named)? = launcher { terminal = named }
+        return try planner.plan(request: prompt, to: id, in: terminal, context: here)
     }
 
     /// `--worktree`: the action runs in a git worktree of the repository, on a new branch (or the one `--branch` names), in the same
@@ -160,8 +172,7 @@ struct Run: AsyncParsableCommand {
 
         let preview: LaunchPlan
         do {
-            preview = try Planner(config: config, facts: WorktreeFacts(base: runtime.facts, repository: root, worktree: worktreeURL), localizer: localizer)
-                .plan(ref, context: inWorktree)
+            preview = try makePlan(Planner(config: config, facts: WorktreeFacts(base: runtime.facts, repository: root, worktree: worktreeURL), localizer: localizer), ref, inWorktree)
         } catch {
             try await fail(error)
         }
@@ -183,12 +194,12 @@ struct Run: AsyncParsableCommand {
         let planner = Planner(config: config, facts: runtime.facts, localizer: localizer)
         let plan: LaunchPlan
         do {
-            plan = try planner.plan(ref, context: inWorktree)
+            plan = try makePlan(planner, ref, inWorktree)
         } catch {
             await discard(made, root: root)
             try await fail(error)
         }
-        try await present(plan, replanning: { try planner.plan(ref, context: inWorktree) }, ref: ref, config: config, here: here, runtime: runtime, madeWorktree: (made, root))
+        try await present(plan, replanning: { try makePlan(planner, ref, inWorktree) }, ref: ref, config: config, here: here, runtime: runtime, madeWorktree: (made, root))
     }
 
     /// A dry run prints the plan, and a real run executes it (New File plans it again when another run took its name meanwhile). A failure is
@@ -282,6 +293,19 @@ struct Run: AsyncParsableCommand {
         }
         if !launchesAnAgent, !named.isEmpty {
             throw ValidationError("\(named.joined(separator: ", ")) can only be used with an AI agent (agent.<id>) or a preset (preset.<id>), and \(action) is neither.")
+        }
+        if prompt != nil {
+            guard case .agent(_, let variant, let launcher) = ref else {
+                throw ValidationError("--prompt can only be used with an AI agent (agent.<id>), and \(action) is none. A preset has a prompt of its own.")
+            }
+            guard variant == nil else { throw ValidationError("--prompt starts a new session, so it does not go with a start option of the agent (\(action)).") }
+            if launcher == .desktop || launcher == .terminalLink {
+                throw ValidationError("--prompt is typed into a terminal, so it does not go with @\(launcher == .desktop ? AgentLauncher.desktopWord : AgentLauncher.linkWord). Name a terminal or leave the suffix out.")
+            }
+            // The prompt carries the names of the items, as a preset's does (ADR 0012).
+            if bypassPermissions || safe {
+                throw ValidationError("\(bypassPermissions ? "--bypass-permissions" : "--safe") does not go with --prompt: an agent that starts with a prompt keeps its permission prompts on.")
+            }
         }
         if bypassPermissions, safe {
             throw ValidationError("--bypass-permissions and --safe cannot be used together.")

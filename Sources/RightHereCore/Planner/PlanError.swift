@@ -24,6 +24,10 @@ public enum PlanError: Error, Equatable, Sendable {
     case unsafePresetName(preset: String, name: PresetTemplate.Carried, problem: PresetTemplate.TypingProblem)
     /// A file the prompt of a preset names would be read by the agent as another item (`PathRenderer.mentionProblem`).
     case misreadMention(preset: String, file: String)
+    /// What a person asks an agent in their own words cannot be typed into a terminal as one argument (the problem says why).
+    case unsafeRequest(PresetTemplate.TypingProblem)
+    /// The agent would not read the mention of a selected item as that item.
+    case unsafeRequestItem(String, MentionProblem)
     /// The target exists but cannot do what was asked, for example a terminal that cannot run a command: the sentence says why.
     case refused(LocalizedMessage)
     /// Text that would be typed into a terminal (a command line) contains line breaks or control characters.
@@ -64,6 +68,8 @@ extension PlanError: LocalizedError, LocalizedFailure {
         case .unsafePrompt(let preset, let problem): [.refusalPresetPrompt(preset), problem.sentence]
         case .unsafePresetName(let preset, let name, let problem): [name.cannotBeNamed(inPreset: preset), problem.aboutAName ?? problem.sentence]
         case .misreadMention(let preset, let file): [.refusalPresetFileName(file.jsonQuoted, preset), .refusalNameMentionMisread]
+        case .unsafeRequest(let problem): [.refusalRequestPrompt, problem.sentence]
+        case .unsafeRequestItem(let name, let problem): [.refusalRequestItemName(name.jsonQuoted), problem.aboutAName]
         case .refused(let sentence): [sentence]
         case .unsafeText(let text): [.refusalUnsafeText(text.jsonQuoted)]
         case .unsafeFolder(let path): [.refusalUnsafeFolder(path.jsonQuoted)]

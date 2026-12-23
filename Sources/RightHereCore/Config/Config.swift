@@ -317,7 +317,11 @@ public struct Config: Sendable, Equatable {
         guard let agent = agent(for: preset) else {
             return preset.agent.map { .refusalUnknownAgent($0) } ?? .refusalPresetNoAgent
         }
-        if agent.promptArgument == nil { return .refusalPresetNoPromptArgument(agent.name, "[agent.\(agent.id)]", "\"positional\"", "\"--prompt\"") }
-        return nil
+        return promptRefusal(agent)
+    }
+
+    /// Why an agent cannot be given a first prompt, or `nil`.
+    func promptRefusal(_ agent: AgentDescriptor) -> LocalizedMessage? {
+        agent.promptArgument == nil ? .refusalPresetNoPromptArgument(agent.name, "[agent.\(agent.id)]", "\"positional\"", "\"--prompt\"") : nil
     }
 }

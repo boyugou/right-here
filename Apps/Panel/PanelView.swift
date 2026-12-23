@@ -11,6 +11,8 @@ enum PanelLayout {
     static let iconSide: CGFloat = 18
     /// What is seen without scrolling. A menu with fewer actions makes a lower panel; the panel keeps its height while somebody types.
     static let visibleRows = 9
+    /// The field grows with a request, so that it is read before it is sent. The list gives the room.
+    static let searchLines = 4
 }
 
 /// The panel: what is typed, the actions that fit, and what they are for.
@@ -31,15 +33,14 @@ struct PanelView: View {
                 searchField
                 Divider()
                 content
-                    .frame(height: contentHeight)
+                    .frame(maxHeight: .infinity)
                 Divider()
                 footer
             } else {
                 content
-                    .frame(height: PanelLayout.searchHeight + contentHeight + PanelLayout.footerHeight + 2 * WindowSpacing.hairline)
             }
         }
-        .frame(width: PanelLayout.width)
+        .frame(width: PanelLayout.width, height: PanelLayout.searchHeight + contentHeight + PanelLayout.footerHeight + 2 * WindowSpacing.hairline)
         .environment(\.layoutDirection, localizer.isRightToLeft ? .rightToLeft : .leftToRight)
         .task {
             try? await Task.sleep(for: .milliseconds(700))
@@ -62,23 +63,31 @@ struct PanelView: View {
     // MARK: What is typed
 
     private var searchField: some View {
-        HStack(spacing: WindowSpacing.row) {
+        HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.row) {
             Image(systemName: "magnifyingglass")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             #if STANDINS
-            Text(model.query.isEmpty ? localizer.string(.panelSearch) : model.query)
+            Text(model.query.isEmpty ? placeholder : model.query)
                 .foregroundStyle(model.query.isEmpty ? .tertiary : .primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             #else
-            TextField(localizer.string(.panelSearch), text: $model.query)
+            TextField(placeholder, text: $model.query, axis: .vertical)
                 .textFieldStyle(.plain)
             #endif
         }
         .font(.title2)
+        .lineLimit(1...PanelLayout.searchLines)
         .padding(.horizontal, WindowSpacing.content)
-        .frame(height: PanelLayout.searchHeight)
+        .padding(.vertical, WindowSpacing.card)
+        .frame(minHeight: PanelLayout.searchHeight)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Names the first agent, since nothing else says that a sentence can be typed here.
+    private var placeholder: String {
+        model.agents.first.map { localizer.render(.panelSearchOrAsk($0.name), isolatingValues: true) } ?? localizer.string(.panelSearch)
     }
 
     // MARK: The actions
@@ -100,6 +109,24 @@ struct PanelView: View {
             } else {
                 list
             }
+        }
+    }
+
+    /// Below the agents: what happens on Return, or why it did not.
+    private var requestNote: some View {
+        Label {
+            Text(model.refusal ?? localizer.string(.panelAskNote))
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            if model.refusal != nil { Image(systemName: "exclamationmark.triangle") }
+        }
+        .font(.callout)
+        .foregroundStyle(model.refusal == nil ? .secondary : .primary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, WindowSpacing.row)
+        .padding(.top, WindowSpacing.small)
+        .onChange(of: model.refusal) { _, refusal in
+            if let refusal { AccessibilityNotification.Announcement(refusal).post() }
         }
     }
 
@@ -125,6 +152,7 @@ struct PanelView: View {
                 PanelRow(row: row, icon: icon(row.icon), isSelected: row.id == model.selected) { model.choose(row.id) }
                     .id(row.id)
             }
+            if model.isRequest { requestNote }
         }
         .padding(WindowSpacing.small)
     }

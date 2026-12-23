@@ -360,7 +360,7 @@ MUTANTS = [
     ("Start AI Agent takes an answer it cannot read for an agent that asks", "Sources/RightHereKit/IntentInvocation.swift",
      '''let row = rows.first(where: { $0.id == agent }) else { return true }''', '''let row = rows.first(where: { $0.id == agent }) else { return false }'''),
     ("Start AI Agent does not count an alias that switches the prompts off", "Sources/RightHereKit/IntentInvocation.swift",
-     '''        return row.bypassPermissions || row.bypassArgumentFromAlias != nil''', '''        return row.bypassPermissions'''),
+     '''        return (row.bypassPermissions && IntentCommand.request(prompt) == nil) || row.bypassArgumentFromAlias != nil''', '''        return row.bypassPermissions && IntentCommand.request(prompt) == nil'''),
     ("a path is resolved before it is compared with the pinned folders", "Sources/RightHereKit/IntentInvocation.swift",
      '''        let wanted = trimmed(path)\n        return wanted.hasPrefix("/")''', '''        let wanted = URL(fileURLWithPath: path).standardizedFileURL.path\n        return wanted.hasPrefix("/")'''),
     # Terminal launches, after a second independent review (2026-11-12): a typed word every shell reads as written, the tty's line, iTerm's tab, the {dir} warning.
