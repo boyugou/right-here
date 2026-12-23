@@ -476,6 +476,7 @@ public struct Doctor: Sendable {
         case .sidebar: .doctorActivitySidebar(action, ago)
         case .toolbar: .doctorActivityToolbar(action, ago)
         case .services: .doctorActivityServices(action, ago)
+        case .panel: .doctorActivityPanel(action, ago)
         case .cli: .doctorActivityCli(action, ago)
         }
     }

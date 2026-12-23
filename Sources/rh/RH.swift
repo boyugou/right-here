@@ -129,7 +129,7 @@ enum Output {
 
 /// Paths and options that describe what was pointed at, shared by `run` and `menu`.
 struct ContextOptions: ParsableArguments {
-    @Option(help: "Where the request came from: items, container, sidebar, toolbar, services or cli. Chosen automatically when omitted.")
+    @Option(help: "Where the request came from: items, container, sidebar, toolbar, services, panel or cli. Chosen automatically when omitted.")
     var origin: String?
 
     @Option(help: "The folder being viewed, when acting on its empty background.")

@@ -119,7 +119,7 @@ struct MenuCommand: ParsableCommand {
     /// What the preview is for, since the menu depends on it: a menu on a selection differs from one on a folder.
     static func describe(_ here: HereContext) -> String {
         switch here.origin {
-        case .items, .services, .sidebar, .toolbar:
+        case .items, .services, .panel, .sidebar, .toolbar:
             if here.items.isEmpty, let container = here.container { return "Menu for the folder \(container.path.withControlCharactersEscaped) (\(here.origin.rawValue))" }
             let names = here.items.prefix(3).map(\.lastPathComponent).joined(separator: ", ").withControlCharactersEscaped
             return "Menu for \(here.items.count) selected item\(here.items.count == 1 ? "" : "s") (\(here.origin.rawValue)): \(names)" + (here.items.count > 3 ? ", …" : "")

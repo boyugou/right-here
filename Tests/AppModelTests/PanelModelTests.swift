@@ -38,7 +38,7 @@ struct PanelModelTests {
         await model.look()
         model.choose()
         #expect(stage.ran.map(\.id) == ["open.terminal"])
-        #expect(stage.ran.first?.context == HereContext(origin: .services, container: URL(fileURLWithPath: "/Users/tester/code")))
+        #expect(stage.ran.first?.context == HereContext(origin: .panel, container: URL(fileURLWithPath: "/Users/tester/code")))
         #expect(model.targetName == "code")
     }
 

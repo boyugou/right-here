@@ -813,6 +813,8 @@ extension LocalizedMessage {
     public static func doctorActivityItems(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.doctorActivityItems, [argument1, argument2]) }
     /// none yet; right-click a folder in Finder and choose an action, then run `rh doctor` again
     public static var doctorActivityNone: LocalizedMessage { LocalizedMessage(.doctorActivityNone) }
+    /// %1$@ (the action panel), %2$@
+    public static func doctorActivityPanel(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.doctorActivityPanel, [argument1, argument2]) }
     /// %1$@ (a Quick Action), %2$@
     public static func doctorActivityServices(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.doctorActivityServices, [argument1, argument2]) }
     /// %1$@ (the Finder sidebar), %2$@

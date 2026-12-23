@@ -41,7 +41,7 @@ final class PanelModel {
         self.ask = ask
         self.menu = menu
         self.run = run
-        list(for: HereContext(origin: .services, container: URL(fileURLWithPath: "/")))
+        list(for: HereContext(origin: .panel, container: URL(fileURLWithPath: "/")))
     }
 
     /// Asks Finder what is selected, and makes the list for it.
@@ -67,7 +67,7 @@ final class PanelModel {
         let items = state.selection.filter { $0.hasPrefix("/") }.map { URL(fileURLWithPath: $0) }
         let folder = state.frontWindowFolder.flatMap { $0.hasPrefix("/") ? URL(fileURLWithPath: $0, isDirectory: true) : nil }
         guard !items.isEmpty || folder != nil else { return nil }
-        return HereContext(origin: .services, items: items, container: folder)
+        return HereContext(origin: .panel, items: items, container: folder)
     }
 
     func move(_ step: Int) {

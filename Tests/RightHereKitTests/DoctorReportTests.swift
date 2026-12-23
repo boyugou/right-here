@@ -85,6 +85,12 @@ struct DoctorReportTests {
         for secret in ["Bluebird", "ACME_API_KEY", "sk-live", "Project"] { #expect(!text.contains(secret), "\(secret) in \(text)") }
     }
 
+    /// The panel ran its actions as a Quick Action, and the doctor said so of an action that was started in the panel.
+    @Test func anActionOfThePanelIsNotCalledAQuickAction() {
+        #expect(Doctor.activity("copy-path.absolute", from: .panel, ago: "just now").english() == "copy-path.absolute (the action panel), just now")
+        #expect(Doctor.activity("copy-path.absolute", from: .services, ago: "just now").english() == "copy-path.absolute (a Quick Action), just now")
+    }
+
     @Test func theFilesRightHereLooksAtItselfAreNamedInTheReportAndInTheTextAnAgentReads() {
         let config = DoctorCheck(.config, status: .warn, detail: .doctorConfigWarnings("0"),
                                  notes: [.doctorConfigOverlay("/Users/tester/.config/right-here/config.local.toml"), .doctorConfigSymlink("config.toml")])

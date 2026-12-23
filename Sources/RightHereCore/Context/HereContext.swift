@@ -11,6 +11,8 @@ public struct HereContext: Sendable, Equatable, Codable {
         case toolbar
         /// A Quick Action or Service.
         case services
+        /// The action panel over Finder.
+        case panel
         case cli
     }
 
