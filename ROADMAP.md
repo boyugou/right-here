@@ -61,6 +61,16 @@
 
 ## Next
 
+**1.6, the action panel.** It is on the branch `next` and comes out on 2027-01-12 at the earliest
+([when a version is released](docs/development/WORKFLOW.md#when-a-version-is-released)). Left to do:
+
+- Remove each protection in the changed files and see a test fail (the mutation check in CI).
+- Try the panel in a real iCloud Drive, for which a CI machine has no account.
+- Say on the website what works in iCloud Drive now, and make new pictures for the README and the website.
+- After the release, let 1.5.0 update itself to it from its window, in CI.
+
+**After that:**
+
 [`docs/development/MANUAL_CHECKS.md`](docs/development/MANUAL_CHECKS.md) lists the steps of the checks that need a real Finder and real
 terminals.
 
