@@ -10,9 +10,9 @@ atomic claim and expiry, and so on. The script applies the change to a throwaway
 test suite, and expects a test to fail. A mutant the tests do not notice is a hole in the tests; a mutant whose
 pattern no longer matches the code, or that does not compile, needs its entry updated (the code moved).
 
-The test that fails is named in the output. A test whose result depends on how busy the machine is (LOAD_SENSITIVE)
-fails on a loaded one whatever the code says, so a mutant that only it notices is run once more and, if that
-fails the same way, reported as inconclusive instead of killed.
+The test that fails is named in the output. A test whose result depends on how busy the machine is fails beside two thousand others whatever
+the code says, so a test that failed is run again without the rest of the suite and counts only when it fails again. What passed then is
+listed at the end: such a test needs a limit that a busy machine cannot reach.
 
 Slow the first time (the clone builds from scratch); then a mutant takes as long as the whole suite, a minute or more. The tests that
 killed a mutant are remembered in `.build/mutation-killers.json` (not tracked): the next run of that mutant runs only them first, in a
@@ -29,6 +29,7 @@ or the Finder probe.
 From day to day CI runs it (docs/development/WORKFLOW.md). On a Mac that somebody works on it has a low priority.
 """
 import argparse
+import collections
 import json
 import os
 import pathlib
@@ -45,27 +46,6 @@ from mutations import MUTANTS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
-
-# Tests whose result depends on how busy the machine is (they leave a margin of a second or two for a process to be
-# stopped), so on a loaded one they fail whatever the code does. Both of these hold the window busy with slow answers and
-# then wait on it: with every suite running at once they were the only "killers" of three sync mutants (2026-11-04), which on
-# an idle machine the tests written for them killed in seconds while these two passed.
-LOAD_SENSITIVE: set[str] = {
-    "aBlockThatRestsWhileTheWindowIsBusyIsWrittenWhenThePageIsLeftAsWell",
-    "aChangeThatIsCalledOffWhileItWaitsIsNotSaidToBeBusyAndDoesNotSpinForTheRest",
-    # Times a real `rh` against a two-second limit.
-    "aShortcutStoppedAtItsLimitLeavesNothingOfItsActionRunning",
-    # Time a read of a config against three seconds of processor time; each bound also has a test that does not time anything (`ConfigBoundsTests`).
-    "aLongTableHeaderIsReadInTimeThatGrowsWithTheText",
-    "aLongUnknownKeyIsReadInTimeThatGrowsWithTheText",
-    "aLongIdNextToALongReferenceIsReadInTimeThatGrowsWithTheText",
-    "theMenuForFilesFromALongMenuListIsBuiltQuickly",
-    "theConfigReadThatTheFinderMenuWaitsForStaysFastForALongTableHeader",
-    "manyAgentsOfTheConfigsOwnAreReadInTimeThatGrowsWithTheText",
-    "aCopyThatDefinesManyAgentsIsLookedAtQuickly",
-}
-
-
 def failed_tests(output: str) -> set[str]:
     """The tests a run reports as failed. Swift Testing prints `✘ Test name() failed`, `✘ Test name(argument:) recorded an issue ...`
     (a parameterized test), `✘ Test "display name" ... failed` and, for one case of a parameterized test, `✘ Test case ... to "display name" failed`."""
@@ -73,6 +53,31 @@ def failed_tests(output: str) -> set[str]:
     for match in re.finditer(r'✘ Test (?:case .*? to "([^"]+)"|(\w+)\([^)]*\)|"([^"]+)")', output):
         names.add(next(group for group in match.groups() if group))
     return names
+
+
+def functions_of(tests: set[str], clone: pathlib.Path) -> dict[str, str]:
+    """The function of each test, which is what `--filter` finds. A test with a display name is reported by that name, so its function is looked up in the source."""
+    functions: dict[str, str] = {}
+    for source in (clone / "Tests").rglob("*.swift"):
+        text = source.read_text(encoding="utf-8")
+        for name in tests - functions.keys():
+            # In the source a quote inside the name is escaped.
+            at = text.find('@Test("' + name.replace("\\", "\\\\").replace('"', '\\"') + '"')
+            if at >= 0 and (function := re.search(r"\bfunc (\w+)", text[at:])):
+                functions[name] = function.group(1)
+    # The rest are names of functions already (a display name can be one word too).
+    functions.update({name: name for name in tests - functions.keys() if re.fullmatch(r"\w+", name)})
+    return functions
+
+
+def fail_again(tests: set[str], clone: pathlib.Path) -> set[str]:
+    """Which of `tests` fail again when they are run without the rest of the suite. A test that cannot be found by its name is believed."""
+    functions = functions_of(tests, clone)
+    output, hung = run_tests(clone, ["--filter", "|".join(rf"/{function}\(" for function in sorted(set(functions.values())))]) if functions else ("", False)
+    # A test that hangs without its protection, or takes the whole process down, did not pass.
+    if hung or "unexpected signal code" in output:
+        return tests
+    return {name for name in tests if name not in functions} | (failed_tests(output) & tests)
 
 
 def tests_for(file: str) -> list[str]:
@@ -213,6 +218,7 @@ def main() -> int:
     print(f"{len(chosen)} of {len(MUTANTS)} mutants", flush=True)
 
     problems: list[str] = []
+    passed_alone: collections.Counter[str] = collections.Counter()
     home_before = real_home_fingerprint()
     with tempfile.TemporaryDirectory(prefix="rh-mutation-") as folder:
         clone = pathlib.Path(folder) / "clone"
@@ -231,18 +237,16 @@ def main() -> int:
             started = time.time()
             remembered = remembered_killers().get(name, [])
             try:
-                output, hung = "", False
+                output, hung, killers = "", False, []
                 # The tests that killed this mutant last time first: a few seconds instead of the whole suite. Only a failure of one of them counts.
                 if remembered:
                     output, hung = run_tests(clone, ["--filter", "|".join(remembered)])
-                    if hung or not (failed_tests(output) & set(remembered)) - LOAD_SENSITIVE:
-                        output, hung = "", False
-                if not output:
-                    # A run in which only a load-sensitive test failed says nothing, so it is tried once more.
-                    for _ in range(2):
-                        output, hung = run_tests(clone, tests_for(file))
-                        if hung or failed_tests(output) - LOAD_SENSITIVE or "\u2718 Test" not in output:
-                            break
+                    killers = [] if hung else sorted(failed_tests(output) & set(remembered))
+                if not killers:
+                    output, hung = run_tests(clone, tests_for(file))
+                    failed = failed_tests(output)
+                    killers = sorted(fail_again(failed, clone)) if failed and not hung else []
+                    passed_alone.update(failed - set(killers) if not hung else ())
             finally:
                 path.write_text(original, encoding="utf-8")
             home_after = real_home_fingerprint()
@@ -251,7 +255,6 @@ def main() -> int:
                 print(f"[{index}] STOPPED: this mutant (\"{name}\") changed the real home: {', '.join(changed)}.\n"
                       "Repair it with `Right Here.app/Contents/Helpers/rh setup` from the installed app, and make the test that did it give `rh` a trial home (RH_HOME).", file=sys.stderr)
                 return 2
-            killers = sorted(failed_tests(output) - LOAD_SENSITIVE)
             if hung:
                 status = "HUNG"
                 problems.append(f"[{index}] the tests hung instead of failing for: {name} ({file})")
@@ -263,7 +266,7 @@ def main() -> int:
                 status = "killed (the test host died)"
             elif "\u2718 Test" in output:
                 status = "INCONCLUSIVE"
-                problems.append(f"[{index}] only a load-sensitive test failed for: {name} ({file}); run it again when the machine is quieter")
+                problems.append(f"[{index}] what failed beside the whole suite passed alone, so no test noticed that: {name} ({file})")
             elif re.search(r"^error: |\.swift:\d+:\d+: error:", output, re.M):
                 # A passing test run prints "error:" too (in the names of cases about error messages), so only a
                 # compiler diagnostic or SwiftPM's own "error: " line counts.
@@ -274,6 +277,10 @@ def main() -> int:
                 problems.append(f"[{index}] no test noticed that: {name} ({file})")
             print(f"[{index}] {status} in {time.time() - started:.0f}s: {name}", flush=True)
 
+    if passed_alone:
+        print("These failed beside the whole suite and passed alone; a busy machine must not be able to fail them:")
+        for name, times in passed_alone.most_common():
+            print(f"  {name} ({times} times)")
     if problems:
         print("\n" + "\n".join(problems), file=sys.stderr)
         return 1
