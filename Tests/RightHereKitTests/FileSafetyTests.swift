@@ -396,7 +396,7 @@ struct StoppedExtensionTests {
     }
 
     @Test func oneThatFinderDoesNotRunIsRegisteredAgain() async {
-        #expect(await changes(running: ["com.apple.finder"]) == [["-a", HostApp.extensionURL(in: Self.app).path]], "and not switched on: that is the person's choice")
+        #expect(await changes(running: ["com.apple.finder"]) == [["-a", HostApp.extensionURL(in: Self.app).path], ["-e", "use", "-i", AppIdentity.extensionBundleID]])
     }
 
     @Test func everyOtherIsLeftAlone() async {

@@ -8,6 +8,9 @@ screen or a person. The checks below need a real Finder, real terminals or a nat
 macOS protects the privacy of folders under Desktop, Documents and Downloads. macOS may refuse the sandboxed extension a
 look at them. Then `rh` treats the path as unreadable, not as a folder (see `docs/DESIGN.md`, section 9).
 
+`script/desktop_check.sh` does steps 1 and 2 on macOS 15 and 26 for each push to `next`, in a folder of Documents, Desktop and Downloads, on a Mac that has no iCloud
+Drive. What is left for a person is a Mac that is in use, where macOS has asked and been answered before.
+
 1. Run `rh setup` and `rh doctor`. Every line shows `[ok]`.
 2. In Finder, right-click a folder inside Documents. Then right-click one inside Desktop and one inside Downloads.
    - The Finder menu appears.

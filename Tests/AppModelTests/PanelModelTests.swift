@@ -146,12 +146,11 @@ struct PanelModelTests {
     }
 
     @Test func onlyAnotherAppInTheDockTakesThePanelAway() {
-        let finder = "com.apple.finder"
-        #expect(PermissionQuestion.isLeft(front: "com.example.editor", isInDock: true, start: finder))
-        #expect(!PermissionQuestion.isLeft(front: finder, isInDock: true, start: finder))
-        #expect(!PermissionQuestion.isLeft(front: PermissionQuestion.app, isInDock: false, start: finder))
-        #expect(!PermissionQuestion.isLeft(front: "com.example.menu", isInDock: false, start: finder))
-        #expect(!PermissionQuestion.isLeft(front: nil, isInDock: true, start: finder))
+        #expect(PermissionQuestion.isLeft(front: "com.example.editor", isInDock: true))
+        #expect(!PermissionQuestion.isLeft(front: "com.apple.finder", isInDock: true))
+        #expect(!PermissionQuestion.isLeft(front: PermissionQuestion.app, isInDock: true))
+        #expect(!PermissionQuestion.isLeft(front: "com.example.menu", isInDock: false))
+        #expect(!PermissionQuestion.isLeft(front: nil, isInDock: true))
     }
 
     @Test func theKeysOfAnInputMethodAreItsOwn() {

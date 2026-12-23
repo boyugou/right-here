@@ -184,12 +184,12 @@ struct SetupModelRefreshTests {
         #expect(await mac.eventually { mac.model.summary.extensionNeedsSetup }, "the first-run card does not come back by itself when the extension is switched off")
     }
 
-    /// Opening the app can be what stopped the extension, and nothing but a new registration starts it again.
-    @Test func anExtensionThatFinderDoesNotRunIsRegisteredAgainOnce() async throws {
+    /// Opening the app can be what stopped the extension, and nothing but a new registration starts it again. One that never starts is not registered without end.
+    @Test func anExtensionThatFinderDoesNotRunIsRegisteredAgainThreeTimesAtMost() async throws {
         let app = try makeTemporaryDirectory().appendingPathComponent("Right Here.app")
         defer { try? FileManager.default.removeItem(at: app.deletingLastPathComponent()) }
         try FileManager.default.createDirectory(at: HostApp.extensionURL(in: app), withIntermediateDirectories: true)
-        for (running, times) in [(["com.apple.finder"], 1), (["com.apple.finder", AppIdentity.extensionBundleID], 0)] as [(Set<String>, Int)] {
+        for (running, times) in [(["com.apple.finder"], 3), (["com.apple.finder", AppIdentity.extensionBundleID], 0)] as [(Set<String>, Int)] {
             let mac = try Mac(trial: false, app: app, running: running); defer { mac.cleanUp() }
             try mac.writeConfig()
             mac.runner.switchExtension(on: true)

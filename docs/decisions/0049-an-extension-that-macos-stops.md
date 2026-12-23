@@ -14,8 +14,9 @@ of a second later and writes another. macOS then ends the process of the dropped
 ## Decision
 
 - **The window looks for the process, not only at the registration.** Two seconds after it opened, and every half minute from then on, it asks whether the extension runs.
-- **It registers the extension again** when that is switched on, Finder runs, and the process has been gone for two seconds. It does so once for each opening of the window.
-- **The person's choice stays.** The window calls `pluginkit -a` and nothing else, and does not switch on an extension that is switched off.
+- **It registers the extension again** when that is switched on, Finder runs, and the process has been gone for two seconds: `pluginkit -a`, and then
+  `pluginkit -e use`. It does so three times at most for each opening of the window.
+- **The person's choice stays.** The window looks at the switch right before that, and leaves an extension that is switched off alone.
 
 Opening the app is what stops the extension, so the window is there when it happens. Somebody who closes the window within four seconds gets the menu back the next time it
 is opened, or when Finder starts again.
@@ -47,11 +48,17 @@ What brought it back in those 11 rounds:
 
 Finder keeps the process for as long as it runs itself. On a Mac that had been on for 16 days, the extension was as old as Finder.
 
-It is a matter of timing, and of the machine. A second machine with macOS 15 did the same without a pause 10 times and kept the extension each time, although the log shows the two
-records there too. It also kept the extension after each of 15 updates: a copy in the place of the old app, an update from the window and `rh update`. That is no proof that an
-update is safe, since the fault did not show on that machine at all.
+It is a matter of timing, and of the machine. Four other machines with macOS 15 did the same without a pause, 29 rounds in all, and kept the extension each time, and in 17
+more rounds in which `lsregister` had registered the app before the setup. The log of one of them shows the two records there too.
 
-Not measured yet: `pluginkit -a` without the call that asks macOS to use the extension, and updates on a machine that has the fault.
+An update registers the extension in the same way. The four machines kept it after each of 39 updates: a copy in the place of the old app, an update from the window and `rh update`.
+That is no proof that an update is safe, since the fault did not show on these machines at all. No update that lost the extension has been seen, so 1.5.1 got no patch for it.
+
+The check in the real Finder found the fault once more on 2026-12-23, on macOS 15, with the first version of this repair in the app: the extension did not run 17 seconds after the
+opening. That version called `pluginkit -a` alone, which had never been measured alone. The window now makes the pair of calls that worked in all 4 rounds. The check differs from the
+rounds above in one more way: it removes Right Here and installs it again while Finder goes on running. It now prints when the process comes and goes.
+
+Not measured yet: whether the pair of calls also works in that case.
 
 ## Alternatives
 

@@ -24,7 +24,6 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var wasCalled = false
     private var panel: ActionPanel?
     private var model: PanelModel?
-    private var appAtStart: String?
     /// The actions under way. macOS asks for a permission in the name of the program that started `rh`, so this one stays until they are done.
     private var running = 0
 
@@ -38,7 +37,7 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func showPanel(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         // The call that started the program arrives when its panel is there already, on a busy Mac some seconds later.
         guard wasCalled else { return wasCalled = true }
-        if panel == nil { show() } else { close() }
+        if panel == nil { show() } else { close("its key") }
     }
 
     private func show() {
@@ -56,7 +55,6 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
                              openSettings: { [weak self] in self?.openSettings() })
         let panel = ActionPanel(view: view) { [weak self] key in self?.press(key) }
         panel.delegate = self
-        appAtStart = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         self.model = model
         self.panel = panel
         panel.makeKeyAndOrderFront(nil)
@@ -67,13 +65,13 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // macOS's question took the keyboard.
             await PermissionQuestion.isGone { NSWorkspace.shared.frontmostApplication?.bundleIdentifier }
             guard self.panel === panel, panel.isVisible else { return }
-            if personLeft { close() } else { panel.makeKeyAndOrderFront(nil) }
+            if personLeft { close("another app after the answer") } else { panel.makeKeyAndOrderFront(nil) }
         }
     }
 
     private var personLeft: Bool {
         let front = NSWorkspace.shared.frontmostApplication
-        return PermissionQuestion.isLeft(front: front?.bundleIdentifier, isInDock: front?.activationPolicy == .regular, start: appAtStart)
+        return PermissionQuestion.isLeft(front: front?.bundleIdentifier, isInDock: front?.activationPolicy == .regular)
     }
 
     private func press(_ key: PanelKey) {
@@ -81,13 +79,13 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         case .move(let step): model?.move(step)
         // Without the permission there is one thing to do, and its button looks like the one that Return presses.
         case .choose: if model?.target == .notAllowed { openSettings() } else { model?.choose() }
-        case .close: close()
+        case .close: close("a key")
         }
     }
 
     private func run(_ id: String, _ context: HereContext) {
         running += 1
-        close()
+        close("an action")
         log.notice("action \(id, privacy: .public), \(context.items.count, privacy: .public) items")
         let helper = Bundle.main.bundleURL.deletingLastPathComponent().appendingPathComponent(AppIdentity.cliName).path
         Task {
@@ -106,10 +104,12 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func openSettings() {
         if let url = FailureAlert.automationSettingsURL { NSWorkspace.shared.open(url) }
-        close()
+        close("the settings")
     }
 
-    private func close() {
+    /// - Parameter reason: For the log: a panel that goes away by itself is seen by nobody but the person it happens to.
+    private func close(_ reason: StaticString) {
+        log.notice("closed by \(String(describing: reason), privacy: .public)")
         panel?.delegate = nil
         panel?.orderOut(nil)
         panel = nil
@@ -123,11 +123,11 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// A click elsewhere puts the panel away, as it does a menu. macOS's question about Finder is no such click: while Finder has not answered, only another app is.
     func windowDidResignKey(_ notification: Notification) {
-        guard model?.target == .asking else { return close() }
+        guard model?.target == .asking else { return close("a click elsewhere") }
         Task {
             // The app that takes the keyboard is in front a moment later.
             try? await Task.sleep(for: .milliseconds(200))
-            if model?.target == .asking, personLeft { close() }
+            if model?.target == .asking, personLeft { close("another app") }
         }
     }
 

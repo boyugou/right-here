@@ -122,6 +122,8 @@ final class PanelModel {
 /// here: a panel that takes the keyboard then loses it 17 ms later, and a panel that loses the keyboard closes (macOS 15, docs/decisions/0045).
 enum PermissionQuestion {
     static let app = "com.apple.UserNotificationCenter"
+    /// The one app the panel can be called from (`NSRequiredContext` in project.yml).
+    static let finder = "com.apple.finder"
 
     /// Returns when the question is no longer in front, or after `limit`.
     @MainActor static func isGone(within limit: Duration = .seconds(2), front: () -> String?) async {
@@ -132,11 +134,11 @@ enum PermissionQuestion {
     }
 
     /// Whether the person went to another app while the panel waited for Finder: then it closes, and does not take the keyboard from what they type there. macOS's
-    /// question is no such app, and neither is anything else without a place in the Dock.
-    /// - Parameter start: The app that was in front when the panel came, which is Finder.
-    static func isLeft(front: String?, isInDock: Bool, start: String?) -> Bool {
-        guard let front, let start else { return false }
-        return isInDock && front != start && front != app
+    /// question is no such app, and neither is anything else without a place in the Dock. Compared with Finder and not with the app that was in front when the
+    /// panel came: with that one the panel closed by itself after the question on macOS 26 (docs/decisions/0045).
+    static func isLeft(front: String?, isInDock: Bool) -> Bool {
+        guard let front else { return false }
+        return isInDock && front != finder && front != app
     }
 }
 

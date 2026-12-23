@@ -21,6 +21,17 @@ ditto "$APP" "$INSTALLED"
 # The registration says that the extension is on also when macOS stopped it (docs/decisions/0049).
 extension_runs() { pgrep -f "$INSTALLED/Contents/PlugIns/FinderExtension.appex/" > /dev/null; }
 
+# Says when the process comes and goes, in seconds from now, for so many seconds.
+watch_extension() {
+  local begin="$SECONDS" was="" now
+  while [[ $((SECONDS - begin)) -lt "$1" ]]; do
+    if extension_runs; then now="runs"; else now="does not run"; fi
+    [[ "$now" == "$was" ]] || echo "  after $((SECONDS - begin)) s the extension $now"
+    was="$now"
+    sleep 0.2
+  done
+}
+
 log "A folder to click in, and an agent"
 DEMO="$HOME/Right Here Demo"
 mkdir -p "$DEMO/Sources"
@@ -144,8 +155,22 @@ sleep 4
 shot 02k-documents-new-file
 [[ -n "$(find "$FOLDER" -name '*.txt')" ]] || FAULTS+=("New File made no text file in a folder in Documents")
 tail -n 5 "$HOME/Library/Logs/right-here/rh.log" || true
-killall Terminal || true
-sleep 2
+quit_terminal
+
+for place in Desktop Downloads; do
+  log "The Finder menu in $place, which macOS protects"
+  FOLDER="$HOME/$place/Right Here Demo"
+  mkdir -p "$FOLDER"
+  choose "02l-menu-$place" "Open in Terminal" || FAULTS+=("the Finder menu has no Open in Terminal in $place")
+  shell_in_folder || FAULTS+=("Open in Terminal started no shell in a folder in $place")
+  shot "02m-$place-terminal"
+  quit_terminal
+  choose "02n-menu-$place-agent" "Claude Code Here" || FAULTS+=("the Finder menu has no Claude Code Here in $place")
+  agent_started || FAULTS+=("Claude Code Here started no agent in $place")
+  shot "02o-$place-agent"
+  [[ "$(head -n 1 "$STARTED" 2>/dev/null)" == "$FOLDER" ]] || FAULTS+=("Claude Code Here did not start the agent in the folder in $place")
+  quit_terminal
+done
 FOLDER="$DEMO"
 open "$DEMO"
 sleep 2
@@ -313,7 +338,7 @@ sleep 2
 ditto "$APP" "$INSTALLED"
 "$RH" setup --terminal terminal --editor textedit --agents claude
 open "$INSTALLED"
-sleep 15
+watch_extension 20
 open "$DEMO"
 sleep 2
 extension_runs || FAULTS+=("Finder does not run the extension when the app is opened right after rh setup")

@@ -47,8 +47,8 @@ final class SetupModel {
     var pendingLoosening: PendingLoosening?
     /// The extension's registration was restored once at this launch (`restoreExtensionIfMissing`), or found not missing.
     private var extensionRestoreTried = false
-    /// Finder was made to start the extension once at this launch (`watchExtension`).
-    private var extensionStartTried = false
+    /// How often Finder was made to start the extension at this launch (`watchExtension`). One that does not stay is not registered again without end.
+    private var extensionStarts = 0
     private var panelRestoreTried = false
     /// A worktree's removal waits for the person's yes to losing the files git ignores in it.
     var pendingIgnoredRemoval: PendingIgnoredRemoval?
@@ -405,8 +405,8 @@ final class SetupModel {
             guard !Task.isCancelled, !isWorking, !isRefreshing else { continue }
             checks = checks.replacing(check)
             if waiting, check.status == .ok { await refresh() }
-            if check.status == .ok, !extensionStartTried, canSetUp, configIsThere {
-                extensionStartTried = await actions.startExtensionIfStopped(patience: pollInterval)
+            if check.status == .ok, extensionStarts < 3, canSetUp, configIsThere {
+                if await actions.startExtensionIfStopped(patience: pollInterval) { extensionStarts += 1 }
             }
         }
     }

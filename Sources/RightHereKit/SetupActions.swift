@@ -260,8 +260,8 @@ public struct SetupActions: Sendable {
     }
 
     /// Registers the Finder extension again when it is switched on and Finder does not run it. Opening the app registers the extension anew, and
-    /// on macOS 15 that can end the process in the moment in which Finder starts it, which Finder does not try again (docs/decisions/0049). Like `restoreExtensionRegistration`,
-    /// it leaves the person's choice as it is.
+    /// on macOS 15 that can end the process in the moment in which Finder starts it, which Finder does not try again (docs/decisions/0049). It also asks macOS to use the
+    /// extension, since the registration alone was not seen to bring the process back; that is no choice made for the person, as only one that is switched on gets here.
     /// - Parameter patience: How long the process may be gone before that counts: it is, for a moment, whenever the extension is registered or switched.
     /// - Returns: Whether it registered it again.
     @discardableResult
@@ -270,7 +270,7 @@ public struct SetupActions: Sendable {
         try? await Task.sleep(for: patience)
         let manager = FinderExtensionManager(runner: runner)
         guard !Task.isCancelled, extensionIsStopped, await manager.status().state == .enabled else { return false }
-        try? await manager.restore(appexPath: HostApp.extensionURL(in: app).path)
+        try? await manager.register(appexPath: HostApp.extensionURL(in: app).path)
         return true
     }
 
