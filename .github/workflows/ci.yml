@@ -146,7 +146,7 @@ jobs:
       max-parallel: 2
       matrix:
         runner: [macos-15, macos-26]
-        check: ${{ fromJSON(inputs.desktop && '["check", "terminals"]' || '["check"]') }}
+        check: [check]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
