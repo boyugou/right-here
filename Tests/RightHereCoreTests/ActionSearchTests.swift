@@ -50,6 +50,13 @@ struct ActionSearchTests {
         #expect(ids("cch") == ["agent.claude"], "the first letters of the words")
     }
 
+    @Test func aWordTypedToItsEndIsCloserThanOneThatGoesOn() {
+        let menu = ActionSearch(menu: [submenu("Open With", [action("open.app.textedit", "TextEdit"), action("open.app.docs", "My Texts")]),
+                                       submenu("New File", [action("new-file.txt", "Text Document"), action("new-file.rtf", "Rich Text")])])
+        #expect(menu.rows(matching: "text").map(\.actionID) == ["new-file.txt", "open.app.textedit", "new-file.rtf", "open.app.docs"])
+        #expect(menu.rows(matching: "texte").map(\.actionID) == ["open.app.textedit"])
+    }
+
     @Test func everyWordHasToBeFoundAnywhereInTheRow() {
         #expect(ids("copy git") == ["copy-path.git-relative"])
         #expect(ids("GIT   Copy") == ["copy-path.git-relative"])

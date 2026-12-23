@@ -123,6 +123,18 @@ struct PanelModelTests {
         #expect(stage.contexts.count == 1, "no menu is made for it")
     }
 
+    @Test func theKeyboardIsTakenBackWhenTheQuestionOfMacOSIsGone() async {
+        var inFront = [PermissionQuestion.app, PermissionQuestion.app, "com.apple.finder", "com.apple.finder"]
+        await PermissionQuestion.isGone { inFront.removeFirst() }
+        #expect(inFront == ["com.apple.finder"])
+    }
+
+    @Test func aQuestionThatStaysIsNotWaitedForWithoutEnd() async {
+        var looks = 0
+        await PermissionQuestion.isGone(within: .milliseconds(60)) { looks += 1; return PermissionQuestion.app }
+        #expect(looks > 1)
+    }
+
     @Test func theKeysOfAnInputMethodAreItsOwn() {
         #expect(PanelKey(code: 36, isComposing: false) == .choose)
         #expect(PanelKey(code: 125, isComposing: false) == .move(1))

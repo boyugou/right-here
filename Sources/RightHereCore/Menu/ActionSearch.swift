@@ -97,13 +97,16 @@ public struct ActionSearch: Sendable, Equatable {
 
         /// How far the row is from a word: smaller is closer, nil when the word is nowhere in it.
         func distance(to word: String) -> Int? {
-            if title.hasPrefix(word) { return 0 }
-            if titleWords.contains(where: { $0.hasPrefix(word) }) { return 1 }
-            if word.count > 1, initials.hasPrefix(word) { return 2 }
-            if title.contains(word) { return 3 }
-            if pathWords.contains(where: { $0.hasPrefix(word) }) { return 4 }
-            if path.contains(word) { return 5 }
-            return id.contains(word) ? 6 : nil
+            // A word that is typed to its end is closer than one that goes on: "text" is Text Document before TextEdit.
+            if titleWords.first == word { return 0 }
+            if title.hasPrefix(word) { return 1 }
+            if titleWords.contains(word) { return 2 }
+            if titleWords.contains(where: { $0.hasPrefix(word) }) { return 3 }
+            if word.count > 1, initials.hasPrefix(word) { return 4 }
+            if title.contains(word) { return 5 }
+            if pathWords.contains(where: { $0.hasPrefix(word) }) { return 6 }
+            if path.contains(word) { return 7 }
+            return id.contains(word) ? 8 : nil
         }
     }
 }

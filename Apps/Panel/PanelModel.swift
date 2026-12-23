@@ -113,6 +113,20 @@ final class PanelModel {
     }
 }
 
+/// macOS's question whether Right Here may control Finder. Another app of macOS shows it, and that app can still be the frontmost one when the answer is
+/// here: a panel that takes the keyboard then loses it 17 ms later, and a panel that loses the keyboard closes (macOS 15, docs/decisions/0045).
+enum PermissionQuestion {
+    static let app = "com.apple.UserNotificationCenter"
+
+    /// Returns when the question is no longer in front, or after `limit`.
+    @MainActor static func isGone(within limit: Duration = .seconds(2), front: () -> String?) async {
+        let end = ContinuousClock.now + limit
+        while front() == app, ContinuousClock.now < end {
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+    }
+}
+
 /// What a key means while the panel is in front. Every other key is for the search field.
 enum PanelKey: Equatable {
     case move(Int)

@@ -22,7 +22,6 @@ struct PanelView: View {
     var fileIcon: (URL) -> NSImage = { NSWorkspace.shared.icon(forFile: $0.path) }
     var home = FileManager.default.homeDirectoryForCurrentUser.path
     var openSettings: () -> Void = {}
-    @FocusState private var searching: Bool
     /// Finder answers at once, except when macOS asks the person first: only then is there something to say about the wait.
     @State var isSlow = false
 
@@ -43,7 +42,6 @@ struct PanelView: View {
         .frame(width: PanelLayout.width)
         .environment(\.layoutDirection, localizer.isRightToLeft ? .rightToLeft : .leftToRight)
         .task {
-            searching = true
             try? await Task.sleep(for: .milliseconds(700))
             isSlow = true
         }
@@ -76,7 +74,6 @@ struct PanelView: View {
             #else
             TextField(localizer.string(.panelSearch), text: $model.query)
                 .textFieldStyle(.plain)
-                .focused($searching)
             #endif
         }
         .font(.title2)

@@ -47,6 +47,8 @@ MUTANTS = [
      "if search.rows.contains(where: { $0.actionID == id }) { run(id, context) }", "run(id, context)"),
     ("the action panel takes what is no path of this Mac for one", "Apps/Panel/PanelModel.swift",
      'state.selection.filter { $0.hasPrefix("/") }.map', "state.selection.map"),
+    ("the action panel takes the keyboard while macOS's question is still in front", "Apps/Panel/PanelModel.swift",
+     "while front() == app, ContinuousClock.now < end {", "while front() == app, end < ContinuousClock.now {"),
     ("the action panel takes a key from an input method", "Apps/Panel/PanelModel.swift",
      "        guard !isComposing else { return nil }\n", ""),
     ("the window starts a setup that is on a disk image", "Apps/RightHere/SetupModel.swift",

@@ -64,6 +64,7 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             await model.look()
             log.notice("Finder's answer \(String(describing: ContinuousClock.now - self.started), privacy: .public) after the start: \(model.target.name, privacy: .public)")
             // macOS's question took the keyboard.
+            await PermissionQuestion.isGone { NSWorkspace.shared.frontmostApplication?.bundleIdentifier }
             if self.panel === panel, panel.isVisible { panel.makeKeyAndOrderFront(nil) }
         }
     }
@@ -160,6 +161,22 @@ final class ActionPanel: NSPanel {
     }
 
     override var canBecomeKey: Bool { true }
+
+    /// The letters go to the search field from the moment the keyboard is here. SwiftUI's own focus was lost on macOS 26, where the panel gets the keyboard a
+    /// moment after it is in front: no letter arrived, and Return ran the first action (docs/decisions/0045).
+    override func becomeKey() {
+        super.becomeKey()
+        // Text that is typed already stays as it is: the field gives the keyboard back to macOS's question and has it again afterwards.
+        guard !(firstResponder is NSTextView), let contentView else { return }
+        // SwiftUI makes the field when it lays the view out.
+        contentView.layoutSubtreeIfNeeded()
+        if let field = Self.searchField(in: contentView) { makeFirstResponder(field) }
+    }
+
+    private static func searchField(in view: NSView) -> NSTextField? {
+        if let field = view as? NSTextField, field.isEditable { return field }
+        return view.subviews.lazy.compactMap(searchField).first
+    }
 
     override func sendEvent(_ event: NSEvent) {
         if event.type == .keyDown {
