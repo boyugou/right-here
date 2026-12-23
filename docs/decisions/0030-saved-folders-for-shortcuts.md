@@ -20,8 +20,10 @@ recent ones, instead of a folder handed over as a file.
 - A shortcut made with a saved folder keeps naming that folder after it is unpinned or leaves the recent ones: the query answers
   for any identifier that is an absolute path of a folder that exists, so the shortcut goes on working, with a plain folder
   instead of a pin or a clock.
-- No parameter summary: the intents had none, and one would need a sentence in thirty languages for each way of each intent. The
-  action's card shows its title and its parameters.
+- Each action is a sentence on its card, such as "Start Claude Code in Folder" (`parameterSummary`), since 2026-12-23. The card names the saved
+  folder when one is set, and the other folder otherwise. Before that the card showed a title and a list of parameters, since a sentence needs a
+  translation in thirty languages for each way of each intent. The sentences are in `AppIntents.xcstrings` under their English text, which is where the
+  system looks, and `verify_localizations.py` compares them with the code and their parameters with each other.
 - Not indexed for Spotlight (`IndexedEntity`): the list is read from `rh` when Shortcuts asks, and Spotlight's index would be a
   second copy of the pins and recents to keep right. The entity can be given that later without changing its id.
 
@@ -58,6 +60,5 @@ that adds the flag) does whatever the folder it starts in tells it.
 
 ## Not checked
 
-- Picking a saved folder in the Shortcuts app and running the action, and what the action's card looks like with two optional
-  parameters: `docs/development/MANUAL_CHECKS.md`, section 5, step 13.
+- Picking a saved folder in the Shortcuts app and running the action, and what the action's card looks like once a saved folder is set: `docs/development/MANUAL_CHECKS.md`, section 5, step 13.
 - The question Start AI Agent asks, as Shortcuts shows it.

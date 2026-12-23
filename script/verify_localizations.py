@@ -49,6 +49,16 @@ MESSAGES_FILE = SWIFT_DIRECTORY / "LocalizedMessage.generated.swift"
 STYLED_USE = re.compile(r"\bProse\(|\bstyled\(|^\s*case\b.*:\s*\.\w+\s*$|^\s*\w+\.fix\s*=\s*\.\w+\s*$")
 RESOURCE = re.compile(r'LocalizedStringResource\(\s*"([^"]+)"\s*,\s*defaultValue:\s*"((?:[^"\\]|\\.)*)"(?:\s*,\s*table:\s*"([^"]+)")?')
 
+# The sentence of an action in Shortcuts. Its key is the text itself, with `${name}` for a parameter.
+SUMMARY = re.compile(r'\bSummary\("((?:[^"\\]|\\\(\\\.\$\w+\))*)"(?:\s*,\s*table:\s*"([^"]+)")?')
+SUMMARY_PARAMETER = re.compile(r"\\\(\\\.\$(\w+)\)")
+
+
+def app_texts(source: str) -> list[tuple[str, str, str]]:
+    """The texts that the system reads from the app's catalogs: key, English text, table."""
+    sentences = [(SUMMARY_PARAMETER.sub(r"${\1}", text), table) for text, table in SUMMARY.findall(source)]
+    return RESOURCE.findall(source) + [(text, text, table) for text, table in sentences]
+
 
 def check_manifest(problems: list[str]) -> None:
     shipped = languages()
@@ -94,13 +104,13 @@ def check_texts(strings: dict, problems: list[str]) -> None:
 
 
 def check_app_resources(problems: list[str]) -> None:
-    """Each `LocalizedStringResource` in the app names a key of the catalog of its table (Localizable unless it names one),
+    """Each `LocalizedStringResource` and each `Summary` of an action in the app names a key of the catalog of its table (Localizable unless it names one),
     with the catalog's English text as its default; and every key of AppIntents.xcstrings is read by one, since nothing else
     reads it. A key the app names that is in no catalog would silently be said in English."""
     read_by_app: dict[str, set[str]] = {}
     catalogs: dict[str, dict] = {}
     for path in sorted((ROOT / "Apps").rglob("*.swift")):
-        for key, default, table in RESOURCE.findall(path.read_text(encoding="utf-8")):
+        for key, default, table in app_texts(path.read_text(encoding="utf-8")):
             name = f"{table or 'Localizable'}.xcstrings"
             where = f"{path.relative_to(ROOT)}: {key}"
             if name not in CATALOGS:
@@ -113,7 +123,12 @@ def check_app_resources(problems: list[str]) -> None:
             elif entry["localizations"]["en"]["stringUnit"]["value"] != default.replace('\\"', '"').replace("\\\\", "\\"):
                 problems.append(f"{where} has a default that is not the English text of {name}")
     for key in sorted(read_catalog("AppIntents.xcstrings")["strings"].keys() - read_by_app.get("AppIntents.xcstrings", set())):
-        problems.append(f"AppIntents.xcstrings {key}: no LocalizedStringResource in the app reads it")
+        problems.append(f"AppIntents.xcstrings {key}: nothing in the app reads it")
+    # A sentence that leaves a parameter out takes it from the card, where nobody could set it then.
+    for key, entry in read_catalog("AppIntents.xcstrings")["strings"].items():
+        for language, text in entry["localizations"].items():
+            if sorted(re.findall(r"\$\{\w+\}", text["stringUnit"]["value"])) != sorted(re.findall(r"\$\{\w+\}", key)):
+                problems.append(f"AppIntents.xcstrings {key}: {language} has other parameters")
     project = (ROOT / "project.yml").read_text(encoding="utf-8")
     for name in sorted(read_by_app):
         if f"path: Localization/{name}" not in project:
