@@ -15,6 +15,7 @@ for w in Continue "Get Started" OK; do if read -r x y _ < <(words 00-open "$w");
 try() {
   local n="$1" find="$2" parameter="$3" value="$4"
   echo "== $n"
+  open -a Shortcuts; sleep 2
   "$POINTER" chord 45 cmd; sleep 5
   click_words "$n-1-new" "Search" click || return
   sleep 1; "$POINTER" type "Right Here"; sleep 3; shot "$n-2-found"
@@ -28,19 +29,30 @@ try() {
     fi
     shot "$n-6-chosen"
   fi
-  # Runs without a folder: it asks for a saved one.
-  "$POINTER" chord 15 cmd; sleep 6; shot "$n-7-asks"
-  if read -r x y _ < <(words "$n-7-asks" "Pinned Demo"); then "$POINTER" click "$x" "$y"; sleep 1; shot "$n-8-picked"
-    if read -r x y _ < <(words "$n-8-picked" "Done"); then "$POINTER" click "$x" "$y"; fi
-  fi
-  for i in 1 2 3; do sleep 4; shot "$n-9-after-$i"; for w in Allow "Always Allow" Done; do if read -r x y _ < <(words "$n-9-after-$i" "$w"); then echo "$n: clicked $w"; "$POINTER" click "$x" "$y"; break; fi; done; done
+  # Runs with nothing chosen: it asks for one thing after the other, and each answer is a row and Done.
+  "$POINTER" chord 15 cmd; sleep 6
+  local step answered=""
+  for step in 1 2 3 4 5 6 7; do
+    shot "$n-7-step-$step"
+    local hit=""
+    for w in "Claude Code" "Markdown" "Pinned Demo"; do
+      [[ "$answered" == *"|$w|"* ]] && continue
+      if read -r x y _ < <(words "$n-7-step-$step" "$w"); then
+        "$POINTER" click "$x" "$y"; sleep 1; shot "$n-7-step-$step-picked"; answered="$answered|$w|"; hit=yes; echo "$n: chose $w"
+        if read -r x y _ < <(words "$n-7-step-$step-picked" "Done"); then "$POINTER" click "$x" "$y"; fi
+        break
+      fi
+    done
+    if [[ -z "$hit" ]]; then for w in "Always Allow" Allow Continue Done; do if read -r x y _ < <(words "$n-7-step-$step" "$w"); then echo "$n: clicked $w"; "$POINTER" click "$x" "$y"; break; fi; done; fi
+    sleep 4
+  done
   echo "clipboard: $(pbpaste | head -c 200)"; ls "$PINNED"; cat "$STARTED" 2>/dev/null
 }
 try terminal "Open in Terminal" "" ""
 killall Terminal; sleep 1
-try agent "Start" "Agent" "Claude"
+try agent "Start" "" ""
 killall Terminal; sleep 1
-try file "Create New" "Template" "Markdown"
+try file "Create New" "" ""
 try path "Copy Path" "" ""
 # The saved folder in the sentence instead of the plain one
 "$RH" recents; tail -5 "$HOME/Library/Logs/right-here/rh.log"
