@@ -126,6 +126,12 @@ DMG="$ROOT/dist/Right-Here-$VERSION.dmg"
 [[ -f "$DMG" && -f "$DMG.sha256" ]] || fail "package_dmg.sh did not leave the DMG and its checksum"
 # The DMG must be notarized and stapled: a release that Gatekeeper would refuse is not published.
 xcrun stapler validate "$DMG" >&2 || fail "the DMG is not stapled"
+# Installed copies update only to a build of the team that signed them, so a build of another team would leave every one of them behind.
+team_of() { { codesign -dv "$1" 2>&1 || true; } | sed -n 's/^TeamIdentifier=//p'; }
+PREVIOUS="$(gh release view --repo "$REPOSITORY" --json tagName -q .tagName)"
+gh release download "$PREVIOUS" --repo "$REPOSITORY" --pattern "Right-Here-${PREVIOUS#v}.dmg" --dir "$RELEASE_WORK"
+TEAM="$(team_of "$RELEASE_WORK/Right-Here-${PREVIOUS#v}.dmg")"
+[[ -n "$TEAM" && "$TEAM" == "$(team_of "$DMG")" ]] || fail "the DMG is not signed by the team that signed $PREVIOUS, so no installed copy would update to it: set SIGN_IDENTITY"
 
 # GitHub resolves /releases/latest/download/ by the exact asset name. The tap uses the versioned file.
 cp "$DMG" "$RELEASE_WORK/Right-Here.dmg"
