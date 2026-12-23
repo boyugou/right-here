@@ -1,6 +1,6 @@
 # 0010: App Intents as a second entry point
 
-Date: 2026-10-12. Status: decided; the Shortcuts side is unverified until someone runs it by hand (see below).
+Date: 2026-10-12. Status: decided. Tried in the Shortcuts app on 2026-12-23 (see below).
 
 ## Decision
 
@@ -35,11 +35,13 @@ a folder, and reuses everything `rh` already guarantees (a terminal only ever ge
   per-language `Localizable.strings` and `AppShortcuts.strings`.
 - The argument building and result handling are unit tested (`IntentInvocationTests`).
 
+- In the Shortcuts app of macOS 15 and 26, on CI machines, with the published 1.5.1 (2026-12-23): all four actions are listed. Open in Terminal, run while Right Here was
+  not running and with no folder chosen, asked for a saved folder, listed the pinned one and opened Terminal in it. No setup window appeared.
+- A build that no Developer ID signed, such as the one CI makes, cannot be tried this way: on macOS 26 each of its actions ended with "could not run because Shortcuts
+  couldn't communicate with the app". The published version did not.
+
 ## Not checked
 
-- Running the intents from Shortcuts or Spotlight: that needs the Shortcuts app and, for a terminal, an Apple event
-  to it, which tests and scripts must not do. Run one by hand once.
-- Whether macOS shows the setup window when it starts the app only to run an intent (the scene is
-  `.defaultLaunchBehavior(.presented)`). If it does, move the intents into an App Intents extension.
+- Running an intent from Spotlight or by voice.
 - No doctor row: registration with Shortcuts cannot be read without the Shortcuts app, and the presence of the
   metadata in the bundle says nothing about registration.

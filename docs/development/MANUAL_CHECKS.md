@@ -202,7 +202,8 @@ they never open one. The preview is the same code as the extension's, not Finder
     - The app quits when its last window closes.
     - If a window appears and stays for every shortcut, that is the cause. The scene then needs another launch behavior.
     - The intents run in the app's own process.
-    - Nobody has tried this on a real Mac yet.
+    - Open in Terminal did all this on CI machines with macOS 15 and 26 ([0010](../decisions/0010-app-intents.md)). It needs a published version: Shortcuts cannot reach a
+      build that no Developer ID signed.
     - In the action's card, the Saved Folder field lists your pinned folders (a pin) and then your recent ones (a clock), each by its
       name with its path under it. Pick one and run the action: it acts on that folder. With neither Folder nor Saved Folder set, the
       action asks for a Saved Folder, saying "Choose a folder, or one of your saved folders.", and runs with the one picked; the same
