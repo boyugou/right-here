@@ -417,7 +417,8 @@ Right Here has built-in adapters for WezTerm, kitty and Alacritty. You do not ne
 
 - Right Here finds each one by its bundle identifier and starts it with `open -n -b`.
 - Each one gets the folder through the flag that its own documentation gives (ADR 0025).
-- These terminals were not tried on a real Mac yet. `rh doctor --probe-launch` tests yours.
+- Alacritty was tried on macOS 15 and 26. WezTerm started an agent there, but nobody has seen its window yet, and kitty has not been tried on a Mac on which it can
+  run. `rh doctor --probe-launch` tests yours.
 - If Homebrew does not install Alacritty, install it from its releases page. If macOS does not open it, Gatekeeper has not
   accepted the download.
 
