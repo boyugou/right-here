@@ -494,7 +494,7 @@ public struct FinderExtensionManager: Sendable {
 
     public struct Status: Sendable, Equatable {
         public var state: State
-        /// Every registered location of the extension; more than one means stale copies.
+        /// Every registered location of the extension, each once; more than one means stale copies.
         public var paths: [String]
     }
 
@@ -532,7 +532,9 @@ public struct FinderExtensionManager: Sendable {
             // `pluginkit` writes a tag for an election somebody made and none for the default, which is where an extension that macOS found and the
             // person has not switched on stands (of the 513 plug-ins on the Mac this was measured on, 477 had no tag). It is registered, and off.
             if state == .notRegistered { state = .disabled }
-            if let path = line.split(separator: "\t").last.map(String.init), path.hasPrefix("/") { paths.append(path) }
+            // One location can have two records: `rh setup` registers the extension, and Launch Services registers it again when the app opens (seen on new
+            // installs of macOS 15 and 26). That is no stale copy, and nothing would clean it up.
+            if let path = line.split(separator: "\t").last.map(String.init), path.hasPrefix("/"), !paths.contains(path) { paths.append(path) }
         }
         return Status(state: state, paths: paths)
     }

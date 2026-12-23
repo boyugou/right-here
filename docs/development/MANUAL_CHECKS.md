@@ -664,5 +664,5 @@ gh workflow run ci.yml -f desktop=1.5.0
 gh run download <run id> --pattern 'desktop-*' --dir <empty folder>
 ```
 
-The run fails when the Finder extension is not switched on. Look at the pictures for the rest: the menu on the background of a folder,
+The run fails when `rh doctor` finds a fault with the Finder extension. Look at the pictures for the rest: the menu on the background of a folder,
 the menu on a file, and the window.

@@ -76,8 +76,8 @@ def tests_for(file: str) -> list[str]:
     Every other file is looked at by the whole suite."""
     if file.startswith("Apps/"):
         return ["--filter", "AppModelTests"]
-    if file.startswith("Sources/RightHereUpdates/"):
-        return ["--filter", "RightHereUpdatesTests|SetupModelUpdateTests|UpdateCLITests"]
+    if file.startswith(("Sources/RightHereUpdates/", "Sources/RightHereCore/Updates/")):
+        return ["--filter", "RightHereUpdatesTests|AppReleaseTests|SetupModelUpdateTests|UpdateCLITests"]
     return []
 
 

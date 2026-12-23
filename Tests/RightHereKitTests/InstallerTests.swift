@@ -603,6 +603,19 @@ struct ExtensionRegistrationTests {
         let runner = FakeProcessRunner(results: [ProcessResult(status: 0), ProcessResult(status: 0), ProcessResult(status: 0, standardOutput: off), ProcessResult(status: 0), ProcessResult(status: 0)])
         #expect(try await FinderExtensionManager(runner: runner).registerAndConfirm(appexPath: appex, settle: .zero))
     }
+
+    /// The first look at the window on a new Mac said "Some checks need your attention": the extension was listed twice at the one place it was in.
+    @Test func twoRecordsOfOneLocationAreOneCopy() async {
+        let again = listed.replacing("AAAA-BBBB", with: "CCCC-DDDD")
+        let twice = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: listed + again)])
+        #expect(await FinderExtensionManager(runner: twice).status() == .init(state: .enabled, paths: [appex]))
+        let check = await Doctor.extensionCheck(runner: FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: listed + again)]))
+        #expect(check.status == .ok)
+
+        let elsewhere = listed.replacing("/Users/me/Applications", with: "/Users/me/Downloads")
+        let stale = await Doctor.extensionCheck(runner: FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: listed + again + elsewhere)]))
+        #expect(stale.status == .warn, "a copy in another folder still counts")
+    }
 }
 
 @Suite("Installer.unquote")

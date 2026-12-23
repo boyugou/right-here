@@ -18,6 +18,12 @@ The tests cover the planning, the config and the window's model. No test shows t
 installed app, a switched-on extension and a click. Until now only a person at a Mac could look, and the rule against driving a
 desktop protects that Mac. A hosted machine has no owner whose windows could be disturbed, and it is deleted after the job.
 
+## Evidence
+
+The first run (2026-12-22, macOS 15 and macOS 26) showed the menu on the background of a folder, the menu on a file and the window. It also
+found a fault that no test and no used Mac had shown. On a new Mac the window opened with "Some checks need your attention",
+because macOS lists the extension twice at its one location once the app has been opened.
+
 ## Alternatives
 
 - **On a developer's Mac.** It would take over the desktop in use and replace the installed app.

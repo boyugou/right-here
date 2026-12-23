@@ -8,6 +8,7 @@
 - **Choose what Open With offers.** Uncheck a terminal or an editor to leave it out of the submenu, or set `open_with.hidden` in the config. Apps you added are in the same list.
 - **Undo more than the last change.** Press ⌘Z in the setup window to take back several changes, the newest first. The note of a change stays in sight at the foot of the window.
 - **See fewer buttons.** Install or Repair and Test Terminal Launch are on Checks. ⌘, opens the config file.
+- **No false alarm after the first setup.** The window no longer says that the Finder extension is registered in two places when it is registered twice at one place.
 
 ## 1.4.6 (2026-12-03)
 

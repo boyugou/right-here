@@ -6,7 +6,7 @@
 #
 # It installs the app in /Applications, sets it up, switches the Finder extension on, right-clicks in Finder and opens the window. It moves the
 # pointer and takes over the desktop, so it refuses to run anywhere but on a machine that GitHub hosts. It sends no Apple events: `open` shows
-# the folder, and the place to click comes from the list of windows. It checks what can be read (the extension is on); the pictures are for a
+# the folder, and the place to click comes from the list of windows. It checks what can be read (the doctor finds the extension well); the pictures are for a
 # person to look at. docs/development/MANUAL_CHECKS.md says how to start it.
 
 set -euo pipefail
@@ -71,5 +71,6 @@ shot 04-window
 log "What the doctor says"
 "$RH" doctor > "$OUT/doctor.txt" || echo "doctor exit $?"
 cat "$OUT/doctor.txt"
-pluginkit -m -v -i com.boyugou.righthere.FinderExtension | tee "$OUT/extension.txt"
-grep -q '^ *+' "$OUT/extension.txt" || { echo "error: the Finder extension is not switched on" >&2; exit 1; }
+# With -D, every record: Launch Services adds one of its own when the app opens.
+pluginkit -m -A -D -v -p com.apple.FinderSync -i com.boyugou.righthere.FinderExtension | tee "$OUT/extension.txt"
+grep -qF '[ok] Finder extension: ' "$OUT/doctor.txt" || { echo "error: the doctor finds a fault with the Finder extension of a new installation" >&2; exit 1; }
