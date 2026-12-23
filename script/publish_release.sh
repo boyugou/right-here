@@ -123,7 +123,8 @@ log "Building, notarizing and verifying the DMG"
 DMG="$ROOT/dist/Right-Here-$VERSION.dmg"
 [[ ! -e "$DMG" ]] || fail "$DMG exists: remove it first"
 ./script/package_dmg.sh >&2
-[[ -f "$DMG" && -f "$DMG.sha256" ]] || fail "package_dmg.sh did not leave the DMG and its checksum"
+SYMBOLS="$ROOT/dist/Right-Here-$VERSION-symbols.zip"
+[[ -f "$DMG" && -f "$DMG.sha256" && -f "$SYMBOLS" ]] || fail "package_dmg.sh did not leave the DMG, its checksum and the symbols"
 # The DMG must be notarized and stapled: a release that Gatekeeper would refuse is not published.
 xcrun stapler validate "$DMG" >&2 || fail "the DMG is not stapled"
 # Installed copies update only to a build of the team that signed them, so a build of another team would leave every one of them behind.
@@ -140,7 +141,7 @@ log "Tagging and publishing $TAG"
 check_source
 git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" tag -a "$TAG" "$SOURCE" -m "Right Here $VERSION"
 git push origin "$TAG"
-gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
+gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" "$SYMBOLS#Symbols for reading crash reports" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
 
 if [[ -n "${SUPERSEDES:-}" ]]; then
   log "Marking $SUPERSEDES as superseded"

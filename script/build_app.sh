@@ -94,6 +94,16 @@ cp "$RH_BINARY" "$APP/Contents/Helpers/rh"
 mkdir -p "$APP/Contents/Resources"
 cp LICENSE NOTICE THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
 
+# The names of functions that no other program calls are a third of each program. They are for reading a crash report, so they are kept beside the app:
+# `atos -o dist/symbols/<program> -l <load address> <address>` reads a report of exactly this build.
+SYMBOLS="$DIST/symbols"
+rm -rf "$SYMBOLS"
+mkdir -p "$SYMBOLS"
+for program in MacOS/RightHere Helpers/rh Helpers/RightHerePanel.app/Contents/MacOS/RightHerePanel PlugIns/FinderExtension.appex/Contents/MacOS/FinderExtension; do
+  cp "$APP/Contents/$program" "$SYMBOLS/"
+  strip -x "$APP/Contents/$program" 2>/dev/null || { echo "error: could not strip $program" >&2; exit 1; }
+done
+
 log "Signing with: $IDENTITY"
 codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" "$APP/Contents/Helpers/rh"
 codesign "${SIGN_FLAGS[@]}" --sign "$IDENTITY" --entitlements Apps/RightHere/RightHere.entitlements "$APP/Contents/Helpers/RightHerePanel.app"

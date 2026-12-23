@@ -20,7 +20,7 @@
 # codesign's secure timestamp needs a correct system clock; "timestamps differ" means the clock is
 # off (System Settings > General > Date & Time > set automatically).
 #
-# Output: dist/Right-Here-<version>.dmg and dist/Right-Here-<version>.dmg.sha256
+# Output: dist/Right-Here-<version>.dmg, dist/Right-Here-<version>.dmg.sha256 and dist/Right-Here-<version>-symbols.zip, with which a crash report can be read
 
 set -euo pipefail
 
@@ -100,6 +100,8 @@ check_image() {
   for _ in 1 2 3 4 5; do hdiutil detach "$MOUNT" >/dev/null 2>&1 && break; sleep 2; done
   hdiutil detach "$MOUNT" -force >/dev/null 2>&1 || true
 }
+
+ditto -c -k "$ROOT/dist/symbols" "$ROOT/dist/Right-Here-$VERSION-symbols.zip"
 
 log "Creating the DMG"
 # dmgbuild copies the app in with ditto, which keeps its signature and its stapled ticket, and writes the window's layout into the image's

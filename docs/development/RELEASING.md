@@ -65,7 +65,8 @@ Then it does these steps, and stops if a notarization fails or is not accepted:
 1. It builds with `script/package_dmg.sh`. That script signs inside-out, with the hardened runtime and a secure timestamp. It notarizes and
    staples the app, puts it in a DMG whose window shows the app beside the Applications folder (laid out by dmgbuild from
    `script/dmg_settings.py`; `uvx` fetches it the first time), signs, notarizes and staples the DMG, and checks it with Gatekeeper. The
-   output is `dist/Right-Here-<version>.dmg` and its `.sha256`.
+   output is `dist/Right-Here-<version>.dmg`, its `.sha256` and `-symbols.zip`: the programs with the names of their functions, which the app is
+   shipped without. `atos -o <program> -l <load address> <address>` reads a crash report of that version with them.
 2. It compares the team that signed the DMG with the one that signed the latest release. Installed copies refuse an update of another team. Then it
    tags `v<version>`. The tag, the commit in the tap and the one on the website carry the name and the noreply address of the released commit, never the one in git’s own settings.
 3. It makes the GitHub release, with the versioned DMG, its checksum, an identical copy named `Right-Here.dmg` for the website’s permanent download link, and the section of `CHANGELOG.md` as its notes.
