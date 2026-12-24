@@ -9,7 +9,7 @@
 - **Use Right Here in iCloud Drive.** Finder shows no Right Here menu there, also not in a synced Desktop or Documents folder. The panel works in all of them.
 - **Choose your own key.** Change it in System Settings › Keyboard › Keyboard Shortcuts › Services. Checks shows the key that is set.
 - **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS refused to let Right Here control Finder, or that something without a path is selected, such as a network location. They answered that nothing was selected.
-- **Ask about many selected files.** `rh finder` and the assistant's tool answer for 1000 files in about a second. They gave up after 15 seconds.
+- **Ask about many selected files.** `rh finder` and the assistant's tool answer for 1000 files in about a second. They gave up after 15 seconds. The tool lists the first 200 and says how many are selected.
 - **Work on the Desktop.** The same question gives the Desktop when it is in front of an open Finder window. It gave the window's folder.
 - **Find the permission of a Quick Action.** When macOS stops one, the alert names the line to allow under Automation, which is not Right Here's.
 - **Start agents from nushell.** When it is your login shell, Right Here finds your agents, and Terminal and iTerm2 start them. They showed an error about `&&`. WezTerm, kitty and Alacritty keep the window open when an agent fails.

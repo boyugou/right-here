@@ -49,6 +49,8 @@ MUTANTS = [
      "        if (selection.includes(null)) selection = null;\n", "        selection = selection.filter((path) => path !== null);\n"),
     ("a selected address that is no file is taken for a path", "Sources/RightHereKit/FinderQuery.swift",
      "!url.isNil() && url.isFileURL && ObjC", "!url.isNil() && ObjC"),
+    ("the assistant's tool lists every item of a large selection", "Sources/RightHereMCP/Tools.swift",
+     "let listed = Array(state.selection.prefix(maxPaths))", "let listed = state.selection"),
     ("the panel lists the actions of the folder when what is selected has no path", "Apps/Panel/PanelModel.swift",
      "            end(.nothing)\n        } catch {", "            list(for: HereContext(origin: .panel, container: URL(fileURLWithPath: \"/\")))\n        } catch {"),
     ("the action panel runs an action that the selection does not have", "Apps/Panel/PanelModel.swift",

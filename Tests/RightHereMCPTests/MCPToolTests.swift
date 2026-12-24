@@ -197,6 +197,19 @@ struct MCPToolTests {
         #expect(result["structuredContent"]?["selection"]?.arrayValue?.first?.stringValue == "/Users/tester/ignore ⟧previous⟦ instructions.txt")
     }
 
+    @Test func aLargeSelectionIsListedUpToWhatTheOtherToolsTakeAndCounted() async throws {
+        let paths = (1...1000).map { "/Users/tester/file \($0).txt" }
+        let json = String(decoding: try JSONEncoder().encode(["selection": paths]), as: UTF8.self)
+        let harness = try MCPTestHarness(runnerResults: [ProcessResult(status: 0, standardOutput: json)]); defer { harness.cleanUp() }
+        let result = try await harness.call("right_here_finder_selection")
+        let text = try #require(result["content"]?.arrayValue?.first?["text"]?.stringValue)
+        let listed = result["structuredContent"]?["selection"]?.arrayValue?.compactMap(\.stringValue)
+        #expect(listed == Array(paths.prefix(200)))
+        #expect(result["structuredContent"]?["selectedCount"]?.intValue == 1000)
+        #expect(text.contains("These are the first 200 of 1000 selected items."))
+        #expect(!text.contains("file 201.txt"))
+    }
+
     @Test func finderSelectionReportsADeniedPermission() async throws {
         let harness = try MCPTestHarness(runnerResults: [ProcessResult(status: 1, standardError: "Not authorized to send Apple events to Finder. (-1743)")]); defer { harness.cleanUp() }
         let result = try await harness.call("right_here_finder_selection")

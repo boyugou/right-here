@@ -9,6 +9,9 @@ Date: 2026-12-24. Status: accepted, built on `next`, not released yet.
 When something without a path is selected, the answer is an error and not an empty selection: `rh` and the tool say so, and the panel lists no actions. The
 folder of the window is taken only when nothing is selected.
 
+The assistant's tool lists at most 200 items, which is what the other tools take at once, and says how many are selected. Before, a selection of more than
+some hundred files never arrived, so nothing had limited it. `rh finder selection` is for scripts and gives all.
+
 ## Reason
 
 Finder was asked for its selection and then for the address of each item. Each of these questions is an Apple event, so the time grew with the number of
