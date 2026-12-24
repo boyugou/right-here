@@ -133,7 +133,7 @@ struct AgentBypassPermissionsTests {
         }.joined(separator: "\n")
         #expect(typed.hasPrefix("claude --model opus "), "typed: \(typed)")
         #expect(!typed.contains("--dangerously-skip-permissions"), "typed: \(typed)")
-        #expect(plan.notices.contains { $0.contains("keeps its permission prompts on for a preset") })
+        #expect(plan.notices.contains { $0.contains("keeps its permission prompts on when it starts with a prompt") })
     }
 
     @Test func aPlainStartSaysThatThePromptsAreOff() throws {
