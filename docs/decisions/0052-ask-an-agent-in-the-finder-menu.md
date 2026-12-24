@@ -30,6 +30,13 @@ pages of the setup window, which most people open once, and neither page said th
 The paths are data all the way: arguments of a process, never part of a command line. What is typed goes the way of 0051, with the same checks and with the permission prompts on.
 Another program can start the panel with a selection of its own. It gets a panel that waits for a person to type, and it could have started the agent by itself.
 
+### What was tried
+
+CI chose the line for a file in the real Finder of macOS 15 and 26, typed one word and pressed Return
+([run 51479795992](https://github.com/boyugou/right-here/actions/runs/51479795992)). The panel had the keyboard about 0.6 seconds after its start on macOS 26, and the
+stand-in for the agent got the word and the file. macOS asked nothing: the menu had the permission for Terminal by then, and the panel was not asked about separately. The question about Finder
+came only when the panel was opened with its key afterwards.
+
 ## Alternatives
 
 - **A submenu "Ask" with a line for each agent.** One more step for everybody with one agent, and the panel lists them anyway.

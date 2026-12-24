@@ -218,7 +218,7 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   shot 03h-ask-typed
   "$POINTER" key 36
   sleep 3
-  # The panel is another program than the menu's, so macOS may ask about the terminal.
+  # The menu may control the terminal already, and macOS has not asked again for the panel so far.
   if ! agent_started; then click_words 03i-ask-question Allow || true; fi
   agent_started || FAULTS+=("Ask an Agent in the Finder menu started no agent")
   shot 03j-ask-agent
@@ -317,7 +317,7 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   sleep 1
   shot 09e-panel-request
   "$POINTER" key 36
-  # The panel is another program than the menu's, so macOS asks once more about the terminal.
+  # The permissions were reset above, so macOS asks about the terminal again.
   if ! agent_started; then click_words 09f-panel-request-question Allow || true; fi
   agent_started || FAULTS+=("the action panel started no agent with a request")
   shot 09g-panel-request-agent
