@@ -53,7 +53,7 @@ public struct ExtensionProbe: Sendable {
     private var logFile: URL { paths.logFile }
 
     /// The extension is not switched on, or macOS did not say: nothing was asked and nothing was changed. The probe restarts the extension by switching it off and on, and switched on one that
-    /// the person had switched off (seen on macOS 15 and 26, docs/decisions/0018-updates-in-the-app.md).
+    /// the person had switched off (seen on macOS 15 and 26, docs/decisions/0018-setup.md).
     public struct NotSwitchedOn: Error, Equatable {}
 
     /// Returns `nil` when nothing was reported in time.
