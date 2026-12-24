@@ -50,7 +50,7 @@ MUTANTS = [
     ("the server holds any amount of request data", "Sources/RightHereMCP/MCPServer.swift",
      "guard held < outstanding, heldBytes + bytes <= queuedBytes else { return false }", "guard held < outstanding else { return false }"),
     ("copy-path.shell-quoted follows the login shell again", "Sources/RightHereCore/Paths/PathStyle.swift",
-     "return Self.shellQuotedForAnyShell(path)", "return ShellQuoting.quote(path, for: facts.shellFlavor)"),
+     "return Self.shellQuotedForAnyShell(path)", "return (facts.shellFlavor == .fish ? ShellQuoting.backslashEscape(path) : ShellQuoting.quotePasted(path))"),
     ("a terminal may open a new file", "Sources/RightHereCore/Planner/Planner.swift",
      "guard app.role != .terminal, let bundleID = app.installedBundleID(facts: facts),", "guard let bundleID = app.installedBundleID(facts: facts),"),
     ("a new file is opened with no app named when none is installed", "Sources/RightHereCore/Planner/Planner.swift",

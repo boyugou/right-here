@@ -258,7 +258,7 @@ MUTANTS = [
     ("a name that starts with a quote is mentioned without quotes", "Sources/RightHereCore/Paths/PathStyle.swift",
      "let quoted = scalars.first == \"\\\"\" || ", "let quoted = "),
     ('the shell-quoted form leaves ! for csh and tcsh to expand', 'Sources/RightHereCore/Paths/PathStyle.swift',
-     ': ShellQuoting.quotePasted(path)', ': ShellQuoting.quote(path, for: .posix)'),
+     ': ShellQuoting.quotePasted(path)', ': ShellQuoting.quote(path)'),
     ("a Markdown destination leaves #, ? and % bare", "Sources/RightHereCore/Paths/PathStyle.swift",
      "var path = name.scalarReplacing([\"%\": \"%25\", \"#\": \"%23\", \"?\": \"%3F\"])", "var path = name"),
     ("a dotfiles repository at the home claims a path typed in another case", "Sources/RightHereKit/LiveSystemFacts.swift",

@@ -205,3 +205,10 @@ jobs:
         env:
           SINCE: ${{ inputs.mutations }}
         run: ./script/mutation_check.py --changed "$SINCE" --shard "${{ matrix.part }}/4"
+      - name: The tests that noticed something, for the next run (--learn)
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: mutation-killers-${{ matrix.part }}
+          path: script/mutations/killers.json
+          retention-days: 14

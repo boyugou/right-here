@@ -299,7 +299,7 @@ MUTANTS = [
      'guard let folder = ShellQuoting.quoteTyped(directory) else {', 'guard let folder = Optional(ShellQuoting.quote(directory)) else {'),
     # 5. Terminal.app types the folder after cd
     ("Terminal.app types the folder after cd unquoted", "Sources/RightHereCore/Terminals/AppleTerminalAdapter.swift",
-     "ShellQuoting.quoteTyped(directory)", "directory"),
+     "ShellQuoting.quoteTyped(directory)", "Optional(directory)"),
     # 6. iTerm types the folder after cd
     ('iTerm types the folder after cd unquoted', 'Sources/RightHereCore/Terminals/ITermAdapter.swift',
      'guard let folder = ShellQuoting.quoteTyped(directory) else {', 'guard let folder = Optional(directory) else {'),

@@ -17,10 +17,11 @@ listed at the end: such a test needs a limit that a busy machine cannot reach.
 A test that fails without any mutant fails with each of them too, and then every protection looks tested. So the tests that killed a mutant are run once
 more at the end on the code as it is, and one that fails there counts for nothing.
 
-Slow the first time (the clone builds from scratch); then a mutant takes as long as the whole suite, a minute or more. The tests that
-killed a mutant are remembered in `.build/mutation-killers.json` (not tracked): the next run of that mutant runs only them first, in a
-few seconds, and runs the whole suite only when they pass. Run it after touching quoting, planning, the MCP server, the process runner
-or the Finder probe.
+Slow the first time (the clone builds from scratch); then a mutant that needs the whole suite takes a minute or more, and three on a machine of
+CI. The tests that killed a mutant are remembered in `script/mutations/killers.json`: the next run of that mutant, on any machine, runs only them
+first, in a few seconds, and runs the whole suite only when they pass. Commit that file with the change it belongs to. A run of CI cannot, so each
+part of it leaves its file as an artifact for `--learn`. Run the check after touching quoting, planning, the MCP server, the process runner or the
+Finder probe.
 
     ./script/mutation_check.py              all mutants
     ./script/mutation_check.py --list       what they are
@@ -28,6 +29,7 @@ or the Finder probe.
     ./script/mutation_check.py 3 7          only these
     ./script/mutation_check.py --changed origin/main              only those of files that differ from that commit
     ./script/mutation_check.py --changed origin/main --shard 2/4  the second of four parts of them: CI runs the parts beside each other
+    ./script/mutation_check.py --learn */killers.json             take over what other machines remembered
 
 From day to day CI runs it (docs/development/WORKFLOW.md). On a Mac that somebody works on it has a low priority.
 """
@@ -132,7 +134,13 @@ def run_tests(clone: pathlib.Path, only: list[str] = []) -> tuple[str, bool]:
         subprocess.run(["pkill", "-KILL", "-f", str(scratch)], check=False)
 
 
-KILLERS = ROOT / ".build" / "mutation-killers.json"
+def first_issue(output: str, test: str) -> str:
+    """What a run says went wrong first in `test`, on one line."""
+    match = re.search(rf'✘ Test (?:case .*? to )?(?:"{re.escape(test)}"|{re.escape(test)}\([^)]*\)).*? recorded an issue.*?: (.+)', output)
+    return match.group(1)[:200] if match else "it did not say why"
+
+
+KILLERS = ROOT / "script" / "mutations" / "killers.json"
 
 
 def remembered_killers() -> dict[str, list[str]]:
@@ -142,15 +150,12 @@ def remembered_killers() -> dict[str, list[str]]:
         return {}
 
 
-def remember_killers(name: str, killers: list[str]) -> None:
-    """Keeps the tests that killed `name`, for the next run. Only names that `--filter` can find (a function's name, not a display name)."""
-    usable = [k for k in killers if re.fullmatch(r"\w+", k)][:8]
-    if not usable:
-        return
-    known = remembered_killers()
-    known[name] = usable
-    KILLERS.parent.mkdir(parents=True, exist_ok=True)
-    KILLERS.write_text(json.dumps(known, indent=1, sort_keys=True), encoding="utf-8")
+def remember_killers(found: dict[str, list[str]]) -> None:
+    """Keeps the functions of the tests that killed each mutant, for the next run. Three are enough: one that is renamed leaves two. A mutant that is gone is forgotten."""
+    known = remembered_killers() | {name: sorted(functions)[:3] for name, functions in found.items() if functions}
+    names = {name for name, *_ in MUTANTS}
+    lines = [f"{json.dumps(name, ensure_ascii=False)}: {json.dumps(known[name], ensure_ascii=False)}" for name in sorted(known.keys() & names)]
+    KILLERS.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
 
 
 def real_home_fingerprint() -> dict[str, object]:
@@ -194,7 +199,13 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="only whether every pattern matches the tree exactly once")
     parser.add_argument("--changed", metavar="COMMIT", help="only the mutants of files that differ from this commit")
     parser.add_argument("--shard", metavar="PART/PARTS", help="only one part of them")
+    parser.add_argument("--learn", metavar="FILE", nargs="+", type=pathlib.Path, help="take over the tests that runs on other machines remembered")
     options = parser.parse_args()
+    if options.learn:
+        for file in options.learn:
+            remember_killers(json.loads(file.read_text(encoding="utf-8")))
+        print(f"ok: the tests of {len(remembered_killers())} of {len(MUTANTS)} mutants are known")
+        return 0
     if options.list:
         for index, (name, file, _old, _new) in enumerate(MUTANTS):
             print(f"{index:2}  {name}  ({file})")
@@ -232,6 +243,7 @@ def main() -> int:
 
     problems: list[str] = []
     passed_alone: collections.Counter[str] = collections.Counter()
+    said: dict[str, str] = {}
     killed_by: dict[int, list[str]] = {}
     died: list[int] = []
     home_before = real_home_fingerprint()
@@ -256,12 +268,15 @@ def main() -> int:
                 # The tests that killed this mutant last time first: a few seconds instead of the whole suite. Only a failure of one of them counts.
                 if remembered:
                     output, hung = run_tests(clone, ["--filter", "|".join(remembered)])
-                    killers = [] if hung else sorted(failed_tests(output) & set(remembered))
+                    failed = failed_tests(output)
+                    killers = [] if hung else sorted(name_ for name_, function in functions_of(failed, clone).items() if function in remembered)
                 if not killers:
                     output, hung = run_tests(clone, tests_for(file))
                     failed = failed_tests(output)
                     killers = sorted(fail_again(failed, clone)) if failed and not hung else []
-                    passed_alone.update(failed - set(killers) if not hung else ())
+                    for test in failed - set(killers) if not hung else ():
+                        passed_alone[test] += 1
+                        said.setdefault(test, first_issue(output, test))
             finally:
                 path.write_text(original, encoding="utf-8")
             home_after = real_home_fingerprint()
@@ -275,7 +290,8 @@ def main() -> int:
                 problems.append(f"[{index}] the tests hung instead of failing for: {name} ({file})")
             elif killers:
                 status = f"killed by {killers[0]}" + (f" and {len(killers) - 1} more" if len(killers) > 1 else "")
-                remember_killers(name, killers)
+                if not remembered or not set(remembered) & set(functions_of(set(killers), clone).values()):
+                    remember_killers({name: list(functions_of(set(killers), clone).values())})
                 killed_by[index] = killers
             elif "unexpected signal code" in output:
                 # A test host that dies by a signal (SIGPIPE, SIGBUS) is as good as a failed test.
@@ -305,7 +321,7 @@ def main() -> int:
     if passed_alone:
         print("These failed beside the whole suite and passed alone; a busy machine must not be able to fail them:")
         for name, times in passed_alone.most_common():
-            print(f"  {name} ({times} times)")
+            print(f"  {name} ({times} times): {said[name]}")
     if problems:
         print("\n" + "\n".join(problems), file=sys.stderr)
         return 1

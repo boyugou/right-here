@@ -129,7 +129,8 @@ struct ContributorDocumentsTests {
         let gate = try Gate(stubbing: ["swift"]); defer { gate.cleanUp() }
         let result = try gate.run()
         #expect(result.status != 0)
-        #expect(result.error.contains("uv"), "the failure does not name uv: \(result.error)")
+        // The static checks would stop without it too, with no more than "command not found".
+        #expect(result.error.contains("brew install uv"), "the failure does not say how to get uv: \(result.error)")
         #expect(!gate.started.contains("swift build"), "the slow steps ran before the missing tool was noticed: \(gate.started)")
     }
 

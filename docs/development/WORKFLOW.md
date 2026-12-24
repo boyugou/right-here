@@ -24,13 +24,16 @@ The reasons and the measurements are in [ADR 0046](../decisions/0046-development
 | While you work | The tests of what you change: `script/heavy.sh swift test --filter <suite>` | This Mac | 15 to 60 seconds |
 | After a change to a screen | `script/preview_setup.sh` | This Mac | 1 minute |
 | Each push to `next` | The whole gate: all tests on macOS 15 and 26, both editions of the app, the check in the real Finder | CI | 15 minutes |
-| After a change to a protection | `gh workflow run ci.yml --ref <branch> -f mutations=origin/main` | CI | hours |
+| After a change to a protection | `gh workflow run ci.yml --ref <branch> -f mutations=<the commit of the last check that passed>` | CI | an hour or more |
 | Before a release | `script/verify_all.sh` and the signed build | This Mac | 20 minutes or more |
 
 - **Push in batches.** One push for one finished piece of work. A new push stops the run of the one before it.
 - **Go on while CI runs.** Do not wait for it. When it fails, fix that before anything else.
 - **CI is shared too.** The account has five macOS machines at a time for all its projects, and one push to `next` uses up to three. So the mutation check uses two, and a
   check in Finder of an app that is built already (`-f desktop=<number of its run>`) is better than a new build.
+- **Keep what the mutation check learned.** `script/mutations/killers.json` has the tests that noticed each mutant. The next check runs these first, and a mutant takes the time
+  of a build and not of the whole suite, which is three minutes on a machine of CI. Get the files of a run with `gh run download <run> -p 'mutation-killers-*'`, take them over
+  with `script/mutation_check.py --learn */killers.json`, and commit the result. Without them, the 412 mutants of one release did not end in 22 hours of machine time.
 - **Do not repeat on this Mac what CI does.** The whole gate on this Mac is for a release and for a time without CI.
 
 ## Several sessions on one Mac
@@ -54,7 +57,7 @@ A person who gets an update should notice something. So releases are few, and ea
 1. It has something new that is worth a sentence to a person, and that works from end to end.
 2. Three weeks have passed since the last regular version.
 3. The newest feature has been on `next` for a week, and only fixes came after it.
-4. The gate, the check in the real Finder and the mutants of the changed files pass on the commit.
+4. The gate, the check in the real Finder and the mutants of all files that changed since `main` (`-f mutations=origin/main`) pass on the commit.
 5. No known fault would meet a person in the first five minutes.
 
 **A patch** goes out at once, from `main`, and only for one of these in the released version:

@@ -181,8 +181,9 @@ struct Mac {
         try text.write(to: paths.configFile, atomically: true, encoding: .utf8)
     }
 
-    /// Waits, a few milliseconds at a time, for `condition`; a test of a poll cannot know to the millisecond when it has looked.
-    func eventually(within limit: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
+    /// Waits, a few milliseconds at a time, for `condition`; a test of a poll cannot know to the millisecond when it has looked. A minute, since ten seconds were not
+    /// enough on a machine of CI with every suite running at once.
+    func eventually(within limit: Duration = .seconds(60), _ condition: () -> Bool) async -> Bool {
         let deadline = ContinuousClock.now + limit
         while ContinuousClock.now < deadline {
             if condition() { return true }

@@ -22,6 +22,18 @@ class MutationCheckTests(unittest.TestCase):
     def test_reads_the_tests_that_failed(self):
         self.assertEqual(mutation_check.failed_tests(REPORT), {"broken", "cases", "A name in words"})
 
+    def test_says_what_went_wrong_in_a_test_that_passes_alone(self):
+        self.assertEqual(mutation_check.first_issue(REPORT, "cases"), "Expectation failed")
+        self.assertEqual(mutation_check.first_issue(REPORT, "broken"), "it did not say why")
+
+    def test_remembers_three_tests_of_the_mutants_there_are(self):
+        first, second = mutation_check.MUTANTS[0][0], mutation_check.MUTANTS[1][0]
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(mutation_check, "KILLERS", pathlib.Path(folder) / "killers.json"):
+            self.assertEqual(mutation_check.remembered_killers(), {})
+            mutation_check.remember_killers({first: ["d", "c", "b", "a"], "a mutant that is gone": ["a"]})
+            mutation_check.remember_killers({second: ["e"], first: []})
+            self.assertEqual(mutation_check.remembered_killers(), {first: ["a", "b", "c"], second: ["e"]})
+
     def test_a_test_that_fails_anyway_proves_nothing(self):
         killers = {1: ["broken"], 2: ["broken", "real"], 3: ["real"]}
         self.assertEqual(mutation_check.unproven(killers, {"broken"}), [1])
