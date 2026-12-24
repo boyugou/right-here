@@ -167,6 +167,7 @@ extension SetupModel {
         current.take(shown)
         current.configState = read.state
         snapshot = current
+        forgetLaunchTestOfAnotherTerminal()
         closeLostDetails(in: shown)
         warmMenuIcons(in: current)
     }

@@ -18,6 +18,9 @@ struct FieldDraft: Equatable {
     /// The change of the text that was typed is waiting for the person's yes or no.
     private(set) var held = false
 
+    /// There is typing that the config does not have yet.
+    var isUnsaved: Bool { draft != baseline }
+
     /// The field is shown with the text the config says.
     mutating func appear(saved: String) {
         draft = saved
@@ -51,7 +54,7 @@ struct FieldDraft: Equatable {
 
     /// The change to make, `nil` when there is none or one is being made: the text that was typed, and the text the field was showing.
     mutating func beginCommit() -> (typed: String, shown: String)? {
-        guard !committing, draft != baseline else { return nil }
+        guard !committing, isUnsaved else { return nil }
         committing = true
         held = false
         return (draft, baseline)

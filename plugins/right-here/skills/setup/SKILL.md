@@ -62,7 +62,8 @@ to nowhere. `configEdits` is empty then, and no Quick Actions are made from it.
 Use the same flags, without `--dry-run`. Setup makes the config only when there is none. It installs what Finder needs, including the Quick
 Actions from the config as it is now (so the edits of step 2 come first). Then it runs the doctor. It opens no window.
 
-If it stops because "this rh is in Right Here 0.x, and 0.y is installed", run the same command with the newer copy's `rh` that it names.
+If it stops because "This rh is in …, and the copy of Right Here to keep is …", run the same command with the `rh` that the message names at
+its end.
 
 ## 4. Tell the user what only they can do
 

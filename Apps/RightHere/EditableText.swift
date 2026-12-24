@@ -12,7 +12,17 @@ private struct HeldChangeKey: EnvironmentKey {
     static let defaultValue: @MainActor () -> Bool = { false }
 }
 
+private struct UnsavedFieldsKey: EnvironmentKey {
+    static let defaultValue: UnsavedFields? = nil
+}
+
 extension EnvironmentValues {
+    /// Where a field says that it holds typing the config does not have yet (`SetupModel.unsavedFields`).
+    var unsavedFields: UnsavedFields? {
+        get { self[UnsavedFieldsKey.self] }
+        set { self[UnsavedFieldsKey.self] = newValue }
+    }
+
     /// Changes when the person answers the question of a change that was held for their yes, with a no or with a yes that was made (`SetupModel.fieldAnswerToken`): the field that raised the
     /// question takes its text from the config (`FieldDraft.answered`).
     var fieldAnswerToken: Int {
@@ -72,6 +82,8 @@ struct EditableText: View {
 
     @Environment(\.fieldAnswerToken) private var answerToken
     @Environment(\.changeIsHeld) private var changeIsHeld
+    @Environment(\.unsavedFields) private var unsavedFields
+    @State private var id = UUID()
     @State private var field = FieldDraft()
     /// A block of text is written when it has rested for a moment: it is left by clicking another field, and not by Return, so a person who types and then goes to another page would
     /// otherwise lose it.
@@ -90,6 +102,7 @@ struct EditableText: View {
             .onSubmit { Task { await finish() } }
             .onChange(of: focused) { _, isFocused in if !isFocused { Task { await finish() } } }
             .onChange(of: field.draft) { _, _ in if block { rest() } }
+            .onChange(of: field.isUnsaved) { _, unsaved in unsaved ? unsavedFields?.hold(id, finish: finishBeforeQuitting) : unsavedFields?.release(id) }
             .onChange(of: answerToken) { _, _ in field.answered(now: current()) }
             .onExitCommand {
                 field.giveUp(now: current())
@@ -100,11 +113,14 @@ struct EditableText: View {
                 // out is not a second commit of the same text. A block whose rest is already writing it is left to finish: cancelling it would stop it waiting for a window that is busy, and say
                 // nothing, and the change that this asks for is not made while that one runs.
                 if !field.committing { resting?.cancel() }
+                unsavedFields?.release(id)
                 guard let (typed, shown) = field.beginCommit() else { return }
-                Task {
+                let change: @MainActor () async -> Void = {
                     _ = await commit(typed, shown)
                     field.endCommit(typed: typed, done: false, now: "")
                 }
+                // Closing the window ends the app, which waits for these.
+                if let unsavedFields { unsavedFields.leave(change) } else { Task { await change() } }
             }
         #endif
     }
@@ -143,6 +159,13 @@ struct EditableText: View {
         let done = await (rested ? (restCommit ?? commit) : commit)(typed, shown)
         // Typing that went on while the change was written stays. A change that was not made and has a question up is waiting for the yes, and the answer is for this field.
         field.endCommit(typed: typed, done: done, held: !done && changeIsHeld(), now: current())
+    }
+
+    /// The app is asked to quit: the change that is being made is waited for, and what was typed since is made too. `false`: it was refused, or it waits for the person's yes.
+    private func finishBeforeQuitting() async -> Bool {
+        while field.committing { try? await Task.sleep(for: .milliseconds(20)) }
+        await finish()
+        return !field.isUnsaved
     }
 }
 

@@ -162,7 +162,9 @@ public struct Doctor: Sendable {
     /// puts the row in the list it has, instead of running the whole doctor again (which asks the login shell for the
     /// agents' commands once more) for a row that is only about the terminal.
     public func launchCheck(placement: TerminalPlacement? = nil) async -> DoctorCheck {
-        Self.launchCheck(for: await ExtensionProbe(paths: paths, facts: facts, runner: runner).runLaunch(placement: placement))
+        do throws(ExtensionProbe.NotSwitchedOn) {
+            return Self.launchCheck(for: try await ExtensionProbe(paths: paths, facts: facts, runner: runner).runLaunch(placement: placement))
+        } catch { return Self.notTested(.finderLaunch) }
     }
 
     /// What the launch probe reported, as a check. `nil` means the extension never reported back. The setup window runs it (Test Terminal Start), so what a
@@ -201,7 +203,14 @@ public struct Doctor: Sendable {
     }
 
     private func chainCheck() async -> DoctorCheck {
-        Self.chainCheck(for: await ExtensionProbe(paths: paths, facts: facts, runner: runner).runAutomation())
+        do throws(ExtensionProbe.NotSwitchedOn) {
+            return Self.chainCheck(for: try await ExtensionProbe(paths: paths, facts: facts, runner: runner).runAutomation())
+        } catch { return Self.notTested(.finderChain) }
+    }
+
+    /// The probe goes through the Finder extension, and one that is switched off is left off. The extension's own check says what to do about it. The window offers no test then.
+    static func notTested(_ id: CheckID) -> DoctorCheck {
+        DoctorCheck(id, status: .needsUser, detail: .doctorVerbatim("not tested, because the Finder extension is not switched on"), fix: .appFixExtensionEnable)
     }
 
     /// What the automation probe reported, as a check. `nil` means the extension never reported back.

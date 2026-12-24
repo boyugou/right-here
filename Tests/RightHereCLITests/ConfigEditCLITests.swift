@@ -222,6 +222,10 @@ struct ConfigEditCLITests {
         #expect(try rh.run(["config", "get", "general.terminal", "--local"]).standardOutput == "\"iterm\"\n")
         let shared = try rh.run(["config", "set", "general.terminal", "terminal"])
         #expect(shared.standardOutput.contains("note: config.local.toml sets general.terminal as well"), "\(shared.standardOutput)")
+        // The value is on standard output alone, and that it is not the one that counts here is a note.
+        let read = try rh.run(["config", "get", "general.terminal"])
+        #expect(read.standardOutput == "\"terminal\"\n")
+        #expect(read.standardError == "note: config.local.toml sets general.terminal as well, and on this Mac it is laid over config.toml (--local reads it there).\n", "\(read.standardError)")
         #expect(try rh.run(["config", "history", "--local"]).standardOutput.hasSuffix("cli   set general.terminal = \"iterm\"\n"))
         #expect(try rh.run(["config", "undo", "--local"]).status == 0)
         #expect(try rh.run(["config", "validate"]).status == 0)

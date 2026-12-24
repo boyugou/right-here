@@ -137,7 +137,7 @@ enum Tools {
         ToolDefinition(
             name: "right_here_config_validate",
             title: "Validate the config file",
-            description: "Check ~/.config/right-here/config.toml and list every problem with a suggested fix.",
+            description: "Check config.toml and config.local.toml in ~/.config/right-here, each on its own and as they apply together on this Mac, and list every problem with a suggested fix.",
             inputSchema: schema(),
             readOnly: true,
             handler: validateConfig
@@ -333,17 +333,20 @@ enum Tools {
     }
 
     private static func validateConfig(_ arguments: JSONValue, _ server: ServerContext) async throws -> ToolOutput {
-        let loaded = server.loadConfig()
+        // As `rh config validate`: each file on its own as well, since what the overlay hides on this Mac is what other Macs read, and a menu that would be empty.
+        let loaded = ConfigStore.load(paths: server.paths, validating: true)
+        let result = loaded.resultWithMenuCheck(facts: server.facts)
+        let exists = loaded.fileExists || loaded.localFileExists
         let structured = JSONValue.object([
-            "file": .string(loaded.file.path), "exists": .bool(loaded.fileExists), "ok": .bool(!loaded.result.hasErrors),
-            "clean": .bool(loaded.result.diagnostics.isEmpty),
-            "diagnostics": try JSONValue(encoding: loaded.result.diagnostics)
+            "file": .string(loaded.file.path), "exists": .bool(loaded.fileExists), "localFile": .string(server.paths.localConfigFile.path), "localExists": .bool(loaded.localFileExists),
+            "ok": .bool(!result.hasErrors), "clean": .bool(result.diagnostics.isEmpty),
+            "diagnostics": try JSONValue(encoding: result.diagnostics), "notes": try JSONValue(encoding: result.notes)
         ])
-        var lines = [loaded.fileExists
-                     ? (loaded.result.hasErrors ? "The config has errors." : (loaded.result.diagnostics.isEmpty ? "The config is valid." : "The config is valid, but has warnings; they are usually typos, so fix them."))
+        var lines = [exists
+                     ? (result.hasErrors ? "The config has errors." : (result.diagnostics.isEmpty ? "The config is valid." : "The config is valid, but has warnings; they are usually typos, so fix them."))
                      : "There is no config file yet; defaults apply. Run `rh setup`."]
         // Each problem quotes the config, which is data to the agent reading this (see `Fence`).
-        lines += loaded.result.diagnostics.map { Fence.wrap($0.summary(file: loaded.file)) }
+        lines += (result.diagnostics + result.notes).map { Fence.wrap($0.summary(file: loaded.file)) }
         return ToolOutput(text: lines.joined(separator: "\n"), structured: structured)
     }
 
@@ -446,24 +449,18 @@ enum Tools {
     // MARK: Config
 
     /// The config's own words for what is wrong with a request, which may quote the file, as data for the model.
-    private static func configRefusal(_ error: Error) -> ToolError {
+    private static func configRefusal(_ error: Error, _ whatHappened: String = "The change was not made: ") -> ToolError {
         let text = (error as? LocalizedError)?.errorDescription ?? String(describing: error)
-        return ToolError("The change was not made: " + Fence.wrap(text))
+        return ToolError(whatHappened + Fence.wrap(text))
     }
 
     private static func configGet(_ arguments: JSONValue, _ server: ServerContext) async throws -> ToolOutput {
         let service = ConfigService(paths: server.paths, facts: server.facts)
-        let target: ConfigTarget = arguments["local"]?.boolValue == true ? .local : .shared
         if let key = arguments["key"]?.stringValue {
-            let document: ConfigDocument
-            do {
-                _ = try ConfigDocument.node(at: key)
-                document = try service.document(of: target)
-            } catch { throw configRefusal(error) }
-            let value = document.rawValue(at: key)
-            let structured = JSONValue.object(["key": .string(key), "file": .string(service.file(of: target).path), "isSet": .bool(value != nil), "value": value.map(JSONValue.string) ?? .null])
-            let text = value.map { "\(key) = " + Fence.block($0) } ?? "\(key) is not set in \(service.file(of: target).lastPathComponent); its default applies (right_here_docs topic config)."
-            return ToolOutput(text: text, structured: structured)
+            let local = arguments["local"]?.boolValue == true
+            let found: ConfigService.Reading
+            do { found = try service.reading(key, in: local ? .local : .shared) } catch { throw configRefusal(error, "The setting was not read: ") }
+            return ToolOutput(text: said(found, name: service.file(of: local ? .local : .shared).lastPathComponent, local: local), structured: try structured(found))
         }
         var files: [JSONValue] = []
         var lines: [String] = []
@@ -485,6 +482,34 @@ enum Tools {
         if !waiting.isEmpty { lines.append("Changes waiting for the person (they apply them with `rh config pending`): " + waiting.map { $0.id + " " + Fence.wrap($0.summary) }.joined(separator: "; ")) }
         if lines.isEmpty { lines = ["There is no config file yet. The person makes one with `rh setup`."] }
         return ToolOutput(text: lines.joined(separator: "\n"), structured: .object(["files": .array(files), "pending": pending]))
+    }
+
+    /// `value` and `alsoSetIn` are there with `null` too: a reader that looks for them learns that there is none.
+    private static func structured(_ found: ConfigService.Reading) throws -> JSONValue {
+        var members: [String: JSONValue] = ["value": .null, "alsoSetIn": .null]
+        if case .object(let said) = try JSONValue(encoding: found) { members.merge(said) { _, new in new } }
+        return .object(members)
+    }
+
+    /// A reading in words. The names and ids in it are the file's, so they are fenced.
+    private static func said(_ found: ConfigService.Reading, name: String, local: Bool) -> String {
+        let key = found.key
+        var text: String
+        if let value = found.value {
+            text = "\(key) = " + Fence.block(value)
+        } else if let entries = found.entries {
+            text = "\(key) has \(entries.count) \(entries.count == 1 ? "entry" : "entries") in \(name), by id: "
+                + entries.enumerated().map { "\($0.offset + 1). " + ($0.element.map(Fence.wrap) ?? "(no id)") }.joined(separator: ", ") + ". The key \(key).1.id reads a setting of the first."
+        } else if let keys = found.keys {
+            text = "\(key) is a table in \(name) with " + (keys.isEmpty ? "no settings." : "the settings " + keys.map(Fence.wrap).joined(separator: ", ") + ".")
+        } else {
+            text = "\(key) is not set in \(name)" + (found.alsoSetIn == nil ? "; its default applies (right_here_docs topic config)." : ".")
+        }
+        if let other = found.alsoSetIn {
+            text += "\n\(other) sets it" + (found.isSet ? " as well" : "")
+                + (local ? " (leave out local to read it there)." : ", and on this Mac that file is laid over \(name) (local: true reads it there).")
+        }
+        return text
     }
 
     private static func configEdit(_ arguments: JSONValue, _ server: ServerContext) async throws -> ToolOutput {
@@ -522,7 +547,7 @@ enum Tools {
             return output
         case .proposed(let proposal, let preview):
             var output = configOutput(preview, dryRun: true)
-            output.text = "Not made: " + waiting(proposal.approvals) + " It was proposed to the person instead (id \(proposal.id)): they apply it with `rh config pending apply \(proposal.id)` or in the app, or dismiss it. "
+            output.text = "Not made: " + waiting(proposal.approvals) + " It was proposed to the person instead (id \(proposal.id)): they look at it and apply or dismiss it in the app, or with `rh config pending show \(proposal.id)` and then `rh config pending apply \(proposal.id)`. "
                 + "Tell them; do not try again.\n" + output.text
             output.structured = output.structured?.merging(["proposed": .bool(true), "id": .string(proposal.id), "waitsFor": try JSONValue(encoding: proposal.approvals)])
             return output

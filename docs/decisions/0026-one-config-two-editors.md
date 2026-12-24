@@ -486,6 +486,16 @@ code, and a mutant of `script/mutation_check.py` for each protection.
   which TOML allows, and is still written as headers. The first change of the built-in templates is held to a file that defines none
   (`ConfigOperation.expectNoEntries`), as the first change of every other list is held to the list the window showed.
 
+## As built, a review of 1.6 (2026-12-24): what is typed when the app quits
+
+- **⌘Q writes the field that is being typed in**, as leaving it does. A field makes its change when it is left, ⌘Q leaves none, and the text was gone without a question. Each field with
+  typing that the config does not have yet says so to `UnsavedFields`, and the app makes these changes before it ends. The same goes for closing the window, which ends the app.
+- **A change that is refused stops the quit once.** The window then shows why. The next ⌘Q quits, so a text that cannot be saved does not keep the app open.
+- **Not a question ("Quit with unsaved changes?")**, which the text of the Config page has: that text is saved with a button, and a field has none. Return and Tab ask nothing either.
+- **`rh config get` and the assistant's tool say when the other file sets the key.** The tool said "its default applies" of a setting that `config.local.toml` has. They share one reading
+  (`ConfigService.reading`), since the tool also called a list of tables "not set" after the command had learnt better.
+- **The assistant's check is the one of `rh config validate`**: each file on its own as well, and an empty menu.
+
 ## Consequences
 
 - The hard rules stand: the window never types user text into a shell, the core stays pure (the editor is a function from text and an operation to text), and an edit that makes the config invalid is

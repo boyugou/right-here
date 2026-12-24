@@ -112,7 +112,7 @@ MUTANTS = [
     ("a place of zero is a place", "Sources/RightHereMCP/ArgumentValidator.swift",
      "if let least = schema[\"minimum\"]?.intValue, Int(number) < least {", "if let least = schema[\"minimum\"]?.intValue, Int(number) < least - 1 {"),
     ("the reason a change was refused is not marked as data", "Sources/RightHereMCP/Tools.swift",
-     'return ToolError("The change was not made: " + Fence.wrap(text))', 'return ToolError("The change was not made: " + text)'),
+     'return ToolError(whatHappened + Fence.wrap(text))', 'return ToolError(whatHappened + text)'),
     # The Finder menu editor (ADR 0026).
     ("a drag inserts the rows before the place it names after the rows above it were taken out", "Sources/RightHereCore/Config/ListMoves.swift",
      "wanted.insert(contentsOf: moving, at: destination - source.filter { $0 < destination }.count)", "wanted.insert(contentsOf: moving, at: destination)"),

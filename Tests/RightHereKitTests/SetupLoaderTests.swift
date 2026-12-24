@@ -371,7 +371,7 @@ struct LaunchProbeAloneTests {
         \(when) probe launch: {"application":"Ghostty","outcome":"ran","seconds":1.2,"accepted":0.4,"shell":"/bin/zsh"}
         """.write(to: machine.paths.logFile, atomically: true, encoding: .utf8)
 
-        let runner = FakeProcessRunner()
+        let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: registered("+"))])
         let doctor = Doctor(facts: machine.facts, paths: machine.paths, loaded: ConfigStore.load(paths: machine.paths), runner: runner, rhPath: "/opt/rh/bin/rh")
         let check = await doctor.launchCheck()
 

@@ -412,7 +412,8 @@ struct FinderExtensionManagerTests {
 @Suite("FailureAlert")
 struct FailureAlertTests {
     @Test func aDeniedAutomationOffersTheSettingsPage() {
-        let content = FailureAlert.content(for: ExecutionError.automationDenied(application: "Ghostty"), action: "agent.claude")
+        let denied = ExecutionError.automationDenied(application: "Ghostty")
+        let content = FailureAlert.content(for: denied, action: "agent.claude")
         #expect(content.message.contains("Ghostty"))
         #expect(content.settingsURL?.absoluteString == "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")
     }
@@ -423,6 +424,14 @@ struct FailureAlertTests {
         for (origin, name) in [("services", "WorkflowServiceRunner.xpc"), ("items", "Right Here"), ("panel", "Right Here")] {
             let message = FailureAlert.content(for: error, action: "agent.claude", origin: origin).message
             #expect(message.hasPrefix("macOS blocked \(name) from controlling Terminal."), "\(message)")
+        }
+    }
+
+    /// `rh` in a terminal, or started by an assistant: macOS asks in the name of that app and lists it, and a person who looks for Right Here there finds nothing.
+    @Test func aRefusalOnTheCommandLineNamesTheAppThatStartedIt() throws {
+        for error in [ExecutionError.automationDenied(application: "Finder"), .automationDenied(application: nil), .timedOut(step: "osascript", seconds: 45)] {
+            let said = try #require(error.errorDescription)
+            #expect(said.contains("the app that started rh") && !said.contains("Right Here"), "\(said)")
         }
     }
 

@@ -13,8 +13,18 @@ public enum ExecutionError: Error, Equatable, Sendable, LocalizedError, Localize
     /// There is no git to start (`GitCommand.gitIsInstalled`).
     case gitNotInstalled
 
+    /// What the command line and the MCP server say. macOS asks, and lists under Automation, in the name of the app that started `rh`: Terminal, or the app of an assistant (seen on macOS 15
+    /// and 26, docs/decisions/0054-one-question-to-finder.md). The `sentences` are for the runs that Right Here starts itself, and name it.
     public var errorDescription: String? {
-        text(in: .english)
+        switch self {
+        case .automationDenied(let application):
+            "macOS did not let rh control \((application ?? "an app").withControlCharactersEscaped). The permission belongs to the app that started rh: the terminal, or the app of the AI assistant. "
+                + "Allow it for that app in System Settings › Privacy & Security › Automation, then try again."
+        case .timedOut(let step, let seconds):
+            "\(step.withControlCharactersEscaped) did not finish in time and was stopped (limit: \(seconds) s). If macOS is asking whether the app that started rh may control another app "
+                + "(a permission prompt), answer it and try again."
+        case .stepFailed, .fileExists, .gitNotInstalled: text(in: .english)
+        }
     }
 
     public var sentences: [LocalizedMessage] {

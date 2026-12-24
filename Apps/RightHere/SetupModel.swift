@@ -21,7 +21,7 @@ final class SetupModel {
     /// What is running is a change of the config (`edit`, `undoEdit`) and not an install or a launch test: the fields of a page may stay on, since the change is short and the person may be on
     /// the next field already, which a field that goes off would take the focus from.
     var isEditingConfig = false
-    private(set) var isTestingLaunch = false
+    var isTestingLaunch = false
     /// What happened last: a confirmation, or why an action did not work. The next action replaces it.
     private(set) var notice: SetupNotice?
     var worktrees: WorktreeListing = .idle
@@ -115,8 +115,10 @@ final class SetupModel {
     private(set) var setupReport: SetupReport?
     /// How many times a setup or a repair has come back with an answer: the page scrolls to the answer when this changes.
     private(set) var setupAttempt = 0
-    /// The answer of the last launch test: it is kept through refreshes, which read the checks and do not run the probe.
-    @ObservationIgnored private var launchResult: DoctorCheck?
+    /// The last launch test (SetupModel+LaunchTest.swift).
+    @ObservationIgnored var launchTest: LaunchTest?
+    /// The fields that hold typing the config does not have yet, which the app asks before it quits.
+    @ObservationIgnored let unsavedFields = UnsavedFields()
     /// Each listing of the worktrees gets a number; only the newest one is shown, so a listing that ends late cannot overwrite it.
     @ObservationIgnored var worktreeRequest = 0
 
@@ -517,22 +519,6 @@ final class SetupModel {
         report.steps.filter { $0.outcome == .created || $0.outcome == .updated }
     }
 
-    /// Has the Finder extension start a throwaway terminal session that runs a typed command, the way a menu click starts an
-    /// agent, and puts the answer in the list of checks. A window opens and closes; the first time, macOS asks whether Right Here
-    /// may control the terminal. Only that one check is asked again, not the whole doctor.
-    func testLaunch() async {
-        guard !isWorking, !isRefreshing else { return }
-        isWorking = true
-        isTestingLaunch = true
-        say(nil)
-        let check = await actions.launchCheck()
-        launchResult = check
-        checks = checks.replacingOrAppending(check)
-        isTestingLaunch = false
-        isWorking = false
-        if let detail = check.detail { announce(localizer.render(detail)) }
-    }
-
     /// Opens the config file. It does not make one: a Mac without a config chooses first.
     func openConfig() async {
         guard !isWorking else { return }
@@ -582,7 +568,8 @@ final class SetupModel {
         snapshot = loaded
         closeLostDetails(in: loaded.configPart)
         lastRead = .now
-        checks = loaded.checks + (launchResult.map { [$0] } ?? [])
+        forgetLaunchTestOfAnotherTerminal()
+        checks = loaded.checks + (launchTest.map { [$0.check] } ?? [])
         // A setup that failed is shown until the next read that is not the one it ends with: the Checks say the same, and somebody else (an AI assistant, `rh setup` in a
         // terminal) may have put it right meanwhile.
         if let report = setupReport, !report.ok, !isWorking { setupReport = nil }

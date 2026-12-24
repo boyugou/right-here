@@ -151,6 +151,7 @@ struct SetupView: View {
         .environment(\.locale, model.localizer.locale)
         .environment(\.fieldAnswerToken, model.fieldAnswerToken)
         .environment(\.changeIsHeld, { [model] in model.pendingLoosening != nil })
+        .environment(\.unsavedFields, model.unsavedFields)
     }
 
     private func looseningTitle(_ held: PendingLoosening?) -> String {

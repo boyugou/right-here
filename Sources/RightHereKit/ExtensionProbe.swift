@@ -52,17 +52,21 @@ public struct ExtensionProbe: Sendable {
 
     private var logFile: URL { paths.logFile }
 
+    /// The extension is not switched on, or macOS did not say: nothing was asked and nothing was changed. The probe restarts the extension by switching it off and on, and switched on one that
+    /// the person had switched off (seen on macOS 15 and 26, docs/decisions/0018-updates-in-the-app.md).
+    public struct NotSwitchedOn: Error, Equatable {}
+
     /// Returns `nil` when nothing was reported in time.
-    public func runAutomation(timeout: Duration = .seconds(45)) async -> [AutomationProbe.Result]? {
-        guard let json = await report(.automation, timeout: timeout) else { return nil }
+    public func runAutomation(timeout: Duration = .seconds(45)) async throws(NotSwitchedOn) -> [AutomationProbe.Result]? {
+        guard let json = try await report(.automation, timeout: timeout) else { return nil }
         return try? JSONDecoder().decode([AutomationProbe.Result].self, from: json)
     }
 
     /// Returns `nil` when nothing was reported in time. The time covers the permission prompt, the
     /// terminal starting and the person's shell starting up.
     /// - Parameter placement: `nil` tests what the config says; otherwise a window or a tab is forced.
-    public func runLaunch(placement: TerminalPlacement? = nil, timeout: Duration = .seconds(75)) async -> LaunchProbe.Result? {
-        guard let json = await report(.launch, marker: Self.markerText(placement: placement), timeout: timeout) else { return nil }
+    public func runLaunch(placement: TerminalPlacement? = nil, timeout: Duration = .seconds(75)) async throws(NotSwitchedOn) -> LaunchProbe.Result? {
+        guard let json = try await report(.launch, marker: Self.markerText(placement: placement), timeout: timeout) else { return nil }
         return try? JSONDecoder().decode(LaunchProbe.Result.self, from: json)
     }
 
@@ -72,13 +76,15 @@ public struct ExtensionProbe: Sendable {
     }
 
     /// Leaves the marker, restarts the extension so it looks for it, and waits for `rh` to report.
-    private func report(_ kind: Kind, marker text: String? = nil, timeout: Duration) async -> Data? {
+    private func report(_ kind: Kind, marker text: String? = nil, timeout: Duration) async throws(NotSwitchedOn) -> Data? {
         let started = Date()
         // Restarting the extension is a change to the whole Mac (`RealHomeGuard`).
         guard (try? RealHomeGuard.checkSystemWide(environment: environment)) != nil else { return nil }
+        let manager = FinderExtensionManager(runner: runner, environment: environment)
+        guard await manager.status().state == .enabled else { throw NotSwitchedOn() }
         guard ProbeMarker.write(text ?? kind.rawValue, in: paths) else { return nil }
 
-        await FinderExtensionManager(runner: runner, environment: environment).restart(activity: activity)
+        await manager.restart(activity: activity)
 
         let deadline = ContinuousClock.now + timeout
         while ContinuousClock.now < deadline {

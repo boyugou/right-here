@@ -102,45 +102,27 @@ extension ConfigCommand {
         @Flag(help: "Print JSON.")
         var json = false
 
-        struct Answer: Encodable {
-            var key: String
-            var file: String
-            var isSet: Bool
-            var value: String?
-            /// For a table: its keys.
-            var keys: [String]?
-            /// For a list of tables: the ids of its entries, in order (`null` for one without).
-            var entries: [String?]?
-        }
-
         func run() throws {
-            do { _ = try ConfigDocument.node(at: key) } catch { throw Output.fail(ConfigEditSupport.describe(error)) }
             let target: ConfigTarget = local ? .local : .shared
             let service = ConfigService(paths: Runtime().paths)
-            let document: ConfigDocument
-            do { document = try service.document(of: target) } catch { throw Output.fail(ConfigEditSupport.describe(error)) }
-            let file = service.file(of: target)
-            let value = document.rawValue(at: key)
-            // A table or a list of tables is set though it is no `key = value` line: it said "not set" of the list that a refusal sends people here to read.
-            let written = value == nil ? document.written(at: key) : nil
-            var keys: [String]?, entries: [String?]?
-            switch written {
-            case .table(let names)?: keys = names
-            case .entries(let ids)?: entries = ids
-            case nil: break
-            }
-            if json {
-                try Output.json(Answer(key: key, file: file.path, isSet: value != nil || written != nil, value: value, keys: keys, entries: entries))
-            } else if let value {
+            let found: ConfigService.Reading
+            do { found = try service.reading(key, in: target) } catch { throw Output.fail(ConfigEditSupport.describe(error)) }
+            if json { return try Output.json(found) }
+            let name = service.file(of: target).lastPathComponent
+            if let value = found.value {
                 Output.print(value)
-            } else if let entries {
-                Output.print("\(key) has \(entries.count) \(entries.count == 1 ? "entry" : "entries") in \(file.lastPathComponent), by id: "
+            } else if let entries = found.entries {
+                Output.print("\(key) has \(entries.count) \(entries.count == 1 ? "entry" : "entries") in \(name), by id: "
                              + entries.enumerated().map { "\($0.offset + 1). " + ($0.element.map { "\"\($0.withControlCharactersEscaped)\"" } ?? "(no id)") }.joined(separator: ", ")
                              + ". `rh config get \(key).1.id` reads a setting of the first.")
-            } else if let keys {
-                Output.print("\(key) is a table in \(file.lastPathComponent) with " + (keys.isEmpty ? "no settings." : "the settings " + keys.map(\.withControlCharactersEscaped).joined(separator: ", ") + "."))
+            } else if let keys = found.keys {
+                Output.print("\(key) is a table in \(name) with " + (keys.isEmpty ? "no settings." : "the settings " + keys.map(\.withControlCharactersEscaped).joined(separator: ", ") + "."))
             } else {
-                Output.print("\(key) is not set in \(file.lastPathComponent)")
+                Output.print("\(key) is not set in \(name)")
+            }
+            // On standard error: a script reads the value.
+            if let other = found.alsoSetIn {
+                Output.error("note: \(other) sets \(key)" + (found.isSet ? " as well" : "") + (local ? " (without --local it is read there)." : ", and on this Mac it is laid over \(name) (--local reads it there)."))
             }
         }
     }

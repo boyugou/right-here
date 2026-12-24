@@ -11,6 +11,41 @@ extension ConfigService {
         return ConfigDocument(try localText() ?? "", validation: .overlay(over: shared))
     }
 
+    /// What one file of the config writes for a setting. `rh config get` and the MCP server's `right_here_config_get` say this.
+    public struct Reading: Codable, Sendable, Equatable {
+        public var key: String
+        public var file: String
+        public var isSet: Bool
+        /// The value of a `key = value` line, as the file writes it.
+        public var value: String?
+        /// For a table: its keys.
+        public var keys: [String]?
+        /// For a list of tables: the ids of its entries, in order (`null` for one without).
+        public var entries: [String?]?
+        /// The name of the other of the two files, when that one sets this too. This Mac's own file is laid over the shared one, so without this a setting that only `config.local.toml` has
+        /// reads as one that nobody set.
+        public var alsoSetIn: String?
+    }
+
+    public func reading(_ key: String, in target: ConfigTarget = .shared) throws -> Reading {
+        _ = try ConfigDocument.node(at: key)
+        let document = try document(of: target)
+        let value = document.rawValue(at: key)
+        var found = Reading(key: key, file: file(of: target).path, isSet: value != nil, value: value)
+        // A table or a list of tables is set though it is no `key = value` line.
+        switch value == nil ? document.written(at: key) : nil {
+        case .table(let keys)?: (found.isSet, found.keys) = (true, keys)
+        case .entries(let ids)?: (found.isSet, found.entries) = (true, ids)
+        case nil: break
+        }
+        // A place in a list (`preset.1.title`) is another entry in the other file. One that cannot be read is not said to set anything.
+        let other: ConfigTarget = target == .shared ? .local : .shared
+        if Self.entryPlace(of: key) == nil, let document = try? self.document(of: other), document.rawValue(at: key) != nil || document.written(at: key) != nil {
+            found.alsoSetIn = file(of: other).lastPathComponent
+        }
+        return found
+    }
+
     /// What a file of the config holds, for an editor of its text: the text, and the digest to hand back with `apply(... unchangedSince:)`.
     public struct ConfigText: Sendable, Equatable {
         public var text: String

@@ -122,8 +122,8 @@ for the terminal, the Quick Actions and the Finder extension. Then it runs the c
 - You can run it again. It does only what is missing.
 - Exit status 0 means that no step failed.
 - Setup builds the Quick Actions from the config as it is at that moment. This is why the edits of step 2 come first.
-- If setup stops with "This rh is in Right Here 0.x, and 0.y is installed", the `rh` you ran is in an older copy of the app. Setup from it
-  would make every click run the old copy. Run the command again with the newer copy's `rh`, which the message names.
+- If setup stops with "This rh is in …, and the copy of Right Here to keep is …", the `rh` you ran is in an older or a second copy of the
+  app. Setup from it would make every click run that copy. Run the command again with the `rh` that the message names at its end.
 
 ## 4. Read the report
 

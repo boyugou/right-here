@@ -49,7 +49,8 @@ struct MCPGuideTests {
         let object = try #require(try JSONSerialization.jsonObject(with: Data(snippet.utf8)) as? [String: Any])
         let servers = try #require(object["mcpServers"] as? [String: Any])
         let entry = try #require(servers["right-here"] as? [String: Any])
-        #expect(entry["command"] as? String == "rh")
+        // An app that the Dock starts does not find a bare `rh`.
+        #expect(entry["command"] as? String == "/Users/you/.local/bin/rh")
         #expect(entry["args"] as? [String] == ["mcp"])
         for phrase in ["one message per line", "dry_run: true", "paths", "container", "⟦user⟧", "PATH"] {
             #expect(text.contains(phrase), "the guide does not say \(phrase)")

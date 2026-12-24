@@ -45,6 +45,7 @@ public struct DoctorCheck: Sendable, Equatable, Encodable, Identifiable {
     static let ownValues: [LocalizationKey: Set<Int>] = [
         .doctorConfigMissing: [0], .doctorConfigOverlay: [0], .doctorConfigSymlink: [0], .doctorSyncStateUnreadable: [0],
         .doctorActivityItems: [1], .doctorActivityContainer: [1], .doctorActivitySidebar: [1], .doctorActivityToolbar: [1], .doctorActivityServices: [1], .doctorActivityCli: [1],
+        .doctorActivityPanel: [1],
         // Constants of Right Here's own that a fix quotes (`launcher = "link"`, `agents = ["claude"]`).
         .doctorFixAgentsAdd: [0], .doctorFixAgentLauncher: [0, 1],
         // The seconds a launch took, and the terminals Right Here knows to run commands in.

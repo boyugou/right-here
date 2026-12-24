@@ -16,6 +16,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
+    /// What was typed in a field is written first, as it is when the field is left (`UnsavedFields`).
+    ///
     /// The launch test restarts the Finder extension by switching it off and on again, a second apart. Quitting between the two leaves Finder without its menu, so
     /// the app waits for that second (the command line guards it with `InterruptGuard`).
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
@@ -30,8 +32,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.addButton(withTitle: l10n.string(.appQuitAnyway)).hasDestructiveAction = true
             guard alert.runModal() == .alertSecondButtonReturn else { return .terminateCancel }
         }
-        guard mustFinish else { return .terminateNow }
+        let fields = model?.unsavedFields
+        guard mustFinish || fields?.isEmpty == false else { return .terminateNow }
         Task { @MainActor in
+            // A change that was refused, or that would let an agent start without asking, is said in the window: the person sees it and decides. With the window closed there is nobody to ask.
+            if await fields?.finish() == false, sender.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) {
+                return sender.reply(toApplicationShouldTerminate: false)
+            }
             // The two `pluginkit` calls are stopped after 30 seconds each, so this ends; the limit is for a bug that would keep the app from ever quitting.
             for _ in 0..<700 {
                 guard mustFinish else { break }

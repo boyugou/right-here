@@ -74,7 +74,7 @@ Right Here adds a menu to Finder. Right-click a folder, a file or the empty part
 
 | Action | What it does |
 | --- | --- |
-| **Open in a terminal** | Opens the folder in Ghostty, Terminal, iTerm2, WezTerm, kitty, Alacritty, Warp, cmux, or a terminal that you add. Agents start in all of them but Warp and cmux. |
+| **Open in a terminal** | Opens the folder in Ghostty, Terminal, iTerm2, WezTerm, kitty, Alacritty, Warp, cmux, or a terminal that you add. Agents start in all of these but Warp and cmux. They start in a terminal that you add when its `run_args` say how it runs a command. |
 | **Open in an editor** | Opens the folder or the files in VS Code, Cursor, Zed, Xcode or another editor. |
 | **Start an AI agent** | Starts Claude Code, Codex, Gemini CLI or another agent in the folder. Your login shell runs it, with your `PATH` and aliases. |
 | **Ask an agent** | Starts an agent with your own words and the selected items. Choose **Ask an Agent…** and type what you want. |

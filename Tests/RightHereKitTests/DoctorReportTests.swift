@@ -85,6 +85,14 @@ struct DoctorReportTests {
         for secret in ["Bluebird", "ACME_API_KEY", "sk-live", "Project"] { #expect(!text.contains(secret), "\(secret) in \(text)") }
     }
 
+    /// Every place an action is started from has a sentence of its own, and the age in one of them was left out of the report.
+    @Test func whenTheLastActionWasStartedIsInTheReportWhereverItWas() {
+        for origin in HereContext.Origin.allCases {
+            let text = report([DoctorCheck(.finderActivity, status: .ok, detail: Doctor.activity("agent.bluebird", from: origin, ago: "3 hours ago"))])
+            #expect(text.contains(", 3 hours ago") && !text.contains("bluebird"), "\(origin): \(text)")
+        }
+    }
+
     /// The panel ran its actions as a Quick Action, and the doctor said so of an action that was started in the panel.
     @Test func anActionOfThePanelIsNotCalledAQuickAction() {
         #expect(Doctor.activity("copy-path.absolute", from: .panel, ago: "just now").english() == "copy-path.absolute (the action panel), just now")

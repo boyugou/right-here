@@ -719,7 +719,7 @@ public struct ConfigService: Sendable {
     }
 
     /// The table and the place (from 1) of the entry that a path or an operation is about, or `nil` when it is about no entry.
-    private static func entryPlace(of path: String) -> (table: String, position: Int)? {
+    static func entryPlace(of path: String) -> (table: String, position: Int)? {
         let segments = path.split(separator: ".").map(String.init)
         guard let index = segments.indices.first(where: { $0 > 0 && Int(segments[$0]) != nil }), let position = Int(segments[index]) else { return nil }
         return (segments[..<index].joined(separator: "."), position)

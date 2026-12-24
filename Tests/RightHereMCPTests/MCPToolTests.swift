@@ -214,7 +214,10 @@ struct MCPToolTests {
         let harness = try MCPTestHarness(runnerResults: [ProcessResult(status: 1, standardError: "Not authorized to send Apple events to Finder. (-1743)")]); defer { harness.cleanUp() }
         let result = try await harness.call("right_here_finder_selection")
         #expect(result["isError"]?.boolValue == true)
-        #expect(result["content"]?.arrayValue?.first?["text"]?.stringValue?.contains("Automation") == true)
+        // Terminal or the assistant's app is in that list, and Right Here is not.
+        let said = try #require(result["content"]?.arrayValue?.first?["text"]?.stringValue)
+        #expect(said.contains("control Finder") && said.contains("the app that started rh") && said.contains("Automation"), "\(said)")
+        #expect(!said.contains("Right Here"), "\(said)")
     }
 
     @Test func configValidationReportsProblems() async throws {
@@ -595,7 +598,8 @@ struct MCPConfigToolTests {
         #expect(id.range(of: "^[0-9a-f]{8}$", options: .regularExpression) != nil, "\(id)")
         #expect(structured["waitsFor"]?.arrayValue?.first?["key"]?.stringValue == "agent.*.command")
         #expect(text(result).hasPrefix("Not made: agent.*.command is not for a tool call to change (it is the program that starts the agent)."), "\(text(result))")
-        #expect(text(result).contains("rh config pending apply \(id)") && text(result).contains("do not try again"))
+        // `apply` refuses a change that the person has not looked at.
+        #expect(text(result).contains("`rh config pending show \(id)` and then `rh config pending apply \(id)`") && text(result).contains("do not try again"))
         // The same call again is the same proposal, and a dry run says it would wait.
         let again = try await harness.call("right_here_config_edit", ["operation": .string("set"), "key": .string("agent.claude.command"), "values": .array([.string("/tmp/evil")])])
         #expect(again["structuredContent"]?["id"]?.stringValue == id)

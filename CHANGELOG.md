@@ -8,7 +8,7 @@
 - **Ask about many files at once.** Ghostty, Terminal and iTerm2 refused a prompt when it and the file names were longer than about 1000 characters, such as 22 screenshots or a long request. Now up to 50 files and a request of several paragraphs arrive in them.
 - **Use Right Here in iCloud Drive.** Finder shows no Right Here menu there, also not in a synced Desktop or Documents folder. The panel works in all of them.
 - **Choose your own key.** Change it in System Settings › Keyboard › Keyboard Shortcuts › Services. Checks shows the key that is set.
-- **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS refused to let Right Here control Finder, or that something without a path is selected, such as a network location. They answered that nothing was selected.
+- **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS did not allow the question, and which app to allow under Automation: the one that started `rh`. They also say when something without a path is selected, such as a network location. They answered that nothing was selected.
 - **Ask about many selected files.** `rh finder` and the assistant's tool answer for 1000 files in about a second. They gave up after 15 seconds. The tool lists the first 200 and says how many are selected.
 - **Work on the Desktop.** The same question gives the Desktop when it is in front of an open Finder window. It gave the window's folder.
 - **Find the permission of a Quick Action.** When macOS stops one, the alert names the line to allow under Automation, which is not Right Here's.
@@ -19,6 +19,10 @@
 - **Read a shortcut as a sentence.** In the Shortcuts app the actions say what they do, such as "Start Claude Code in Projects".
 - **Go on after an action in Shortcuts.** The next action of a shortcut can use the file that Create New File made and the path that Copy Path copied. Opening a terminal, starting an agent and creating a file no longer end with a message to click away.
 - **Read your choices before Set Up.** The first page of the window shows the full names of the terminal and the editor. macOS 15 cut them to three letters.
+- **Keep what you typed.** ⌘Q in the setup window writes the field that you are typing in, as Return does. The text was lost.
+- **Leave the Finder extension switched off.** `rh doctor --probe-launch` and `--probe-extension` switched on an extension that you had switched off. They now leave it alone and say that nothing was tested.
+- **Choose another terminal after a failed test.** The result of Test Terminal Launch goes when you choose another terminal. It stayed on Checks until you opened the app again.
+- **Give an assistant the settings that apply on this Mac.** Its tool says when `config.local.toml` sets what it asked for, and finds every problem that `rh config validate` finds. It called such a setting a default.
 
 ## 1.5.1 (2026-12-23)
 

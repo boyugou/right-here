@@ -15,8 +15,13 @@ private final class ObservingRunner: ProcessRunner, @unchecked Sendable {
 
     func run(_ step: ProcessStep, timeout: Duration?) async throws -> ProcessResult {
         lock.withLock { seen.append((step.arguments, activity.isSwitching)) }
-        return ProcessResult(status: 0)
+        return ProcessResult(status: 0, standardOutput: step.arguments.first == "-m" ? registered("+") : "")
     }
+}
+
+/// What `pluginkit -m -v` prints of the extension: `+` for one that is switched on, `-` for one that the person switched off.
+func registered(_ mark: String) -> String {
+    "\(mark)    \(AppIdentity.extensionBundleID)(1.6)\t00000000-0000-0000-0000-000000000000\t2027-01-12 09:00:00 +0000\t/Applications/Right Here.app/Contents/PlugIns/FinderExtension.appex\n"
 }
 
 /// A process that was stopped for running past its limit.
@@ -88,11 +93,32 @@ struct ExtensionProbeTests {
         let activity = ProbeActivity()
         let runner = ObservingRunner(activity: activity)
         let probe = ExtensionProbe(paths: RHPaths(environment: [:], home: home), facts: FakeSystemFacts(homeDirectory: home), runner: runner, activity: activity)
-        _ = await probe.runLaunch(timeout: .milliseconds(50))
-        let calls = runner.calls
+        _ = try await probe.runLaunch(timeout: .milliseconds(50))
+        // The first call looks whether the extension is switched on.
+        #expect(runner.calls.first?.arguments.first == "-m")
+        let calls = runner.calls.dropFirst()
         #expect(calls.map { $0.arguments.prefix(2).joined(separator: " ") } == ["-e ignore", "-e use"])
         #expect(calls.allSatisfy { $0.switching }, "the app must not quit while the extension is off")
         #expect(!activity.isSwitching, "and may quit as soon as it is on again")
+    }
+
+    /// The restart ends with "use it", which switched on an extension that the person had switched off.
+    @Test(arguments: [registered("-"), registered(" "), ""])
+    func anExtensionThatIsNotSwitchedOnIsLeftAsItIs(listed: String) async throws {
+        let home = try makeTemporaryDirectory(); defer { try? FileManager.default.removeItem(at: home) }
+        let paths = RHPaths(environment: [:], home: home)
+        let runner = FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: listed), ProcessResult(status: 0, standardOutput: listed)])
+        let probe = ExtensionProbe(paths: paths, facts: FakeSystemFacts(homeDirectory: home), runner: runner, activity: ProbeActivity())
+        await #expect(throws: ExtensionProbe.NotSwitchedOn.self) { try await probe.runLaunch(timeout: .milliseconds(50)) }
+        await #expect(throws: ExtensionProbe.NotSwitchedOn.self) { try await probe.runAutomation(timeout: .milliseconds(50)) }
+        #expect(runner.recorded.allSatisfy { $0.arguments.first == "-m" }, "\(runner.recorded)")
+        #expect(!FileManager.default.fileExists(atPath: ProbeMarker.url(in: paths).path), "and no request waits for the day it is switched on")
+        // The doctor says so, and what to do.
+        let check = await Doctor(facts: FakeSystemFacts(homeDirectory: home), paths: paths, loaded: ConfigStore.load(paths: paths),
+                                 runner: FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: listed)]), rhPath: nil).launchCheck()
+        #expect(check.status == .needsUser)
+        #expect(check.detail?.english().hasPrefix("not tested") == true)
+        #expect(check.fix?.english().contains("Login Items & Extensions") == true)
     }
 
     @Test func aProcessATestStartedWithoutATrialHomeDoesNotRestartTheExtension() async throws {
@@ -100,7 +126,7 @@ struct ExtensionProbeTests {
         let runner = FakeProcessRunner()
         let probe = ExtensionProbe(paths: RHPaths(environment: [:], home: home), facts: FakeSystemFacts(homeDirectory: home), runner: runner, activity: ProbeActivity(),
                                    environment: ["RH_NO_UI": "1"])
-        #expect(await probe.runLaunch(timeout: .milliseconds(50)) == nil)
+        #expect(try await probe.runLaunch(timeout: .milliseconds(50)) == nil)
         #expect(runner.recorded.isEmpty, "pluginkit was started: \(runner.recorded)")
         #expect(!FileManager.default.fileExists(atPath: ProbeMarker.url(in: RHPaths(environment: [:], home: home)).path), "and no request was left for the extension")
     }

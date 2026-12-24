@@ -33,6 +33,8 @@ Measured in the real Finder on CI machines (2026-12-24). The question for each f
 - With the network selected, in the window of the computer, Finder answers the one question with error -1708 or -1700. The question for each item failed
   with -1728.
 - For a file that is gone, Finder gives an address without a path until it has noticed.
+- macOS asks for `rh` in the name of the app that started it: "Terminal" wants access to control "Finder". Under Automation it lists Terminal, and no line
+  of Right Here. The refusal said to allow Right Here there; it now names the app that started `rh`.
 - An address on a server, such as `afp://server/share`, became the path `/share`. Only file addresses are taken now.
 
 ## Alternatives

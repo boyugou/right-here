@@ -129,3 +129,5 @@ extension's identifier. So:
 - The app's first look registers its own extension again when the extension is not registered, this Mac was set up (there is a config) and this
   copy is the one that may set it up (`canSetUp`): once per launch, `-a` alone (`FinderExtensionManager.restore`). `register` would add
   `-e use` and switch on an extension the person had switched off. A first run is left to the person's Set Up.
+- The probes of the doctor (`--probe-launch`, `--probe-extension`) restart the extension with `-e ignore` and `-e use`, and did switch it on for a person who had
+  it off (seen on macOS 15 and 26, 2026-12-24). They now look first, leave an extension that is not switched on as it is, and say that nothing was tested.

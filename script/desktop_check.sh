@@ -442,6 +442,40 @@ if [[ -n "$NEWEST" ]]; then
   quit_terminal
 fi
 
+# A field makes its change when it is left, and neither leaves it. 1.5 lost the text.
+type_and() { # picture, the key that ends the app with Command, what the command is then
+  open "$INSTALLED"
+  sleep 4
+  click_words "$1-agents" Agents || return 1
+  sleep 1
+  local x y start wx wy width height
+  shot "$1-list"
+  read -r x y start < <("$POINTER" text "$OUT/$1-list.png" "Claude Code") || { echo "no Claude Code in $1-list"; return 1; }
+  read -r wx wy width height < <("$POINTER" window "Right Here")
+  # The arrow at the end of the agent's row opens its options.
+  "$POINTER" click $((wx + width - 57)) "$y"
+  sleep 2
+  shot "$1-field"
+  read -r x y start < <("$POINTER" text "$OUT/$1-field.png" Command) || { echo "no Command in $1-field"; return 1; }
+  # The field ends near the right edge of the window. The end of the line is Command and the right arrow, and 7 is the X.
+  "$POINTER" click $((wx + width - 160)) "$y"
+  "$POINTER" chord 124 cmd
+  "$POINTER" key 7
+  sleep 1
+  shot "$1-typed"
+  "$POINTER" chord "$2" cmd
+  for _ in {1..20}; do pgrep -x RightHere > /dev/null || break; sleep 1; done
+  ! pgrep -x RightHere > /dev/null || { echo "Right Here still runs"; shot "$1-still-runs"; return 1; }
+  [[ "$("$RH" config get agent.claude.command)" == "\"$3\"" ]]
+}
+if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
+  log "What was typed in a field, when the app is quit and when its window is closed"
+  type_and 15-quit 12 claudex || FAULTS+=("quitting the app lost what was typed in a field")
+  type_and 16-close 13 claudexx || FAULTS+=("closing the window lost what was typed in a field")
+  "$RH" config get agent.claude.command || true
+  "$RH" config unset agent.claude.command || true
+fi
+
 log "What the doctor says"
 "$RH" doctor > "$OUT/doctor.txt" || echo "doctor exit $?"
 cat "$OUT/doctor.txt"
