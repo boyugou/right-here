@@ -24,7 +24,8 @@ class MutationCheckTests(unittest.TestCase):
 
     def test_says_what_went_wrong_in_a_test_that_passes_alone(self):
         self.assertEqual(mutation_check.first_issue(REPORT, "cases"), "Expectation failed")
-        self.assertEqual(mutation_check.first_issue(REPORT, "broken"), "it did not say why")
+        self.assertEqual(mutation_check.first_issue(REPORT, "broken"), "without an issue: ✘ Test broken() failed after 0.001 seconds with 1 issue.")
+        self.assertEqual(mutation_check.first_issue(REPORT, "fine"), "it did not say why")
 
     def test_names_the_tests_that_did_not_end(self):
         report = """

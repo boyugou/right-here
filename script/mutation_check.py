@@ -137,7 +137,11 @@ def run_tests(clone: pathlib.Path, only: list[str] = []) -> tuple[str, bool]:
 def first_issue(output: str, test: str) -> str:
     """What a run says went wrong first in `test`, on one line."""
     match = re.search(rf'✘ Test (?:case .*? to )?(?:"{re.escape(test)}"|{re.escape(test)}\([^)]*\)).*? recorded an issue.*?: (.+)', output)
-    return match.group(1)[:200] if match else "it did not say why"
+    if match:
+        return match.group(1)[:200]
+    # No issue of its own: the line that counted as a failure, so that somebody can go on from it.
+    line = next((line for line in output.splitlines() if "✘ Test" in line and test in line), "")
+    return f"without an issue: {line[:300]}" if line else "it did not say why"
 
 
 def unfinished_tests(output: str) -> list[str]:
@@ -283,7 +287,7 @@ def main() -> int:
                     killers = sorted(fail_again(failed, clone)) if failed and not hung else []
                     for test in failed - set(killers) if not hung else ():
                         passed_alone[test] += 1
-                        said.setdefault(test, first_issue(output, test))
+                        said.setdefault(test, f"{first_issue(output, test)} (first beside [{index}])")
             finally:
                 path.write_text(original, encoding="utf-8")
             home_after = real_home_fingerprint()
