@@ -248,6 +248,8 @@ table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: 0.9
 th, td { text-align: start; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
 .tablewrap { overflow-x: auto; }
+/* From this width on, the column is as wide as the longest part of a name, which then breaks only at a hyphen. */
+@media (min-width: 375px) { td:first-child code { overflow-wrap: break-word; } }
 
 .status-msg { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
 .status-msg[hidden] { display: none; }
