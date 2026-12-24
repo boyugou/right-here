@@ -123,7 +123,7 @@ From a terminal: `rh config add menu.items repository.copy-link`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-dark.png">
-  <img src="docs/images/setup-light.png" alt="The Right Here setup window on its Finder menu page. The menu for a folder shows Open in Ghostty, Open in Visual Studio Code, Open With, Claude Code Here, Codex Here, More Agent Options, New File and Copy Path." width="720">
+  <img src="docs/images/setup-light.png" alt="The Right Here setup window on its Finder menu page. The menu for a folder shows Open in Ghostty, Open in Visual Studio Code, Open With, Claude Code Here, Codex Here, Ask an Agent, More Agent Options, New File and Copy Path." width="720">
 </picture>
 
 The same actions also run from:

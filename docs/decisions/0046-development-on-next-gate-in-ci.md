@@ -24,6 +24,7 @@ Date: 2026-12-22. Status: accepted.
 - CI needed 20 minutes for the gate and the check in Finder, one after the other: 6 minutes of tests and 10 of building the app. They run beside each other now.
 - Twelve versions appeared between 2026-11-12 and 2026-12-22, six of them on 2026-11-29.
 - The check in the real Finder needs 85 seconds once the app is built.
+- 1.6.0 came out on 2026-12-24, two days after 1.5.0 and not after three weeks, because the owner asked for it. It had passed the same checks as any version.
 
 ## Alternatives
 

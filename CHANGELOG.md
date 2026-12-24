@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0 (2026-12-24)
 
 - **Find an action with the keyboard.** Press ⇧⌘L in Finder, type a few letters and press Return. The panel lists the actions of the Finder menu for the selected items or the open folder.
 - **Type less in the panel.** The beginnings of the words are enough, such as "vscode" for Open in Visual Studio Code, and pinyin finds the lines of a Chinese menu. When you choose a row that is not the first, it is first the next time you type the same letters.

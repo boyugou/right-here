@@ -62,20 +62,10 @@
 
 ## Next
 
-**1.6, the action panel.** It is on the branch `next` and comes out on 2027-01-12 at the earliest
-([when a version is released](docs/development/WORKFLOW.md#when-a-version-is-released)). Left to do:
-
-- Remove each protection in the changed files and see a test fail (the mutation check in CI).
-- Try the panel in a real iCloud Drive, for which a CI machine has no account.
-- The website's text for 1.6 is in English on the branch `topic/site-1.6`. When the app's text no longer changes, translate the new keys into the other 29 languages.
-  Then make new pictures of the setup window (they show the version), set the date of the privacy policy, and publish.
-- After the release, let 1.5.0 update itself to it from its window, in CI.
-
-**After that:**
-
 [`docs/development/MANUAL_CHECKS.md`](docs/development/MANUAL_CHECKS.md) lists the steps of the checks that need a real Finder and real
 terminals.
 
+- Try the action panel in a real iCloud Drive, for which a CI machine has no account.
 - Try a click on items in Desktop and Downloads. The check in CI does it in Documents.
 - Try WezTerm, kitty and Warp on a real Mac. Agents in Warp (only through a saved Tab Config) and in cmux (its
   socket takes outside programs only when the person allows it) wait for someone who uses them (ADR 0025).

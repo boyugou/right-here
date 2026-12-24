@@ -61,6 +61,8 @@ A person who gets an update should notice something. So releases are few, and ea
 4. The gate, the check in the real Finder and the mutants of all files that changed since `main` (`-f mutations=origin/main`) pass on the commit.
 5. No known fault would meet a person in the first five minutes.
 
+The owner can ask for a version sooner. Then points 2 and 3 do not count, and the other three still do.
+
 **A patch** goes out at once, from `main`, and only for one of these in the released version:
 
 - data is lost, or something runs that must not run;
