@@ -45,7 +45,8 @@ Other projects are built on this Mac at the same time.
 - **Never stop a process that you did not start.** Do not empty shared caches.
 - **A test must not fail because the machine is busy.** Prove a result and not a time: what a step left behind, or that it says it was stopped. Where only a time tells the
   fault, let the fault take a minute and put the limit just below that. Measure what a computation costs in processor time (`processorSeconds`). The mutation check lists the
-  tests that failed beside the whole suite and passed alone.
+  tests that failed beside the whole suite and passed alone. A task that a test starts can begin minutes later when the whole suite runs on a machine of CI (131 to 186
+  seconds were seen), so give a check of an age the time it is to be judged at.
 - **Look at the load before a long build** (`uptime`). When it is more than twice the number of processors, do work that needs no build, or let CI build.
 
 ## When a version is released

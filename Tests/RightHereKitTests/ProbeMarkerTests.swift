@@ -70,8 +70,11 @@ struct ProbeMarkerTests {
         for _ in 0..<20 {
             // A request that was not written has no winner: say that, not "no winner" (a test process that runs out of files cannot write it).
             try #require(ProbeMarker.write("launch", in: target), "the request could not be written: \(String(cString: strerror(errno)))")
+            // As of the moment it was written: beside three thousand other tests on a machine of CI the tasks began up to three minutes later, and the request was
+            // rightly too old for the one that got it.
+            let written = Date()
             let winners = await withTaskGroup(of: Bool.self) { group in
-                for _ in 0..<8 { group.addTask { ProbeMarker.claim(in: target) } }
+                for _ in 0..<8 { group.addTask { ProbeMarker.claim(in: target, now: written) } }
                 return await group.reduce(0) { $0 + ($1 ? 1 : 0) }
             }
             #expect(winners == 1)

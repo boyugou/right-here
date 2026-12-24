@@ -21,7 +21,7 @@ One item that could not say its address also emptied the whole selection. The ac
 
 ## Evidence
 
-Measured in the real Finder on CI machines (2026-12-24, branch `experiment/finder-query`). The question for each file, and the one question:
+Measured in the real Finder on CI machines (2026-12-24). The question for each file, and the one question:
 
 | Selected files | macOS 15 | macOS 26 |
 | --- | --- | --- |
