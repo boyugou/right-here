@@ -294,6 +294,16 @@ struct PanelModelTests {
         #expect(stage.ran.isEmpty)
     }
 
+    @Test func whatHasNoPathGetsNoActionsOfTheFolder() async {
+        let stage = Stage()
+        stage.answer = .failure(SelectionWithoutPath())
+        let model = stage.model()
+        model.choose()
+        await model.look()
+        #expect(model.target == .nothing && model.rows.isEmpty)
+        #expect(stage.ran.isEmpty, "Return was pressed before Finder answered")
+    }
+
     @Test("What is no folder of this Mac is not taken for one", arguments: [nil, "", "server/share"])
     func nothingOfThisMac(folder: String?) async {
         let stage = Stage()

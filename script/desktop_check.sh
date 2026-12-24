@@ -359,6 +359,28 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   open "$DEMO"
   sleep 2
 
+  log "The action panel for 1000 files: their paths"
+  MANY="$HOME/Many Files"
+  mkdir "$MANY"
+  (cd "$MANY" && for i in {1..1000}; do : > "file $i.txt"; done)
+  open "$MANY"
+  sleep 4
+  "$POINTER" chord 0 cmd
+  sleep 2
+  press_panel_key
+  sleep 2
+  # a b s
+  type_keys 0 11 1
+  sleep 1
+  "$POINTER" key 36
+  # The action waits for Finder's answer, which took 22 seconds with a question for each file.
+  sleep 8
+  shot 09j-panel-many-files
+  echo "RESULT many-files: $(pbpaste | grep -c "^$MANY/file") paths"
+  [[ "$(pbpaste | grep -c "^$MANY/file")" -eq 1000 ]] || FAULTS+=("the action panel did not copy the paths of 1000 selected files within some seconds")
+  open "$DEMO"
+  sleep 2
+
   log "The action panel is put away: with its key, and with a click elsewhere"
   press_panel_key
   sleep 3

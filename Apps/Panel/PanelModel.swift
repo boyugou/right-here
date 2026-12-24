@@ -98,6 +98,9 @@ final class PanelModel {
             if (isRequest ? rows : search.rows).contains(where: { $0.actionID == id }) { start(id, context) }
         } catch ExecutionError.automationDenied {
             end(.notAllowed)
+        } catch is SelectionWithoutPath {
+            // Not the folder of the window: it is not what is selected.
+            end(.nothing)
         } catch {
             end(.failed(describe(error)))
         }

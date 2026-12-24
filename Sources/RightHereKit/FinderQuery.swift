@@ -14,6 +14,15 @@ public struct FinderState: Sendable, Equatable, Codable {
     }
 }
 
+/// Something without a path is selected in Finder: the network in the window of the computer, or a file that is gone. The panel has words of its own for it.
+public struct SelectionWithoutPath: Error, Equatable, LocalizedError {
+    public init() {}
+
+    public var errorDescription: String? {
+        "Finder gives no path for something that is selected, such as a network location or a file that is gone. Select only files and folders."
+    }
+}
+
 /// Asks Finder what is selected. This sends Apple events, so macOS asks the person once to let
 /// the calling app control Finder; the answer is a clear error until they do.
 public struct FinderQuery: Sendable {
@@ -25,21 +34,63 @@ public struct FinderQuery: Sendable {
 
     private static let step = "ask Finder for its selection"
 
-    /// Constant JavaScript for Automation. It returns JSON, so no file name can break the parsing. What Finder cannot answer (a window that
-    /// shows no folder) is left out; that macOS refuses to ask it at all is an error, or a person would be told that nothing is selected.
+    /// Constant JavaScript for Automation. It returns JSON, so no file name can break the parsing.
+    ///
+    /// The whole selection is one question, "the selection, as file URLs" (ADR 0054): asking for the URL of each item took 22 seconds for 1000 files on
+    /// macOS 26, and this takes one. JavaScript for Automation has no words for that type, so the Apple event is put together here.
+    ///
+    /// `selection` is `null` when something without a path is selected: Finder then refuses the list, or gives an address without a path for a file that is
+    /// gone. That macOS refuses to ask Finder at all is an error, or a person would be told that nothing is selected. A window that shows no folder is no error.
     static let script = """
     ObjC.import('Foundation');
-    function pathOf(item) {
-      return ObjC.unwrap($.NSURL.URLWithString(item.url()).path);
+    const Descriptor = $.NSAppleEventDescriptor;
+    const code = (text) => Array.from(text).reduce((sum, letter) => sum * 256 + letter.charCodeAt(0), 0);
+    function property(name, container) {
+      const specifier = Descriptor.recordDescriptor;
+      specifier.setDescriptorForKeyword(Descriptor.descriptorWithTypeCode(code('prop')), code('want'));
+      specifier.setDescriptorForKeyword(container, code('from'));
+      specifier.setDescriptorForKeyword(Descriptor.descriptorWithEnumCode(code('prop')), code('form'));
+      specifier.setDescriptorForKeyword(Descriptor.descriptorWithTypeCode(code(name)), code('seld'));
+      return specifier.coerceToDescriptorType(code('obj '));
+    }
+    function ask(specifier, type) {
+      const finder = Descriptor.descriptorWithBundleIdentifier('com.apple.finder');
+      const event = Descriptor.appleEventWithEventClassEventIDTargetDescriptorReturnIDTransactionID(code('core'), code('getd'), finder, -1, 0);
+      event.setParamDescriptorForKeyword(specifier, code('----'));
+      if (type) event.setParamDescriptorForKeyword(Descriptor.descriptorWithTypeCode(code(type)), code('rtyp'));
+      // Not Ref(): with it this call ends osascript with a segmentation fault.
+      const problem = $();
+      const waitForReply = 3;
+      const reply = event.sendEventWithOptionsTimeoutError(waitForReply, 120, problem);
+      const number = reply.isNil() ? problem.code : reply.paramDescriptorForKeyword(code('errn')).int32Value;
+      if (number) return { error: Number(number) };
+      return { value: reply.paramDescriptorForKeyword(code('----')) };
+    }
+    function failure(number) {
+      const error = new Error('Finder did not answer');
+      error.errorNumber = number;
+      return error;
+    }
+    function pathOf(url) {
+      return !url.isNil() && url.isFileURL && ObjC.unwrap(url.path) || null;
     }
     function run() {
-      const finder = Application('Finder');
-      const unlessRefused = (error) => { if (error.errorNumber === -1743) throw error; };
-      let selection = [];
-      try { selection = finder.selection().map(pathOf); } catch (error) { unlessRefused(error); }
-      let folder = null;
-      try { folder = pathOf(finder.insertionLocation()); } catch (error) { unlessRefused(error); }
-      return JSON.stringify({ selection: selection, frontWindowFolder: folder });
+      const application = Descriptor.nullDescriptor;
+      const selected = ask(property('sele', application), 'furl');
+      const notAFile = [-1700, -1708];
+      if (selected.error && !notAFile.includes(selected.error)) throw failure(selected.error);
+      let selection = null;
+      if (selected.value) {
+        const items = selected.value.coerceToDescriptorType(code('list'));
+        selection = Array.from({ length: Number(items.numberOfItems) }, (_, index) => pathOf(items.descriptorAtIndex(index + 1).fileURLValue));
+        if (selection.includes(null)) selection = null;
+      }
+      // Finder does not answer "the address of the place for a new folder", only the two questions one after the other.
+      const place = ask(property('pins', application));
+      const address = place.value ? ask(property('pURL', place.value)) : place;
+      if (address.error === -1743) throw failure(address.error);
+      const text = address.value ? ObjC.unwrap(address.value.stringValue) : null;
+      return JSON.stringify({ selection: selection, frontWindowFolder: text ? pathOf($.NSURL.URLWithString(text)) : null });
     }
     """
 
@@ -60,6 +111,14 @@ public struct FinderQuery: Sendable {
 
     static func parse(_ output: String) throws -> FinderState {
         let text = output.trimmingCharacters(in: .whitespacesAndNewlines)
-        return try JSONDecoder().decode(FinderState.self, from: Data(text.utf8))
+        let answer = try JSONDecoder().decode(Answer.self, from: Data(text.utf8))
+        // Not an empty selection: the action would then be for the folder of the window.
+        guard let selection = answer.selection else { throw SelectionWithoutPath() }
+        return FinderState(selection: selection, frontWindowFolder: answer.frontWindowFolder)
+    }
+
+    private struct Answer: Decodable {
+        var selection: [String]?
+        var frontWindowFolder: String?
     }
 }
