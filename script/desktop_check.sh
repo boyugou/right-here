@@ -336,6 +336,27 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   open "$DEMO"
   sleep 2
 
+  log "Ask an Agent while another app than Finder is in front"
+  rm -f "$STARTED"
+  open -a Calculator
+  sleep 3
+  FRONT="$("$POINTER" front)"
+  "$RH" run ask "$DEMO/Notes.txt"
+  sleep 3
+  shot 09h-ask-elsewhere
+  echo "RESULT ask-elsewhere: in front was $FRONT, panel: $("$POINTER" panel RightHerePanel 2>/dev/null || echo none)"
+  # l i s t
+  type_keys 37 34 1 17
+  sleep 1
+  "$POINTER" key 36
+  if ! agent_started; then click_words 09i-ask-elsewhere-question Allow || true; fi
+  agent_started || FAULTS+=("Ask an Agent started no agent while another app than Finder was in front")
+  [[ "$(sed -n 2p "$STARTED" 2>/dev/null)" == "list @Notes.txt" ]] || FAULTS+=("the agent did not get the request that was typed while another app than Finder was in front")
+  quit_terminal
+  killall Calculator || true
+  open "$DEMO"
+  sleep 2
+
   log "The action panel is put away: with its key, and with a click elsewhere"
   press_panel_key
   sleep 3
