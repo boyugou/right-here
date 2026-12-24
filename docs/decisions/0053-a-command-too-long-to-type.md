@@ -33,6 +33,9 @@ WezTerm, kitty and Alacritty are handed the line as an argument and need no file
 On macOS 27.2, on a pseudo-terminal, with an empty home whose startup file makes the agent an alias and `rm` an alias for `rm -i`: a request of more than 6000 bytes arrived whole in zsh, bash, tcsh, fish 4.10 and nushell
 0.118. The agent had the terminal on all three streams, and the file was gone. nushell keeps the backslash of `\!`, as it does in a typed line.
 
+In the real terminals, on the machines of CI with macOS 15 and 26 (2026-12-24, `script/desktop_terminals.sh`): `rh` was given 50 screenshots with a request, 2063 bytes in all. In iTerm2, Ghostty,
+Terminal and Alacritty the agent got every byte of it, and no file was left. The window shows one short line, `source /Users/…/Library/Caches/right-here/command-1`.
+
 elvish and PowerShell have no `source`. A terminal that runs one of them says so and starts nothing, as with the `&&` of a typed line.
 
 ## Alternatives
