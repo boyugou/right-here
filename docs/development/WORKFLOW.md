@@ -33,7 +33,7 @@ The reasons and the measurements are in [ADR 0046](../decisions/0046-development
   check in Finder of an app that is built already (`-f desktop=<number of its run>`) is better than a new build.
 - **Keep what the mutation check learned.** `script/mutations/killers.json` has the tests that noticed each mutant. The next check runs these first, and a mutant takes the time
   of a build and not of the whole suite, which is three minutes on a machine of CI. Get the files of a run with `gh run download <run> -p 'mutation-killers-*'`, take them over
-  with `script/mutation_check.py --learn */killers.json`, and commit the result. Without them, the 412 mutants of one release did not end in 22 hours of machine time.
+  with `script/mutation_check.py --learn */killers.json`, and commit the result. The 442 mutants of 1.6 took 3 hours and 20 minutes of machine time with them. Without them, 412 did not end in 22 hours.
 - **Do not repeat on this Mac what CI does.** The whole gate on this Mac is for a release and for a time without CI.
 
 ## Several sessions on one Mac

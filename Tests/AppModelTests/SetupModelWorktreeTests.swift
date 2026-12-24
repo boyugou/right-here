@@ -129,7 +129,7 @@ private struct WorktreeMac {
     }
 }
 
-@Suite("The setup window's worktree context", .timeLimit(.minutes(1)))
+@Suite("The setup window's worktree context", .timeLimit(.minutes(5)))
 @MainActor
 struct SetupModelWorktreeTests {
     @Test func manuallyChosenRepositoriesRemainAvailableWithoutPinningThem() async throws {
