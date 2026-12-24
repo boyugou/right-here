@@ -452,7 +452,8 @@ type_and() { # picture, the key that ends the app with Command, what the command
   shot "$1-list"
   read -r x y start < <("$POINTER" text "$OUT/$1-list.png" "Claude Code") || { echo "no Claude Code in $1-list"; return 1; }
   read -r wx wy width height < <("$POINTER" window "Right Here")
-  # The arrow at the end of the agent's row opens its options.
+  # The arrow at the end of the agent's row opens its options, and so does the margin beside it: where macOS always shows the scroll bar, as on these machines,
+  # this is the margin, 13 points right of the arrow.
   "$POINTER" click $((wx + width - 57)) "$y"
   sleep 2
   shot "$1-field"

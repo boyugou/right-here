@@ -164,6 +164,24 @@ private struct QuickActionsRow: View {
     }
 }
 
+/// The button at the end of a line whose other parts do something else (the line is dragged, and a click selects it). It takes the click over the height of the line and
+/// up to the line's edge: with the 24 points of the chevron alone, a click right beside it only selected the line.
+struct RowEndButton<Label: View>: View {
+    let height: CGFloat
+    let action: () -> Void
+    @ViewBuilder let label: () -> Label
+
+    var body: some View {
+        PlainButton(action: action) {
+            label()
+                .frame(height: height)
+                .padding(.trailing, WindowSpacing.card)
+        }
+        // The line has this distance at its end already; the button lies over it, so the chevron stays where it is.
+        .padding(.trailing, -WindowSpacing.card)
+    }
+}
+
 /// The chevron at the end of a line that opens a page.
 struct OpenChevron: View {
     var body: some View {

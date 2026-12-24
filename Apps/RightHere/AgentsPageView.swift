@@ -175,7 +175,7 @@ private struct AgentRow: View {
                 }
             }
             .disabled(locked)
-            OptionsButton(model: model, agent: agent)
+            OptionsButton(model: model, agent: agent, height: agentLineHeight)
         }
         .padding(.horizontal, WindowSpacing.card)
         .frame(height: agentLineHeight)
@@ -281,16 +281,11 @@ private struct InstallLink: View {
 private struct OptionsButton: View {
     let model: SetupModel
     let agent: GeneralSettingsState.Agent
+    let height: CGFloat
     @Environment(\.localizer) private var l10n
 
     var body: some View {
-        PlainButton(action: { model.openAgentOptions(agent.id) }) {
-            Image(systemName: "chevron.forward")
-                .font(.callout.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .frame(width: 24, height: 24)
-                .contentShape(Rectangle())
-        }
+        RowEndButton(height: height, action: { model.openAgentOptions(agent.id) }) { OpenChevron() }
         .help(l10n.render(.appAgentOptionsFor(agent.name)))
         .accessibilityLabel(l10n.render(.appAgentOptionsFor(agent.name)))
     }
@@ -338,7 +333,7 @@ private struct OtherAgentRow: View {
             if state == .missing, let page = agent.installPage {
                 InstallLink(page: page)
             }
-            OptionsButton(model: model, agent: agent)
+            OptionsButton(model: model, agent: agent, height: state == .missing ? 36 : agentLineHeight)
         }
         .padding(.horizontal, WindowSpacing.card)
         .accessibilityElement(children: .contain)

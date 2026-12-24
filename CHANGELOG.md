@@ -22,6 +22,7 @@
 - **Keep what you typed.** ⌘Q in the setup window writes the field that you are typing in, as Return does. The text was lost.
 - **Find the switch of the Finder extension.** The setup window, Checks and the guides name the place where macOS has it: System Settings › General › Login Items & Extensions › File Providers. They named the entry Finder, which has only the Quick Actions.
 - **Leave the Finder extension switched off.** `rh doctor --probe-launch` and `--probe-extension` switched on an extension that you had switched off. They now leave it alone and say that nothing was tested.
+- **Open the options of a line more easily.** On Agents and Finder Menu a click right beside the small arrow opens them too. It only selected the line.
 - **Choose another terminal after a failed test.** The result of Test Terminal Launch goes when you choose another terminal. It stayed on Checks until you opened the app again.
 - **Give an assistant the settings that apply on this Mac.** Its tool says when `config.local.toml` sets what it asked for, and finds every problem that `rh config validate` finds. It called such a setting a default.
 

@@ -91,14 +91,13 @@ private struct MenuEditorRowView: View {
             content
             Spacer(minLength: WindowSpacing.related)
             if let destination = MenuLineDestination(row: row, model: model) {
-                PlainButton(action: { destination.open(model) }) {
+                RowEndButton(height: editorLineHeight, action: { destination.open(model) }) {
                     HStack(spacing: WindowSpacing.small) {
                         SubmenuSummary(model: model, row: row)
                         OpenChevron()
                     }
                 }
                 .help(destination.title(l10n))
-                .frame(height: editorLineHeight)
             }
             if row.isSeparator {
                 Button {
