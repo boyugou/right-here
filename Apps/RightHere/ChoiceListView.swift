@@ -218,7 +218,7 @@ private struct AddQuickActionButton: View {
     private enum Section: CaseIterable { case direct, openWith, agents, copyPath, newFile, presets }
 
     private func section(_ id: String) -> Section {
-        if id == "open.terminal" || id == "open.editor" || id == "reveal" { return .direct }
+        if id == "open.terminal" || id == "open.editor" || id == "ask" || id == "reveal" { return .direct }
         if id.hasPrefix("open.") { return .openWith }
         if id.hasPrefix("agent.") { return .agents }
         if id.hasPrefix("copy-path.") { return .copyPath }

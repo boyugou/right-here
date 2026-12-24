@@ -43,7 +43,7 @@ func menuTitles(_ nodes: [MenuNode]) -> [String] {
 /// The app's icons of the demo: the apps this demo says are installed, read from the Mac that renders (the apps' own icons).
 func demoFacts() -> FakeSystemFacts {
     let live = LiveSystemFacts()
-    let installed = ["com.mitchellh.ghostty", "com.apple.Terminal", "com.microsoft.VSCode", "dev.zed.Zed", "com.apple.dt.Xcode", "com.apple.TextEdit", "com.fournova.Tower3", "dev.pulsar-edit.pulsar", "org.tabby"]
+    let installed = ["com.mitchellh.ghostty", "com.apple.Terminal", "com.microsoft.VSCode", "dev.zed.Zed", "com.apple.dt.Xcode", "com.apple.TextEdit", "com.fournova.Tower3", "dev.pulsar-edit.pulsar", "org.tabby", AppIdentity.panelBundleID]
     return FakeSystemFacts(
         homeDirectory: URL(fileURLWithPath: demoHome),
         directories: [demoHome],

@@ -22,6 +22,7 @@ public enum Documentation {
         preset.<id>[@<terminal>]       start the agent of a preset with its prompt and the selected
                                        files as @ mentions (built in: review, explain, tests; your
                                        own: `[[preset]]` in the config). The agent starts at once.
+        ask                            open a panel to type a request to an agent about the selection
         new-file.<template>            make an empty file next to the selection, or in the folder
         reveal                         select the items in Finder
         repository.copy-link           copy the page of the selection on the git host of its repository

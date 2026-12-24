@@ -47,6 +47,8 @@ final class PanelModel {
 
     /// The agents that take a request, the first one in the order of the config first.
     let agents: [AgentRequest.Agent]
+    /// Opened with "Ask an Agent…" of the Finder menu (docs/decisions/0052): the rows are the agents from the start, and a single word is a request too.
+    let onlyAsks: Bool
     private let ask: () async throws -> FinderState
     private let menu: (HereContext) -> [MenuNode]
     private let refuse: (Request, HereContext) -> String?
@@ -61,13 +63,15 @@ final class PanelModel {
     }
 
     /// - Parameters:
+    ///   - menu: Not looked at with `onlyAsks`.
     ///   - refuse: Why the agent cannot be asked this for what is selected, in the person's language, or nil.
     ///   - send: Starts the agent with the request.
-    init(memory: PanelMemory = PanelMemory(), agents: [AgentRequest.Agent] = [], ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
+    init(memory: PanelMemory = PanelMemory(), agents: [AgentRequest.Agent] = [], onlyAsks: Bool = false, ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
          refuse: @escaping (Request, HereContext) -> String? = { _, _ in nil }, run: @escaping (String, HereContext) -> Void,
          send: @escaping (Request, HereContext) -> Void = { _, _ in }, remember: @escaping (PanelMemory) -> Void = { _ in }) {
         self.memory = memory
         self.agents = agents
+        self.onlyAsks = onlyAsks
         self.ask = ask
         self.menu = menu
         self.refuse = refuse
@@ -156,19 +160,19 @@ final class PanelModel {
     }
 
     private func list(for context: HereContext) {
-        search = ActionSearch(menu: menu(context))
-        longestList = max(longestList, search.rows.count)
+        search = ActionSearch(menu: onlyAsks ? [] : menu(context))
+        longestList = max(longestList, onlyAsks ? agents.count + 1 : search.rows.count) // the line below the agents takes the place of a row
         show(keepingSelection: true)
     }
 
     private func show(keepingSelection: Bool) {
         rows = search.rows(matching: query, remembered: memory.action(for: query))
-        isRequest = rows.isEmpty && canAsk && !agents.isEmpty && !AgentRequest.line(query).isEmpty
+        isRequest = rows.isEmpty && canAsk && !agents.isEmpty && (onlyAsks || !AgentRequest.line(query).isEmpty)
         if isRequest { rows = agents.map { ActionSearch.Row(actionID: $0.id, title: $0.title, icon: $0.icon) } }
         if keepingSelection || (isRequest && isPicked), rows.contains(where: { $0.actionID == selected }) { return }
         isPicked = false
         // One word that fits no action is most likely a mistyped one, and Return would start an agent with it.
-        selected = isRequest && !AgentRequest.isSentence(query) ? nil : rows.first?.actionID
+        selected = isRequest && !onlyAsks && !AgentRequest.isSentence(query) ? nil : rows.first?.actionID
     }
 
     private var canAsk: Bool {

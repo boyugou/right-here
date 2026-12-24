@@ -32,7 +32,7 @@
 #   ./script/preview_setup.sh out.png en --demo --tab agents --variant claude/opus  the page of one start option of an agent (the demo's own: opus)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --template notes  the page of one New File template (the demo's own templates: notes, script)
 #   ./script/preview_setup.sh out.png en --demo --tab menu --app pulsar  the page of one app the config adds (the demo's own: tower, pulsar, tabby)
-#   ./script/preview_setup.sh out.png en --panel list        the action panel (also query, file, request, refused, word, asking, notAllowed, nothing and noMatch)
+#   ./script/preview_setup.sh out.png en --panel list        the action panel (also query, file, request, refused, word, ask, asking, notAllowed, nothing and noMatch)
 #   ./script/preview_setup.sh out.png en --panel list --no-backdrop  the same on a transparent background (the website's and the README's pictures)
 #   --long-titles gives the demo's presets, start option and templates titles that do not fit on one line, to look at how a line wraps.
 #   --empty gives the demo no pinned or recent folders, no repository and no recent changes of the config, to look at the empty lists.
@@ -102,7 +102,7 @@ for ((i = 0; i < ${#args[@]}; i++)); do
       ;;
     --panel)
       i=$((i + 1))
-      case "${args[$i]:-}" in list|query|file|request|refused|word|asking|notAllowed|nothing|noMatch) FLAGS+=(--panel "${args[$i]}") ;; *) echo "preview_setup.sh: --panel needs list, query, file, request, refused, word, asking, notAllowed, nothing or noMatch" >&2; exit 2 ;; esac
+      case "${args[$i]:-}" in list|query|file|request|refused|word|ask|asking|notAllowed|nothing|noMatch) FLAGS+=(--panel "${args[$i]}") ;; *) echo "preview_setup.sh: --panel needs list, query, file, request, refused, word, ask, asking, notAllowed, nothing or noMatch" >&2; exit 2 ;; esac
       ;;
     --app)
       i=$((i + 1))

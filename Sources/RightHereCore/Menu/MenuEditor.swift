@@ -93,12 +93,12 @@ public enum MenuEditor {
         case "new-file": return .newFile
         case "agent": return .agents
         // Lines of their own, as Reveal in Finder is: listed where one check puts them in the menu, not inside a submenu of the Add menu.
-        case "reveal", "repository": return .reveal
+        case "reveal", "repository", "ask": return .reveal
         default: return .openApp
         }
     }
 
-    /// What an item is called when it makes nothing here: a group by its name in the menu, anything else as it is written.
+    /// What an item is called when it makes nothing here: a group and an item of the default menu by the name in the menu, anything else as it is written.
     static func title(of entry: String, localizer: Localizer) -> String {
         switch entry {
         case "-": return ""
@@ -107,6 +107,7 @@ public enum MenuEditor {
         case "presets": return localizer.presetsGroup
         case "new-file": return localizer.newFileGroup
         case "copy-path": return localizer.copyPathGroup
+        case "ask": return localizer.askAnAgent
         default: return entry
         }
     }

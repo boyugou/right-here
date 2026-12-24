@@ -207,6 +207,27 @@ press_panel_key() { "$POINTER" chord 37 cmd+shift; }
 type_keys() { for code in "$@"; do "$POINTER" key "$code"; done; }
 # A published version may be from before the panel.
 if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
+  # Before the panel may control Finder: the menu says what is selected.
+  log "Ask an Agent in the Finder menu of a file"
+  rm -f "$STARTED"
+  choose_on Notes.txt 03g-menu-ask "Ask an Agent" || FAULTS+=("the Finder menu of a file has no Ask an Agent")
+  sleep 4
+  # e x p l a i n: one word is enough here
+  type_keys 14 7 35 37 0 34 45
+  sleep 1
+  shot 03h-ask-typed
+  "$POINTER" key 36
+  sleep 3
+  # The panel is another program than the menu's, so macOS may ask about the terminal.
+  if ! agent_started; then click_words 03i-ask-question Allow || true; fi
+  agent_started || FAULTS+=("Ask an Agent in the Finder menu started no agent")
+  shot 03j-ask-agent
+  tee "$OUT/ask.txt" < "$STARTED" || true
+  [[ "$(sed -n 2p "$STARTED" 2>/dev/null)" == "explain @Notes.txt" ]] || FAULTS+=("the agent did not get the request of Ask an Agent with the selected file")
+  quit_terminal
+  open "$DEMO"
+  sleep 2
+
   log "The action panel, refused by the person"
   "$POINTER" click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
   sleep 1

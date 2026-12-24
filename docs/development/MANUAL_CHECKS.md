@@ -101,7 +101,7 @@ enough.
 
 The doctor formats the relative time of the last action ("5 minutes ago") when it runs, in the locale of the process.
 
-## 4. Agent prompt presets and requests (0012, 0051)
+## 4. Agent prompt presets and requests (0012, 0051, 0052)
 
 CI chooses Review for one file in the real Finder of macOS 15 and 26, and looks that the prompt names it. It also looks that a folder has no Agent
 Presets ([ADR 0044](../decisions/0044-the-real-finder-in-ci.md)). What is left needs a real agent:
@@ -110,7 +110,7 @@ Presets ([ADR 0044](../decisions/0044-the-real-finder-in-ci.md)). What is left n
 2. Use a file with a space and an apostrophe in its name. It arrives as a single mention.
 3. Select a folder and a file together. The Agent Presets are there, and the prompt names the file.
 
-CI types a request in the action panel for one file, and looks that a stand-in for the agent gets it. What is left needs a person:
+CI types a request in the action panel for one file, opened with its key and with Ask an Agent… of the Finder menu, and looks that a stand-in for the agent gets it. What is left needs a person:
 
 1. Select three files, press ⇧⌘L and type a request of two or three lines with your usual input method. The field grows, and the last action rows make room.
    Return while a character is being composed sends nothing.

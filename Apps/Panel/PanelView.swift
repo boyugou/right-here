@@ -64,7 +64,7 @@ struct PanelView: View {
 
     private var searchField: some View {
         HStack(alignment: .firstTextBaseline, spacing: WindowSpacing.row) {
-            Image(systemName: "magnifyingglass")
+            Image(systemName: model.onlyAsks ? "ellipsis.bubble" : "magnifyingglass")
                 .font(.title3)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
@@ -87,7 +87,8 @@ struct PanelView: View {
 
     /// Names the first agent, since nothing else says that a sentence can be typed here.
     private var placeholder: String {
-        model.agents.first.map { localizer.render(.panelSearchOrAsk($0.name), isolatingValues: true) } ?? localizer.string(.panelSearch)
+        if model.onlyAsks { return localizer.string(.panelRequest) }
+        return model.agents.first.map { localizer.render(.panelSearchOrAsk($0.name), isolatingValues: true) } ?? localizer.string(.panelSearch)
     }
 
     // MARK: The actions

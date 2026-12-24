@@ -51,6 +51,8 @@ public struct Planner: Sendable {
             return try launchAgent(id: id, variant: variant, launcher: launcher, ref: ref, context: context)
         case .preset(let id, let terminal):
             return try runPreset(id: id, terminal: terminal, ref: ref, context: context)
+        case .ask:
+            return try askInPanel(ref: ref, context: context)
         case .newFile(let id):
             return try newFile(id, ref: ref, context: context)
         case .reveal:

@@ -43,7 +43,7 @@ struct MenuPage: View {
                 if model.canPreviewMenuSamples { MenuSamplePicker(model: model) }
                 menuContent
             }
-            if model.configIsThere, let key = model.panelKey { ActionPanelRow(key: key) }
+            if model.configIsThere, let key = model.panelKey { ActionPanelRow(key: key, asks: model.panelAsks) }
             if let actions = model.quickActions {
                 QuickActionsRow(model: model, state: actions)
             }
@@ -101,6 +101,8 @@ struct MenuPage: View {
 /// The key that opens the action panel (ADR 0045), which finds the same actions by name. macOS keeps the key, so it is changed in System Settings.
 private struct ActionPanelRow: View {
     let key: String
+    /// Whether an agent can be asked in it.
+    let asks: Bool
     @Environment(\.localizer) private var l10n
 
     var body: some View {
@@ -122,6 +124,12 @@ private struct ActionPanelRow: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            if asks {
+                Text(l10n.string(.appPanelAskCaption))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }

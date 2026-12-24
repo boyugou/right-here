@@ -13,7 +13,7 @@ func renderPanel(_ state: String, to path: String) async {
     facts.directories.formUnion([folder, "\(folder)/src"])
     facts.files.formUnion(["\(folder)/src/main.swift", "\(folder)/README.md"])
     let answer: Result<FinderState, any Error> = switch state {
-    case "file", "request", "refused": .success(FinderState(selection: ["\(folder)/src/main.swift", "\(folder)/README.md"], frontWindowFolder: folder))
+    case "file", "request", "refused", "ask": .success(FinderState(selection: ["\(folder)/src/main.swift", "\(folder)/README.md"], frontWindowFolder: folder))
     case "notAllowed": .failure(ExecutionError.automationDenied(application: "Finder"))
     case "nothing": .success(FinderState(selection: [], frontWindowFolder: nil))
     default: .success(FinderState(selection: [], frontWindowFolder: folder))
@@ -22,7 +22,7 @@ func renderPanel(_ state: String, to path: String) async {
     let planner = Planner(config: demoConfig(bypass: false), facts: facts)
     let agents = ActionRegistry(config: demoConfig(bypass: false), facts: facts, localizer: .system).agentsToAsk()
     let model = PanelModel(
-        agents: state == "noMatch" ? [] : agents, ask: { try answer.get() }, menu: builder.build,
+        agents: state == "noMatch" ? [] : agents, onlyAsks: state == "ask", ask: { try answer.get() }, menu: builder.build,
         refuse: { request, context in
             do { _ = try planner.plan(request: request.text, to: request.agent, context: context) } catch { return Localizer.system.describe(error) }
             return nil

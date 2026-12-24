@@ -222,7 +222,7 @@ struct SetupModelMenuEditingTests {
         #expect(entries(mac) == expected && mac.model.menuEditor?.usesDefaults == false)
         #expect(text(mac).hasPrefix("[general]\nterminal = \"ghostty\"\n"), "what was there stays")
         // The list is long, so it is laid out a line to an item.
-        #expect(text(mac).hasSuffix("[menu]\nitems = [\n    \"open-terminal\",\n    \"open-with\",\n    \"agents\",\n    \"agents-more\",\n    \"-\",\n    \"new-file\",\n    \"copy-path\",\n]\n"), "\(text(mac))")
+        #expect(text(mac).hasSuffix("[menu]\nitems = [\n    \"open-terminal\",\n    \"open-with\",\n    \"agents\",\n    \"ask\",\n    \"agents-more\",\n    \"-\",\n    \"new-file\",\n    \"copy-path\",\n]\n"), "\(text(mac))")
     }
 
     @Test func aChangeIsTakenBackAndTheTextIsTheOneBefore() async throws {

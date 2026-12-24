@@ -19,8 +19,8 @@ struct PanelModelTests {
         var refusal: String?
         var sent: [(request: PanelModel.Request, context: HereContext)] = []
 
-        func model() -> PanelModel {
-            PanelModel(memory: memory, agents: agents, ask: { try self.answer.get() }, menu: { self.contexts.append($0); return Self.menu($0) }, refuse: { _, _ in self.refusal },
+        func model(onlyAsks: Bool = false) -> PanelModel {
+            PanelModel(memory: memory, agents: agents, onlyAsks: onlyAsks, ask: { try self.answer.get() }, menu: { self.contexts.append($0); return Self.menu($0) }, refuse: { _, _ in self.refusal },
                        run: { self.ran.append(($0, $1)) }, send: { self.sent.append(($0, $1)) }, remember: { self.memory = $0; self.timesRemembered += 1 })
         }
 
@@ -147,6 +147,28 @@ struct PanelModelTests {
         model.choose()
         model.choose()
         #expect(stage.sent.map(\.request.text) == ["terminlal"])
+    }
+
+    @Test func openedToAskItListsOnlyAgentsAndSendsOneWord() async {
+        let stage = Stage()
+        stage.answer = .success(FinderState(selection: ["/Users/tester/code/a.txt"], frontWindowFolder: "/Users/tester/code"))
+        let model = stage.model(onlyAsks: true)
+        #expect(model.isRequest && model.rows.map(\.title) == ["Ask claude", "Ask codex"] && model.selected == "claude")
+        await model.look()
+        model.query = "path"
+        #expect(model.isRequest && model.selected == "claude", "no action is looked for")
+        model.choose()
+        #expect(stage.sent.map(\.request) == [PanelModel.Request(agent: "claude", text: "path")])
+        #expect(stage.sent.first?.context.items.map(\.path) == ["/Users/tester/code/a.txt"])
+        #expect(stage.ran.isEmpty && stage.contexts.isEmpty, "the menu is not built")
+    }
+
+    @Test func openedToAskItKeepsAnEmptyRequestWithItsReason() async {
+        let stage = Stage(), model = stage.model(onlyAsks: true)
+        stage.refusal = "The prompt is empty."
+        await model.look()
+        model.choose()
+        #expect(model.refusal == "The prompt is empty." && stage.sent.isEmpty && model.isRequest)
     }
 
     @Test func anArrowGoesToAnAgentForOneWord() async {

@@ -87,6 +87,17 @@ public struct ActionRegistry: Sendable {
                 unavailable(&info, title: localizer.newFile(id), reason: .refusalUnknownTemplate(id))
             }
 
+        case .ask:
+            info.group = "ask"
+            info.title = localizer.askAnAgent
+            info.shortTitle = localizer.askAnAgent
+            info.icon = .symbol("ellipsis.bubble")
+            if agentsToAsk().isEmpty {
+                unavailable(&info, reason: .refusalRequestNoAgent)
+            } else if facts.applicationURL(bundleID: AppIdentity.panelBundleID) == nil {
+                unavailable(&info, reason: PlanError.appNotInstalled(AppIdentity.panelBundleName).sentence)
+            }
+
         case .reveal:
             info.group = "reveal"
             info.title = localizer.revealInFinder
@@ -122,6 +133,10 @@ public struct ActionRegistry: Sendable {
         // Counted, not looked at: a menu offers the page of one item only, as the action opens no more than one.
         if ref == .openRepositoryPage, context.items.count > 1 {
             unavailable(&info, reason: .refusalRepositoryOneItem)
+            return info
+        }
+        if ref == .ask, info.available, context.items.count > AgentRequest.maxItems {
+            unavailable(&info, reason: .refusalRequestTooManyItems(String(context.items.count), String(AgentRequest.maxItems)))
             return info
         }
         guard info.available, case .preset(let id, _) = ref, let preset = config.preset(id: id) else { return info }
@@ -283,7 +298,7 @@ public struct ActionRegistry: Sendable {
         }
         refs += config.presets.map { .preset(id: $0.id, terminal: nil) }
         refs += config.newFile.templates.map { .newFile($0.id) }
-        refs.append(.reveal)
+        refs += [.ask, .reveal]
         refs += [.copyRepositoryLink, .openRepositoryPage]
 
         var seen = Set<String>()

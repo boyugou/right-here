@@ -221,6 +221,12 @@ final class SetupModel {
         return detail.arguments.first
     }
 
+    /// Whether the panel can ask an agent: "Ask an Agent…" is in the menu, or could be added.
+    var panelAsks: Bool {
+        guard let menuEditor else { return false }
+        return menuEditor.choices.contains { $0.entry == ActionRef.ask.id } || menuEditor.rows.contains { $0.entry == ActionRef.ask.id && !$0.nodes.isEmpty }
+    }
+
     private var menuExample: MenuExample? { snapshot?.menuExamples[menuSample] }
     var canPreviewMenuSamples: Bool { menuExample != nil }
 

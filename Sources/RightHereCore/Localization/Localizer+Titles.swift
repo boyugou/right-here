@@ -19,6 +19,7 @@ extension Localizer {
     var presetsGroup: String { string(.groupPresets) }
     var revealInFinder: String { string(.actionReveal) }
     var copyRepositoryLink: String { string(.actionCopyRepositoryLink) }
+    var askAnAgent: String { string(.actionAsk) }
     var openRepositoryPage: String { string(.actionOpenRepositoryPage) }
 
     func copyPath(_ style: PathStyle) -> String {

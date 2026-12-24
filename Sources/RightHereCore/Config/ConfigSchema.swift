@@ -122,7 +122,7 @@ public enum ConfigSchema {
                            + "agents-more (a submenu of the start options, links and other terminals of each agent), "
                            + "new-file (the templates), copy-path (the forms of the path) and "
                            + "presets (a submenu of the prompt presets, which are inside agents-more when the list does not name presets).",
-                           default: "[\"open-terminal\", \"open-editor\", \"open-with\", \"agents\", \"agents-more\", \"-\", \"new-file\", \"copy-path\"]",
+                           default: "[\"open-terminal\", \"open-editor\", \"open-with\", \"agents\", \"ask\", \"agents-more\", \"-\", \"new-file\", \"copy-path\"]",
                            suggested: Array(MenuBuilder.groups).sorted() + ["-"])
             ]),
             SchemaNode("open_with", .table, "The \"Open With\" submenu.", children: [

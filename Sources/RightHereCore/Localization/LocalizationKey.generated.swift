@@ -3,6 +3,7 @@
 /// One case per entry of the String Catalog; the raw value is the catalog key. `LocalizedMessage` has a typed
 /// constructor for each of them.
 public enum LocalizationKey: String, Sendable, CaseIterable {
+    case actionAsk = "action.ask"
     case actionCopyRepositoryLink = "action.copyRepositoryLink"
     case actionOpenRepositoryPage = "action.openRepositoryPage"
     case actionReveal = "action.reveal"
@@ -246,6 +247,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case appOpenWithOwnLine = "app.openWithOwnLine"
     case appOtherCopyBody = "app.otherCopyBody"
     case appOtherCopyTitle = "app.otherCopyTitle"
+    case appPanelAskCaption = "app.panelAskCaption"
     case appPanelCaption = "app.panelCaption"
     case appPin = "app.pin"
     case appPinChoose = "app.pinChoose"
@@ -540,6 +542,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case panelNoFolder = "panel.noFolder"
     case panelNoFolderFix = "panel.noFolderFix"
     case panelNoMatch = "panel.noMatch"
+    case panelRequest = "panel.request"
     case panelSearch = "panel.search"
     case panelSearchOrAsk = "panel.searchOrAsk"
     case presetExplain = "preset.explain"
@@ -615,6 +618,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case refusalRepositoryUnreadableRemote = "refusal.repository.unreadableRemote"
     case refusalRepositoryWiki = "refusal.repository.wiki"
     case refusalRequestItemName = "refusal.request.itemName"
+    case refusalRequestNoAgent = "refusal.request.noAgent"
     case refusalRequestPermissions = "refusal.request.permissions"
     case refusalRequestPrompt = "refusal.request.prompt"
     case refusalRequestTooManyItems = "refusal.request.tooManyItems"

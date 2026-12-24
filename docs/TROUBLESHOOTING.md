@@ -108,6 +108,9 @@ For example:
 - This Mac's own file, `config.local.toml`, turns an agent off.
 - The default terminal or editor is not installed on this Mac. The first installed one is used instead, so "Open in …" still shows,
   with another name.
+- "Ask an Agent…" needs an agent that takes a first prompt and starts in your terminal; Warp and cmux start none. It needs the action
+  panel too: look at the line "Action panel" of `rh doctor`. It is left out while more than 50 items are selected. If you arranged the
+  menu in the config yourself, add it: `rh config add menu.items ask`.
 
 `rh doctor` has a "Finder menu" row for a menu that would be empty, and `rh config validate` warns about it.
 

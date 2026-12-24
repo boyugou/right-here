@@ -74,6 +74,7 @@ struct MenuEditorTests {
         let state = state()
         #expect(state.usesDefaults)
         #expect(state.rows.map(\.entry) == MenuBuilder.defaultItems)
+        #expect(state.rows.first { $0.entry == "ask" }.map { $0.nodes.isEmpty && $0.fallbackTitle == "Ask an Agent…" } == true, "without the panel, and not by its id")
         #expect(self.state("[menu]\nitems = [\"copy-path\"]\n").usesDefaults == false)
         #expect(self.state("[menu]\nitems = []\n").usesDefaults == false, "an empty list is a list")
     }

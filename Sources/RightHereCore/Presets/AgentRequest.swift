@@ -53,6 +53,18 @@ extension ActionRegistry {
 }
 
 extension Planner {
+    /// Opens the action panel to type a request in. What would refuse every request is refused here, before anything is typed.
+    func askInPanel(ref: ActionRef, context: HereContext) throws -> LaunchPlan {
+        let directory = try workingDirectory(for: context)
+        let info = ActionRegistry(config: config, facts: facts).info(ref, context: context)
+        if let refusal = info.unavailableMessage { throw PlanError.refused(refusal) }
+        var target = context
+        // The folder that was worked out: the panel does not know that a package was clicked in the sidebar.
+        if context.items.isEmpty { target.container = directory }
+        return LaunchPlan(action: ref.id, summary: "Ask an agent in \(directory.lastPathComponent)",
+                          steps: [.run(NewInstance.launch(bundleID: AppIdentity.panelBundleID, arguments: PanelCall(target).arguments))])
+    }
+
     /// Starts an agent with what the person asks, followed by a mention of each selected item: `claude 'Compare these @a.md @b.md'`. The one folder that is selected,
     /// or the one that is open, needs no mention, since the agent starts in it.
     ///

@@ -46,6 +46,7 @@ public enum AgentLauncher: Sendable, Equatable, Hashable {
 ///                                    launcher: a terminal id, "default" (the default terminal),
 ///                                    "link" or "desktop"
 ///     preset.<id>[@<terminal>]       preset.review   preset.tests@ghostty
+///     ask                            a panel to type a request to an agent in (ADR 0052)
 ///     new-file.<template>            new-file.md
 ///     reveal
 ///     repository.copy-link           the item's page on its git host, copied (ADR 0033)
@@ -60,6 +61,7 @@ public enum ActionRef: Sendable, Equatable, Hashable {
     case newFile(String)
     /// A prompt preset of the config, typed into a terminal with its agent; `nil` is the agent's own terminal choice.
     case preset(id: String, terminal: String?)
+    case ask
     case reveal
     case copyRepositoryLink
     case openRepositoryPage
@@ -92,6 +94,9 @@ public enum ActionRef: Sendable, Equatable, Hashable {
         case ("new-file", 2):
             guard suffix == nil else { return nil }
             self = .newFile(parts[1])
+        case ("ask", 1):
+            guard suffix == nil else { return nil }
+            self = .ask
         case ("reveal", 1):
             guard suffix == nil else { return nil }
             self = .reveal
@@ -132,6 +137,8 @@ public enum ActionRef: Sendable, Equatable, Hashable {
             return "preset.\(id)" + (terminal.map { "@\($0)" } ?? "")
         case .newFile(let template):
             return "new-file.\(template)"
+        case .ask:
+            return "ask"
         case .reveal:
             return "reveal"
         case .copyRepositoryLink:

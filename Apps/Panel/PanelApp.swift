@@ -4,8 +4,8 @@ import RightHereCore
 import RightHereKit
 import SwiftUI
 
-/// The action panel. macOS starts this program for the key of its service (`NSServices` in project.yml), and it ends when the panel is gone and the action has
-/// run (docs/decisions/0045-a-panel-where-finder-shows-no-menu.md).
+/// The action panel. macOS starts this program for the key of its service (`NSServices` in project.yml), and `rh run ask` starts it for "Ask an Agent…" of the Finder
+/// menu. It ends when the panel is gone and the action has run (docs/decisions/0045-a-panel-where-finder-shows-no-menu.md and 0052).
 @main
 enum PanelApp {
     @MainActor static func main() {
@@ -30,7 +30,10 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = self
         NSApp.mainMenu = Self.menu()
-        show()
+        let call = PanelCall(arguments: Array(CommandLine.arguments.dropFirst()))
+        // Nobody pressed the key, so its call is one to answer.
+        wasCalled = call != nil
+        show(call)
     }
 
     /// The service. Nothing comes with it: a selection in Finder is asked for, so that the key also works when there is none.
@@ -40,7 +43,8 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if panel == nil { show() } else { close("its key") }
     }
 
-    private func show() {
+    /// - Parameter call: What an agent is to be asked about. Without one Finder is asked what is selected, and the panel has the actions for it.
+    private func show(_ call: PanelCall? = nil) {
         let facts = CachingSystemFacts()
         let paths = RHPaths.current(facts: facts)
         let config = ConfigStore.load(paths: paths).config
@@ -52,8 +56,12 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let model = PanelModel(
             memory: memory.read(),
             agents: ActionRegistry(config: config, facts: facts, localizer: localizer).agentsToAsk(),
-            // As long as a person may take to answer macOS, which asks the first time.
-            ask: { try await FinderQuery().current(timeout: .seconds(120)) },
+            onlyAsks: call != nil,
+            ask: {
+                if let call { return FinderState(selection: call.items, frontWindowFolder: call.folder) }
+                // As long as a person may take to answer macOS, which asks the first time.
+                return try await FinderQuery().current(timeout: .seconds(120))
+            },
             menu: builder.build,
             // The plan is made here first, and by `rh` again: a request that cannot be sent is still in the panel to be changed.
             refuse: { request, context in

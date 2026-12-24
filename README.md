@@ -77,7 +77,7 @@ Right Here adds a menu to Finder. Right-click a folder, a file or the empty part
 | **Open in a terminal** | Opens the folder in Ghostty, Terminal, iTerm2, WezTerm, kitty, Alacritty, Warp, cmux, or a terminal that you add. Agents start in all of them but Warp and cmux. |
 | **Open in an editor** | Opens the folder or the files in VS Code, Cursor, Zed, Xcode or another editor. |
 | **Start an AI agent** | Starts Claude Code, Codex, Gemini CLI or another agent in the folder. Your login shell runs it, with your `PATH` and aliases. |
-| **Ask an agent** | Starts an agent with your own words and the selected items. Press ⇧⌘L and type a sentence. |
+| **Ask an agent** | Starts an agent with your own words and the selected items. Choose **Ask an Agent…** and type what you want. |
 | **Agent presets** | Starts an agent with a prompt that names the selected files: Review, Explain, a test plan, or your own. |
 | **New File** | Makes a text file, a Markdown file, a blank Word, Excel or PowerPoint document, or a file from your own template. |
 | **Copy Path** | Copies the path in the form that you need: full, from your home, from the git root, or as an `@` mention for an agent. |
@@ -97,9 +97,11 @@ To use another key, open System Settings › Keyboard › Keyboard Shortcuts ›
 
 ### Ask an agent about the selected files
 
-Select files, press **⇧⌘L** and type what you want in your own words, such as "put these notes on one page". When no action has these words, the panel offers your
-agents. Return starts the first one in your terminal, with your request and the names of the selected items. The agent keeps its
+Select files, right-click and choose **Ask an Agent…**. Type what you want in your own words, such as "put these notes on one page", and press Return. Your first
+agent starts in your terminal, with your request and the names of the selected items. To ask another one, press the down arrow first. The agent keeps its
 permission prompts on, even if you switched them off in Right Here.
+
+**⇧⌘L** does the same: when no action has the words that you type, the panel offers your agents.
 
 From a terminal: `rh run agent.claude --prompt "Compare these" a.md b.md`.
 

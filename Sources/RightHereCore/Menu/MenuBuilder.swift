@@ -40,7 +40,7 @@ public struct MenuNode: Sendable, Equatable, Codable {
 
 /// Builds the menu for a context from the config. Pure: the result depends only on the inputs.
 public struct MenuBuilder: Sendable {
-    public static let defaultItems = ["open-terminal", "open-editor", "open-with", "agents", "agents-more", "-", "new-file", "copy-path"]
+    public static let defaultItems = ["open-terminal", "open-editor", "open-with", "agents", "ask", "agents-more", "-", "new-file", "copy-path"]
     public static let groups: Set<String> = ["open-terminal", "open-editor", "open-with", "agents", "agents-more", "new-file", "copy-path", "presets"]
 
     private let config: Config
@@ -137,6 +137,8 @@ public struct MenuBuilder: Sendable {
                     collector?.leftOut(entry.withControlCharactersEscaped, "it is not a menu group or an action id.")
                     break
                 }
+                // The action panel takes a request in its own field.
+                if ref == .ask, context.origin == .panel { break }
                 let info = registry.info(ref, context: context)
                 // A template named by its id follows the New File group's rule, as the comment above says of every named entry: a new file goes next to one item, or into a folder.
                 if case .newFile = ref, context.items.count > 1 {
@@ -149,6 +151,8 @@ public struct MenuBuilder: Sendable {
                     } else {
                         nodes.append(.action(info))
                     }
+                } else if ref == .ask, config.menuItems == nil, !registry.info(ref).available {
+                    // Nobody asked for it: the Agents group and the doctor's check of the panel say what is missing.
                 } else { leftOut(info, ref, collector) }
             }
             results.append(EntryResult(entry: entry, nodes: nodes))

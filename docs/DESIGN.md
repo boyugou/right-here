@@ -222,7 +222,8 @@ copy-path.<style>            absolute, tilde, git-relative, name, parent, shell-
                              file-url, ai-mention, markdown-link
 open.terminal[@<terminal>]   open.editor   open.app.<app>
 agent.<agent>[.<variant>][@<launcher>]
-preset.<id>[@<terminal>]     new-file.<template>          reveal
+preset.<id>[@<terminal>]     ask
+new-file.<template>          reveal
 repository.copy-link         repository.open-page
 ```
 
@@ -230,12 +231,13 @@ repository.copy-link         repository.open-page
 the grammar. Agents come with variants (`agent.claude.continue`, `agent.codex.last`) and launchers: a
 terminal id, `default`, `link` (the agent's own deep link) or `desktop` (its desktop app). A preset
 (`preset.review`, config `[[preset]]`) sends a prompt template filled in from the selection to its agent as the
-first argument ([0012](decisions/0012-agent-presets.md)). `--prompt` does the same with the person's own words ([0051](decisions/0051-ask-an-agent-from-the-panel.md)).
+first argument ([0012](decisions/0012-agent-presets.md)). `--prompt` does the same with the person's own words ([0051](decisions/0051-ask-an-agent-from-the-panel.md)),
+and `ask` opens the action panel to type them in ([0052](decisions/0052-ask-an-agent-in-the-finder-menu.md)).
 
 ## 7. Menu
 
 `MenuBuilder` turns the config and a context (selected items, or a folder) into a menu tree. The default
-layout is: open in terminal, open in editor, one entry per enabled agent, a "More Agent Options" submenu
+layout is: open in terminal, open in editor, one entry per enabled agent, "Ask an Agent…", a "More Agent Options" submenu
 (variants, alternative launchers and the "Agent Presets" submenu, which only lists presets that fit the selection: files
 are needed for a prompt that names them, so a selection of only folders has none),
 a separator, New File, Copy Path. `[menu] items` reorders or
@@ -281,6 +283,9 @@ has said what is selected, and an action that is chosen in that time waits for t
 A text that fits no action can be sent to an agent, with the selected items ([0051](decisions/0051-ask-an-agent-from-the-panel.md)). The rows are then the agents
 of `ActionRegistry.agentsToAsk`. `Planner.plan(request:to:in:context:)` makes the plan twice: in the panel, which shows a refusal and keeps the text, and in
 `rh run --prompt`, which runs it.
+
+"Ask an Agent…" of the Finder menu starts the panel with what was clicked (`PanelCall`), so Finder is not asked, and the panel lists only the agents
+([0052](decisions/0052-ask-an-agent-in-the-finder-menu.md)).
 
 Setup registers the panel with Launch Services (`PanelRegistration`); the doctor says whether macOS knows it and which key opens it.
 
