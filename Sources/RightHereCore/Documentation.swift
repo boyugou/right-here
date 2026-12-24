@@ -126,8 +126,8 @@ public enum Documentation {
          `rh setup --terminal ghostty --editor zed --agents claude,codex`.
        - `rh setup --dry-run` shows what it would do.
        - Setup never rewrites a config file that exists. You can run it again at any time.
-    2. **Turn on the Finder extension.** Setup cannot do this for you. In System Settings › General › Login Items &
-       Extensions › Finder, turn on Right Here. `rh setup` tells you when this step is still open.
+    2. **Check the Finder extension.** Setup asks macOS to switch it on. When `rh setup` says that it is still off, turn on
+       Right Here in System Settings › General › Login Items & Extensions › File Providers.
     3. **Look at the menu.** `rh menu --container <a folder>` prints the Finder menu for that folder. `--explain` also
        says what the menu leaves out, and why.
     4. **Check the setup.** `rh doctor` prints a line for each part, and a fix for each problem. `rh doctor --report`

@@ -140,9 +140,11 @@ for the terminal, the Quick Actions and the Finder extension. Then it runs the c
 Give the `text` and the `how` of each `needsUser` entry in your own words, with the exact clicks. Say that it is theirs to do. Do not
 do it for them.
 
-- `finderExtension`: turn on Right Here in System Settings › General › Login Items & Extensions › Finder. The Finder menu then shows
-  in a few seconds. Setup registers the extension and asks macOS to use it, but macOS can leave the switch off. Then `rh doctor` says
-  `needs-user`. The switch is the person's, and a second setup does not turn it on.
+- `finderExtension`: the person opens Right Here.app and clicks **Finder Extension Settings**. The list that opens has the switch of
+  Right Here. By hand it is System Settings › General › Login Items & Extensions › File Providers: macOS lists Finder extensions there,
+  and its entry named Finder has only the Quick Actions. macOS 26 and later show the list by app first, with a row for Right Here. Until
+  the app was opened once, its row has no name. The Finder menu shows a few seconds after the switch is on. Setup asks macOS to switch
+  the extension on. When this entry is in the report, macOS left it off, and a second setup is not likely to change that.
 - `config`: the config file cannot be used (step 2). Say which file, which line and what is wrong. The person fixes it, or lets you make
   the smallest edit that makes it read. Then run the dry run of step 2 again.
 - `path`: the person adds the line that `how` gives to the startup file of their shell, and opens a new terminal window. Do not edit
@@ -167,8 +169,8 @@ do it for them.
 - Never delete, replace or rewrite the person's config or its comments. You may make only the `configEdits` of step 2, and, if the
   file does not read and the person agrees, the smallest edit that makes it read. `rh setup --force` replaces the file and saves the
   old one next to it. Use it only when the person asks to start the config again.
-- Never run `rh setup` or `rh install --finder` again, or in a loop, to turn the extension on. They register it and ask macOS to use
-  it. The switch in System Settings is the person's.
+- Never run `rh setup` or `rh install --finder` in a loop to turn the extension on. Both switch on an extension that the person had
+  switched off in System Settings. If `rh doctor` says that it is switched off, ask the person before you run either.
 - Never put a secret in the config or in a command.
 - Never run `rh doctor --probe-launch` or `--probe-extension` without asking. Never run `rh finder`.
 
@@ -218,8 +220,11 @@ An `rh` that is not inside an app (from Homebrew, or one that you built) does no
 
 Find the line of `rh doctor` that matches what you see:
 
-- **The extension is switched off or not registered.** Run `rh install --finder`. Or turn on Right Here in System Settings, General,
-  Login Items & Extensions, Finder. The setup window has a button that opens this page.
+- **The extension is switched off or not registered.** Run `rh install --finder`: it registers the extension and switches it on. Or turn
+  on Right Here in System Settings, General, Login Items & Extensions, File Providers. macOS lists Finder extensions there, and its
+  entry named Finder has only the Quick Actions. macOS 26 and later show the list **By App** first, with a row for
+  Right Here; choose **By Category** to see File Providers. A switch without a name there is that of Right Here when the app
+  was never opened: open it once, and the name shows. The setup window has a button that opens this list.
 - **"Not registered" right after an update, and `rh setup` does not change it.** Two copies of Right Here.app are on the Mac, and macOS
   then registers neither. This happens when Finder's **Keep Both** made a copy, or when you renamed an old copy.
   1. List the copies: `mdfind 'kMDItemCFBundleIdentifier == "com.boyugou.righthere"'`.

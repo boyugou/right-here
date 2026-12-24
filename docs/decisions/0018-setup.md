@@ -131,3 +131,25 @@ extension's identifier. So:
   `-e use` and switch on an extension the person had switched off. A first run is left to the person's Set Up.
 - The probes of the doctor (`--probe-launch`, `--probe-extension`) restart the extension with `-e ignore` and `-e use`, and did switch it on for a person who had
   it off (seen on macOS 15 and 26, 2026-12-24). They now look first, leave an extension that is not switched on as it is, and say that nothing was tested.
+
+## Where the switch is, and who may turn it (2026-12-24)
+
+Tried with 1.5.1 on macOS 15 and 26, on machines of the CI with the real System Settings and the real Finder.
+
+- **The place.** System Settings › General › Login Items & Extensions lists Finder extensions under **File Providers**. Its entry named
+  Finder has only the Quick Actions. The switch under File Providers is the one: a click on it turned `pluginkit`'s `+` into `-`, and
+  `rh doctor` then said "registered but switched off". Every text of Right Here named the entry Finder. They now name File Providers, in
+  each language with the word macOS has for it. `script/verify_macos_wording.py` compared the path with macOS's own words and left out
+  its last part, which is how the mistake stayed; it now compares all of it. macOS 26 opens the list by app, with a row for Right Here
+  that says File Provider; File Providers is in the list by category.
+- **The button.** Finder Extension Settings in the setup window opens the list of File Providers itself, with the switch of Right Here in it.
+- **A row without a name.** After `rh setup` alone, with an app that was never opened, the row under File Providers has a switch and no name
+  or icon, and the list by app has no row for Right Here. Names in the extension's own `InfoPlist.strings`, no such files at all, and
+  `lsregister -f` on the app changed nothing; opening the app once did. The guides say to open it.
+- **Setup switches it on again.** After the switch was turned off there, `rh setup` turned it on (`-e use`), and so did
+  `rh install --finder`. The guides said that a second setup does not. `rh setup --dry-run` and opening the app left it off.
+- **It stays that way.** `rh setup` and `rh install --finder` are commands that a person runs to get the Finder menu, and the doctor offers
+  the first as the fix. What nobody asked for by name leaves the switch alone: the app's first look and the doctor's probes. An assistant
+  asks the person before it runs either command when the doctor says that the extension is switched off.
+- **Not taken: setup leaves a switched-off extension alone.** macOS does not say who switched it off, or whether it was never switched on
+  (`parse` reads both as off), so setup would end without a Finder menu on a Mac where nobody had decided anything.

@@ -20,8 +20,8 @@ enum SetupAdvice {
                 .finderExtension,
                 text: "Switch on the Right Here extension for Finder. It is registered, but switched off, and only you can switch it on.",
                 how: [
-                    "Open System Settings, then General › Login Items & Extensions › Finder, and switch on Right Here. (In Right Here.app the button Finder Extension Settings opens that page.)",
-                    "Setup registers the extension and asks macOS to use it, and the switch is still theirs: running `rh setup` again does not flip it. The Finder menu appears within a few seconds of the switch; Finder does not need to be restarted."
+                    "Open System Settings, then General › Login Items & Extensions › File Providers, and switch on Right Here. macOS lists Finder extensions there; its entry named Finder has only the Quick Actions. macOS 26 and later show the list by app first, and there it is the row Right Here. (In Right Here.app the button Finder Extension Settings opens that page.)",
+                    "Setup has just asked macOS to switch it on, and it is still off, so running `rh setup` again is not likely to help. The Finder menu appears within a few seconds of the switch; Finder does not need to be restarted."
                 ]))
         }
 

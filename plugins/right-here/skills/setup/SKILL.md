@@ -70,8 +70,9 @@ its end.
 Each `needsUser` entry has a `text` and a `how`. Give them to the user in your words, with the exact clicks: the Finder extension switch in
 System Settings, the PATH line, the permission that macOS asks for once.
 
-Setup registers the extension and asks macOS to use it, but the switch in System Settings can stay off (`needs-user` in the doctor). The
-switch is the user's. Running setup again does not turn it on, so never run setup in a loop.
+Setup asks macOS to switch the extension on. When it is still off after setup (`needs-user` in the doctor), the user turns on Right Here in
+System Settings › General › Login Items & Extensions › File Providers; never run setup in a loop for it. Setup also switches on an extension
+that the user had switched off, so ask first when the doctor says that it is off before setup ran.
 
 ## 5. Check the result
 

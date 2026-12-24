@@ -118,7 +118,7 @@ struct ExtensionProbeTests {
                                  runner: FakeProcessRunner(results: [ProcessResult(status: 0, standardOutput: listed)]), rhPath: nil).launchCheck()
         #expect(check.status == .needsUser)
         #expect(check.detail?.english().hasPrefix("not tested") == true)
-        #expect(check.fix?.english().contains("Login Items & Extensions") == true)
+        #expect(check.fix?.english().contains("Login Items & Extensions › File Providers") == true)
     }
 
     @Test func aProcessATestStartedWithoutATrialHomeDoesNotRestartTheExtension() async throws {

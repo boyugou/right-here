@@ -20,6 +20,7 @@
 - **Go on after an action in Shortcuts.** The next action of a shortcut can use the file that Create New File made and the path that Copy Path copied. Opening a terminal, starting an agent and creating a file no longer end with a message to click away.
 - **Read your choices before Set Up.** The first page of the window shows the full names of the terminal and the editor. macOS 15 cut them to three letters.
 - **Keep what you typed.** ⌘Q in the setup window writes the field that you are typing in, as Return does. The text was lost.
+- **Find the switch of the Finder extension.** The setup window, Checks and the guides name the place where macOS has it: System Settings › General › Login Items & Extensions › File Providers. They named the entry Finder, which has only the Quick Actions.
 - **Leave the Finder extension switched off.** `rh doctor --probe-launch` and `--probe-extension` switched on an extension that you had switched off. They now leave it alone and say that nothing was tested.
 - **Choose another terminal after a failed test.** The result of Test Terminal Launch goes when you choose another terminal. It stayed on Checks until you opened the app again.
 - **Give an assistant the settings that apply on this Mac.** Its tool says when `config.local.toml` sets what it asked for, and finds every problem that `rh config validate` finds. It called such a setting a default.

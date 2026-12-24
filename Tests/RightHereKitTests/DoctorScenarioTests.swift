@@ -497,7 +497,7 @@ struct DoctorScenarioTests {
         scene.answers = [ProcessResult(status: 0, standardOutput: pluginkitEnabled.replacingOccurrences(of: "+    ", with: "-    "))]
         let extensionCheck = said(await scene.run(), "finder.extension")
         #expect(extensionCheck == Said(status: .needsUser, detail: "registered but switched off",
-                                       fix: "Run `rh setup`, or switch on Right Here in System Settings › General › Login Items & Extensions › Finder."))
+                                       fix: "Run `rh setup`, or switch on Right Here in System Settings › General › Login Items & Extensions › File Providers."))
     }
 
     @Test func aFinderExtensionThatCrashedIsAWarningInTheWholeRunToo() async throws {

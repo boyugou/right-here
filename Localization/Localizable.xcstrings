@@ -31806,187 +31806,187 @@
       }
     },
     "app.fixExtensionEnable": {
-      "comment": "What to do when the Finder extension is registered but switched off. The existing translation of the older, longer sentence (given as `similar`) has the same second half: reuse its wording of the System Settings path exactly and drop its first clause (the one about running `rh setup`).",
+      "comment": "What to do when the Finder extension is registered but switched off. macOS lists Finder extensions under File Providers and not under Finder: use the name that macOS itself shows for that entry (script/verify_macos_wording.py checks it).",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "فعّل Right Here في إعدادات النظام › عام › عناصر الدخول والملحقات › Finder."
+            "state": "needs_review",
+            "value": "فعّل Right Here في إعدادات النظام › عام › عناصر الدخول والملحقات › موفرو الملفات."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "System Settings › General › Login Items & Extensions › Finder-এর অধীনে Right Here চালু করুন।"
+            "state": "needs_review",
+            "value": "System Settings › General › Login Items & Extensions › File Providers-এর অধীনে Right Here চালু করুন।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviere Right Here unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Finder."
+            "state": "needs_review",
+            "value": "Aktiviere Right Here unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Dateianbieter."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ενεργοποιήστε το Right Here στις Ρυθμίσεις συστήματος › Γενικά › Στοιχεία εισόδου και επεκτάσεις › Finder."
+            "state": "needs_review",
+            "value": "Ενεργοποιήστε το Right Here στις Ρυθμίσεις συστήματος › Γενικά › Στοιχεία εισόδου και επεκτάσεις › Πάροχοι αρχείων."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch on Right Here in System Settings › General › Login Items & Extensions › Finder."
+            "value": "Switch on Right Here in System Settings › General › Login Items & Extensions › File Providers."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Activa Right Here en Ajustes del Sistema › General › Ítems de inicio y extensiones › Finder."
+            "state": "needs_review",
+            "value": "Activa Right Here en Ajustes del Sistema › General › Ítems de inicio y extensiones › Proveedores de archivos."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here را در System Settings › General › Login Items & Extensions › Finder روشن کنید."
+            "state": "needs_review",
+            "value": "‏Right Here را در System Settings › General › Login Items & Extensions › File Providers روشن کنید."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Activez Right Here dans Réglages Système › Général › Ouverture et extensions › Finder."
+            "state": "needs_review",
+            "value": "Activez Right Here dans Réglages Système › Général › Ouverture et extensions › Fournisseurs de fichiers."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "יש להפעיל את Right Here בהגדרות המערכת › כללי › פריטי התחברות והרחבות › Finder."
+            "state": "needs_review",
+            "value": "יש להפעיל את Right Here בהגדרות המערכת › כללי › פריטי התחברות והרחבות › ספקי קבצים."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "सिस्टम सेटिंग › सामान्य › लॉगइन आइटम और एक्सटेंशन › Finder में Right Here चालू करें।"
+            "state": "needs_review",
+            "value": "सिस्टम सेटिंग › सामान्य › लॉगइन आइटम और एक्सटेंशन › फ़ाइल प्रदाता में Right Here चालू करें।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aktifkan Right Here di Pengaturan Sistem › Umum › Item Masuk & Ekstensi › Finder."
+            "state": "needs_review",
+            "value": "Aktifkan Right Here di Pengaturan Sistem › Umum › Item Masuk & Ekstensi › Penyedia File."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Attiva Right Here in Impostazioni di Sistema › Generali › Elementi login ed estensioni › Finder."
+            "state": "needs_review",
+            "value": "Attiva Right Here in Impostazioni di Sistema › Generali › Elementi login ed estensioni › Provider di file."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "システム設定 › 一般 › ログイン項目と機能拡張 › Finder で Right Here をオンにしてください。"
+            "state": "needs_review",
+            "value": "システム設定 › 一般 › ログイン項目と機能拡張 › ファイルプロバイダで Right Here をオンにしてください。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "시스템 설정 › 일반 › 로그인 항목 및 확장 프로그램 › Finder에서 Right Here를 켜십시오."
+            "state": "needs_review",
+            "value": "시스템 설정 › 일반 › 로그인 항목 및 확장 프로그램 › 파일 제공자에서 Right Here를 켜십시오."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "System Settings › General › Login Items & Extensions › Finder मध्ये Right Here सुरू करा."
+            "state": "needs_review",
+            "value": "System Settings › General › Login Items & Extensions › File Providers मध्ये Right Here सुरू करा."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aktifkan Right Here dalam Seting Sistem › Umum › Item Log Masuk & Sambungan › Finder."
+            "state": "needs_review",
+            "value": "Aktifkan Right Here dalam Seting Sistem › Umum › Item Log Masuk & Sambungan › Penyedia Fail."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Zet Right Here aan in Systeeminstellingen › Algemeen › Inlogonderdelen en extensies › Finder."
+            "state": "needs_review",
+            "value": "Zet Right Here aan in Systeeminstellingen › Algemeen › Inlogonderdelen en extensies › Bestandsaanbieders."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Włącz Right Here w Ustawieniach systemowych › Ogólne › Rzeczy i rozszerzenia otwierane podczas logowania › Finder."
+            "state": "needs_review",
+            "value": "Włącz Right Here w Ustawieniach systemowych › Ogólne › Rzeczy i rozszerzenia otwierane podczas logowania › Dostawcy pliku."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ative o Right Here em Ajustes do Sistema › Geral › Itens de Início de Sessão e Extensões › Finder."
+            "state": "needs_review",
+            "value": "Ative o Right Here em Ajustes do Sistema › Geral › Itens de Início de Sessão e Extensões › Provedores de Arquivo."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Activați Right Here în Configurări sistem › General › Lansare la login și extensii › Finder."
+            "state": "needs_review",
+            "value": "Activați Right Here în Configurări sistem › General › Lansare la login și extensii › Furnizori fișier."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Включите Right Here в Системных настройках › Основные › Объекты входа и расширения › Finder."
+            "state": "needs_review",
+            "value": "Включите Right Here в Системных настройках › Основные › Объекты входа и расширения › Источники файлов."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "System Settings › General › Login Items & Extensions › Finder இல் Right Here ஐ இயக்கவும்."
+            "state": "needs_review",
+            "value": "System Settings › General › Login Items & Extensions › File Providers இல் Right Here ஐ இயக்கவும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "System Settings › General › Login Items & Extensions › Finder లో Right Here ను ఆన్ చేయండి."
+            "state": "needs_review",
+            "value": "System Settings › General › Login Items & Extensions › File Providers లో Right Here ను ఆన్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "เปิด Right Here ที่การตั้งค่าระบบ › ทั่วไป › รายการเข้าสู่ระบบและส่วนขยาย › Finder"
+            "state": "needs_review",
+            "value": "เปิด Right Here ที่การตั้งค่าระบบ › ทั่วไป › รายการเข้าสู่ระบบและส่วนขยาย › ผู้ให้บริการไฟล์"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Sistem Ayarları › Genel › Oturum Açma Öğeleri ve Genişletmeler › Finder bölümünde Right Here’i açın."
+            "state": "needs_review",
+            "value": "Sistem Ayarları › Genel › Oturum Açma Öğeleri ve Genişletmeler › Dosya Sağlayıcılar bölümünde Right Here’i açın."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Увімкніть Right Here в Системних параметрах › Загальні › Автозапуск і розширення › Finder."
+            "state": "needs_review",
+            "value": "Увімкніть Right Here в Системних параметрах › Загальні › Автозапуск і розширення › Постачальники файлу."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏System Settings › General › Login Items & Extensions › Finder میں Right Here آن کریں۔"
+            "state": "needs_review",
+            "value": "‏System Settings › General › Login Items & Extensions › File Providers میں Right Here آن کریں۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Bật Right Here trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập & Phần mở rộng › Finder."
+            "state": "needs_review",
+            "value": "Bật Right Here trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập & Phần mở rộng › Nhà cung cấp tệp."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "在“系统设置” › “通用” › “登录项与扩展” › “访达”中打开 Right Here 的开关。"
+            "state": "needs_review",
+            "value": "在“系统设置” › “通用” › “登录项与扩展” › “文件提供程序”中打开 Right Here 的开关。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "在「系統設定」›「一般」›「登入項目與延伸功能」›「Finder」中開啟 Right Here。"
+            "state": "needs_review",
+            "value": "在「系統設定」›「一般」›「登入項目與延伸功能」›「檔案供應商」中開啟 Right Here。"
           }
         }
       }
@@ -62860,187 +62860,187 @@
       }
     },
     "app.stepTwoBody": {
-      "comment": "Step 2 text; a button opens System Settings.",
+      "comment": "Step 2 text; a button opens System Settings. macOS lists Finder extensions under File Providers and not under Finder: use the name that macOS itself shows for that entry (script/verify_macos_wording.py checks it).",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "فعّل Right Here ضمن فايندر في القائمة. تتحدّث هذه الصفحة تلقائيًا."
+            "state": "needs_review",
+            "value": "فعّل Right Here ضمن «موفرو الملفات». تتحدّث هذه الصفحة تلقائيًا."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "তালিকায় Finder-এর অধীনে Right Here চালু করুন। এই পৃষ্ঠা নিজে থেকে আপডেট হবে।"
+            "state": "needs_review",
+            "value": "“File Providers”-এর অধীনে Right Here চালু করুন। এই পৃষ্ঠা নিজে থেকে আপডেট হবে।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviere Right Here unter Finder in der Liste. Diese Seite aktualisiert sich automatisch."
+            "state": "needs_review",
+            "value": "Aktiviere Right Here unter „Dateianbieter“. Diese Seite aktualisiert sich automatisch."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ενεργοποιήστε το Right Here στη λίστα, κάτω από το «Finder». Αυτή η σελίδα ενημερώνεται αυτόματα."
+            "state": "needs_review",
+            "value": "Ενεργοποιήστε το Right Here κάτω από το «Πάροχοι αρχείων». Αυτή η σελίδα ενημερώνεται αυτόματα."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch on Right Here under Finder in the list. This page updates by itself."
+            "value": "Switch on Right Here under “File Providers”. This page updates by itself."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Activa Right Here en la sección Finder de la lista. Esta página se actualiza sola."
+            "state": "needs_review",
+            "value": "Activa Right Here en «Proveedores de archivos». Esta página se actualiza sola."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here را در فهرست، زیر Finder روشن کنید. این صفحه خودبه‌خود به‌روز می‌شود."
+            "state": "needs_review",
+            "value": "‏Right Here را زیر «File Providers» روشن کنید. این صفحه خودبه‌خود به‌روز می‌شود."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Activez Right Here dans la liste sous Finder. Cette page se met à jour automatiquement."
+            "state": "needs_review",
+            "value": "Activez Right Here sous « Fournisseurs de fichiers ». Cette page se met à jour automatiquement."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "יש להפעיל את Right Here תחת Finder ברשימה. עמוד זה מתעדכן מעצמו."
+            "state": "needs_review",
+            "value": "יש להפעיל את Right Here תחת ״ספקי קבצים״. עמוד זה מתעדכן מעצמו."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "सूची में Finder के अंतर्गत Right Here चालू करें। यह पेज अपने आप अपडेट होता है।"
+            "state": "needs_review",
+            "value": "“फ़ाइल प्रदाता” के अंतर्गत Right Here चालू करें। यह पेज अपने आप अपडेट होता है।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aktifkan Right Here di bawah Finder dalam daftar. Halaman ini diperbarui otomatis."
+            "state": "needs_review",
+            "value": "Aktifkan Right Here di bawah “Penyedia File”. Halaman ini diperbarui otomatis."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Attiva Right Here alla voce Finder nell’elenco. Questa pagina si aggiorna da sola."
+            "state": "needs_review",
+            "value": "Attiva Right Here alla voce “Provider di file”. Questa pagina si aggiorna da sola."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "リストで Finder の Right Here をオンにしてください。このページは自動的に更新されます。"
+            "state": "needs_review",
+            "value": "「ファイルプロバイダ」で Right Here をオンにしてください。このページは自動的に更新されます。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "목록의 Finder 항목에서 Right Here를 켜십시오. 이 페이지는 자동으로 업데이트됩니다."
+            "state": "needs_review",
+            "value": "“파일 제공자”에서 Right Here를 켜십시오. 이 페이지는 자동으로 업데이트됩니다."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "यादीत Finder अंतर्गत Right Here सुरू करा. हे पृष्ठ आपोआप अपडेट होते."
+            "state": "needs_review",
+            "value": "“File Providers” अंतर्गत Right Here सुरू करा. हे पृष्ठ आपोआप अपडेट होते."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Aktifkan Right Here di bawah Finder dalam senarai. Halaman ini dikemas kini secara automatik."
+            "state": "needs_review",
+            "value": "Aktifkan Right Here di bawah “Penyedia Fail”. Halaman ini dikemas kini secara automatik."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Schakel Right Here in onder Finder in de lijst. Deze pagina wordt automatisch bijgewerkt."
+            "state": "needs_review",
+            "value": "Schakel Right Here in onder „Bestandsaanbieders”. Deze pagina wordt automatisch bijgewerkt."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Włącz Right Here w sekcji Finder na liście. Ta strona aktualizuje się sama."
+            "state": "needs_review",
+            "value": "Włącz Right Here w sekcji „Dostawcy pliku”. Ta strona aktualizuje się sama."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ative o Right Here na seção Finder da lista. Esta página é atualizada sozinha."
+            "state": "needs_review",
+            "value": "Ative o Right Here em “Provedores de Arquivo”. Esta página é atualizada sozinha."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Activați Right Here în secțiunea Finder din listă. Această pagină se actualizează singură."
+            "state": "needs_review",
+            "value": "Activați Right Here în secțiunea „Furnizori fișier”. Această pagină se actualizează singură."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Включите Right Here в списке Finder. Эта страница обновляется автоматически."
+            "state": "needs_review",
+            "value": "Включите Right Here в разделе «Источники файлов». Эта страница обновляется автоматически."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "பட்டியலில் Finder-இன் கீழ் Right Here-ஐ இயக்கவும். இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்."
+            "state": "needs_review",
+            "value": "“File Providers”-இன் கீழ் Right Here-ஐ இயக்கவும். இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "జాబితాలో Finder కింద Right Here ను ఆన్ చేయండి. ఈ పేజీ దానంతట అదే అప్‌డేట్ అవుతుంది."
+            "state": "needs_review",
+            "value": "“File Providers” కింద Right Here ను ఆన్ చేయండి. ఈ పేజీ దానంతట అదే అప్‌డేట్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "เปิดสวิตช์ Right Here ใต้ Finder ในรายการ หน้านี้จะอัปเดตเองโดยอัตโนมัติ"
+            "state": "needs_review",
+            "value": "เปิดสวิตช์ Right Here ใต้ “ผู้ให้บริการไฟล์” หน้านี้จะอัปเดตเองโดยอัตโนมัติ"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Listede Finder altında Right Here’i açın. Bu sayfa kendiliğinden güncellenir."
+            "state": "needs_review",
+            "value": "“Dosya Sağlayıcılar” altında Right Here’i açın. Bu sayfa kendiliğinden güncellenir."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Увімкніть Right Here у списку Finder. Ця сторінка оновлюватиметься автоматично."
+            "state": "needs_review",
+            "value": "Увімкніть Right Here в розділі «Постачальники файлу». Ця сторінка оновлюватиметься автоматично."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "فہرست میں Finder کے تحت Right Here آن کریں۔ یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔"
+            "state": "needs_review",
+            "value": "‏“File Providers” کے تحت Right Here آن کریں۔ یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Bật Right Here ở mục Finder trong danh sách. Trang này sẽ tự cập nhật."
+            "state": "needs_review",
+            "value": "Bật Right Here ở mục “Nhà cung cấp tệp”. Trang này sẽ tự cập nhật."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "在列表中打开访达下的 Right Here 开关。此页面会自动更新。"
+            "state": "needs_review",
+            "value": "打开“文件提供程序”下的 Right Here 开关。此页面会自动更新。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "在清單中開啟 Finder 下的 Right Here。此頁面會自動更新。"
+            "state": "needs_review",
+            "value": "開啟「檔案供應商」下的 Right Here。此頁面會自動更新。"
           }
         }
       }
@@ -82947,187 +82947,187 @@
       }
     },
     "doctor.fix.extensionEnable": {
-      "comment": "Fix line under a check in the setup window's Details list: what the person should do. A sentence. The Settings path is what macOS shows in the person's language: use exactly the path given in the glossary.",
+      "comment": "Fix line under a check in the setup window's Details list: what the person should do. A sentence. macOS lists Finder extensions under File Providers and not under Finder: use the name that macOS itself shows for that entry (script/verify_macos_wording.py checks it).",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "شغّل `rh setup`، أو فعّل Right Here في إعدادات النظام › عام › عناصر الدخول والملحقات › Finder."
+            "state": "needs_review",
+            "value": "شغّل `rh setup`، أو فعّل Right Here في إعدادات النظام › عام › عناصر الدخول والملحقات › موفرو الملفات."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` চালান, অথবা System Settings › General › Login Items & Extensions › Finder-এর অধীনে Right Here চালু করুন।"
+            "state": "needs_review",
+            "value": "`rh setup` চালান, অথবা System Settings › General › Login Items & Extensions › File Providers-এর অধীনে Right Here চালু করুন।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Führe `rh setup` aus, oder aktiviere Right Here unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Finder."
+            "state": "needs_review",
+            "value": "Führe `rh setup` aus, oder aktiviere Right Here unter Systemeinstellungen › Allgemein › Anmeldeobjekte & Erweiterungen › Dateianbieter."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Εκτελέστε `rh setup` ή ενεργοποιήστε το Right Here στις Ρυθμίσεις συστήματος › Γενικά › Στοιχεία εισόδου και επεκτάσεις › Finder."
+            "state": "needs_review",
+            "value": "Εκτελέστε `rh setup` ή ενεργοποιήστε το Right Here στις Ρυθμίσεις συστήματος › Γενικά › Στοιχεία εισόδου και επεκτάσεις › Πάροχοι αρχείων."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Run `rh setup`, or switch on Right Here in System Settings › General › Login Items & Extensions › Finder."
+            "value": "Run `rh setup`, or switch on Right Here in System Settings › General › Login Items & Extensions › File Providers."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Ejecuta `rh setup` o activa Right Here en Ajustes del Sistema › General › Ítems de inicio y extensiones › Finder."
+            "state": "needs_review",
+            "value": "Ejecuta `rh setup` o activa Right Here en Ajustes del Sistema › General › Ítems de inicio y extensiones › Proveedores de archivos."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏`rh setup` را اجرا کنید، یا Right Here را در System Settings › General › Login Items & Extensions › Finder روشن کنید."
+            "state": "needs_review",
+            "value": "‏`rh setup` را اجرا کنید، یا Right Here را در System Settings › General › Login Items & Extensions › File Providers روشن کنید."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Exécutez `rh setup`, ou activez Right Here dans Réglages Système › Général › Ouverture et extensions › Finder."
+            "state": "needs_review",
+            "value": "Exécutez `rh setup`, ou activez Right Here dans Réglages Système › Général › Ouverture et extensions › Fournisseurs de fichiers."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "יש להריץ את `rh setup`, או להפעיל את Right Here בהגדרות המערכת › כללי › פריטי התחברות והרחבות › Finder."
+            "state": "needs_review",
+            "value": "יש להריץ את `rh setup`, או להפעיל את Right Here בהגדרות המערכת › כללי › פריטי התחברות והרחבות › ספקי קבצים."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` चलाएँ, या सिस्टम सेटिंग › सामान्य › लॉगइन आइटम और एक्सटेंशन › Finder में Right Here चालू करें।"
+            "state": "needs_review",
+            "value": "`rh setup` चलाएँ, या सिस्टम सेटिंग › सामान्य › लॉगइन आइटम और एक्सटेंशन › फ़ाइल प्रदाता में Right Here चालू करें।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Jalankan `rh setup`, atau aktifkan Right Here di Pengaturan Sistem › Umum › Item Masuk & Ekstensi › Finder."
+            "state": "needs_review",
+            "value": "Jalankan `rh setup`, atau aktifkan Right Here di Pengaturan Sistem › Umum › Item Masuk & Ekstensi › Penyedia File."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Esegui `rh setup`, oppure attiva Right Here in Impostazioni di Sistema › Generali › Elementi login ed estensioni › Finder."
+            "state": "needs_review",
+            "value": "Esegui `rh setup`, oppure attiva Right Here in Impostazioni di Sistema › Generali › Elementi login ed estensioni › Provider di file."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` を実行するか、システム設定 › 一般 › ログイン項目と機能拡張 › Finder で Right Here をオンにしてください。"
+            "state": "needs_review",
+            "value": "`rh setup` を実行するか、システム設定 › 一般 › ログイン項目と機能拡張 › ファイルプロバイダで Right Here をオンにしてください。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` 명령을 실행하거나, 시스템 설정 › 일반 › 로그인 항목 및 확장 프로그램 › Finder에서 Right Here를 켜십시오."
+            "state": "needs_review",
+            "value": "`rh setup` 명령을 실행하거나, 시스템 설정 › 일반 › 로그인 항목 및 확장 프로그램 › 파일 제공자에서 Right Here를 켜십시오."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` चालवा, किंवा System Settings › General › Login Items & Extensions › Finder मध्ये Right Here सुरू करा."
+            "state": "needs_review",
+            "value": "`rh setup` चालवा, किंवा System Settings › General › Login Items & Extensions › File Providers मध्ये Right Here सुरू करा."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Jalankan `rh setup`, atau aktifkan Right Here dalam Seting Sistem › Umum › Item Log Masuk & Sambungan › Finder."
+            "state": "needs_review",
+            "value": "Jalankan `rh setup`, atau aktifkan Right Here dalam Seting Sistem › Umum › Item Log Masuk & Sambungan › Penyedia Fail."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Voer `rh setup` uit, of zet Right Here aan in Systeeminstellingen › Algemeen › Inlogonderdelen en extensies › Finder."
+            "state": "needs_review",
+            "value": "Voer `rh setup` uit, of zet Right Here aan in Systeeminstellingen › Algemeen › Inlogonderdelen en extensies › Bestandsaanbieders."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Uruchom `rh setup` albo włącz Right Here w Ustawieniach systemowych › Ogólne › Rzeczy i rozszerzenia otwierane podczas logowania › Finder."
+            "state": "needs_review",
+            "value": "Uruchom `rh setup` albo włącz Right Here w Ustawieniach systemowych › Ogólne › Rzeczy i rozszerzenia otwierane podczas logowania › Dostawcy pliku."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Execute `rh setup` ou ative o Right Here em Ajustes do Sistema › Geral › Itens de Início de Sessão e Extensões › Finder."
+            "state": "needs_review",
+            "value": "Execute `rh setup` ou ative o Right Here em Ajustes do Sistema › Geral › Itens de Início de Sessão e Extensões › Provedores de Arquivo."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Rulați `rh setup` sau activați Right Here în Configurări sistem › General › Lansare la login și extensii › Finder."
+            "state": "needs_review",
+            "value": "Rulați `rh setup` sau activați Right Here în Configurări sistem › General › Lansare la login și extensii › Furnizori fișier."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Выполните `rh setup` или включите Right Here в Системных настройках › Основные › Объекты входа и расширения › Finder."
+            "state": "needs_review",
+            "value": "Выполните `rh setup` или включите Right Here в Системных настройках › Основные › Объекты входа и расширения › Источники файлов."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` ஐ இயக்கவும், அல்லது System Settings › General › Login Items & Extensions › Finder இல் Right Here ஐ இயக்கவும்."
+            "state": "needs_review",
+            "value": "`rh setup` ஐ இயக்கவும், அல்லது System Settings › General › Login Items & Extensions › File Providers இல் Right Here ஐ இயக்கவும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` రన్ చేయండి, లేదా System Settings › General › Login Items & Extensions › Finder లో Right Here ను ఆన్ చేయండి."
+            "state": "needs_review",
+            "value": "`rh setup` రన్ చేయండి, లేదా System Settings › General › Login Items & Extensions › File Providers లో Right Here ను ఆన్ చేయండి."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "เรียกใช้ `rh setup` หรือเปิด Right Here ที่การตั้งค่าระบบ › ทั่วไป › รายการเข้าสู่ระบบและส่วนขยาย › Finder"
+            "state": "needs_review",
+            "value": "เรียกใช้ `rh setup` หรือเปิด Right Here ที่การตั้งค่าระบบ › ทั่วไป › รายการเข้าสู่ระบบและส่วนขยาย › ผู้ให้บริการไฟล์"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "`rh setup` komutunu çalıştırın veya Sistem Ayarları › Genel › Oturum Açma Öğeleri ve Genişletmeler › Finder bölümünde Right Here’i açın."
+            "state": "needs_review",
+            "value": "`rh setup` komutunu çalıştırın veya Sistem Ayarları › Genel › Oturum Açma Öğeleri ve Genişletmeler › Dosya Sağlayıcılar bölümünde Right Here’i açın."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Виконайте `rh setup` або увімкніть Right Here в Системних параметрах › Загальні › Автозапуск і розширення › Finder."
+            "state": "needs_review",
+            "value": "Виконайте `rh setup` або увімкніть Right Here в Системних параметрах › Загальні › Автозапуск і розширення › Постачальники файлу."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏`rh setup` چلائیں، یا System Settings › General › Login Items & Extensions › Finder میں Right Here آن کریں۔"
+            "state": "needs_review",
+            "value": "‏`rh setup` چلائیں، یا System Settings › General › Login Items & Extensions › File Providers میں Right Here آن کریں۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Chạy `rh setup`, hoặc bật Right Here trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập & Phần mở rộng › Finder."
+            "state": "needs_review",
+            "value": "Chạy `rh setup`, hoặc bật Right Here trong Cài đặt hệ thống › Cài đặt chung › Mục đăng nhập & Phần mở rộng › Nhà cung cấp tệp."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "运行 `rh setup`，或在“系统设置” › “通用” › “登录项与扩展” › “访达”中打开 Right Here 的开关。"
+            "state": "needs_review",
+            "value": "运行 `rh setup`，或在“系统设置” › “通用” › “登录项与扩展” › “文件提供程序”中打开 Right Here 的开关。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "執行 `rh setup`，或在「系統設定」›「一般」›「登入項目與延伸功能」›「Finder」中開啟 Right Here。"
+            "state": "needs_review",
+            "value": "執行 `rh setup`，或在「系統設定」›「一般」›「登入項目與延伸功能」›「檔案供應商」中開啟 Right Here。"
           }
         }
       }

@@ -710,8 +710,8 @@ struct SetupRunnerTests {
         let report = try await runner.run(.setup())
         let need = try #require(report.needsUser.first { $0.id == .finderExtension })
         #expect(need.text.contains("registered, but switched off"))
-        #expect(need.how.joined().contains("General › Login Items & Extensions › Finder"))
-        #expect(need.how.joined().contains("asks macOS to use it") && need.how.joined().contains("does not flip it"), "\(need.how)")
+        #expect(need.how.joined().contains("General › Login Items & Extensions › File Providers"))
+        #expect(need.how.joined().contains("asked macOS to switch it on") && need.how.joined().contains("not likely to help"), "\(need.how)")
     }
 
     // MARK: Where rh runs from

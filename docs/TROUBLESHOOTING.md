@@ -23,8 +23,11 @@ An `rh` that is not inside an app (from Homebrew, or one that you built) does no
 
 Find the line of `rh doctor` that matches what you see:
 
-- **The extension is switched off or not registered.** Run `rh install --finder`. Or turn on Right Here in System Settings, General,
-  Login Items & Extensions, Finder. The setup window has a button that opens this page.
+- **The extension is switched off or not registered.** Run `rh install --finder`: it registers the extension and switches it on. Or turn
+  on Right Here in System Settings, General, Login Items & Extensions, File Providers. macOS lists Finder extensions there, and its
+  entry named Finder has only the Quick Actions. macOS 26 and later show the list **By App** first, with a row for
+  Right Here; choose **By Category** to see File Providers. A switch without a name there is that of Right Here when the app
+  was never opened: open it once, and the name shows. The setup window has a button that opens this list.
 - **"Not registered" right after an update, and `rh setup` does not change it.** Two copies of Right Here.app are on the Mac, and macOS
   then registers neither. This happens when Finder's **Keep Both** made a copy, or when you renamed an old copy.
   1. List the copies: `mdfind 'kMDItemCFBundleIdentifier == "com.boyugou.righthere"'`.

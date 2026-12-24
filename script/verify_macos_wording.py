@@ -8,7 +8,7 @@
    segment, so a longer stale name ("隐私与安全性" where macOS now says "隐私与安全") does not pass for it. Languages macOS does
    not ship (Bengali, Persian, Marathi, Tamil, Telugu, Urdu) show an English Settings, so their text must quote the English path.
 2. The other two Settings paths the app names: where to switch the Finder extension on (General > Login Items & Extensions >
-   Finder, in `app.fixExtensionEnable` and `doctor.fix.extensionEnable`) and where a Quick Action gets its keyboard shortcut
+   File Providers, in `app.fixExtensionEnable`, `doctor.fix.extensionEnable` and `app.stepTwoBody`) and where a Quick Action gets its keyboard shortcut
    (Keyboard > Keyboard Shortcuts > Services, in `app.quickActionsBody`). The same rule: the words macOS ships, or the English
    path for a language it does not ship.
 3. The Applications folder and the Trash, in the texts that tell a person to move the app (`install.translocated`,
@@ -32,6 +32,8 @@ FINDER = Path("/System/Library/CoreServices/Finder.app/Contents/Resources")
 PANE = Path("/System/Library/ExtensionKit/Extensions/SecurityPrivacyExtension.appex/Contents/Resources")
 SETTINGS = Path("/System/Applications/System Settings.app/Contents/Resources")
 EXTENSIONS = Path("/System/Library/ExtensionKit/Extensions")
+# The categories in the list of extensions. The one named Finder has the Quick Actions, and the Finder extensions are among the File Providers.
+CATEGORIES = Path("/System/Library/PrivateFrameworks/ExtensionKitSettings.framework/Versions/A/Resources/Localizable.loctable")
 ALIASES = {"pt-BR": ["pt_BR"], "zh-Hans": ["zh_CN"], "zh-Hant": ["zh_TW", "zh_HK"]}
 # The texts that quote a path in Privacy & Security: the English path, and the keys of the pane's own table for the names after it.
 PRIVACY_PATHS = {
@@ -106,20 +108,22 @@ def settings_path_problems(strings: dict, settings: dict, languages: dict) -> li
     """The Login Items & Extensions path and the Keyboard Shortcuts path, in the strings that quote them."""
     general = find_general_pane()
     login = read_table(EXTENSIONS / "LoginItems.appex/Contents/Resources/Localizable.loctable")
+    categories = read_table(CATEGORIES)
     keyboard_info = read_table(EXTENSIONS / "KeyboardSettings.appex/Contents/Resources/InfoPlist.loctable")
     keyboard = read_table(EXTENSIONS / "KeyboardSettings.appex/Contents/Resources/Localizable.loctable")
     shortcuts = read_table(EXTENSIONS / "KeyboardSettings.appex/Contents/Resources/DefaultShortcutsTable.loctable")
     unreadable = [name for name, table in (
-        ("LoginItems.appex/Contents/Resources/Localizable.loctable", login),
+        ("LoginItems.appex/Contents/Resources/Localizable.loctable", login), ("ExtensionKitSettings.framework/Versions/A/Resources/Localizable.loctable", categories),
         ("KeyboardSettings.appex/Contents/Resources/InfoPlist.loctable", keyboard_info), ("KeyboardSettings.appex/Contents/Resources/Localizable.loctable", keyboard),
         ("KeyboardSettings.appex/Contents/Resources/DefaultShortcutsTable.loctable", shortcuts)) if not table]
     if unreadable:
         return [f"cannot read {name} of this macOS" for name in unreadable]
     paths = {
-        "app.fixExtensionEnable": ("System Settings › General › Login Items & Extensions", (
+        "app.fixExtensionEnable": ("System Settings › General › Login Items & Extensions › File Providers", (
             ("System Settings", lambda l: lookup(settings, l, "CFBundleDisplayName") or lookup(settings, l, "CFBundleName")),
             *((("General", lambda l: lookup(general, l, "CFBundleDisplayName")),) if general else ()),
-            ("Login Items & Extensions", lambda l: lookup(login, l, "Login Items & Extensions")))),
+            ("Login Items & Extensions", lambda l: lookup(login, l, "Login Items & Extensions")),
+            ("File Providers", lambda l: lookup(categories, l, "File Providers")))),
         "app.quickActionsBody": ("System Settings › Keyboard › Keyboard Shortcuts › Services", (
             ("System Settings", lambda l: lookup(settings, l, "CFBundleDisplayName") or lookup(settings, l, "CFBundleName")),
             ("Keyboard", lambda l: lookup(keyboard_info, l, "CFBundleDisplayName")),
@@ -128,6 +132,8 @@ def settings_path_problems(strings: dict, settings: dict, languages: dict) -> li
             ("Services", lambda l: lookup(shortcuts, l, "Services")))),
     }
     paths["doctor.fix.extensionEnable"] = paths["app.fixExtensionEnable"]
+    # Beside the button that opens the page, so it names the entry alone.
+    paths["app.stepTwoBody"] = ("File Providers", (("File Providers", lambda l: lookup(categories, l, "File Providers")),))
     problems = []
     for key, (english, parts) in paths.items():
         for language in sorted(languages):

@@ -343,7 +343,7 @@ extension LocalizedMessage {
     public static var appFixEditorWindow: LocalizedMessage { LocalizedMessage(.appFixEditorWindow) }
     /// Press Install or Repair to remove the stale copies.
     public static var appFixExtensionClean: LocalizedMessage { LocalizedMessage(.appFixExtensionClean) }
-    /// Switch on Right Here in System Settings › General › Login Items & Extensions › Finder.
+    /// Switch on Right Here in System Settings › General › Login Items & Extensions › File Providers.
     public static var appFixExtensionEnable: LocalizedMessage { LocalizedMessage(.appFixExtensionEnable) }
     /// Install it, or choose another one on the Overview.
     public static var appFixFallbackWindow: LocalizedMessage { LocalizedMessage(.appFixFallbackWindow) }
@@ -677,7 +677,7 @@ extension LocalizedMessage {
     public static var appStepThreeBody: LocalizedMessage { LocalizedMessage(.appStepThreeBody) }
     /// Try it
     public static var appStepThreeTitle: LocalizedMessage { LocalizedMessage(.appStepThreeTitle) }
-    /// Switch on Right Here under Finder in the list. This page updates by itself.
+    /// Switch on Right Here under “File Providers”. This page updates by itself.
     public static var appStepTwoBody: LocalizedMessage { LocalizedMessage(.appStepTwoBody) }
     /// Turn on the Finder extension
     public static var appStepTwoTitle: LocalizedMessage { LocalizedMessage(.appStepTwoTitle) }
@@ -893,7 +893,7 @@ extension LocalizedMessage {
     public static var doctorFixEditorFallback: LocalizedMessage { LocalizedMessage(.doctorFixEditorFallback) }
     /// Run `rh setup` to remove the stale copies.
     public static var doctorFixExtensionClean: LocalizedMessage { LocalizedMessage(.doctorFixExtensionClean) }
-    /// Run `rh setup`, or switch on Right Here in System Settings › General › Login Items & Extensions › Finder.
+    /// Run `rh setup`, or switch on Right Here in System Settings › General › Login Items & Extensions › File Providers.
     public static var doctorFixExtensionEnable: LocalizedMessage { LocalizedMessage(.doctorFixExtensionEnable) }
     /// Install Right Here.app, then run `rh setup`.
     public static var doctorFixExtensionInstall: LocalizedMessage { LocalizedMessage(.doctorFixExtensionInstall) }

@@ -20,8 +20,9 @@ struct Install: AsyncParsableCommand {
         moves under that folder, to try an install without touching your own; --panel and --finder still register for the \
         whole Mac, because you asked for them by name.
 
-        --finder registers the extension (`pluginkit -a`) and asks macOS to use it (`pluginkit -e use`). macOS can still leave \
-        the switch in System Settings off, and then it is yours to switch on: `rh doctor` says needs-user for it.
+        --finder registers the extension (`pluginkit -a`) and asks macOS to use it (`pluginkit -e use`), also when \
+        you had switched it off in System Settings. macOS can still leave it off, and then it is yours to switch on: `rh doctor` says \
+        needs-user for it.
         """
     )
 
