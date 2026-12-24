@@ -14,6 +14,9 @@ The test that fails is named in the output. A test whose result depends on how b
 the code says, so a test that failed is run again without the rest of the suite and counts only when it fails again. What passed then is
 listed at the end: such a test needs a limit that a busy machine cannot reach.
 
+A test that fails without any mutant fails with each of them too, and then every protection looks tested. So the tests that killed a mutant are run once
+more at the end on the code as it is, and one that fails there counts for nothing.
+
 Slow the first time (the clone builds from scratch); then a mutant takes as long as the whole suite, a minute or more. The tests that
 killed a mutant are remembered in `.build/mutation-killers.json` (not tracked): the next run of that mutant runs only them first, in a
 few seconds, and runs the whole suite only when they pass. Run it after touching quoting, planning, the MCP server, the process runner
@@ -78,6 +81,16 @@ def fail_again(tests: set[str], clone: pathlib.Path) -> set[str]:
     if hung or "unexpected signal code" in output:
         return tests
     return {name for name in tests if name not in functions} | (failed_tests(output) & tests)
+
+
+def unproven(killers: dict[int, list[str]], failing: set[str]) -> list[int]:
+    """The mutants that only tests of `failing` noticed: the ones that fail without a mutant too."""
+    return sorted(index for index, tests in killers.items() if set(tests) <= failing)
+
+
+def failing_as_it_is(killers: dict[int, list[str]], clone: pathlib.Path) -> set[str]:
+    """Which of the tests that killed a mutant fail in the clone without one. A test that cannot be found by its name is believed."""
+    return fail_again(set(functions_of({test for tests in killers.values() for test in tests}, clone)), clone)
 
 
 def tests_for(file: str) -> list[str]:
@@ -219,6 +232,8 @@ def main() -> int:
 
     problems: list[str] = []
     passed_alone: collections.Counter[str] = collections.Counter()
+    killed_by: dict[int, list[str]] = {}
+    died: list[int] = []
     home_before = real_home_fingerprint()
     with tempfile.TemporaryDirectory(prefix="rh-mutation-") as folder:
         clone = pathlib.Path(folder) / "clone"
@@ -261,9 +276,11 @@ def main() -> int:
             elif killers:
                 status = f"killed by {killers[0]}" + (f" and {len(killers) - 1} more" if len(killers) > 1 else "")
                 remember_killers(name, killers)
+                killed_by[index] = killers
             elif "unexpected signal code" in output:
                 # A test host that dies by a signal (SIGPIPE, SIGBUS) is as good as a failed test.
                 status = "killed (the test host died)"
+                died.append(index)
             elif "\u2718 Test" in output:
                 status = "INCONCLUSIVE"
                 problems.append(f"[{index}] what failed beside the whole suite passed alone, so no test noticed that: {name} ({file})")
@@ -276,6 +293,14 @@ def main() -> int:
                 status = "SURVIVED"
                 problems.append(f"[{index}] no test noticed that: {name} ({file})")
             print(f"[{index}] {status} in {time.time() - started:.0f}s: {name}", flush=True)
+
+        # Every file is as it was again.
+        failing = failing_as_it_is(killed_by, clone) if killed_by else set()
+        if failing:
+            problems.append(f"these tests fail without any mutant, so they count for nothing: {', '.join(sorted(failing))}")
+            problems += [f"[{index}] only a test that fails anyway noticed that: {MUTANTS[index][0]} ({MUTANTS[index][1]})" for index in unproven(killed_by, failing)]
+        if died and "unexpected signal code" in run_tests(clone)[0]:
+            problems.append(f"the test host dies without any mutant, so nothing is known about: {', '.join(map(str, died))}")
 
     if passed_alone:
         print("These failed beside the whole suite and passed alone; a busy machine must not be able to fail them:")
