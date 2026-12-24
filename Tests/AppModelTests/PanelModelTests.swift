@@ -80,6 +80,22 @@ struct PanelModelTests {
         #expect(stage.ran.isEmpty && model.selected == "copy-path.absolute")
     }
 
+    @Test func anActionThatWaitsDoesNotRunAfterThePanelIsGone() async {
+        let stage = Stage(), model = stage.model()
+        model.choose()
+        model.dismiss()
+        await model.look()
+        #expect(stage.ran.isEmpty)
+    }
+
+    @Test func whyFinderDidNotAnswerIsSaidInThePersonsLanguage() async {
+        let stage = Stage()
+        stage.answer = .failure(CocoaError(.fileNoSuchFile))
+        let model = PanelModel(describe: { _ in "in their words" }, ask: { try stage.answer.get() }, menu: Stage.menu, run: { _, _ in })
+        await model.look()
+        #expect(model.target == .failed("in their words"))
+    }
+
     @Test func anActionThatTheSelectionDoesNotHaveIsNotRun() async {
         let stage = Stage()
         stage.answer = .success(FinderState(selection: ["/Users/tester/code/a.txt"], frontWindowFolder: "/Users/tester/code"))

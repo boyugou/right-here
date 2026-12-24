@@ -411,8 +411,9 @@ final class SetupModel {
             guard !Task.isCancelled, !isWorking, !isRefreshing else { continue }
             earlyLooks -= 1
             checks = checks.replacing(check)
-            if waiting, check.status == .ok { await refresh() }
-            if check.status == .ok, extensionStarts < 3, canSetUp, configIsThere {
+            if waiting, !summary.extensionNeedsSetup { await refresh() }
+            // A warning too: that Finder does not run it is one.
+            if !summary.extensionNeedsSetup, check.detail?.key != .doctorExtensionMultiple, extensionStarts < 3, canSetUp, configIsThere {
                 if await actions.startExtensionIfStopped(patience: pollInterval) { extensionStarts += 1 }
             }
         }

@@ -37,6 +37,16 @@ CI chose the line for a file in the real Finder of macOS 15 and 26, typed one wo
 stand-in for the agent got the word and the file. macOS asked nothing: the menu had the permission for Terminal by then, and the panel was not asked about separately. The question about Finder
 came only when the panel was opened with its key afterwards.
 
+## What a review found (2026-12-24)
+
+Somebody who had not seen the code read all that changed since 1.5.1. In the panel, these were corrected before the release:
+
+- The reason for a refusal stood below the agents inside the list. A request of two lines or more left the list so little room that it was out of sight, and Return seemed to do nothing. It has
+  a place of its own now, and the list gives way.
+- The panel closed at once when the app in front was not Finder, as it does after Finder's answer. "Ask an Agent…" can come from the Right Here menu in an Open dialog or from `rh run ask`.
+- The key that opens the panel closed it again when it was held down.
+- Copy Path copied the first 500 paths of a large selection, since `rh` is handed no more. The panel copies them itself, as the Finder extension does.
+
 ## Alternatives
 
 - **A submenu "Ask" with a line for each agent.** One more step for everybody with one agent, and the panel lists them anyway.

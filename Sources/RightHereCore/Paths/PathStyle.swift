@@ -143,6 +143,24 @@ public struct PathRenderer: Sendable {
         return nil
     }
 
+    /// What Copy Path puts on the clipboard. It is made where the action was chosen, in the Finder extension and in the panel, since `rh` is handed only the first
+    /// items of a large selection.
+    public enum PathCopy: Sendable, Equatable {
+        case text(String)
+        /// Nothing is copied. The context holds only the item that is to blame: `rh`, whose alert says why, gets that one however many come before it.
+        case refused(HereContext, LocalizedMessage)
+    }
+
+    /// - Returns: `nil` when there is nothing to copy the path of.
+    public func copy(_ context: HereContext, style: PathStyle) -> PathCopy? {
+        let targets = context.pathTargets
+        guard !targets.isEmpty else { return nil }
+        for target in targets {
+            if let refusal = refusal(for: [target], style: style) { return .refused(HereContext(origin: context.origin, items: [target]), refusal) }
+        }
+        return .text(render(targets, style: style))
+    }
+
     /// What keeps an AI agent from reading the mention of `url` (relative to `base`, as `render` writes it) as that item, or `nil`. A name with a character
     /// the person cannot see would carry text they never read. The rest is how Claude Code 2.1.323 reads a mention (ADR 0012; other agents are not verified):
     /// a quoted mention runs to the next quote, with no escapes, so one that needs a backslash names another item; a `#` starts the lines of a file

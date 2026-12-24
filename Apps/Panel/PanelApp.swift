@@ -24,6 +24,8 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var wasCalled = false
     private var panel: ActionPanel?
     private var model: PanelModel?
+    /// When the panel came to the front.
+    private var shown = ContinuousClock.now
     /// The actions under way. macOS asks for a permission in the name of the program that started `rh`, so this one stays until they are done.
     private var running = 0
 
@@ -40,7 +42,9 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func showPanel(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         // The call that started the program arrives when its panel is there already, on a busy Mac some seconds later.
         guard wasCalled else { return wasCalled = true }
-        if panel == nil { show() } else { close("its key") }
+        if panel == nil { return show() }
+        // A key that is held down longer than macOS takes to repeat it: Finder still gets the repeats until the panel has the keyboard.
+        if ContinuousClock.now - shown > .seconds(1) { close("its key") }
     }
 
     /// - Parameter call: What an agent is to be asked about. Without one Finder is asked what is selected, and the panel has the actions for it.
@@ -57,6 +61,7 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             memory: memory.read(),
             agents: ActionRegistry(config: config, facts: facts, localizer: localizer).agentsToAsk(),
             onlyAsks: call != nil,
+            describe: { config.localizer.describe($0) },
             ask: {
                 if let call { return FinderState(selection: call.items, frontWindowFolder: call.folder) }
                 // As long as a person may take to answer macOS, which asks the first time.
@@ -80,6 +85,7 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.delegate = self
         self.model = model
         self.panel = panel
+        shown = .now
         panel.makeKeyAndOrderFront(nil)
         log.notice("panel in front \(String(describing: ContinuousClock.now - self.started), privacy: .public) after the start, \(model.rows.count, privacy: .public) actions")
         Task {
@@ -88,7 +94,8 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // macOS's question took the keyboard.
             await PermissionQuestion.isGone { NSWorkspace.shared.frontmostApplication?.bundleIdentifier }
             guard self.panel === panel, panel.isVisible else { return }
-            if personLeft { close("another app after the answer") } else { panel.makeKeyAndOrderFront(nil) }
+            // What was called for "Ask an Agent…" waited for nobody, and can come from another app than Finder: the Right Here menu is in every Open dialog too.
+            if call == nil, personLeft { close("another app after the answer") } else { panel.makeKeyAndOrderFront(nil) }
         }
     }
 
@@ -107,7 +114,25 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
 
+    /// Copy Path is done here, as in the Finder extension: `rh` is handed only the first items of a large selection.
+    private func copyPath(_ style: PathStyle, _ context: HereContext, id: String) {
+        switch PathRenderer(facts: CachingSystemFacts()).copy(context, style: style) {
+        case .text(let text)?:
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(text, forType: .string)
+            close("a copy")
+        // Its alert says why nothing was copied.
+        case .refused(let culprit, _)?: startTool(id, culprit)
+        case nil: close("a copy of nothing")
+        }
+    }
+
     private func run(_ id: String, _ context: HereContext, asking prompt: String? = nil) {
+        if case .copyPath(let style)? = ActionRef(parsing: id) { return copyPath(style, context, id: id) }
+        startTool(id, context, asking: prompt)
+    }
+
+    private func startTool(_ id: String, _ context: HereContext, asking prompt: String? = nil) {
         running += 1
         close("an action")
         log.notice("action \(id, privacy: .public), \(context.items.count, privacy: .public) items\(prompt == nil ? "" : ", with a request", privacy: .public)")
@@ -136,6 +161,7 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         log.notice("closed by \(String(describing: reason), privacy: .public)")
         panel?.delegate = nil
         panel?.orderOut(nil)
+        model?.dismiss()
         panel = nil
         model = nil
         endIfDone()
@@ -221,7 +247,7 @@ final class ActionPanel: NSPanel {
         if event.type == .keyDown {
             let isComposing = (firstResponder as? NSTextView)?.hasMarkedText() ?? false
             let modifiers = event.modifierFlags.intersection([.command, .option, .control, .shift])
-            if let openingKey, Self.shown(event, modifiers).contains(openingKey) { return press(.close) }
+            if let openingKey, Self.shown(event, modifiers).contains(openingKey) { return press(event.isARepeat ? .held : .close) }
             if modifiers.isSubset(of: [.control]), let key = PanelKey(code: event.keyCode, control: modifiers == .control, isComposing: isComposing, isRepeat: event.isARepeat) {
                 return press(key)
             }

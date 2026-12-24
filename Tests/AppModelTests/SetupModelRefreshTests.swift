@@ -220,6 +220,24 @@ struct SetupModelRefreshTests {
         #expect(mac.runner.pluginkitLooks == before + 5, "after the early looks it waits for the long interval")
     }
 
+    /// The look every few seconds asked less than the doctor and put "ok" in the place of its warning, two seconds after the window opened.
+    @Test("A look keeps the warning of the first read", arguments: [true, false])
+    func aLookKeepsAWarning(crashed: Bool) async throws {
+        let mac = try Mac(running: crashed ? [] : ["com.apple.finder"]); defer { mac.cleanUp() }
+        try mac.writeConfig()
+        mac.runner.switchExtension(on: true)
+        if crashed { try mac.writeCrashReport() }
+        await mac.model.refresh()
+        #expect(mac.model.check(.finderExtension)?.status == .warn)
+        let before = mac.runner.pluginkitLooks
+        let watching = Task { await mac.model.watchExtension() }
+        #expect(await mac.eventually { mac.runner.pluginkitLooks > before + 2 })
+        watching.cancel()
+        await watching.value
+        #expect(mac.model.check(.finderExtension)?.status == .warn)
+        #expect(!mac.model.summary.extensionNeedsSetup)
+    }
+
     @Test func aWindowThatIsClosedStopsTheLook() async throws {
         let mac = try Mac(); defer { mac.cleanUp() }
         try mac.writeConfig()

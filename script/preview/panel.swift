@@ -13,7 +13,7 @@ func renderPanel(_ state: String, to path: String) async {
     facts.directories.formUnion([folder, "\(folder)/src"])
     facts.files.formUnion(["\(folder)/src/main.swift", "\(folder)/README.md"])
     let answer: Result<FinderState, any Error> = switch state {
-    case "file", "request", "refused", "ask": .success(FinderState(selection: ["\(folder)/src/main.swift", "\(folder)/README.md"], frontWindowFolder: folder))
+    case "file", "request", "refused", "ask", "askRefused": .success(FinderState(selection: ["\(folder)/src/main.swift", "\(folder)/README.md"], frontWindowFolder: folder))
     case "notAllowed": .failure(ExecutionError.automationDenied(application: "Finder"))
     case "nothing": .success(FinderState(selection: [], frontWindowFolder: nil))
     default: .success(FinderState(selection: [], frontWindowFolder: folder))
@@ -22,7 +22,7 @@ func renderPanel(_ state: String, to path: String) async {
     let planner = Planner(config: demoConfig(bypass: false), facts: facts)
     let agents = ActionRegistry(config: demoConfig(bypass: false), facts: facts, localizer: .system).agentsToAsk()
     let model = PanelModel(
-        agents: state == "noMatch" ? [] : agents, onlyAsks: state == "ask", ask: { try answer.get() }, menu: builder.build,
+        agents: state == "noMatch" ? [] : agents, onlyAsks: state.hasPrefix("ask") && state != "asking", ask: { try answer.get() }, menu: builder.build,
         refuse: { request, context in
             do { _ = try planner.plan(request: request.text, to: request.agent, context: context) } catch { return Localizer.system.describe(error) }
             return nil
@@ -35,6 +35,10 @@ func renderPanel(_ state: String, to path: String) async {
     if state == "request" { model.query = "Does the README still describe what this does? List every sentence that is no longer true and say where the code differs." }
     if state == "refused" {
         model.query = #"Replace \t with spaces in these"#
+        model.choose()
+    }
+    if state == "askRefused" {
+        model.query = #"Look at both files, find every place where a line is indented with \t and not with spaces, change it, and then say in one table which lines changed in which file and why each of them was indented that way."#
         model.choose()
     }
     requireNothingOfThisMac(model.rows.map(\.title))

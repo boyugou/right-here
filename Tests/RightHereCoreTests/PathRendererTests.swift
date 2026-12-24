@@ -347,6 +347,33 @@ struct PathRendererTests {
     }
 }
 
+@Suite("What Copy Path puts on the clipboard")
+struct PathCopyTests {
+    private let renderer = PathRenderer(facts: FakeSystemFacts())
+
+    private func context(_ names: [String]) -> HereContext {
+        HereContext(origin: .panel, items: names.map { URL(fileURLWithPath: "/Users/tester/code/\($0)") }, container: URL(fileURLWithPath: "/Users/tester/code"))
+    }
+
+    /// The panel copied the first 500 of a large selection, the number of items that one click hands to `rh`.
+    @Test func everyItemOfALargeSelectionIsCopied() {
+        let names = (0..<800).map { "\($0).txt" }
+        guard case .text(let text)? = renderer.copy(context(names), style: .name) else { Issue.record("nothing was copied"); return }
+        #expect(text.split(separator: "\n").map(String.init) == names)
+    }
+
+    @Test func theItemThatCannotBeCopiedIsTheOneThatIsHandedOn() {
+        let names = (0..<700).map { $0 == 650 ? "a\nb.txt" : "\($0).txt" }
+        guard case .refused(let culprit, _)? = renderer.copy(context(names), style: .shellQuoted) else { Issue.record("it was copied"); return }
+        #expect(culprit == HereContext(origin: .panel, items: [URL(fileURLWithPath: "/Users/tester/code/a\nb.txt")]))
+    }
+
+    @Test func withoutASelectionItIsTheFolderAndWithoutAFolderNothing() {
+        #expect(renderer.copy(context([]), style: .absolute) == .text("/Users/tester/code"))
+        #expect(renderer.copy(HereContext(origin: .panel), style: .absolute) == nil)
+    }
+}
+
 @Suite("Paths are copied as the file system stores them")
 struct OnDiskSpellingTests {
     // The URL spelling decomposes the accent; the disk keeps the precomposed é.

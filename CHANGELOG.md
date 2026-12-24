@@ -14,6 +14,7 @@
 - **Start agents from nushell.** When it is your login shell, Right Here finds your agents, and Terminal and iTerm2 start them. They showed an error about `&&`. WezTerm, kitty and Alacritty keep the window open when an agent fails.
 - **Check for updates from a shared network.** In an office or behind a proxy the check could fail, since GitHub answers one network address only 60 times an hour. Right Here now reads the newest version from a file of the release, which has no such limit.
 - **Keep the Finder menu on macOS 15.** The menu could be missing after setup when the app was opened right away, although Checks said that the extension was on. The window now notices that and brings the menu back, and `rh doctor` says when Finder does not run the extension.
+- **Keep a warning about the Finder extension in sight.** When the extension had crashed, the window showed the warning for half a minute and then a green check. The warning now stays until it is no longer true.
 - **Read a shortcut as a sentence.** In the Shortcuts app the actions say what they do, such as "Start Claude Code in Projects".
 - **Go on after an action in Shortcuts.** The next action of a shortcut can use the file that Create New File made and the path that Copy Path copied. Opening a terminal, starting an agent and creating a file no longer end with a message to click away.
 - **Read your choices before Set Up.** The first page of the window shows the full names of the terminal and the editor. macOS 15 cut them to three letters.

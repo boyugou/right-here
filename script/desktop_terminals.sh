@@ -102,7 +102,7 @@ ask_about_many() { # terminal
   wait "$started" || FAULTS+=("$1-many: rh failed")
   sleep 1
   shot "$1-many"
-  echo "RESULT $1-many: $(sed -n 2p "$STARTED" 2>/dev/null | wc -c) of ${#REQUEST} bytes"
+  echo "RESULT $1-many: $(sed -n 2p "$STARTED" 2>/dev/null | tr -d '\n' | wc -c | tr -d ' ') of ${#REQUEST} bytes"
   [[ "$(sed -n 2p "$STARTED" 2>/dev/null)" == "$REQUEST" ]] || FAULTS+=("$1-many: the agent did not get the request about 50 files")
   [[ -z "$(find "$HOME/Library/Caches/right-here" -name 'command-*' 2>/dev/null)" ]] || FAULTS+=("$1-many: the file of the command is still there")
 }

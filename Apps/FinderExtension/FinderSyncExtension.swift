@@ -226,8 +226,8 @@ final class FinderSyncExtension: FIFinderSync {
             return
         }
         // A copy is done here, at once; one that is refused goes to `rh`, whose alert says why in the person's language (the extension can only beep).
-        if case .copyPath(let style)? = ActionRef(parsing: id), copyPath(style, context) {
-            return
+        if case .copyPath(let style)? = ActionRef(parsing: id) {
+            return copyPath(style, context, id: id)
         }
         runThroughRunner(id, context)
     }
@@ -242,19 +242,17 @@ final class FinderSyncExtension: FIFinderSync {
         }
     }
 
-    /// Whether the path was copied: `false` when the renderer refuses it, which leaves the pasteboard as it was.
-    private func copyPath(_ style: PathStyle, _ context: HereContext) -> Bool {
-        let targets = context.pathTargets
-        guard !targets.isEmpty else { return true }
-        let renderer = PathRenderer(facts: facts)
-        if let refusal = renderer.refusal(for: targets, style: style) {
+    private func copyPath(_ style: PathStyle, _ context: HereContext, id: String) {
+        switch PathRenderer(facts: facts).copy(context, style: style) {
+        case .text(let text)?:
+            let pasteboard = NSPasteboard.general
+            pasteboard.clearContents()
+            pasteboard.setString(text, forType: .string)
+        case .refused(let culprit, let refusal)?:
             log.error("copy refused: \(refusal.english(), privacy: .private)")
-            return false
+            runThroughRunner(id, culprit)
+        case nil: break
         }
-        let pasteboard = NSPasteboard.general
-        pasteboard.clearContents()
-        pasteboard.setString(renderer.render(targets, style: style), forType: .string)
-        return true
     }
 
     private func runThroughRunner(_ id: String, _ context: HereContext) {

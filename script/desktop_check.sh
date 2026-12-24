@@ -262,6 +262,15 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   ls "$DEMO" | tee "$OUT/folder.txt"
   [[ "$(find "$DEMO" -maxdepth 1 -name '*.txt' ! -name Notes.txt | wc -l)" -eq 1 ]] || FAULTS+=("the action panel made no text file in the open folder")
 
+  log "The key of the action panel, held down"
+  open "$DEMO"
+  sleep 2
+  "$POINTER" chord 37 cmd+shift 2
+  sleep 1
+  shot 07b-panel-key-held
+  if [[ -n "$("$POINTER" panel RightHerePanel 2>/dev/null)" ]]; then "$POINTER" key 53; else FAULTS+=("the key of the action panel closed it when it was held down"); fi
+  sleep 1
+
   log "The action panel for a file: its path"
   open "$DEMO"
   sleep 2

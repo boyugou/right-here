@@ -6,7 +6,8 @@
 //   pointer panel <app name>                 the same for a window in front of the ordinary ones: a dialog of macOS, the action panel
 //   pointer text <picture> <words> [<x>]    prints "x y start" of these words in a picture of the whole screen: their middle, and where they start;
 //                                           left out is what starts within 60 points of x, the column of a menu that is looked past
-//   pointer move <x> <y> | click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift>
+//   pointer move <x> <y> | click <x> <y> | right-click <x> <y> | key <code> | chord <code> <cmd+shift> [<seconds>]
+//                                           a chord that is held for some seconds repeats its key, as a keyboard does
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -105,7 +106,7 @@ case "key" where numbers.count == 1:
     let code = CGKeyCode(numbers[0])
     post(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true))
     post(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: false))
-case "chord" where words.count == 3 && numbers.count == 1:
+case "chord" where (words.count == 3 && numbers.count == 1) || (words.count == 4 && numbers.count == 2):
     // As a person presses it: the modifier keys go down first and come up last.
     let modifiers: [String: (code: CGKeyCode, flag: CGEventFlags)] = ["cmd": (55, .maskCommand), "shift": (56, .maskShift), "alt": (58, .maskAlternate), "ctrl": (59, .maskControl)]
     let held = words[2].split(separator: "+").compactMap { modifiers[String($0)] }
@@ -114,7 +115,15 @@ case "chord" where words.count == 3 && numbers.count == 1:
         down.insert(key.flag)
         post(CGEvent(keyboardEventSource: nil, virtualKey: key.code, keyDown: true), down)
     }
-    for isDown in [true, false] { post(CGEvent(keyboardEventSource: nil, virtualKey: CGKeyCode(numbers[0]), keyDown: isDown), down) }
+    let key = CGKeyCode(numbers[0])
+    post(CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: true), down)
+    let end = Date(timeIntervalSinceNow: numbers.count == 2 ? numbers[1] : 0)
+    while Date() < end {
+        let again = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: true)
+        again?.setIntegerValueField(.keyboardEventAutorepeat, value: 1)
+        post(again, down)
+    }
+    post(CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: false), down)
     for key in held.reversed() {
         down.remove(key.flag)
         post(CGEvent(keyboardEventSource: nil, virtualKey: key.code, keyDown: false), down)

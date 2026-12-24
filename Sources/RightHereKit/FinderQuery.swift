@@ -23,6 +23,8 @@ public struct FinderQuery: Sendable {
         self.runner = runner
     }
 
+    private static let step = "ask Finder for its selection"
+
     /// Constant JavaScript for Automation. It returns JSON, so no file name can break the parsing. What Finder cannot answer (a window that
     /// shows no folder) is left out; that macOS refuses to ask it at all is an error, or a person would be told that nothing is selected.
     static let script = """
@@ -47,9 +49,10 @@ public struct FinderQuery: Sendable {
             ProcessStep(executable: "/usr/bin/osascript", arguments: ["-l", "JavaScript", "-"], standardInput: Self.script),
             timeout: timeout
         )
+        if let limit = result.terminatedAfter { throw ExecutionError.timedOut(step: Self.step, seconds: Int(limit.components.seconds)) }
         guard result.status == 0 else {
             if result.standardError.contains("(-1743)") { throw ExecutionError.automationDenied(application: "Finder") }
-            throw ExecutionError.stepFailed(index: 0, step: "ask Finder for its selection",
+            throw ExecutionError.stepFailed(index: 0, step: Self.step,
                                             message: result.standardError.trimmingCharacters(in: .whitespacesAndNewlines))
         }
         return try Self.parse(result.standardOutput)

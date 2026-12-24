@@ -236,7 +236,8 @@ public struct SetupActions: Sendable {
         let appex = app.appendingPathComponent("Contents/PlugIns/FinderExtension.appex")
         guard FileManager.default.fileExists(atPath: appex.path) else { return nil }
         try? await FinderExtensionManager(runner: runner).restore(appexPath: appex.path)
-        return await extensionCheck()
+        // Finder needs a moment to start it.
+        return await extensionCheck(patience: .seconds(3))
     }
 
     /// Registers the running app's action panel again and says whether macOS knows it then; `nil` when the app has none.
@@ -274,10 +275,10 @@ public struct SetupActions: Sendable {
         return true
     }
 
-    /// The Finder extension's check alone, one `pluginkit` call: what the window looks at while it waits for the person to switch
-    /// the extension on.
-    public func extensionCheck() async -> DoctorCheck {
-        await Doctor.extensionCheck(runner: runner)
+    /// The Finder extension's check alone, one `pluginkit` call and a look for crash reports: what the window looks at while it waits for the person to switch
+    /// the extension on. It says all that the doctor's own says: a look that knew less put "ok" in the place of a warning.
+    public func extensionCheck(patience: Duration = .seconds(1)) async -> DoctorCheck {
+        await Doctor.extensionCheck(runner: runner, crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory), facts: facts, patience: patience)
     }
 
     /// What a finished process says about itself: nothing when it worked, else why in its own words, else its exit status.

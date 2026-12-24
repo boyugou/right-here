@@ -11,6 +11,9 @@ enum PanelLayout {
     static let iconSide: CGFloat = 18
     /// What is seen without scrolling. A menu with fewer actions makes a lower panel; the panel keeps its height while somebody types.
     static let visibleRows = 9
+    static let fewestRows = 4
+    /// Room for an agent and the reason of a refusal below a request of `searchLines` lines.
+    static let fewestRowsToAsk = 5
     /// The field grows with a request, so that it is read before it is sent. The list gives the room.
     static let searchLines = 4
 }
@@ -32,8 +35,14 @@ struct PanelView: View {
             if hasList {
                 searchField
                 Divider()
+                // With a refusal the list ends after its last row, and the reason follows. Where a long request leaves too little room, the list gives way.
                 content
-                    .frame(maxHeight: .infinity)
+                    .frame(maxHeight: model.refusal == nil ? .infinity : CGFloat(model.rows.count) * PanelLayout.rowHeight + 2 * WindowSpacing.small)
+                    .layoutPriority(1)
+                if let refusal = model.refusal {
+                    refusalNote(refusal)
+                    Spacer(minLength: 0)
+                }
                 Divider()
                 footer
             } else {
@@ -57,7 +66,7 @@ struct PanelView: View {
     }
 
     private var contentHeight: CGFloat {
-        CGFloat(min(max(model.longestList, 4), PanelLayout.visibleRows)) * PanelLayout.rowHeight + 2 * WindowSpacing.small
+        CGFloat(min(max(model.longestList, model.onlyAsks ? PanelLayout.fewestRowsToAsk : PanelLayout.fewestRows), PanelLayout.visibleRows)) * PanelLayout.rowHeight + 2 * WindowSpacing.small
     }
 
     // MARK: What is typed
@@ -113,28 +122,40 @@ struct PanelView: View {
         }
     }
 
-    /// Below the agents: what happens on Return, or why it did not.
+    /// Below the agents: what happens on Return.
     private var requestNote: some View {
+        Text(localizer.string(.panelAskNote))
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, WindowSpacing.row)
+            .padding(.top, WindowSpacing.small)
+    }
+
+    /// Why Return did not ask the agent. Below the list and not in it: a request of some lines leaves the list so little room that this was out of sight.
+    private func refusalNote(_ refusal: String) -> some View {
         Label {
-            Text(model.refusal ?? localizer.string(.panelAskNote))
+            Text(refusal)
                 .fixedSize(horizontal: false, vertical: true)
         } icon: {
-            if model.refusal != nil { Image(systemName: "exclamationmark.triangle") }
+            Image(systemName: "exclamationmark.triangle")
         }
         .font(.callout)
-        .foregroundStyle(model.refusal == nil ? .secondary : .primary)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, WindowSpacing.row)
-        .padding(.top, WindowSpacing.small)
-        .onChange(of: model.refusal) { _, refusal in
-            if let refusal { AccessibilityNotification.Announcement(refusal).post() }
+        .padding(.horizontal, WindowSpacing.content)
+        .padding(.vertical, WindowSpacing.small)
+        .onChange(of: refusal, initial: true) { _, refusal in
+            AccessibilityNotification.Announcement(refusal).post()
         }
     }
 
     @ViewBuilder private var list: some View {
         #if PREVIEW
+        // It gives way to a long request, as the scroll view does.
         rows(Array(model.rows.prefix(PanelLayout.visibleRows)))
-            .frame(maxHeight: .infinity, alignment: .top)
+            .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
+            .clipped()
         #else
         ScrollViewReader { scroll in
             ScrollView { rows(model.rows) }
@@ -153,7 +174,7 @@ struct PanelView: View {
                 PanelRow(row: row, icon: icon(row.icon), isSelected: row.id == model.selected) { model.choose(row.id) }
                     .id(row.id)
             }
-            if model.isRequest { requestNote }
+            if model.isRequest, model.refusal == nil { requestNote }
         }
         .padding(WindowSpacing.small)
     }

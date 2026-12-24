@@ -49,6 +49,7 @@ final class PanelModel {
     let agents: [AgentRequest.Agent]
     /// Opened with "Ask an Agent…" of the Finder menu (docs/decisions/0052): the rows are the agents from the start, and a single word is a request too.
     let onlyAsks: Bool
+    private let describe: (any Error) -> String
     private let ask: () async throws -> FinderState
     private let menu: (HereContext) -> [MenuNode]
     private let refuse: (Request, HereContext) -> String?
@@ -63,15 +64,18 @@ final class PanelModel {
     }
 
     /// - Parameters:
+    ///   - describe: What an error says in the person's language.
     ///   - menu: Not looked at with `onlyAsks`.
     ///   - refuse: Why the agent cannot be asked this for what is selected, in the person's language, or nil.
     ///   - send: Starts the agent with the request.
-    init(memory: PanelMemory = PanelMemory(), agents: [AgentRequest.Agent] = [], onlyAsks: Bool = false, ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
+    init(memory: PanelMemory = PanelMemory(), agents: [AgentRequest.Agent] = [], onlyAsks: Bool = false, describe: @escaping (any Error) -> String = { $0.localizedDescription },
+         ask: @escaping () async throws -> FinderState, menu: @escaping (HereContext) -> [MenuNode],
          refuse: @escaping (Request, HereContext) -> String? = { _, _ in nil }, run: @escaping (String, HereContext) -> Void,
          send: @escaping (Request, HereContext) -> Void = { _, _ in }, remember: @escaping (PanelMemory) -> Void = { _ in }) {
         self.memory = memory
         self.agents = agents
         self.onlyAsks = onlyAsks
+        self.describe = describe
         self.ask = ask
         self.menu = menu
         self.refuse = refuse
@@ -95,8 +99,13 @@ final class PanelModel {
         } catch ExecutionError.automationDenied {
             end(.notAllowed)
         } catch {
-            end(.failed(error.localizedDescription))
+            end(.failed(describe(error)))
         }
+    }
+
+    /// The panel is gone. An action that waits for Finder's answer does not run any more: the program can live on for an earlier one.
+    func dismiss() {
+        waiting = nil
     }
 
     /// The selected items, or the folder of the frontmost window when nothing is selected. Nil when there is neither.
@@ -212,7 +221,8 @@ enum PanelKey: Equatable {
     case move(Int)
     case choose
     case close
-    /// Return that is held down. The panel takes it, so that one long press does not select an agent and start it as well.
+    /// Return, or the key that opened the panel, that is held down. The panel takes it, so that one long press does not select an agent and start it as well, or open
+    /// the panel and close it.
     case held
 
     /// - Parameter isComposing: an input method is putting a character together (Chinese, Japanese, Korean): its arrows, Return and Escape are not the panel's.

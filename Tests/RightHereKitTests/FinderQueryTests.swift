@@ -50,6 +50,11 @@ struct FinderQueryTests {
         let runner = FakeFinderScript(result: ProcessResult(status: 1, standardOutput: "", standardError: "execution error: Error: Error: Not authorized to send Apple events to Finder. (-1743)\n"))
         await #expect(throws: ExecutionError.automationDenied(application: "Finder")) { try await FinderQuery(runner: runner).current() }
     }
+
+    @Test func aQuestionThatNobodyAnswersIsToldAsOne() async {
+        let runner = FakeFinderScript(result: ProcessResult(status: 143, terminatedAfter: .seconds(120)))
+        await #expect(throws: ExecutionError.timedOut(step: "ask Finder for its selection", seconds: 120)) { try await FinderQuery(runner: runner).current() }
+    }
 }
 
 private struct FakeFinderScript: ProcessRunner {

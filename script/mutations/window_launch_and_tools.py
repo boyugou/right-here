@@ -376,6 +376,14 @@ MUTANTS = [
      '0123456789_./+-".unicodeScalars)', '0123456789_./+-,@:".unicodeScalars)'),
     ('a typed line longer than a new tty keeps is typed', 'Sources/RightHereCore/Terminals/CommandFile.swift',
      'guard line.utf8.count > typedLineLimit else { return ([], line) }', 'guard false else { return ([], line) }'),
+    # An independent review of 1.6 (2026-12-24)
+    ("the alert about a name that cannot be copied gets the first items of the selection, which may lack it", 'Sources/RightHereCore/Paths/PathStyle.swift',
+     'return .refused(HereContext(origin: context.origin, items: [target]), refusal)', 'return .refused(context, refusal)'),
+    ("a look at the Finder extension puts ok in the place of the doctor's warning", 'Sources/RightHereKit/SetupActions.swift',
+     'await Doctor.extensionCheck(runner: runner, crashReports: ExtensionCrashes.reportsFolder(home: facts.homeDirectory), facts: facts, patience: patience)',
+     'await Doctor.extensionCheck(runner: runner)'),
+    ('an action that waited for Finder runs after the panel was put away', 'Apps/Panel/PanelModel.swift',
+     '    func dismiss() {\n        waiting = nil', '    func dismiss() {'),
     # ADR 0053: a command that is too long to type goes through a file
     ('a command too long to type stays on the disk', 'Sources/RightHereCore/Terminals/CommandFile.swift',
      'let contents = "/bin/rm -f \\(quoted)\\n\\(line)\\n"', 'let contents = "\\(line)\\n"'),

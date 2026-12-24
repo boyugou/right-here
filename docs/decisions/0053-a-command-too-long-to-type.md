@@ -36,7 +36,7 @@ On macOS 27.2, on a pseudo-terminal, with an empty home whose startup file makes
 In the real terminals, on the machines of CI with macOS 15 and 26 (2026-12-24, `script/desktop_terminals.sh`): `rh` was given 50 screenshots with a request, 2063 bytes in all. In iTerm2, Ghostty,
 Terminal and Alacritty the agent got every byte of it, and no file was left. The window shows one short line, `source /Users/…/Library/Caches/right-here/command-1`.
 
-elvish and PowerShell have no `source`. A terminal that runs one of them says so and starts nothing, as with the `&&` of a typed line.
+elvish, PowerShell and dash have no `source`. A terminal that runs one of them says so and starts nothing, as with the `&&` of a typed line.
 
 ## Alternatives
 
