@@ -140,6 +140,13 @@ def first_issue(output: str, test: str) -> str:
     return match.group(1)[:200] if match else "it did not say why"
 
 
+def unfinished_tests(output: str) -> list[str]:
+    """The tests that a run began and did not end: when it hung, one of them did."""
+    names = r'"[^"]+"|\w+\([^)]*\)'
+    begun = set(re.findall(rf"^◇ Test ({names}) started\.", output, re.M))
+    return sorted(begun - set(re.findall(rf"^[✔✘] Test ({names}) .*?(?:passed|failed) after", output, re.M)))
+
+
 KILLERS = ROOT / "script" / "mutations" / "killers.json"
 
 
@@ -287,7 +294,7 @@ def main() -> int:
                 return 2
             if hung:
                 status = "HUNG"
-                problems.append(f"[{index}] the tests hung instead of failing for: {name} ({file})")
+                problems.append(f"[{index}] the tests hung instead of failing for: {name} ({file}); not ended: {', '.join(unfinished_tests(output)[:10]) or 'none'}")
             elif killers:
                 status = f"killed by {killers[0]}" + (f" and {len(killers) - 1} more" if len(killers) > 1 else "")
                 if not remembered or not set(remembered) & set(functions_of(set(killers), clone).values()):

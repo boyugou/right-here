@@ -26,6 +26,18 @@ class MutationCheckTests(unittest.TestCase):
         self.assertEqual(mutation_check.first_issue(REPORT, "cases"), "Expectation failed")
         self.assertEqual(mutation_check.first_issue(REPORT, "broken"), "it did not say why")
 
+    def test_names_the_tests_that_did_not_end(self):
+        report = """
+◇ Test ends() started.
+◇ Test "waits for ever" started.
+◇ Test cases(name:) started.
+◇ Test case passing 1 argument name → "a" to cases(name:) started.
+✔ Test ends() passed after 0.001 seconds.
+✘ Test cases(name:) with 1 test case failed after 0.001 seconds with 1 issue.
+"""
+        self.assertEqual(mutation_check.unfinished_tests(report), ['"waits for ever"'])
+        self.assertEqual(mutation_check.unfinished_tests(""), [])
+
     def test_remembers_three_tests_of_the_mutants_there_are(self):
         first, second = mutation_check.MUTANTS[0][0], mutation_check.MUTANTS[1][0]
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(mutation_check, "KILLERS", pathlib.Path(folder) / "killers.json"):
