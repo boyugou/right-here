@@ -13,7 +13,7 @@ open -a Shortcuts; sleep 12; shot 00-open
 for w in Continue "Get Started" OK; do if read -r x y _ < <(words 00-open "$w"); then echo "clicked $w"; "$POINTER" click "$x" "$y"; sleep 4; break; fi; done
 # name of the pictures, what to look for in the list, the parameter that is not the folder, its value
 try() {
-  local n="$1" find="$2" parameter="$3" value="$4"
+  local n="$1" find="$2" parameter="$3" value="$4" second="${5:-}"
   echo "== $n"
   open -a Shortcuts; sleep 2
   "$POINTER" chord 45 cmd; sleep 5
@@ -28,6 +28,15 @@ try() {
       if read -r x y _ < <(words "$n-5-choices" "$value"); then "$POINTER" click "$x" "$y"; sleep 2; else "$POINTER" key 53; fi
     fi
     shot "$n-6-chosen"
+  fi
+  # A system action after ours: it takes what ours gave back
+  if [[ -n "$second" ]]; then
+    if read -r x y _ < <(words "$n-1-new" "Search"); then
+      "$POINTER" click "$x" "$y"; sleep 1; "$POINTER" chord 0 cmd; sleep 1; "$POINTER" type "${second%ent}"; sleep 3; shot "$n-3b-found"
+      # The field holds only the beginning, so the whole name is the row
+      if read -r x y _ < <(words "$n-3b-found" "$second"); then "$POINTER" double-click "$x" "$y"; sleep 4; else echo "RESULT $n: no $second"; fi
+      shot "$n-3c-two"
+    fi
   fi
   # Runs with nothing chosen: it asks for one thing after the other, and each answer is a row and Done.
   "$POINTER" chord 15 cmd; sleep 6
@@ -46,14 +55,15 @@ try() {
     if [[ -z "$hit" ]]; then for w in "Always Allow" Allow Continue Done; do if read -r x y _ < <(words "$n-7-step-$step" "$w"); then echo "$n: clicked $w"; "$POINTER" click "$x" "$y"; break; fi; done; fi
     sleep 4
   done
+  [[ -z "$second" ]] || { sleep 3; shot "$n-8-shown"; echo "== shown after $n:"; "$POINTER" text "$OUT/$n-8-shown.png" "untitled" 2>/dev/null; "$POINTER" text "$OUT/$n-8-shown.png" "Pinned Demo" 2>/dev/null; }
   echo "clipboard: $(pbpaste | head -c 200)"; ls "$PINNED"; cat "$STARTED" 2>/dev/null
 }
 try terminal "Open in Terminal" "" ""
 killall Terminal; sleep 1
 try agent "Start" "" ""
 killall Terminal; sleep 1
-try file "Create New" "" ""
-try path "Copy Path" "" ""
+try file "Create New" "" "" "Show Content"
+try path "Copy Path" "" "" "Show Content"
 # The saved folder in the sentence instead of the plain one
 "$RH" recents; tail -5 "$HOME/Library/Logs/right-here/rh.log"
 /usr/bin/log show --last 12m --style compact --predicate '(process == "RightHere" OR process == "BackgroundShortcutRunner" OR process == "Shortcuts" OR process == "linkd" OR process == "siriactionsd" OR process == "amfid" OR process == "launchservicesd" OR process == "runningboardd" OR process == "kernel") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "right here" OR process == "BackgroundShortcutRunner")' 2>/dev/null | cut -c1-420 | tail -4000 > "$OUT/log.txt"
