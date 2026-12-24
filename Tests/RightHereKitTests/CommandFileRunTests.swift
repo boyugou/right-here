@@ -96,8 +96,12 @@ struct CommandFileRunTests {
         process.waitUntilExit()
         #expect(process.terminationStatus == 0)
         let written = try String(contentsOf: out, encoding: .utf8).split(separator: "\n", maxSplits: 1).map(String.init)
-        #expect(written.first.map { URL(fileURLWithPath: $0).resolvingSymlinksInPath().path } == place.work.resolvingSymlinksInPath().path)
-        #expect(written.last == "1:" + ([Self.request] + names.map { "@" + $0 }).joined(separator: " "))
+        let folder = try #require(written.first)
+        #expect(URL(fileURLWithPath: folder).resolvingSymlinksInPath().path == place.work.resolvingSymlinksInPath().path)
+        // In steps: the compiler of Xcode 26.3 gives up on it as one expression.
+        let mentions: [String] = names.map { "@" + $0 }
+        let expected: String = "1:" + Self.request + " " + mentions.joined(separator: " ")
+        #expect(written.last == expected)
         #expect(place.left.isEmpty)
     }
 }

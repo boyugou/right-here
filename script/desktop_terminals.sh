@@ -96,8 +96,10 @@ ask_about_many() { # terminal
   "$RH" config set general.terminal_placement window > /dev/null
   # It waits for the answer to macOS's question, which agent_starts gives.
   "$RH" run agent.claude --prompt "compare these" "$MANY"/*.png &
+  # Kept, since a process substitution, as in agent_starts, changes `$!`.
+  local started=$!
   agent_starts "$1-many" || true
-  wait $! || FAULTS+=("$1-many: rh failed")
+  wait "$started" || FAULTS+=("$1-many: rh failed")
   sleep 1
   shot "$1-many"
   echo "RESULT $1-many: $(sed -n 2p "$STARTED" 2>/dev/null | wc -c) of ${#REQUEST} bytes"
