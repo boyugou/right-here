@@ -5,6 +5,7 @@
 - **Find an action with the keyboard.** Press ⇧⌘L in Finder, type a few letters and press Return. The panel lists the actions of the Finder menu for the selected items or the open folder.
 - **Type less in the panel.** The beginnings of the words are enough, such as "vscode" for Open in Visual Studio Code, and pinyin finds the lines of a Chinese menu. When you choose a row that is not the first, it is first the next time you type the same letters.
 - **Ask an agent about what is selected.** Select files in Finder, choose **Ask an Agent…** in the menu and type what you want in your own words. Return starts Claude Code, Codex or another agent with it, and the files are named for the agent. You can also type a sentence after ⇧⌘L. The same works with `rh run agent.claude --prompt "…"`, and the Shortcuts action Start AI Agent has a **Prompt**.
+- **Ask about many files at once.** Ghostty, Terminal and iTerm2 refused a prompt when it and the file names were longer than about 1000 characters, such as 22 screenshots or a long request. Now up to 50 files and a request of several paragraphs arrive in them.
 - **Use Right Here in iCloud Drive.** Finder shows no Right Here menu there, also not in a synced Desktop or Documents folder. The panel works in all of them.
 - **Choose your own key.** Change it in System Settings › Keyboard › Keyboard Shortcuts › Services. Checks shows the key that is set.
 - **Hear why Finder gave no answer.** `rh finder` and the assistant's tool say that macOS refused to let Right Here control Finder. They answered that nothing was selected.

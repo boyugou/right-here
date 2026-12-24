@@ -472,7 +472,7 @@ struct RefusalLanguageTests {
     }
 
     @Test func sentencesAreJoinedAsTheLanguageWritesThem() {
-        let error = PlanError.unsafePrompt(preset: "review", problem: .tooLong)
+        let error = PlanError.unsafePrompt(preset: "review", problem: .tooLong(4000))
         for language in ["zh-Hans", "zh-Hant", "ja", "de", "th"] {
             let localizer = Localizer(languages: [language])
             let sentences = error.sentences.map { localizer.render($0, isolatingValues: true, escapingValues: true) }

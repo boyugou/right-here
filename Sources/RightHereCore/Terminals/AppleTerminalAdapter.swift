@@ -24,8 +24,8 @@ public struct AppleTerminalAdapter: TerminalAdapter {
             throw PlanError.refused(.refusalTypesFolderBackslash("Terminal", directory))
         }
         let line = ShellQuoting.typedLine(in: folder, running: typed, loginShell: facts.loginShell)
-        try TerminalSession.requireFitsANewTTY(line, terminal: "Terminal")
-        return [.appleScript(AppleScriptStep(source: Self.script, arguments: [line], controls: "Terminal"))]
+        let typing = try TerminalSession.typing(line, terminal: "Terminal", facts: facts)
+        return typing.before + [.appleScript(AppleScriptStep(source: Self.script, arguments: [typing.typed], controls: "Terminal"))]
     }
 
     /// Constant source. The whole line to type arrives as an argument, already quoted and checked.

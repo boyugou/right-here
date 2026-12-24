@@ -77,7 +77,7 @@ struct AgentRequestTests {
 
     @Test("What cannot be typed is refused, with the reason", arguments: [
         ("  ", PresetTemplate.TypingProblem.empty), ("one\ntwo", .controlCharacter), ("a\u{1B}[2Jb", .controlCharacter), ("a\\b", .backslash), ("--help", .leadingDash),
-        ("a\u{202E}b", .misleadingCharacter), (String(repeating: "é", count: 2001), .tooLong)
+        ("a\u{202E}b", .misleadingCharacter), (String(repeating: "é", count: 2001), .tooLong(4000))
     ])
     func aRequestThatCannotBeTyped(text: String, problem: PresetTemplate.TypingProblem) {
         #expect(refusal(text, Planner(config: config, facts: machine()), selection([])) == .unsafeRequest(problem))
@@ -97,8 +97,9 @@ struct AgentRequestTests {
     }
 
     @Test func theWholeTextHasALimitTooAndNoItemIsLeftOut() {
-        let long = (0..<20).map { String(repeating: "n", count: 200) + "\($0).md" }
-        #expect(refusal("Read these", Planner(config: config, facts: machine(files: long)), selection(long)) == .unsafeRequest(.tooLong))
+        func names(_ length: Int) -> [String] { (0..<AgentRequest.maxItems).map { String(repeating: "n", count: length) + "\($0).md" } }
+        #expect(refusal(String(repeating: "a", count: 4000), Planner(config: config, facts: machine(files: names(1000))), selection(names(1000))) == nil, "50 of the longest paths fit beside the longest text")
+        #expect(refusal("Read these", Planner(config: config, facts: machine(files: names(1300))), selection(names(1300))) == .unsafeRequest(.tooLong(64_000)))
         let many = (0...AgentRequest.maxItems).map { "\($0).md" }
         #expect(refusal("Read these", Planner(config: config, facts: machine(files: many)), selection(many)) == .refused(.refusalRequestTooManyItems("51", "50")))
         #expect(refusal("Read these", Planner(config: config, facts: machine(files: many)), selection(Array(many.dropLast()))) == nil)

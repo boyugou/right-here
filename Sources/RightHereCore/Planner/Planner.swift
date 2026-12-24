@@ -319,7 +319,7 @@ public struct Planner: Sendable {
             + [PresetTemplate.Carried(kind: .folder, name: directory.lastPathComponent, text: renderer.render(directory, style: .name)),
                PresetTemplate.Carried(kind: .item, name: item.lastPathComponent, text: renderer.render(item, style: .name))]
         let prompt = PresetTemplate.expand(preset.prompt, carried: carried)
-        if let problem = PresetTemplate.typingProblem(prompt) {
+        if let problem = PresetTemplate.typingProblem(prompt, limit: AgentPreset.maxExpandedPromptBytes) {
             // A file name with a line break is the file's doing and not the prompt's: say which one it is.
             if let culprit = PresetTemplate.carriedNameBehind(problem, template: preset.prompt, carried: carried), problem.aboutAName != nil {
                 throw PlanError.unsafePresetName(preset: id, name: culprit, problem: problem)

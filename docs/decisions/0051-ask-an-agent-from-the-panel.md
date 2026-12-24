@@ -43,7 +43,8 @@ a leading dash or more than 4000 bytes. The panel turns line breaks of a pasted 
 **The agent keeps its permission prompts**, also when the config switches them off for plain starts, and `--bypass-permissions` with `--prompt` is an error. The person wrote the
 sentence, but not the names of the files, which are part of the text the agent reads.
 
-Right Here keeps no request: not in `panel.json`, not in the log. Like every command that is typed into a terminal, it is in the history of the shell.
+Right Here keeps no request: not in `panel.json`, not in the log. Like every command that is typed into a terminal, it is in the history of the shell. One that is too long
+to type is in a file that only the person can read until the shell has read it, and the history then holds the name of that file ([0053](0053-a-command-too-long-to-type.md)).
 
 A command of the agent that types the flag itself, or that Right Here cannot read, is refused. The flag of an alias in the login shell cannot be taken out, as with a
 preset, and applies to every start: the doctor and the Agents page name such an alias. Start AI Agent in Shortcuts still asks before it starts such an agent in a folder that is not pinned ([0030](0030-saved-folders-for-shortcuts.md)).

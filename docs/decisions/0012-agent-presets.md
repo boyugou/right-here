@@ -64,7 +64,7 @@ parser refuses a template that already breaks the rules) when it:
 - starts with a dash: the agent would read it as an option (`{name}` of a file called `--version`). `--` is not
   inserted instead, since nothing here can show that every agent honors it without starting a session;
 - is empty or longer than 4000 bytes (UTF-8, what is typed: it was 4000 characters, and one character can be any
-  number of bytes).
+  number of bytes). Since [0053](0053-a-command-too-long-to-type.md) this is the limit of the template; with the names in it a prompt may have 64,000 bytes.
 
 A name that looks like a flag is harmless inside a mention (`@--help`), as the prompt begins with other text. More
 files than `max_files` is refused, never cut short: a prompt that quietly names fewer files than were selected is a

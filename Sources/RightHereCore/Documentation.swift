@@ -55,7 +55,8 @@ public enum Documentation {
         script is in `--json` (`source`). The values are never part of the script.
       - `run "<program>" "<argument>" ...`: the program and each of its arguments.
       - `copy <n> characters to the clipboard`: a `text:` line with the whole text.
-      - `create "<path>"`: a `contents:` line.
+      - `create "<path>"`: a `contents:` line. A command that is too long to type into a new terminal is such a file. The
+        shell of the terminal reads it and deletes it.
     - A `note:` line says what the plan changed or left out. For example: a default app that is not installed and the
       app that is used instead, a new file that is selected and not opened, or an agent command that the login shell
       did not find.

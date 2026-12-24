@@ -121,14 +121,9 @@ extension TerminalSession {
     }
 
     /// The most a line typed into a new session may hold. The terminal types it while the shell is still starting, so the tty is in canonical mode,
-    /// where macOS keeps 1024 bytes of an unfinished line and drops the rest, Return included (`CanonicalLineLimitTests`). A terminal that is handed
-    /// the command as an argument (WezTerm, kitty, Alacritty, a template) has no such limit.
+    /// where macOS keeps 1024 bytes of an unfinished line and drops the rest, Return included (`CanonicalLineLimitTests`). A longer one goes through a file
+    /// (`CommandFile`). A terminal that is handed the command as an argument (WezTerm, kitty, Alacritty, a template) has no such limit.
     public static let typedLineLimit = 1023
-
-    static func requireFitsANewTTY(_ line: String, terminal: String) throws {
-        guard line.utf8.count > typedLineLimit else { return }
-        throw PlanError.refused(.refusalTypedLineTooLong(terminal, String(line.utf8.count), String(typedLineLimit + 1)))
-    }
 }
 
 public enum TerminalAdapters {

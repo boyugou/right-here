@@ -332,8 +332,9 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    nothing. When the login shell is nushell the line has a `;`, after which nushell runs nothing if the folder could not be
    entered. WezTerm, kitty and Alacritty start the login shell with `-lic`, which csh and tcsh refuse; they get `-ic`.
    nushell gets `-l -e`, since it does not reach an `exec` after an agent that failed (measured with 0.118).
-   A typed line is refused over 1023 bytes: a new session's tty keeps 1024 bytes of a line until the shell is ready
-   and drops the rest, Return included (measured).
+   A new session's tty keeps 1024 bytes of a line until the shell is ready and drops the rest, Return included (measured). A line over 1023
+   bytes therefore goes into a file that only the person's account can read, and `source <file>` is typed; the shell deletes the file before it runs the
+   line ([0053](decisions/0053-a-command-too-long-to-type.md)).
    Paths are cut at slash scalars, as the kernel cuts them, so a combining mark cannot hide a `..`.
 2. Text typed into a terminal is read as keystrokes, so a command line with a line break or any control character
    is refused for typed launches, and so is a folder whose path has one when the terminal types the folder (`cd …`):

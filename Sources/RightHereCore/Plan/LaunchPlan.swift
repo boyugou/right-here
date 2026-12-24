@@ -92,11 +92,15 @@ public struct CreateFileStep: Sendable, Equatable, Codable {
     public var contents: String
     /// The file is a blank document of this format, whose bytes the executor asks `OfficeDocument` for: the plan names the format, not kilobytes of a package.
     public var format: OfficeFormat?
+    /// The file is no file of the person's but a command that is too long to type (`CommandFile`): only their account can read it, the shell that runs it deletes it, and so does
+    /// the executor when the rest of the plan fails.
+    public var forShell: Bool?
 
-    public init(path: String, contents: String = "", format: OfficeFormat? = nil) {
+    public init(path: String, contents: String = "", format: OfficeFormat? = nil, forShell: Bool? = nil) {
         self.path = path
         self.contents = contents
         self.format = format
+        self.forShell = forShell
     }
 
     /// What is written to the file.

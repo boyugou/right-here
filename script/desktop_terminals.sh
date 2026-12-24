@@ -6,7 +6,7 @@
 #
 # It installs each terminal, chooses it as the default, clicks "Claude Code Here" in Finder and answers macOS's questions, once while the terminal does not run
 # and once while it does. Then it tries the tab and the splits. It checks that the agent started in the folder, that the terminal's window is in front of
-# Finder's, and that no empty window stands beside the first one. Terminal is in script/desktop_check.sh. WezTerm and kitty are not here: these machines have no
+# Finder's, and that no empty window stands beside the first one. It also asks the agent about 50 files, which is too long to type. The rest of Terminal is in script/desktop_check.sh. WezTerm and kitty are not here: these machines have no
 # OpenGL, and neither can draw a window. Like that script it refuses to run on anybody's Mac. docs/development/MANUAL_CHECKS.md says how to start it.
 
 set -euo pipefail
@@ -81,6 +81,29 @@ placement() { # terminal, how the config spells the place, name of the terminal'
   click_agent "$1-$2" "$3"
   [[ "$("$POINTER" windows "$3")" == "$before" ]] || FAULTS+=("$1-$2: a window opened and not a $2")
 }
+# A request with 50 names does not fit in what a new terminal keeps of a typed line: the shell reads it from a file (docs/decisions/0053).
+MANY="$HOME/Many Files"
+mkdir -p "$MANY"
+REQUEST="compare these"
+for second in {10..59}; do
+  name="Screenshot 2026-12-23 at 16.45.$second.png"
+  : > "$MANY/$name"
+  REQUEST+=" @\"$name\""
+done
+ask_about_many() { # terminal
+  rm -f "$STARTED"
+  "$RH" config set general.terminal "$1" > /dev/null
+  "$RH" config set general.terminal_placement window > /dev/null
+  # It waits for the answer to macOS's question, which agent_starts gives.
+  "$RH" run agent.claude --prompt "compare these" "$MANY"/*.png &
+  agent_starts "$1-many" || true
+  wait $! || FAULTS+=("$1-many: rh failed")
+  sleep 1
+  shot "$1-many"
+  echo "RESULT $1-many: $(sed -n 2p "$STARTED" 2>/dev/null | wc -c) of ${#REQUEST} bytes"
+  [[ "$(sed -n 2p "$STARTED" 2>/dev/null)" == "$REQUEST" ]] || FAULTS+=("$1-many: the agent did not get the request about 50 files")
+  [[ -z "$(find "$HOME/Library/Caches/right-here" -name 'command-*' 2>/dev/null)" ]] || FAULTS+=("$1-many: the file of the command is still there")
+}
 terminal() { # id, name of its process, name of its windows' owner
   log "$1"
   "$RH" config set general.terminal "$1" > /dev/null
@@ -91,12 +114,16 @@ terminal() { # id, name of its process, name of its windows' owner
   if [[ "$1" != alacritty ]]; then
     for place in tab split-right split-down; do placement "$1" "$place" "$3"; done
   fi
+  ask_about_many "$1"
   killall "$2" sleep || true
   sleep 2
 }
 terminal iterm iTerm2 iTerm2
 terminal ghostty ghostty Ghostty
 terminal alacritty alacritty Alacritty
+log "terminal"
+ask_about_many terminal
+killall Terminal sleep || true
 
 rm -f "$OUT/question.png"
 tail -n 20 "$HOME/Library/Logs/right-here/rh.log" || true

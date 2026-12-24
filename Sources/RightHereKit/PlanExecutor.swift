@@ -74,9 +74,14 @@ public struct LiveExecutor: Sendable {
     @discardableResult
     public func execute(_ plan: LaunchPlan) async throws -> ExecutionReport {
         var reports: [ExecutionReport.StepReport] = []
+        // A command that no shell will read: the terminal did not start one, or macOS did not let it be asked.
+        var commands: [String] = []
+        var isDone = false
+        defer { if !isDone { commands.forEach { Darwin.unlink($0) } } }
         for (index, step) in plan.steps.enumerated() {
             do {
                 let output = try await perform(step)
+                if case .createFile(let file) = step, file.forShell == true { commands.append(file.path) }
                 reports.append(.init(description: step.summary, output: output))
             } catch let error as ExecutionError {
                 // The helpers below do not know their position in the plan.
@@ -86,6 +91,7 @@ public struct LiveExecutor: Sendable {
                 throw ExecutionError.stepFailed(index: index, step: step.summary, message: error.localizedDescription)
             }
         }
+        isDone = true
         return ExecutionReport(steps: reports)
     }
 
@@ -141,6 +147,7 @@ public struct LiveExecutor: Sendable {
             return nil
 
         case .createFile(let file):
+            if file.forShell == true { try Self.prepareCommandFolder(of: file) }
             try Self.createFile(file)
             return nil
 
@@ -167,12 +174,24 @@ public struct LiveExecutor: Sendable {
         return output.isEmpty ? nil : output
     }
 
+    /// Makes the folder for a command that is too long to type, and deletes what is left there from a day ago or longer: a command whose terminal was closed before its shell read it.
+    static func prepareCommandFolder(of file: CreateFileStep, now: Date = Date()) throws {
+        let folder = URL(fileURLWithPath: file.path).deletingLastPathComponent()
+        try RealHomeGuard.checkWriting(folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        let left = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
+        for item in left where CommandFile.isName(item.lastPathComponent) {
+            guard let date = try? item.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate, now.timeIntervalSince(date) > 86400 else { continue }
+            Darwin.unlink(item.path)
+        }
+    }
+
     /// Creates the file only if it does not exist, so a name chosen while planning cannot overwrite
     /// a file that appeared in the meantime.
     static func createFile(_ file: CreateFileStep,
                            write: (Int32, UnsafeRawPointer?, Int) -> Int = { Darwin.write($0, $1, $2) },
                            close: (Int32) -> Int32 = { Darwin.close($0) }) throws {
-        let descriptor = Darwin.open(file.path, O_WRONLY | O_CREAT | O_EXCL, 0o644)
+        let descriptor = Darwin.open(file.path, O_WRONLY | O_CREAT | O_EXCL, file.forShell == true ? 0o600 : 0o644)
         guard descriptor >= 0 else {
             if errno == EEXIST { throw ExecutionError.fileExists(path: file.path) }
             throw ExecutionError.stepFailed(index: 0, step: Step.createFile(file).summary, message: String(cString: strerror(errno)))

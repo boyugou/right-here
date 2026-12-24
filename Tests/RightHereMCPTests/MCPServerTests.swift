@@ -259,6 +259,7 @@ struct MCPHardeningTests {
         #expect(LaunchCost.of(LaunchPlan(action: "a", summary: "", steps: [.reveal(["/a/1", "/a/2", "/b/1"])])) == 2)
         #expect(LaunchCost.of(LaunchPlan(action: "a", summary: "", steps: [.createFile(CreateFileStep(path: "/a/n")), .reveal(["/a/n"])])) == 2)
         #expect(LaunchCost.of(LaunchPlan(action: "a", summary: "", steps: [.copyToPasteboard("x"), .pause(milliseconds: 5)])) == 0)
+        #expect(LaunchCost.of(LaunchPlan(action: "a", summary: "", steps: [.createFile(CreateFileStep(path: "/a/n", forShell: true)), .appleScript(AppleScriptStep(source: ""))])) == LaunchCost.command)
         // An action with nothing to open still costs one, so it can never be a free way round the limit.
         #expect(LaunchCost.of(LaunchPlan(action: "a", summary: "", steps: [.open(OpenStep(bundleID: "x", targets: []))])) == 1)
     }

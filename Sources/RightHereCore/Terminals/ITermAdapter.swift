@@ -38,11 +38,11 @@ public struct ITermAdapter: TerminalAdapter {
             throw PlanError.refused(.refusalTypesFolderBackslash("iTerm", directory))
         }
         let line = typed.map { ShellQuoting.typedLine(in: folder, running: $0, loginShell: facts.loginShell) } ?? "cd " + folder
-        try TerminalSession.requireFitsANewTTY(line, terminal: "iTerm")
+        let typing = try TerminalSession.typing(line, terminal: "iTerm", facts: facts)
         let placement = session.placement.configName
-        return [.appleScript(AppleScriptStep(
+        return typing.before + [.appleScript(AppleScriptStep(
             source: Self.script,
-            arguments: [line, placement],
+            arguments: [typing.typed, placement],
             controls: "iTerm"
         ))]
     }

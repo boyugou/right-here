@@ -31,10 +31,12 @@ public enum PromptArgument: Sendable, Equatable, Hashable {
 public struct AgentPreset: Sendable, Equatable, Identifiable {
     public static let defaultMaxFiles = 20
     public static let maxFilesLimit = 50
-    /// A prompt is typed as one shell word; this keeps it a sentence or two, not a document. Counted in UTF-8 bytes, what
-    /// is typed: a `Character` can be any number of scalars (a letter with a thousand combining marks is one), so a count
+    /// What a person writes, the template of a preset or a request: some paragraphs, not a document. Counted in UTF-8 bytes, what
+    /// reaches the shell: a `Character` can be any number of scalars (a letter with a thousand combining marks is one), so a count
     /// of them says nothing about how much text reaches the terminal.
     public static let maxPromptBytes = 4000
+    /// The same with the names in it: room for `maxFilesLimit` paths of the 1024 bytes that macOS allows, once. A preset can name `{files}` more often.
+    public static let maxExpandedPromptBytes = 64_000
 
     public var id: String
     public var title: String
@@ -169,7 +171,9 @@ public enum PresetTemplate {
     /// every shell (the person's login shell is not what the terminal runs); a leading dash would be read by the agent as
     /// an option.
     public enum TypingProblem: Sendable, Equatable {
-        case empty, controlCharacter, misleadingCharacter, backslash, leadingDash, tooLong
+        case empty, controlCharacter, misleadingCharacter, backslash, leadingDash
+        /// Longer than this many bytes.
+        case tooLong(Int)
 
         /// The sentence about the prompt as a whole.
         public var refusal: String {
@@ -179,7 +183,7 @@ public enum PresetTemplate {
             case .misleadingCharacter: return "it has a character that shows nothing or changes how the text reads (a direction override, a zero-width space, a tag character)"
             case .backslash: return "it has a backslash, which shells do not all read the same way inside quotes"
             case .leadingDash: return "it starts with a dash, which the agent would read as an option"
-            case .tooLong: return "it is longer than \(AgentPreset.maxPromptBytes) bytes"
+            case .tooLong(let limit): return "it is longer than \(limit) bytes"
             }
         }
 
@@ -191,7 +195,7 @@ public enum PresetTemplate {
             case .misleadingCharacter: .refusalPromptMisleadingCharacter
             case .backslash: .refusalPromptBackslash
             case .leadingDash: .refusalPromptLeadingDash
-            case .tooLong: .refusalPromptTooLong(String(AgentPreset.maxPromptBytes))
+            case .tooLong(let limit): .refusalPromptTooLong(String(limit))
             }
         }
 
@@ -207,14 +211,14 @@ public enum PresetTemplate {
         }
     }
 
-    public static func typingProblem(_ prompt: String) -> TypingProblem? {
+    public static func typingProblem(_ prompt: String, limit: Int = AgentPreset.maxPromptBytes) -> TypingProblem? {
         if prompt.allSatisfy(\.isWhitespace) { return .empty }
         if ShellQuoting.containsControlCharacter(prompt) { return .controlCharacter }
         // The tag characters spell ASCII that a language model reads and a person does not see, and so does a run of variation selectors: a file named with them would carry an instruction to the agent.
         if prompt.hasMisleadingCharacter() { return .misleadingCharacter }
         if prompt.unicodeScalars.contains("\\") { return .backslash }
         if prompt.unicodeScalars.first == "-" { return .leadingDash }
-        if prompt.utf8.count > AgentPreset.maxPromptBytes { return .tooLong }
+        if prompt.utf8.count > limit { return .tooLong(limit) }
         return nil
     }
 

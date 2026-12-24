@@ -95,29 +95,25 @@ struct TerminalLaunchReviewTests {
     /// (measured in `CanonicalLineLimitTests`). Terminal's `do script` and iTerm's `write text` type into a new session the same way (their timing is not measured).
     static let manyFiles = (1...20).map { String(format: "component_%02d_with_a_rather_descriptive_name_for_tests.swift", $0) }
 
-    @Test("a preset's line typed into a new terminal fits in the 1024 bytes its tty keeps of a line, or is refused", arguments: ["ghostty", "terminal", "iterm"])
+    @Test("a preset's line typed into a new terminal fits in the 1024 bytes its tty keeps of a line", arguments: ["ghostty", "terminal", "iterm"])
     func aTypedPresetLineFitsTheTTY(terminal: String) throws {
         let files = Self.manyFiles.map { "\(Self.folder)/\($0)" }
         let facts = FakeSystemFacts(directories: [Self.folder], files: Set(files), applications: Self.installed)
         let config = Config(terminal: terminal, enabledAgents: ["claude"])
-        do {
-            let plan = try Planner(config: config, facts: facts).plan(.preset(id: "review", terminal: nil), context: HereContext(origin: .items, items: files.map { URL(fileURLWithPath: $0) }))
-            guard case .appleScript(let step)? = plan.steps.first else { Issue.record("expected a typed launch, got \(plan.steps)"); return }
-            let typed = terminal == "ghostty" ? step.arguments[1] : step.arguments[0]
-            #expect(typed.utf8.count <= 1023, "\(terminal) would type \(typed.utf8.count) bytes and Return; the tty keeps 1024 of them, so Return never arrives")
-        } catch is PlanError {}
+        let plan = try Planner(config: config, facts: facts).plan(.preset(id: "review", terminal: nil), context: HereContext(origin: .items, items: files.map { URL(fileURLWithPath: $0) }))
+        guard case .appleScript(let step)? = plan.steps.last else { Issue.record("expected a typed launch, got \(plan.steps)"); return }
+        let typed = terminal == "ghostty" ? step.arguments[1] : step.arguments[0]
+        #expect(typed.utf8.count <= 1023, "\(terminal) would type \(typed.utf8.count) bytes and Return; the tty keeps 1024 of them, so Return never arrives")
     }
 
     @Test("so does the `cd` line Terminal and iTerm type for a deep folder", arguments: ["terminal", "iterm"])
     func aTypedCdLineFitsTheTTY(terminal: String) throws {
         let deep = "/Users/tester/" + (1...4).map { String(repeating: Character(String($0)), count: 250) }.joined(separator: "/")
         let facts = FakeSystemFacts(directories: [deep], applications: Self.installed)
-        do {
-            let plan = try Planner(config: Config(terminal: terminal, enabledAgents: ["claude"]), facts: facts)
-                .plan(.agent(id: "claude", variant: nil, launcher: nil), context: HereContext(origin: .container, container: URL(fileURLWithPath: deep)))
-            guard case .appleScript(let step)? = plan.steps.first else { Issue.record("expected a typed launch, got \(plan.steps)"); return }
-            #expect(step.arguments[0].utf8.count <= 1023, "\(terminal) would type \(step.arguments[0].utf8.count) bytes and Return")
-        } catch is PlanError {}
+        let plan = try Planner(config: Config(terminal: terminal, enabledAgents: ["claude"]), facts: facts)
+            .plan(.agent(id: "claude", variant: nil, launcher: nil), context: HereContext(origin: .container, container: URL(fileURLWithPath: deep)))
+        guard case .appleScript(let step)? = plan.steps.last else { Issue.record("expected a typed launch, got \(plan.steps)"); return }
+        #expect(step.arguments[0].utf8.count <= 1023, "\(terminal) would type \(step.arguments[0].utf8.count) bytes and Return")
     }
 
     /// Control: a terminal that is handed the command as an argument has no such limit, and must not be refused.

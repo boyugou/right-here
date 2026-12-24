@@ -89,7 +89,7 @@ extension Planner {
             }
         }
         let prompt = ([request] + names).joined(separator: " ")
-        if let problem = PresetTemplate.typingProblem(prompt) { throw PlanError.unsafeRequest(problem) }
+        if let problem = PresetTemplate.typingProblem(prompt, limit: AgentPreset.maxExpandedPromptBytes) { throw PlanError.unsafeRequest(problem) }
         // As for a preset, and `start` would refuse it too, with the sentence about a preset.
         if config.bypassFlagTyped(by: agent) != nil || config.commandHidesBypassFlag(of: agent) { throw PlanError.refused(.refusalRequestPermissions(agent.name)) }
         let ref = ActionRef.agent(id: agentID, variant: nil, launcher: terminal.map { .terminal($0) })

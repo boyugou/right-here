@@ -95,3 +95,4 @@ Each record says what we decided, the alternatives, and the evidence.
 - [0050 The panel's search knows abbreviations, pinyin and what was chosen before](decisions/0050-the-panel-finds-what-a-person-means.md)
 - [0051 Ask an agent from the panel, in your own words](decisions/0051-ask-an-agent-from-the-panel.md)
 - [0052 "Ask an Agent…" in the Finder menu](decisions/0052-ask-an-agent-in-the-finder-menu.md)
+- [0053 A command that is too long to type goes through a file](decisions/0053-a-command-too-long-to-type.md)

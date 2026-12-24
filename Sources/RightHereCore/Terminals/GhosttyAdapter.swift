@@ -33,11 +33,11 @@ public struct GhosttyAdapter: TerminalAdapter {
             return [.open(OpenStep(bundleID: bundleID, targets: [directory]))]
         }
         if let blocker = commandBlocker(bundleID: bundleID, facts: facts) { throw PlanError.refused(blocker) }
-        if let typed { try TerminalSession.requireFitsANewTTY(typed, terminal: "Ghostty") }
+        let typing = try typed.map { try TerminalSession.typing($0, terminal: "Ghostty", facts: facts) }
         let placement = session.placement.configName
-        return [.appleScript(AppleScriptStep(
+        return (typing?.before ?? []) + [.appleScript(AppleScriptStep(
             source: Self.script,
-            arguments: [directory, typed ?? "", placement],
+            arguments: [directory, typing?.typed ?? "", placement],
             controls: "Ghostty"
         ))]
     }

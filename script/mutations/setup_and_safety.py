@@ -83,7 +83,7 @@ MUTANTS = [
     ("a request to an agent is typed without the check of the person's words", "Sources/RightHereCore/Presets/AgentRequest.swift",
      "if let problem = PresetTemplate.typingProblem(request) { throw PlanError.unsafeRequest(problem) }", "if false { }"),
     ("a request to an agent with its names is longer than what can be typed", "Sources/RightHereCore/Presets/AgentRequest.swift",
-     "if let problem = PresetTemplate.typingProblem(prompt) { throw PlanError.unsafeRequest(problem) }", "if false { }"),
+     "if let problem = PresetTemplate.typingProblem(prompt, limit: AgentPreset.maxExpandedPromptBytes) { throw PlanError.unsafeRequest(problem) }", "if false { }"),
     ("a request to an agent names any number of items", "Sources/RightHereCore/Presets/AgentRequest.swift",
      "guard items.count <= AgentRequest.maxItems else {", "guard true else {"),
     ("a request to an agent carries a name that shows nothing", "Sources/RightHereCore/Paths/PathStyle.swift",
@@ -428,7 +428,7 @@ MUTANTS = [
      "if !isLink, fileManager.fileExists(atPath: cliLink.path) {", "if false, !isLink, fileManager.fileExists(atPath: cliLink.path) {"),
     # 20. ADR 0008 / DESIGN 9: New File never overwrites a file that appeared since planning (test: createFileWritesContentsAndNeverOverwrites)
     ("a new file is created over a file of that name that appeared after the plan was made", "Sources/RightHereKit/PlanExecutor.swift",
-     "let descriptor = Darwin.open(file.path, O_WRONLY | O_CREAT | O_EXCL, 0o644)", "let descriptor = Darwin.open(file.path, O_WRONLY | O_CREAT | O_TRUNC, 0o644)"),
+     "let descriptor = Darwin.open(file.path, O_WRONLY | O_CREAT | O_EXCL, file", "let descriptor = Darwin.open(file.path, O_WRONLY | O_CREAT | O_TRUNC, file"),
     # 21. ADR 0016: a name that matches several of Right Here's worktrees removes none of them by guess (no test found)
     ("a name that matches several worktrees removes the first of them", "Sources/RightHereKit/GitWorktree.swift",
      "if managed.count == 1, let only = managed.first { return only }", "if let only = managed.first { return only }"),

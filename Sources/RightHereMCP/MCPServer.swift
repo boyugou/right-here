@@ -482,7 +482,7 @@ enum LaunchCost {
             case .open(let open): return total + max(1, open.targets.count)
             case .openURL, .run, .appleScript: return total + command
             case .reveal(let paths): return total + max(1, Set(paths.map { URL(fileURLWithPath: $0).deletingLastPathComponent().path }).count)
-            case .createFile: return total + 1
+            case .createFile(let file): return total + (file.forShell == true ? 0 : 1) // the start of the shell that reads it counts
             case .copyToPasteboard, .pause: return total
             }
         }

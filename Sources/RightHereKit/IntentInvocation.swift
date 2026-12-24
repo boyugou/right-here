@@ -185,7 +185,7 @@ public struct IntentAnswer: Sendable, Equatable {
     init(plan: LaunchPlan) {
         for step in plan.steps {
             switch step {
-            case .createFile(let file): createdFile = file.path
+            case .createFile(let file) where file.forShell != true: createdFile = file.path
             case .copyToPasteboard(let text): copiedText = text
             default: break
             }
