@@ -351,6 +351,7 @@
 "the app quits between switching the extension off and on again, which leaves Finder without its menu": ["theAppIsToldNotToQuitBetweenSwitchingTheExtensionOffAndOn"],
 "the app's activation at launch starts a second look beside the first": ["comingBackToTheAppReadsAgainOnlyAfterTheFirstLookAndNotWhileSomethingRuns"],
 "the arguments of an agent are not looked at for the flag that switches its prompts off": ["aFlagThatSwitchesThePromptsOffIsNotTypedForAPreset"],
+"the assistant's tool lists every item of a large selection": ["aLargeSelectionIsListedUpToWhatTheOtherToolsTakeAndCounted"],
 "the command line does not ask whether a .. follows a symbolic link": ["aDotDotAfterALinkIsRefusedOnTheCommandLine"],
 "the command line's JSON printer does not ask for what a row quotes to be fenced": ["aPersonAtATerminalReadsNamesWithoutTheMarksAndAPipeKeepsThem"],
 "the command line's setup asks the login shell about every agent": ["onlyTheWindowsSetupAsksTheLoginShellAboutEveryAgent"],
