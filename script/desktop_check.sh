@@ -268,7 +268,9 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   "$POINTER" chord 37 cmd+shift 2
   sleep 1
   shot 07b-panel-key-held
-  if [[ -n "$("$POINTER" panel RightHerePanel 2>/dev/null)" ]]; then "$POINTER" key 53; else FAULTS+=("the key of the action panel closed it when it was held down"); fi
+  # One that was closed and opened again is there too, so the log says whether it stayed.
+  if pgrep -q RightHerePanel; then "$POINTER" key 53; else FAULTS+=("the action panel is gone after its key was held down"); fi
+  ! /usr/bin/log show --last 8s --style compact --predicate "$PANEL_LOG" | grep "closed by its key" || FAULTS+=("the key of the action panel closed it when it was held down")
   sleep 1
 
   log "The action panel for a file: its path"
@@ -344,7 +346,7 @@ if [[ -d "$INSTALLED/Contents/Helpers/RightHerePanel.app" ]]; then
   "$RH" run ask "$DEMO/Notes.txt"
   sleep 3
   shot 09h-ask-elsewhere
-  echo "RESULT ask-elsewhere: in front was $FRONT, panel: $("$POINTER" panel RightHerePanel 2>/dev/null || echo none)"
+  echo "RESULT ask-elsewhere: in front was $FRONT, panel: $(pgrep RightHerePanel || echo none)"
   # l i s t
   type_keys 37 34 1 17
   sleep 1

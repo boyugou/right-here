@@ -24,8 +24,8 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var wasCalled = false
     private var panel: ActionPanel?
     private var model: PanelModel?
-    /// When the panel came to the front.
-    private var shown = ContinuousClock.now
+    /// When the panel came to the front, or its key called for it since.
+    private var lastCall = ContinuousClock.now
     /// The actions under way. macOS asks for a permission in the name of the program that started `rh`, so this one stays until they are done.
     private var running = 0
 
@@ -40,11 +40,13 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     /// The service. Nothing comes with it: a selection in Finder is asked for, so that the key also works when there is none.
     @objc func showPanel(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        let pause = ContinuousClock.now - lastCall
+        lastCall = .now
         // The call that started the program arrives when its panel is there already, on a busy Mac some seconds later.
         guard wasCalled else { return wasCalled = true }
         if panel == nil { return show() }
-        // A key that is held down longer than macOS takes to repeat it: Finder still gets the repeats until the panel has the keyboard.
-        if ContinuousClock.now - shown > .seconds(1) { close("its key") }
+        // A key that is held down: Finder passes its repeats on, one after the other, also when the panel has the keyboard already. Only a call after a pause is a second press.
+        if pause > .seconds(1) { close("its key") }
     }
 
     /// - Parameter call: What an agent is to be asked about. Without one Finder is asked what is selected, and the panel has the actions for it.
@@ -85,7 +87,7 @@ final class PanelController: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.delegate = self
         self.model = model
         self.panel = panel
-        shown = .now
+        lastCall = .now
         panel.makeKeyAndOrderFront(nil)
         log.notice("panel in front \(String(describing: ContinuousClock.now - self.started), privacy: .public) after the start, \(model.rows.count, privacy: .public) actions")
         Task {
