@@ -206,7 +206,7 @@
 <p data-i18n="doc.setup.config">Setup never rewrites a config file that exists. If the file does not say what you asked for, setup lists the line to change, and you make the edit. <code>--force</code> replaces the file, and saves the old one next to it first.</p>
 <p data-i18n="doc.setup.you">Setup opens no window and never changes System Settings. At the end, it lists what only you can do:</p>
 <ul>
-<li data-i18n="doc.setup.you1">Turn on Right Here in System Settings › General › Login Items &amp; Extensions › Finder.</li>
+<li data-i18n="doc.setup.you1">Turn on Right Here in System Settings › General › Login Items &amp; Extensions › File Providers.</li>
 <li data-i18n="doc.setup.you2">Choose Allow when macOS asks whether Right Here may control your terminal. macOS asks this the first time that an agent starts there.</li>
 <li data-i18n="doc.setup.you3">Add <code>~/.local/bin</code> to your <code>PATH</code>, if it is not there.</li>
 </ul>
@@ -493,7 +493,7 @@ run_args = ["/usr/bin/open", "-n", "-b", "org.alacritty", "--args", "--working-d
 </ul>
 <h3 data-i18n="doc.t1.title">The Finder menu does not show</h3>
 <ul>
-<li data-i18n="doc.t1.a">If the extension is off, turn on Right Here in System Settings › General › Login Items &amp; Extensions › Finder. Or run <code>rh install --finder</code>.</li>
+<li data-i18n="doc.t1.a">If the extension is off, turn on Right Here in System Settings › General › Login Items &amp; Extensions › File Providers. Or run <code>rh install --finder</code>.</li>
 <li data-i18n="doc.t1.b">In iCloud Drive, Finder shows no extension menus. Use right-click › Quick Actions there.</li>
 <li data-i18n="doc.t1.c">After a macOS update or a new copy of the app, run <code>rh setup</code>. It registers the extension again.</li>
 <li data-i18n="doc.t1.d">If two copies of Right Here.app are on the Mac, macOS registers neither. Move every copy except the one in Applications to the Trash. Then run <code>rh setup</code> again.</li>
