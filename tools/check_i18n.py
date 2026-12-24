@@ -73,7 +73,7 @@ FUNCTION_WORDS = {
 # language has dozens of them, the other one almost none).
 PAIR_WORDS = {
     "hi": "है और नहीं में को हैं".split(), "mr": "आहे आणि नाही मध्ये".split(),
-    "id": "pengaturan bisa sudah".split(), "ms": "fail tetapan boleh kepada".split(),
+    "id": "pengaturan bisa sudah".split(), "ms": "fail tetapan baharu ialah daripada".split(),
 }
 PAIR = {"hi": "mr", "mr": "hi", "id": "ms", "ms": "id"}
 HANS = "这个设们说务页档发时对关还从应过"

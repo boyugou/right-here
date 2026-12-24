@@ -148,7 +148,7 @@ def footer(scripts=("site.js",)):
 
 # The date of this version of the privacy policy: the "Effective date" of docs/appstore/PRIVACY.md on main.
 # Change it here when the policy text changes, and run this script again.
-POLICY_DATE = "2026-12-22"
+POLICY_DATE = "2026-12-24"
 
 RHMENU = (ROOT / "tools/rh-menu-output.txt").read_text(encoding="utf-8").rstrip("\n")
 MENU = json.loads((ROOT / "tools/rh-menu-output.json").read_text(encoding="utf-8"))
