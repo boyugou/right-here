@@ -32,7 +32,7 @@ try() {
   # A system action after ours: it takes what ours gave back
   if [[ -n "$second" ]]; then
     if read -r x y _ < <(words "$n-1-new" "Search"); then
-      "$POINTER" click "$x" "$y"; sleep 1; "$POINTER" chord 0 cmd; sleep 1; "$POINTER" type "${second%ent}"; sleep 3; shot "$n-3b-found"
+      "$POINTER" click "$x" "$y"; sleep 1; "$POINTER" chord 0 cmd; sleep 1; "$POINTER" type "${second%?}"; sleep 3; shot "$n-3b-found"
       # The field holds only the beginning, so the whole name is the row
       if read -r x y _ < <(words "$n-3b-found" "$second"); then "$POINTER" double-click "$x" "$y"; sleep 4; else echo "RESULT $n: no $second"; fi
       shot "$n-3c-two"
@@ -52,18 +52,20 @@ try() {
         break
       fi
     done
-    if [[ -z "$hit" ]]; then for w in "Always Allow" Allow Continue Done; do if read -r x y _ < <(words "$n-7-step-$step" "$w"); then echo "$n: clicked $w"; "$POINTER" click "$x" "$y"; break; fi; done; fi
+    if [[ -z "$hit" ]]; then for w in "Always Allow" Allow Continue Done; do if read -r x y _ < <(words "$n-7-step-$step" "$w"); then echo "$n: clicked $w"; "$POINTER" click "$x" "$y"; hit=yes; break; fi; done; fi
+    # A long card has its button below the screen
+    if [[ -z "$hit" ]] && read -r x y _ < <(words "$n-7-step-$step" "Path copied"); then echo "$n: Return for the message"; "$POINTER" key 36; fi
     sleep 4
   done
   [[ -z "$second" ]] || { sleep 3; shot "$n-8-shown"; echo "== shown after $n:"; "$POINTER" text "$OUT/$n-8-shown.png" "untitled" 2>/dev/null; "$POINTER" text "$OUT/$n-8-shown.png" "Pinned Demo" 2>/dev/null; }
   echo "clipboard: $(pbpaste | head -c 200)"; ls "$PINNED"; cat "$STARTED" 2>/dev/null
 }
-try terminal "Open in Terminal" "" ""
-killall Terminal; sleep 1
-try agent "Start" "" ""
-killall Terminal; sleep 1
-try file "Create New" "" "" "Show Content"
-try path "Copy Path" "" "" "Show Content"
+pbcopy < /dev/null
+# The path of the new file on the clipboard says that Copy Path was given the file.
+try file "Create New" "" "" "Copy Path"
+pbcopy < /dev/null
+SHOW="Show Content"; [[ "$(sw_vers -productVersion)" != 15.* ]] || SHOW="Show Result"
+try path "Copy Path" "" "" "$SHOW"
 # The saved folder in the sentence instead of the plain one
 "$RH" recents; tail -5 "$HOME/Library/Logs/right-here/rh.log"
 /usr/bin/log show --last 12m --style compact --predicate '(process == "RightHere" OR process == "BackgroundShortcutRunner" OR process == "Shortcuts" OR process == "linkd" OR process == "siriactionsd" OR process == "amfid" OR process == "launchservicesd" OR process == "runningboardd" OR process == "kernel") AND (eventMessage CONTAINS[c] "righthere" OR eventMessage CONTAINS[c] "right here" OR process == "BackgroundShortcutRunner")' 2>/dev/null | cut -c1-420 | tail -4000 > "$OUT/log.txt"
