@@ -7,7 +7,7 @@
 Right-click a folder in Finder to open it in your terminal, editor or AI agent.
 
 **[Download Right Here](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg)** · macOS 15+<br>
-**[Right Here for Finder on the Mac App Store](https://apps.apple.com/app/id6840927510)** · macOS 26+<br>
+**[Right Here for Finder on the Mac App Store](https://apps.apple.com/app/id6840927510)** · macOS 15+<br>
 Both editions require Apple silicon.
 
 [Try the Finder menu](https://boyugou.github.io/right-here/#try) · [Install and set up](#install)
@@ -24,7 +24,7 @@ Both editions require Apple silicon.
 | Choose | Best for | Requires |
 | --- | --- | --- |
 | [Right Here](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg) | Custom Finder menus, terminal commands, coding agents, Git worktrees, Shortcuts, CLI and MCP | macOS 15+ |
-| [Right Here for Finder](https://apps.apple.com/app/id6840927510) | Creating documents, previewing and copying paths, and opening selections in supported apps | macOS 26+ for version 1.0 |
+| [Right Here for Finder](https://apps.apple.com/app/id6840927510) | Creating documents, previewing and copying paths, and opening selections in supported apps | macOS 15+ |
 
 You can install both on the same Mac. The App Store edition runs in the macOS sandbox. For custom shell commands, agent presets or the `rh` command, choose the direct download. [Compare the two editions](docs/decisions/0037-two-macos-editions.md).
 

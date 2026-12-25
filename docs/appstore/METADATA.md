@@ -18,7 +18,7 @@ Create a text, Markdown, Word, Excel or PowerPoint document from the window. Ena
 ## Releases
 
 - Version 1.0 (build 6) released on December 21, 2026 for Apple silicon Macs running macOS 26 or later.
-- Version 1.0.1 (build 8) targets macOS 15 or later on Apple silicon. The direct download has its own version number.
+- Version 1.0.1 (build 8) is available for macOS 15 or later on Apple silicon. The direct download has its own version number.
 
 ## TestFlight checks
 
