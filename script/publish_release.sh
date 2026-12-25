@@ -113,7 +113,15 @@ for ((attempt = 0; attempt < 12; attempt++)); do
   sleep 5
 done
 [[ -n "$RUN" ]] || fail "no CI run found for $SOURCE on main"
-gh run watch "$RUN" --repo "$REPOSITORY" --exit-status --interval 30 || fail "CI did not pass for $SOURCE (run $RUN)"
+# A connection that breaks ends the watching as a failed run does, so the run itself is asked how it ended.
+STATE=""
+for ((attempt = 0; attempt < 10; attempt++)); do
+  gh run watch "$RUN" --repo "$REPOSITORY" --exit-status --interval 30 || true
+  STATE="$(gh run view "$RUN" --repo "$REPOSITORY" --json status,conclusion --jq '.status + " " + .conclusion' || true)"
+  [[ "$STATE" != "completed "* ]] || break
+  sleep 30
+done
+[[ "$STATE" == "completed success" ]] || fail "CI did not pass for $SOURCE (run $RUN: ${STATE:-no answer from GitHub})"
 
 check_source() {
   git fetch origin main --quiet
