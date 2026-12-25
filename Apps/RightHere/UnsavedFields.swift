@@ -31,14 +31,18 @@ final class UnsavedFields {
 
     /// Makes the change of every field, one after the other, and says whether the app may quit. `false` when a change was refused or waits for the person's yes, the first time: the window says
     /// so, and the field keeps what was typed.
-    /// - Parameter limit: How long the changes of pages that went away are waited for; it is for a write that never ends.
-    func finish(limit: Duration = .seconds(30)) async -> Bool {
+    /// - Parameter waits: How often the changes of pages that went away are waited for, 20 milliseconds each time; it is for a write that never ends. The waits are counted and no clock is
+    ///   asked: a clock goes on while the Mac sleeps or the app is busy, and the app would quit over a change that had no chance to be written.
+    func finish(waits: Int = 1500) async -> Bool {
         var mayQuit = true
         for (field, finish) in fields {
             if await finish() { release(field) } else if told.insert(field).inserted { mayQuit = false }
         }
-        let deadline = ContinuousClock.now + limit
-        while leaving > 0, ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(20)) }
+        var left = waits
+        while leaving > 0, left > 0 {
+            try? await Task.sleep(for: .milliseconds(20))
+            left -= 1
+        }
         return mayQuit
     }
 }

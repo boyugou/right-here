@@ -55,11 +55,24 @@ struct UnsavedFieldsTests {
         #expect(written && fields.isEmpty)
     }
 
+    /// The Mac sleeps, or the app is busy, for longer than the whole wait: the change still gets its turn.
+    @Test func aPauseLongerThanTheWaitDoesNotCostTheChange() async {
+        func pause() { Thread.sleep(forTimeInterval: 1.2) }
+        let fields = UnsavedFields()
+        var written = false
+        fields.leave {
+            try? await Task.sleep(for: .milliseconds(60))
+            written = true
+        }
+        fields.leave { pause() }
+        #expect(await fields.finish(waits: 50))
+        #expect(written && fields.isEmpty)
+    }
+
     @Test func aWriteThatNeverEndsDoesNotKeepTheAppOpen() async {
         let fields = UnsavedFields()
         fields.leave { try? await Task.sleep(for: .seconds(600)) }
-        let started = ContinuousClock.now
-        #expect(await fields.finish(limit: .milliseconds(50)))
-        #expect(ContinuousClock.now - started < .seconds(60))
+        #expect(await fields.finish(waits: 3))
+        #expect(!fields.isEmpty, "the app may quit while the write still runs")
     }
 }

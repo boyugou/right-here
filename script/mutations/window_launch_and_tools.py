@@ -424,5 +424,12 @@ MUTANTS = [
     ('the app quits over a change that was refused', 'Apps/RightHere/UnsavedFields.swift',
      'else if told.insert(field).inserted { mayQuit = false }', ''),
     ('the app quits before the change of a page that went away is written', 'Apps/RightHere/UnsavedFields.swift',
-     'while leaving > 0, ContinuousClock.now < deadline', 'while false, ContinuousClock.now < deadline'),
+     'while leaving > 0, left > 0 {', 'while false, left > 0 {'),
+    ('the wait for the change of a page that went away is over after a sleep of the Mac', 'Apps/RightHere/UnsavedFields.swift',
+     '''        var left = waits
+        while leaving > 0, left > 0 {
+''', '''        var left = waits
+        let end = ContinuousClock.now + .milliseconds(20 * waits)
+        while leaving > 0, left > 0, ContinuousClock.now < end {
+'''),
 ]

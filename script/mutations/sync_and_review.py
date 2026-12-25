@@ -41,7 +41,7 @@ MUTANTS = [
     ("the check of the two files tells an error by its position", "Sources/RightHereKit/ConfigService.swift",
      'text: { $0 == nil ? after.shared : after.local ?? "" }', 'text: { _ in "" }'),
     ("an error of the shared file is said to be of the file that was changed", "Sources/RightHereKit/ConfigService.swift",
-     "$0.file ?? paths.configFile.lastPathComponent", "$0.file ?? file.lastPathComponent"),
+     "$0.file ?? paths.configFile.lastPathComponent", "$0.file ?? name"),
     ("the window edits nothing of a config with an error in a setting", "Sources/RightHereKit/SetupLoader.swift",
      "let editable = !loaded.result.fileLeftOut && loaded.fileExists", "let editable = !loaded.result.hasErrors && loaded.fileExists"),
     ("the menu's picture shows the defaults for a file that was left out", "Sources/RightHereKit/MenuPreview.swift",
