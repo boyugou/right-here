@@ -415,7 +415,7 @@ SETUP_COMMANDS = "\n".join(setup_command(*source) for source in INSTALLATIONS)
 STORE_EDITION = """<aside class="store-edition">
 <div><strong><bdi dir="ltr">Right Here for Finder</bdi></strong>
 <a href="https://apps.apple.com/app/id6840927510" rel="noopener"><bdi dir="ltr">Mac App Store <span aria-hidden="true">↗</span></bdi></a></div>
-<bdi dir="ltr">1.0 · macOS 26+ · Apple silicon</bdi>
+<bdi><span data-i18n="hero.chip.macos"></span> · <span data-i18n="hero.chip.silicon"></span></bdi>
 <p data-i18n="store.summary"></p>
 </aside>"""
 
