@@ -10,6 +10,7 @@ Open With >
   TextEdit    (open.app.textedit)
 Claude Code Here    (agent.claude)
 Codex Here    (agent.codex)
+Ask an Agent…    (ask)
 More Agent Options >
   Claude Code: Continue Last Session    (agent.claude.continue)
   Claude Code: Resume a Session…    (agent.claude.resume)

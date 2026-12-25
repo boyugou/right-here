@@ -90,6 +90,9 @@ def main():
                     kept["copies"] = step.get("text", "").replace(str(home), SAMPLE_HOME)
                 elif kind in ("createFile", "reveal"):
                     kept["file"] = pathlib.Path(step.get("path") or (step.get("paths") or [""])[0]).name
+                elif kind == "run" and action == "ask":
+                    # It opens the action panel. The arguments name the selected files, and the page does not show them.
+                    kept["opensPanel"] = True
                 else:
                     sys.exit(f"{action}: a step of kind {kind} that this script does not know")
                 steps.append(kept)

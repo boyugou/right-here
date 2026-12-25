@@ -125,6 +125,18 @@
     "title" : "Codex Here"
   },
   {
+    "actionID" : "ask",
+    "children" : [
+
+    ],
+    "icon" : {
+      "kind" : "symbol",
+      "value" : "ellipsis.bubble"
+    },
+    "kind" : "action",
+    "title" : "Ask an Agent…"
+  },
+  {
     "children" : [
       {
         "actionID" : "agent.claude.continue",

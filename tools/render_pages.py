@@ -155,8 +155,9 @@ MENU = json.loads((ROOT / "tools/rh-menu-output.json").read_text(encoding="utf-8
 PLANS = json.loads((ROOT / "tools/rh-run-output.json").read_text(encoding="utf-8"))
 
 # The glyphs the Finder extension draws itself (IconProvider.dedicatedGlyphs on main), exported to assets/menu/.
+# "ask" is drawn for this page: Finder shows a symbol of macOS there. An empty tile beside a line of the menu itself reads as a check box.
 # Every other icon (an app's own icon, a system symbol such as text.bubble) is shown as a plain tile.
-GLYPHS = {"arrow.up.forward.app": "open-with", "ellipsis.circle": "more-agents", "doc.badge.plus": "new-file",
+GLYPHS = {"arrow.up.forward.app": "open-with", "ellipsis.circle": "more-agents", "ellipsis.bubble": "ask", "doc.badge.plus": "new-file",
           "doc.on.doc": "copy-path", "magnifyingglass": "reveal", "terminal": "terminal",
           "chevron.left.forwardslash.chevron.right": "editor"}
 
@@ -186,10 +187,12 @@ assert list(menu_titles(MENU)) == list(text_titles(RHMENU)), "tools/rh-menu-outp
 assert sorted(menu_actions(MENU)) == sorted(PLANS), "tools/rh-run-output.json does not cover exactly the actions of the menu"
 
 # The explanation of an action: one sentence for each kind of action (home.try.k.<kind>), not one for each action.
-KINDS = ["terminal", "app", "agent", "continue", "resume", "desktop", "link", "otherterminal", "preset", "newfile", "copy"]
+KINDS = ["terminal", "app", "agent", "ask", "continue", "resume", "desktop", "link", "otherterminal", "preset", "newfile", "copy"]
 
 
 def kind_of(action):
+    if action == "ask":
+        return "ask"
     if action.startswith("open.terminal"):
         return "terminal"
     if action.startswith(("open.editor", "open.app.")):

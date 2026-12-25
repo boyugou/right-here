@@ -96,6 +96,15 @@
       }
     ]
   },
+  "ask": {
+    "summary": "Ask an agent in Sources",
+    "steps": [
+      {
+        "kind": "run",
+        "opensPanel": true
+      }
+    ]
+  },
   "agent.claude.continue": {
     "summary": "Run claude --continue in Sources with Ghostty",
     "steps": [
