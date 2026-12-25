@@ -596,6 +596,7 @@
 "the terminal link carries a name with hidden text": ["prefillLeavesOutAFileTheAgentWouldReadAsAnother"],
 "the text of a request is read as options of rh": ["aPresetNeverCarriesTheBypassFlagBecauseItsPromptHoldsFileNames", "aRequestFromThePanelIsTypedAsOneWord", "aRequestIsOneArgumentWithItsOption"],
 "the text of a tool's failure is not marked as data when git or a plan quotes names in it": ["thePlanTheDoneLineAndTheTextOfAFailureAreFencedAsData"],
+"the wait for the change of a page that went away is over after a sleep of the Mac": ["aPauseLongerThanTheWaitDoesNotCostTheChange"],
 "the warnings the file had are said again after every edit": ["onlyTheWarningsTheChangeBroughtAreSaid"],
 "the whole doctor never looks at the extension's crash reports": ["aFinderExtensionThatCrashedIsAWarningInTheWholeRunToo"],
 "the window claims a first run before it has looked": ["nothingIsClaimedBeforeTheFirstLookHasEnded"],
