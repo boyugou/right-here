@@ -80,6 +80,26 @@ class IdentityTests(unittest.TestCase):
         for line in lines:
             self.assertIn('-c user.email="$AUTHOR_EMAIL"', line)
 
+    def card(self, notes):
+        """What installed copies show of an update, made by the lines of the release script."""
+        script = (Path(__file__).parent / "publish_release.sh").read_text(encoding="utf-8")
+        lines = script[script.index('CARD="$RELEASE_WORK/card.md"'):script.index('[[ -s "$CARD" ]]')]
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "notes.md"
+            source.write_text(notes, encoding="utf-8")
+            subprocess.run(["/bin/bash", "-euo", "pipefail", "-c", lines], check=True,
+                           env={"PATH": "/usr/bin:/bin", "RELEASE_WORK": folder, "NOTES": str(source), "LC_ALL": "en_US.UTF-8"})
+            return (Path(folder) / "card.md").read_text(encoding="utf-8")
+
+    def test_long_notes_leave_room_for_the_button_of_the_update(self):
+        short = "- **One.** What it does.\n- **Two.** What it does.\n"
+        self.assertEqual(self.card(short), short)
+        long = "".join(f"- **Change {n}.** {'What it does. ' * 20}\n" for n in range(1, 24))
+        lines = self.card(long).splitlines()
+        self.assertEqual(lines, [f"- **Change {n}.**" for n in range(1, 9)] + ["- And 15 more changes."])
+        # Eight are shown without a line about more.
+        self.assertEqual(len(self.card("".join(long.splitlines(keepends=True)[:8])).splitlines()), 8)
+
 
 if __name__ == "__main__":
     unittest.main()

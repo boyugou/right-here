@@ -80,20 +80,34 @@ REPO_URL="$(gh repo view --json url -q .url)"
 sed -i '' -E "s#\]\(([^):\#][^):]*)\)#](${REPO_URL}/blob/${TAG}/\1)#g" "$NOTES"
 [[ -s "$NOTES" ]] || fail "the CHANGELOG section of $VERSION is empty or missing"
 TITLE="${RELEASE_TITLE:-Right Here $VERSION}"
-CHANGES="$RELEASE_WORK/changes.md"
-cp "$NOTES" "$CHANGES"
+# What installed copies show of an update. Their card has the button under these lines, and long notes push it out of the window (1.6.0 did, for people with
+# 1.5): of long notes the card gets the names of the first eight changes. A ninth line makes it show the link to the page of the release.
+CARD="$RELEASE_WORK/card.md"
+if [[ "$(wc -m < "$NOTES")" -le 900 ]]; then
+  cp "$NOTES" "$CARD"
+else
+  awk '/^- / { n++; if (n <= 8) { if (match($0, /^- \*\*[^*]+\*\*/)) print substr($0, 1, RLENGTH); else print } }
+    END { if (n > 8) printf "- And %d more change%s.\n", n - 8, (n == 9 ? "" : "s") }' "$NOTES" > "$CARD"
+fi
+[[ -s "$CARD" ]] || fail "the CHANGELOG section of $VERSION is long and has no list"
 # What every release says beside its own changes: who can run it and how to update. Right Here 1.5 reads the notes through GitHub's API: the comment, which GitHub
 # does not show, ends the part that it shows and says which macOS the release needs. Later versions read release.json.
 MINIMUM_SYSTEM="$(sed -nE 's/^ *macOS: *"([0-9.]+)".*/\1/p' project.yml | head -n 1)"
 [[ "$MINIMUM_SYSTEM" =~ ^[0-9]+\.[0-9]+$ ]] || fail "no macOS deployment target in project.yml"
-printf '\n%s\n\n%s\n' "<!-- right-here macos=$MINIMUM_SYSTEM -->" "Needs a Mac with Apple silicon and macOS $MINIMUM_SYSTEM or later. From 1.5.0 on, Right Here updates itself: choose Right Here → Check for Updates…, or run \`rh update\`. From an older version, quit Right Here, replace the app with the one in the DMG and open it again." >> "$NOTES"
+BODY="$RELEASE_WORK/body.md"
+{
+  cat "$CARD"
+  printf '\n%s\n\n' "<!-- right-here macos=$MINIMUM_SYSTEM -->"
+  if ! cmp -s "$NOTES" "$CARD"; then printf '## All changes\n\n'; cat "$NOTES"; echo; fi
+  echo "Needs a Mac with Apple silicon and macOS $MINIMUM_SYSTEM or later. From 1.5.0 on, Right Here updates itself: choose Right Here → Check for Updates…, or run \`rh update\`. From an older version, quit Right Here, replace the app with the one in the DMG and open it again."
+} > "$BODY"
 
 if [[ "$DRY_RUN" == 1 ]]; then
   echo "title: $TITLE"
   echo "supersedes: ${SUPERSEDES:-nothing}"
   echo "would build and notarize dist/Right-Here-$VERSION.dmg, tag $TAG at $(git rev-parse --short HEAD), publish the release, update $TAP, and publish matching website download links. The notes:"
   echo "-----"
-  cat "$NOTES"
+  cat "$BODY"
   echo "-----"
   exit 0
 fi
@@ -148,7 +162,7 @@ TEAM="$(team_of "$RELEASE_WORK/Right-Here-${PREVIOUS#v}.dmg")"
 # GitHub resolves /releases/latest/download/ by the exact asset name. The tap uses the versioned file.
 cp "$DMG" "$RELEASE_WORK/Right-Here.dmg"
 # What installed copies read to learn of this version (AppRelease).
-jq -n --arg version "$VERSION" --rawfile notes "$CHANGES" --arg macos "$MINIMUM_SYSTEM" --argjson size "$(stat -f %z "$DMG")" \
+jq -n --arg version "$VERSION" --rawfile notes "$CARD" --arg macos "$MINIMUM_SYSTEM" --argjson size "$(stat -f %z "$DMG")" \
   '{version: $version, notes: $notes, macos: $macos, size: $size}' > "$RELEASE_WORK/release.json"
 
 log "Tagging and publishing $TAG"
@@ -156,7 +170,7 @@ check_source
 git -c user.name="$AUTHOR_NAME" -c user.email="$AUTHOR_EMAIL" tag -a "$TAG" "$SOURCE" -m "Right Here $VERSION"
 git push origin "$TAG"
 gh release create "$TAG" "$DMG" "$DMG.sha256" "$RELEASE_WORK/Right-Here.dmg#Download for Mac (Apple silicon)" "$SYMBOLS#Symbols for reading crash reports" \
-  "$RELEASE_WORK/release.json#For the update check of Right Here" --verify-tag --title "$TITLE" --notes-file "$NOTES" --latest
+  "$RELEASE_WORK/release.json#For the update check of Right Here" --verify-tag --title "$TITLE" --notes-file "$BODY" --latest
 
 log "Asking for the newest version as an installed copy does"
 OFFERED=""
