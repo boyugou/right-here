@@ -73,7 +73,16 @@ that anything happened; Shortcuts has a switch for it on the action's card. `Int
 
 Translating the summary instead would have kept the dialog and its click.
 
+Checked in the Shortcuts app of macOS 15 and 26, on CI machines, with the published 1.6.0 (2026-12-25 and 2026-12-27):
+
+- Open in Terminal, Start AI Agent and Create New File end without a dialog.
+- Get Name after Create New File, with Show Result (macOS 15) or Show Content (macOS 26) after it, shows "untitled", the name of the new file. Shortcuts joins the
+  actions by itself.
+- Show Result after Copy Path shows the path on macOS 15. On macOS 26 Shortcuts joins the two actions too, and "Path copied." came first: it was as high as the
+  screen of 768 points there, with its button below the edge, so the check could not go on. The switch Show When Run on the card leaves the message out.
+- Start AI Agent asks "Agent" and lists the agents by name.
+- One of our actions after another is not joined by itself: Copy Path after Create New File asks for a folder until its File or Folder is set to the new file.
+
 ## Not checked
 
-- What the card looks like once a saved folder is set, and what the next action receives from Create New File and Copy Path: `docs/development/MANUAL_CHECKS.md`, section 5, step 13.
-- The question Start AI Agent asks, as Shortcuts shows it.
+- What the card looks like once a saved folder is set: `docs/development/MANUAL_CHECKS.md`, section 5, step 13.
