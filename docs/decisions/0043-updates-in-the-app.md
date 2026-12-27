@@ -33,7 +33,8 @@ trusted as little.
 **Long notes are given by name.** The card of an update shows what changed and has its button below. With the 4,900 characters of 1.6.0 the button was
 below the edge of the window, on macOS 15 and 26, in the check of the update from 1.5.1 on 2026-12-25. The notes of 1.6.0 on GitHub, which 1.5 reads, were
 changed on the same day: the names of the first eight changes, then the comment that ends what 1.5 shows, then all changes. `script/publish_release.sh` makes
-both this text and `release.json` that way when the notes are longer than 900 characters.
+both this text and `release.json` that way when the notes are longer than 900 characters. With the short notes the button was in sight on both systems, and a
+click on it updated 1.5.1 to 1.6.0 (2026-12-27): the window opened again and said so, the menu had its new line, and a Quick Action started an agent.
 
 **One module has the network code.** `RightHereUpdates` is linked by the app and `rh`. The Finder extension, the MCP server and the App
 Store edition do not link it, and `script/verify_package_contract.py` fails when one does or when network code appears elsewhere.
