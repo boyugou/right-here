@@ -1,6 +1,6 @@
 # Right Here privacy policy
 
-Effective date: 2026-12-22
+Effective date: 2026-12-27
 
 Right Here sends the folder you picked in Finder to a terminal, an editor or an AI agent on your Mac. It works
 on your Mac. The store edition makes no network connections. The direct edition connects to GitHub to look for updates, and
@@ -11,8 +11,14 @@ only if you allow it.
 The store edition works with files and folders you choose, drop or select in Finder. It looks up installed apps
 locally, hands the selected items or a project link to the destination you choose and copies a path only when you
 ask. The window holds its selection until you replace it or close the window. New documents are saved at the
-location you choose. The sections below on shell setup, TOML configuration, command history, MCP and terminal
-automation describe the direct edition. TestFlight is operated by Apple and has its own beta feedback and
+location you choose. When you ask an agent, its app opens with your request and the names of the selected items filled
+in. You send it there, and that app's own privacy policy applies from then on.
+
+When you copy a repository link, the app reads the repository's `.git` folder on your Mac. You choose the repository's
+folder first, and the app remembers that it may read it until you remove the folder in its settings. The settings, the
+copies of your own templates and that list of folders stay in the app's own folders on your Mac.
+
+The sections below on shell setup, TOML configuration, command history, MCP and terminal automation describe the direct edition. TestFlight is operated by Apple and has its own beta feedback and
 diagnostic reporting.
 
 ## What Right Here collects
@@ -42,7 +48,7 @@ date of the next check and the version you skipped in a small file `update.json`
   shell the way a new terminal window does), to show only the menu items that can work. `rh doctor` also looks in the
   folder of crash reports for those of Right Here's own Finder extension.
 
-Right Here does not read the contents of your files.
+Right Here does not read the contents of your files, except a file that you add as a template in the store edition: it keeps a copy of that.
 
 ## What Right Here stores
 

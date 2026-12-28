@@ -1,6 +1,7 @@
 # 0037. Two macOS editions share action logic and have independent app identities
 
-Date: 2026-11-30. Status: accepted. Supersedes the proposal in [0007](0007-app-store-edition.md).
+Date: 2026-11-30. Status: accepted. Supersedes the proposal in [0007](0007-app-store-edition.md). What the store edition does
+was widened on 2026-12-27 by [0055](0055-the-store-edition-does-more.md).
 
 Right Here (direct download) keeps its terminal and shell integrations. Right Here for Finder (store distribution)
 has separate app and Finder extension targets, bundle identifiers and version numbers. Both can be installed.
@@ -51,7 +52,7 @@ cancelling the first panel opened the Excel panel in a different requested folde
 closed the workspace window. A PowerPoint request reached the same running process and presented
 its panel for the original folder. All three cancellations left both folders empty.
 The sender kept the host hidden. Visible window focus, real Finder context menus and iCloud provider
-behavior still need a desktop check (see [Manual checks](../development/MANUAL_CHECKS.md#13-store-edition-new-file)).
+behavior still need a desktop check (see [Manual checks](../development/MANUAL_CHECKS.md#13-the-app-store-edition)).
 
 On macOS 27.2.1 with TestFlight build 4, a Finder click on a Markdown test file cold-launched
 the app. The standalone Save panel showed the enclosing folder, but the workspace window covered

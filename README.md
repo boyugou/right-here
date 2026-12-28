@@ -24,17 +24,19 @@ Both editions require Apple silicon.
 | Choose | Best for | Requires |
 | --- | --- | --- |
 | [Right Here](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg) | Custom Finder menus, terminal commands, coding agents, Git worktrees, Shortcuts, CLI and MCP | macOS 15+ |
-| [Right Here for Finder](https://apps.apple.com/app/id6840927510) | Creating documents, previewing and copying paths, and opening selections in supported apps | macOS 15+ |
+| [Right Here for Finder](https://apps.apple.com/app/id6840927510) | Opening selections in your terminal, editor and other apps, asking an agent about files, copying paths and repository links, creating documents, and Shortcuts | macOS 15+ |
 
-You can install both on the same Mac. The App Store edition runs in the macOS sandbox. For custom shell commands, agent presets or the `rh` command, choose the direct download. [Compare the two editions](docs/decisions/0037-two-macos-editions.md).
+You can install both on the same Mac. The App Store edition runs in the macOS sandbox, which does not let an app type commands into a terminal. For agent presets, start options, WezTerm, kitty and Alacritty, Git worktrees, the action panel or the `rh` command, choose the direct download. [What each edition can do, and why](docs/decisions/0055-the-store-edition-does-more.md).
 
 ## Install
 
 ### Mac App Store
 
-1. Get [Right Here for Finder](https://apps.apple.com/app/id6840927510) and open it. Drop files into its window or click **Choose Files or Folders**.
-2. Pick a path format and press **Option-Command-C** to copy the selection. **Markdown Link** creates clickable links for local notes.
-3. To create files from Finder, click **Finder Extension Settings** and enable **Right Here for Finder**. Right-click a local folder, choose **New File**, then confirm the name and location. For iCloud Drive, choose the folder in the app and use **New File** in the toolbar.
+1. Get [Right Here for Finder](https://apps.apple.com/app/id6840927510) and open it.
+2. Click **Finder Extension Settings** and turn on **Right Here for Finder**. Right-click a file or folder in Finder to open it in your terminal or editor, copy its path, make a new file or ask an agent about it.
+3. To work in the window, select items in Finder and press **Shift-Command-J**. This also works in iCloud Drive, where Finder shows no menu. Dropping files on the window works too.
+4. Type what an agent should do with the items. Claude Code, Claude or Codex opens with your request filled in, and you send it there.
+5. Choose your default apps, add other apps and your own templates in **Right Here for Finder → Settings**.
 
 ### Direct download
 

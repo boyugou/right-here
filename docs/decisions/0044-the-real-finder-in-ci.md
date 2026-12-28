@@ -11,8 +11,11 @@ It keeps screenshots and the doctor's report. It fails when one of these does no
 when the doctor finds a fault with the extension or the panel. The `desktop` job of `ci.yml` runs it on macOS 15 and
 macOS 26, on each push to `next` and when somebody asks for it with the `desktop` input.
 
-It is the one place where the project moves a pointer. The script and its tool stop at once unless `GITHUB_ACTIONS` is `true` and
-`RUNNER_ENVIRONMENT` is `github-hosted`. It sends no Apple events: `open` shows the folder, and the place to click comes from the list
+`script/desktop_terminals.sh` ([0047](0047-terminals-tried-in-ci.md)) and `script/desktop_store.sh` ([0055](0055-the-store-edition-does-more.md)) do the same with other
+terminals and with the App Store edition, under the same rules.
+
+These are the only places where the project moves a pointer. The scripts and their tool stop at once unless `GITHUB_ACTIONS` is `true` and
+`RUNNER_ENVIRONMENT` is `github-hosted`. They send no Apple events: `open` shows the folder, and the place to click comes from the list
 of windows.
 
 ## Reason

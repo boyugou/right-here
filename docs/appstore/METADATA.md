@@ -11,27 +11,77 @@
 
 ## Description
 
-Drop files or a folder into Right Here for Finder, or choose them with the system picker. Open the selection in an installed editor, send a project folder to Terminal or a supported agent app, or copy paths in six formats, including Markdown links. See the exact text before copying it.
+Right-click in Finder and go on in the app you need. Open a folder in your terminal, files in your editor, or ask Claude or Codex about what you selected.
 
-Create a text, Markdown, Word, Excel or PowerPoint document from the window. Enable the Finder extension to work with items in local folders. Right-click a folder or one file, choose a template under New File, and confirm the name and location in the system Save sheet. For iCloud Drive, choose the folder in the app and use New File from the toolbar.
+FROM THE FINDER MENU
+• Open a folder in Terminal, Ghostty, iTerm, Warp or cmux
+• Open files and projects in Visual Studio Code, Cursor, Zed, Xcode, JetBrains apps and others, or in any app you add
+• Copy a path in nine forms: full, from home, from the git root, quoted for the shell, as a file URL, a Markdown link or an @ mention
+• Make a text, Markdown, Word, Excel or PowerPoint file, or a copy of your own template
+
+ASK AN AGENT ABOUT FILES
+Select files, choose Ask an Agent and type what you want. Claude Code, Claude or Codex opens in the right folder with your request and the names of the files filled in. You read it there and send it yourself.
+
+WITH THE KEYBOARD, IN ICLOUD DRIVE TOO
+Press Shift-Command-J in Finder to bring the selected items to the window. Finder shows no extension menus in iCloud Drive, and the key works there as well.
+
+LINKS TO YOUR REPOSITORY
+Copy the web link of a file at the commit you have checked out, or open its page on GitHub, GitLab and other hosts. You choose the folder of the repository once.
+
+SHORTCUTS
+Four actions for the Shortcuts app: Copy Path, Open in Terminal, Ask an Agent and Create New File.
+
+PRIVATE
+No account, no tracking and no network connections. Right Here works with the files you select, on your Mac.
+
+The agents and editors are apps of their own, which you install separately.
+
+## What's New in 1.1
+
+• Ask an agent about the selected files, from Finder or the window. Claude Code, Claude or Codex opens with your request filled in.
+• Press Shift-Command-J in Finder to bring the selected items to the window, in iCloud Drive too.
+• Your default terminal and editor have their own lines in the Finder menu, and many more apps are found. Add any other app in Settings.
+• Copy the web link of a file in a git repository, or open its page.
+• Copy a path from your home folder, from the git root, or as an @ mention.
+• New File makes copies of your own templates.
+• Use Right Here in the Shortcuts app.
+
+## Pictures
+
+`script/store_gallery.sh <folder>` makes the four cards (2880 x 1800) from the edition's own views with sample data. In the search results of the store the first ones
+are seen small, so each has one headline and one thing to look at.
+
+| Card | Shows |
+| --- | --- |
+| It starts with a right-click | The Finder menu on a folder, with Open With unfolded. Its lines are those the extension makes; Finder around it is drawn. |
+| Ask an agent about your files | The window with one file and a request typed |
+| The path in the form you need | Three files, and their paths from the git root |
+| Only the apps you use | The settings, in the dark appearance |
 
 ## Releases
 
 - Version 1.0 (build 6) released on December 21, 2026 for Apple silicon Macs running macOS 26 or later.
 - Version 1.0.1 (build 8) is available for macOS 15 or later on Apple silicon. The direct download has its own version number.
+- Version 1.1.0 (build 9) does what [decision 0055](../decisions/0055-the-store-edition-does-more.md) lists.
 
-## TestFlight checks
+## Checks
 
-Choose enough files to fill the window. Scroll to the last path, switch between File Name and Markdown Link, and copy. Paste into a text document and check the first and last items. Choose another file from the toolbar without scrolling back.
+`script/desktop_store.sh` uses the app in the real Finder on a CI machine with macOS 15 and 26: the menu, Ask an Agent, the key, a repository link before and after the app quit, a
+new file and the settings. In TestFlight, with the group that the app and its extension share under the real signature:
 
-Check the window with one folder and multiple files. Verify the copied text in each format. Try a project name with spaces. Check that a terminal receives a folder and each editor or agent opens the intended project. A CLI agent's URL handler and its desktop application can offer different behaviors.
-
-Try New File from a folder background and from one selected file, both with the app quit and with its window open. Confirm the suggested location, type a name, and save. Repeat and cancel. When one file is selected, the suggested location should be its enclosing folder.
-
-Choose a test folder in iCloud Drive from the app window. Make an Excel workbook there and verify it opens. Cancel a second Save sheet and confirm that the folder contains only the original files and the workbook.
+- Choose another default editor in the settings. The next Finder menu has it.
+- Hide an app and add one. Add a template, and make a file from it in the Finder menu.
+- Select items in iCloud Drive and press ⇧⌘J. Open them in an editor, and make a workbook beside them.
+- Ask Claude Code, Claude and Codex about two files. Each opens in the folder, with the request filled in and not sent.
+- Run each of the four actions in the Shortcuts app.
+- Choose enough files to fill the window. Scroll to the last path, switch between File Name and Markdown Link, and copy.
 
 ## Review notes
 
-The host uses user-selected read/write access for system open and save panels. The extension requests the App Sandbox. Both use Launch Services to open items and links. The store edition includes no CLI installer or Apple-event automation entitlement.
+The app uses user-selected read/write access for the system's open and save panels, and app-scoped bookmarks for the folders whose git repositories the person let it read. The app and its Finder extension share the settings through an app group. Both use Launch Services to open items and links. The app has no command-line tool, no Apple-event entitlement and no network code.
+
+Ask an Agent opens a documented link of an app that is installed (claude-cli, claude or codex). Nothing is sent: the other app shows the text, and the person sends it. Without such an app the field is not shown. Everything else works without other apps.
+
+To try it: turn on the Finder extension with the button at the bottom of the window, then right-click a folder. Or select files in Finder and press Shift-Command-J.
 
 Help → Privacy policy opens the store edition section of the public policy.

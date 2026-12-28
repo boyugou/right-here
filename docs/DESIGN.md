@@ -445,6 +445,11 @@ and variants, `disabled` to remove ids), and `rh config sync` copies `config.tom
    it must pass the same test, be Right Here, be the version that was offered, be newer than the running one and be no link. It takes the
    place of the app in one step, and the old app comes back when what is in place does not pass. One installation runs at a time. A build
    that no Developer ID signed installs nothing. See [0043](decisions/0043-updates-in-the-app.md).
+15. The App Store edition is in the App Sandbox and starts no program. A link of its own (`righthere-finder://`) can come from a web page: it shows a panel of macOS or puts the
+   cursor in a field, and carries no text for an agent and no file name. What an agent is asked goes into one value of a documented link, which the agent only fills in; a
+   character that cannot be seen and a name that would be read as another item are refused. A terminal is handed a folder that was looked at again. A repository is read
+   without git, from folders the person chose, and each size and offset in its files is checked before it is used. A template's id and extension are plain letters and
+   digits, so that no name leads out of the folder with the copies. See [0055](decisions/0055-the-store-edition-does-more.md).
 
 An independent review and a cold-start usability test shaped several of these; see
 [0008](decisions/0008-independent-review.md). The Mac App Store question is in [0007](decisions/0007-app-store-edition.md).
@@ -466,9 +471,9 @@ An independent review and a cold-start usability test shaped several of these; s
 
 Direct first: a notarized, stapled DMG with the app (extension and `rh` inside), a Homebrew cask that
 installs the app and links `rh`, and a formula for the CLI alone (Swift build), with `rh setup` doing
-the per-user setup. An App Store build would be a menu-only app (sandboxed, no agent launching beyond
-user-installed scripts); App Store guideline 2.4.5 and the sandboxed-CLI problems rule out the full
-product there. The identifiers derive from `AppIdentity` in one place.
+the per-user setup. The identifiers derive from `AppIdentity` in one place. The App Store has an edition of
+its own, Right Here for Finder, which does what the sandbox allows ([0037](decisions/0037-two-macos-editions.md),
+[0055](decisions/0055-the-store-edition-does-more.md)).
 
 ## 12. Risks
 

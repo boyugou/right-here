@@ -609,7 +609,11 @@ Tests build the menu from what the extension is told; whether Finder tells it th
    - No Right Here menu is offered: there is nothing of this Mac to act on. (A share mounted under `/Volumes` is a folder of this Mac,
      and gets the menu.)
 
-## 13. Store edition New File
+## 13. The App Store edition
+
+`script/desktop_store.sh` tries the edition in the real Finder on a CI machine (section 15). It signs the app without a team, so what depends on one is for a person.
+
+### New File
 
 Use the TestFlight app and its Finder extension. Prepare two empty local test folders and a separate
 test folder in iCloud Drive. Use disposable documents throughout.
@@ -626,6 +630,18 @@ test folder in iCloud Drive. Use disposable documents throughout.
    clicked in Finder, which window came forward, and the folder and name the panel displayed.
 5. Use Choose Files or Folders in the app to select the iCloud test folder. Start a new workbook
    from the app's toolbar. Save it and check the file in iCloud Drive.
+
+### Version 1.1 (ADR 0055)
+
+1. Install 1.1 over 1.0.1. The Finder menu still works, and macOS asks for nothing.
+2. In the app's settings choose another terminal and editor, add an app and a template, and switch an app off. Right-click a file: the menu shows the choices at once
+   or after half a minute. This is the shared folder of the app and its extension, which needs the signature of a team.
+3. Right-click a file and choose Ask an Agent…. The window comes forward with the file and the cursor in the field. Type a request and press Return.
+   The agent's app opens with the request and the name of the file, and nothing is sent.
+4. Copy a repository link for a file in a cloned repository. macOS's panel asks for the repository's folder once. Paste the link in a browser. Quit the app, open it and
+   copy a link again: nothing is asked.
+5. Select files in iCloud Drive and press ⇧⌘J. The window has them.
+6. In Shortcuts, try each of the four actions with a file from Finder. Copy Path copies the path of that file and not of a copy.
 
 ## 14. An update of the installed app
 
@@ -652,7 +668,8 @@ What only the installed app shows:
 
 `script/desktop_check.sh` installs the app on a machine that GitHub hosts and throws away, presses Set Up, chooses from the menu of the real Finder, uses the
 action panel, and keeps the pictures. It refuses to run on any other Mac (ADR 0044). CI does this on each push to `next`. Start it yourself for the app
-of another branch, or for a published version. Then `script/desktop_terminals.sh` runs too, which starts agents in iTerm2, Ghostty and Alacritty (ADR 0047):
+of another branch, or for a published version. Then `script/desktop_terminals.sh` runs too, which starts agents in iTerm2, Ghostty and Alacritty (ADR 0047),
+and `script/desktop_store.sh`, which tries the App Store edition (ADR 0055). `-f only=check`, `terminals` or `store` runs one of the three:
 
 ```sh
 gh workflow run ci.yml --ref <branch> -f desktop=built

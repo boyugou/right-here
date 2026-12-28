@@ -110,6 +110,8 @@ does for the working tree: a file committed once stays in every clone even after
 The store edition uses the RightHereStore Xcode scheme and its own StoreFinderExtension.
 Increment STORE_BUILD_NUMBER in project.yml for each upload. STORE_MARKETING_VERSION is independent of the direct release.
 Run `./script/archive_mas.sh --check` to build and verify an ad hoc signed pair.
+Look at its window with `./script/preview_store.sh <picture.png> [language] [--dark] [--minimum] [--show <state>]`, which draws it offscreen from sample data, and try it
+in the real Finder with `gh workflow run ci.yml --ref <branch> -f desktop=built -f only=store`. `./script/store_gallery.sh <folder>` makes the pictures of its App Store page.
 
 For distribution, supply MAS_APP_SIGN_IDENTITY, MAS_INSTALLER_SIGN_IDENTITY, MAS_APP_PROVISIONING_PROFILE and
 MAS_EXT_PROVISIONING_PROFILE in the release shell. Use a Mac App Store profile for each store identifier.
