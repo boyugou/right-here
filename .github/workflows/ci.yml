@@ -7,6 +7,9 @@ on:
       desktop:
         description: "Only the check in the real Finder: 'built' for the app of this commit, the number of an earlier run for the app of that one, or a published version such as 1.5.0"
         default: ""
+      only:
+        description: "With 'desktop': only this one of its checks: check, terminals, or store for the App Store edition"
+        default: ""
       mutations:
         description: "Only the mutation check, for the files that differ from this commit or branch, such as origin/main"
         default: ""
@@ -136,7 +139,7 @@ jobs:
             jq -e '.steps[0].text | endswith("/probe.txt")'
 
   # Installs the app on the machine, right-clicks in its Finder, runs actions from the panel and keeps the pictures (script/desktop_check.sh). When somebody
-  # asks for it, also the other terminals, which it downloads (script/desktop_terminals.sh).
+  # asks for it, also the other terminals, which it downloads (script/desktop_terminals.sh), and the App Store edition (script/desktop_store.sh).
   desktop:
     needs: app
     # Not always(): such a job cannot be cancelled, and the next push waits for it.
@@ -146,7 +149,8 @@ jobs:
       max-parallel: 2
       matrix:
         runner: [macos-15, macos-26]
-        check: ${{ fromJSON(inputs.desktop && '["check", "terminals"]' || '["check"]') }}
+        # A published version is the direct edition.
+        check: ${{ fromJSON(inputs.only && format('["{0}"]', inputs.only) || contains(inputs.desktop, '.') && '["check", "terminals"]' || inputs.desktop && '["check", "terminals", "store"]' || '["check"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     steps:
@@ -167,6 +171,7 @@ jobs:
           cd "$RUNNER_TEMP/app"
           if [[ "$SOURCE" != *.* ]]; then
             ditto -x -k direct.zip .
+            ditto -x -k store.zip .
           else
             [[ "$SOURCE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "error: not a version: $SOURCE" >&2; exit 1; }
             curl -fsSL -o app.dmg "https://github.com/$GITHUB_REPOSITORY/releases/download/v$SOURCE/Right-Here-$SOURCE.dmg"
@@ -176,7 +181,9 @@ jobs:
             hdiutil detach image
           fi
           cd "$GITHUB_WORKSPACE"
-          "./script/desktop_$CHECK.sh" "$RUNNER_TEMP/app/Right Here.app" "$RUNNER_TEMP/pictures"
+          name="Right Here.app"
+          if [[ "$CHECK" == store ]]; then name="Right Here for Finder.app"; fi
+          "./script/desktop_$CHECK.sh" "$RUNNER_TEMP/app/$name" "$RUNNER_TEMP/pictures"
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

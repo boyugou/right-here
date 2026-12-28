@@ -1,5 +1,5 @@
-# What the checks on the desktop of a CI machine share. Sourced by script/desktop_check.sh and script/desktop_terminals.sh, with the app and the folder for the
-# pictures as the arguments. It moves the pointer and takes over the desktop, so it refuses to run anywhere but on a machine that GitHub hosts.
+# What the checks on the desktop of a CI machine share. Sourced by script/desktop_check.sh, desktop_terminals.sh and desktop_store.sh, with the app and the
+# folder for the pictures as the arguments. It moves the pointer and takes over the desktop, so it refuses to run anywhere but on a machine that GitHub hosts.
 
 if [[ "${GITHUB_ACTIONS:-}" != true || "${RUNNER_ENVIRONMENT:-}" != github-hosted ]]; then
   echo "$(basename "$0"): only on a machine that GitHub hosts. It would take over this Mac's desktop." >&2

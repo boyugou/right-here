@@ -1,4 +1,4 @@
-// Finds a window, moves the pointer, clicks and presses keys on the desktop of a CI machine. Used by script/desktop_check.sh only.
+// Finds a window, moves the pointer, clicks and presses keys on the desktop of a CI machine. Used by the script/desktop_*.sh checks only.
 //
 //   pointer window <app name>                prints "x y width height" of its frontmost window
 //   pointer windows <app name>               prints how many ordinary windows it has on the screen
