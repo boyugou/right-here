@@ -18,8 +18,11 @@ let show = arguments.firstIndex(of: "--show").map { arguments[$0 + 1] } ?? "file
 struct SampleFacts: SystemFacts {
     static let home = URL(filePath: "/Users/you", directoryHint: .isDirectory)
     /// Where the sample settings are. The list of folders shows it as the home folder, since only a folder that is there can be on it.
-    static let support = FileManager.default.temporaryDirectory.appending(path: "preview-store-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
-        .resolvingSymlinksInPath()
+    static let support: URL = {
+        // As a bookmark of it says it: under `/private`.
+        let temporary = realpath(NSTemporaryDirectory(), nil).map { path in defer { free(path) }; return String(cString: path) } ?? NSTemporaryDirectory()
+        return URL(filePath: temporary, directoryHint: .isDirectory).appending(path: "preview-store-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
+    }()
     static let project = home.appending(path: "Projects/Field Guide", directoryHint: .isDirectory)
     /// Of the apps on this Mac the pictures show only these, so that they look the same wherever they are drawn.
     private static let apps = ["com.apple.Terminal", "com.mitchellh.ghostty", "com.apple.dt.Xcode", "com.jetbrains.pycharm", "com.microsoft.VSCode", "com.apple.TextEdit"]
@@ -120,7 +123,7 @@ func write(_ picture: NSBitmapImageRep, to path: String) throws {
 @MainActor
 func drawFinder(_ model: StoreModel, to path: String) throws {
     model.select([SampleFacts.project], holding: [])
-    let lines = StoreMenu.lines(for: model.urls, settings: model.settings, destinations: model.shownDestinations, productName: StoreApp.displayName, localizer: model.l10n)
+    let lines = StoreMenu.lines(for: model.urls, settings: model.settings, destinations: model.shownDestinations, productName: nil, localizer: model.l10n)
     let renderer = ImageRenderer(content: FinderPicture(lines: lines).environment(\.colorScheme, flag("--dark") ? .dark : .light))
     renderer.scale = scale
     guard let image = renderer.cgImage else { throw CocoaError(.fileWriteUnknown) }

@@ -55,7 +55,8 @@ struct StoreSettingsView: View {
                 ForEach(model.folders, id: \.self) { folder in
                     HStack(spacing: WindowSpacing.related) {
                         Image(nsImage: NSWorkspace.shared.icon(for: .folder)).resizable().frame(width: WindowSpacing.panel, height: WindowSpacing.panel).accessibilityHidden(true)
-                        Text(verbatim: PathDisplay.abbreviatingHome(folder.path, home: model.around.facts.homeDirectory.path)).lineLimit(1).truncationMode(.middle)
+                        Text(verbatim: folder.lastPathComponent).lineLimit(1).truncationMode(.middle).layoutPriority(1)
+                        Text(verbatim: PathDisplay.abbreviatingHome(folder.path, home: model.around.facts.homeDirectory.path)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                         Spacer(minLength: WindowSpacing.none)
                         RemoveButton(name: folder.lastPathComponent, localizer: l10n) { model.forget(folder) }
                     }

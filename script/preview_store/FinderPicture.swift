@@ -8,7 +8,8 @@ import SwiftUI
 struct FinderPicture: View {
     static let size = CGSize(width: 645, height: 446)
     private static let rowHeight: CGFloat = 24
-    private static let below: CGFloat = 44
+    private static let below: CGFloat = 33
+    private static let separatorHeight: CGFloat = 11
     private static let names = ["Archive", "Field Guide", "Letters", "Recordings", "Website"]
 
     let lines: [StoreMenu.Line]
@@ -31,6 +32,9 @@ struct FinderPicture: View {
                 separator
                 row(nil, "Quick Actions", opens: true)
                 ForEach(lines.indices, id: \.self) { index in line(lines[index], isLit: index == opened) }
+                separator
+                // The service of the app, which macOS puts below the lines of the extension.
+                row(nil, StoreApp.displayName + "…", opens: false)
             }
             .padding(.leading, 132)
             .padding(.bottom, Self.below)
@@ -38,7 +42,7 @@ struct FinderPicture: View {
                 menu { ForEach(children.indices, id: \.self) { index in line(children[index], isLit: false) } }
                     .padding(.leading, 132 + 224)
                     // Its first line stands beside the line that opened it.
-                    .padding(.bottom, Self.below + CGFloat(lines.count - opened - children.count) * Self.rowHeight)
+                    .padding(.bottom, Self.below + Self.rowHeight + Self.separatorHeight + CGFloat(lines.count - opened - children.count) * Self.rowHeight)
             }
         }
         .frame(width: Self.size.width, height: Self.size.height, alignment: .bottomLeading)
@@ -106,7 +110,7 @@ struct FinderPicture: View {
     }
 
     private var separator: some View {
-        Rectangle().fill(Color.primary.opacity(0.13)).frame(height: 1).padding(.horizontal, 11).padding(.vertical, 5)
+        Rectangle().fill(Color.primary.opacity(0.13)).frame(height: 1).padding(.horizontal, 11).frame(height: Self.separatorHeight)
     }
 
     private var tags: some View {

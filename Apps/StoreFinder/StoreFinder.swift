@@ -122,29 +122,29 @@ final class StoreFinder: FIFinderSync {
             guard urls.count == 1, let item = urls.first else { return NSSound.beep() }
             let folder = entry.kind == .container ? item : StoreNewFileRequest.directory(near: item)
             guard let link = StoreNewFileRequest(templateID: template, directory: folder).flatMap({ StoreRequest.newFile($0).url }) else { return NSSound.beep() }
-            openApp(link)
+            Self.openApp(link)
         case .open(let app):
             guard let app = Self.installed.withLock({ $0.destinations.first { $0.id == app } }) else { return NSSound.beep() }
             Task { @MainActor in
                 let folders = StoreFolders(library: .shared)
                 await Task.detached { folders.adopt() }.value
-                do { try await app.open(urls, with: folders) } catch is StoreFolders.Closed { handOver(.open(app.id), urls) } catch { NSSound.beep() }
+                do { try await app.open(urls, with: folders) } catch is StoreFolders.Closed { Self.handOver(.open(app.id), urls) } catch { NSSound.beep() }
             }
-        case .ask: handOver(.ask, urls)
-        case .window: handOver(.window, urls)
+        case .ask: Self.handOver(.ask, urls)
+        case .window: Self.handOver(.window, urls)
         }
     }
 
     /// Leaves the items and what to do with them for the app, and opens it. The app can show macOS's panel, which an extension cannot.
-    private func handOver(_ purpose: StoreHandover.Purpose, _ urls: [URL]) {
+    private static func handOver(_ purpose: StoreHandover.Purpose, _ urls: [URL]) {
         let handover = StoreHandover(purpose, urls)
         do { try StoreLibrary.shared.leave(handover) } catch { return NSSound.beep() }
         StoreRequest.handover(handover.id).url.map(openApp)
     }
 
-    private func openApp(_ link: URL) {
+    private static func openApp(_ link: URL) {
         Task { @MainActor in
-            do { _ = try await NSWorkspace.shared.open([link], withApplicationAt: Self.host, configuration: .init()) } catch { NSSound.beep() }
+            do { _ = try await NSWorkspace.shared.open([link], withApplicationAt: host, configuration: .init()) } catch { NSSound.beep() }
         }
     }
 }
