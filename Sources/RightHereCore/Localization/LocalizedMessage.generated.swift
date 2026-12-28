@@ -1289,16 +1289,36 @@ extension LocalizedMessage {
     public static func setupServicesConfigUnusable(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.setupServicesConfigUnusable, [argument1, argument2]) }
     /// they are made from the config, which cannot be used (see the config file above); the ones that are there were left as they are
     public static var setupServicesSkipped: LocalizedMessage { LocalizedMessage(.setupServicesSkipped) }
+    /// The agent opens with your request filled in, and you send it there.
+    public static var storeAskNote: LocalizedMessage { LocalizedMessage(.storeAskNote) }
     /// Choose Files or Folders…
     public static var storeChooseItems: LocalizedMessage { LocalizedMessage(.storeChooseItems) }
     /// Drop files or folders here
     public static var storeDropItems: LocalizedMessage { LocalizedMessage(.storeDropItems) }
+    /// Right Here reads the git repositories in these folders to make links.
+    public static var storeFoldersCaption: LocalizedMessage { LocalizedMessage(.storeFoldersCaption) }
+    /// Repository Access
+    public static var storeFoldersTitle: LocalizedMessage { LocalizedMessage(.storeFoldersTitle) }
     /// Choose files or a folder to open, or copy their paths.
     public static var storeIntro: LocalizedMessage { LocalizedMessage(.storeIntro) }
+    /// %1$@ couldn’t be opened.
+    public static func storeNotOpened(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeNotOpened, [argument1]) }
+    /// The git repository is in “%1$@”. Choose that folder.
+    public static func storeOtherFolder(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeOtherFolder, [argument1]) }
     /// Privacy policy
     public static var storePrivacyPolicy: LocalizedMessage { LocalizedMessage(.storePrivacyPolicy) }
+    /// Choose “%1$@” so that Right Here can read its git repository.
+    public static func storeRepositoryAccess(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeRepositoryAccess, [argument1]) }
+    /// This request is too long for %1$@. It takes at most %2$@ characters.
+    public static func storeRequestTooLong(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.storeRequestTooLong, [argument1, argument2]) }
     /// Selection
     public static var storeSelection: LocalizedMessage { LocalizedMessage(.storeSelection) }
+    /// Press %1$@ in Finder to bring the selected items here. This also works in iCloud Drive.
+    public static func storeServiceHint(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeServiceHint, [argument1]) }
+    /// %1$@ can’t be a template. Choose a file that has a name extension and is no larger than %2$@.
+    public static func storeTemplateRefused(_ argument1: String, _ argument2: String) -> LocalizedMessage { LocalizedMessage(.storeTemplateRefused, [argument1, argument2]) }
+    /// Add a file you already have, and New File makes copies of it.
+    public static var storeTemplatesCaption: LocalizedMessage { LocalizedMessage(.storeTemplatesCaption) }
     /// Excel Workbook
     public static var templateExcel: LocalizedMessage { LocalizedMessage(.templateExcel) }
     /// Markdown Document

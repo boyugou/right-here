@@ -159,19 +159,10 @@ public enum RepositoryReader {
         // decomposed, and git that does not precompose (`core.precomposeunicode=false`) would miss the settings of a branch with an accent in its name.
         // Swift compares the names as Unicode does.
         let listed = try await git(["config", "--list", "-z"], in: root, runner: runner)
-        let settings = listed.status == 0 ? ConfigList(listed.standardOutput) : ConfigList("")
-        var preferred: [String] = []
-        if let branch {
-            preferred += [settings.last("branch", branch, "remote"), settings.last("branch", branch, "pushremote")].compactMap { $0 }
-        }
-        if let pushDefault = settings.last("remote", nil, "pushdefault") { preferred.append(pushDefault) }
+        let settings = GitSettings(listed: listed.status == 0 ? listed.standardOutput : "")
         let names = (try await git(["remote"], in: root, runner: runner)).standardOutput
-            .split(separator: "\n").map(String.init).filter(isPlainRemoteName)
-        var candidates: [String] = []
-        for name in preferred + (names.contains("origin") ? ["origin"] : []) + (names.count == 1 ? names : [])
-        where names.contains(name) && !candidates.contains(name) {
-            candidates.append(name)
-        }
+            .split(separator: "\n").map(String.init).filter(GitSettings.isPlainRemoteName)
+        let candidates = settings.remotes(for: branch, among: names)
         // The first that has the commit: the upstream is where the branch goes, a fork where it was pushed.
         var chosen = candidates.first
         var pushed = false
@@ -198,41 +189,8 @@ public enum RepositoryReader {
                 pushesElsewhere = !pushURLs.isEmpty && !pushURLs.contains { RepositoryLink.sameRepository($0, url) }
             }
         }
-        // What git does with a name whose case differs from the commit's: with `core.ignorecase` it is the same file (a disk that ignores case).
-        let ignoresCase = ["true", "yes", "on", "1"].contains(settings.last("core", nil, "ignorecase")?.lowercased() ?? "")
         return (RepositoryState(root: root, remoteName: chosen, remoteNames: names, remoteURL: url, commit: commit, isPushed: pushed, pushesElsewhere: pushesElsewhere),
-                ignoresCase)
-    }
-
-    /// What `git config --list -z` says: each entry is the key, a line feed and the value (a key alone has no value). git gives the section and the
-    /// variable in lower case and a subsection, such as a branch's name, as it is written.
-    private struct ConfigList {
-        let entries: [(key: Substring, value: Substring?)]
-
-        init(_ text: String) {
-            entries = text.split(separator: "\u{0}").map { entry in
-                guard let newline = entry.firstIndex(of: "\n") else { return (entry, nil) }
-                return (entry[..<newline], entry[entry.index(after: newline)...])
-            }
-        }
-
-        /// The value the last entry of `section.subsection.name` gives (the one git uses); `nil` subsection is a key with none.
-        func last(_ section: String, _ subsection: String?, _ name: String) -> String? {
-            for entry in entries.reversed() {
-                guard let firstDot = entry.key.firstIndex(of: "."), let lastDot = entry.key.lastIndex(of: "."),
-                      entry.key[..<firstDot] == section, entry.key[entry.key.index(after: lastDot)...] == name else { continue }
-                let middle: Substring? = firstDot == lastDot ? nil : entry.key[entry.key.index(after: firstDot)..<lastDot]
-                guard middle.map(String.init) == subsection, let value = entry.value, !value.isEmpty else { continue }
-                return String(value)
-            }
-            return nil
-        }
-    }
-
-    /// A remote name that `--remotes=` reads as itself (no glob characters) and that no command reads as an option.
-    private static func isPlainRemoteName(_ name: String) -> Bool {
-        !name.isEmpty && !name.hasPrefix("-")
-            && name.unicodeScalars.allSatisfy { CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-/").contains($0) }
+                settings.ignoresCase)
     }
 
     private static func git(_ arguments: [String], in directory: URL, runner: any ProcessRunner) async throws -> ProcessResult {

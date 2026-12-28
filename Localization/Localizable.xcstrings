@@ -119774,6 +119774,192 @@
         }
       }
     },
+    "store.askNote": {
+      "comment": "Store edition, below the field where a person types what an AI agent should do with the selected items. Nothing is sent by this app.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُفتح الوكيل وطلبك مكتوب فيه، وترسله أنت من هناك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এজেন্টটি আপনার অনুরোধ লেখা অবস্থায় খোলে; সেখানেই আপনি সেটি পাঠান।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent öffnet sich, und deine Anfrage ist schon eingetragen. Du sendest sie dort ab."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο πράκτορας ανοίγει με το αίτημά σας συμπληρωμένο, και εσείς το στέλνετε εκεί."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent opens with your request filled in, and you send it there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El agente se abre con tu petición ya escrita, y la envías allí."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عامل باز می‌شود و درخواست شما در آن نوشته شده است؛ ارسال آن با شماست."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent s’ouvre avec votre demande déjà saisie, et c’est là que vous l’envoyez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסוכן נפתח כשהבקשה שלך כבר כתובה בו, ושם שולחים אותה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एजेंट खुलता है और आपका अनुरोध उसमें पहले से लिखा होता है। उसे आप वहीं भेजते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agen terbuka dengan permintaan Anda sudah terisi, dan Anda mengirimkannya di sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agente si apre con la tua richiesta già inserita, e la invii da lì."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依頼が入力された状態でエージェントが開きます。送信はそこで行ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트가 요청이 채워진 상태로 열리며, 거기에서 요청을 보내면 됩니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एजंट उघडतो तेव्हा तुमची विनंती त्यात आधीच लिहिलेली असते. ती तुम्ही तिथे पाठवता."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejen dibuka dengan permintaan anda sudah diisi, dan anda menghantarnya di sana."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De agent opent met je verzoek al ingevuld. Daar verstuur je het."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent otworzy się z wpisaną prośbą, a Ty wyślesz ją tam samodzielnie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O agente abre com o seu pedido já preenchido, e você o envia por lá."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agentul se deschide cu solicitarea dvs. deja completată, iar acolo o trimiteți."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент откроется с уже заполненным запросом, и отправить его нужно будет там."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "முகவர் திறக்கும்போது உங்கள் கோரிக்கை அதில் ஏற்கெனவே எழுதப்பட்டிருக்கும். அதை அங்கே நீங்கள் அனுப்பவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఏజెంట్ మీ అభ్యర్థనతో తెరవబడుతుంది, అక్కడ మీరు దానిని పంపుతారు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เอเจนต์จะเปิดขึ้นพร้อมคำขอที่กรอกไว้ให้แล้ว และคุณส่งคำขอจากที่นั่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan, isteğiniz doldurulmuş olarak açılır ve isteği orada siz gönderirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент відкриється з вашим заповненим запитом, і ви надішлете його там."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایجنٹ آپ کی درخواست پہلے سے بھری ہوئی حالت میں کھلتا ہے، اور آپ اسے وہیں بھیجتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tác tử mở ra với yêu cầu của bạn đã được điền sẵn, và bạn gửi yêu cầu ở đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体打开时会填好你的要求，由你在那里发送。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代理程式開啟時會填好你的要求，由你在那裡送出。"
+          }
+        }
+      }
+    },
     "store.chooseItems": {
       "comment": "Button that opens the system item picker.",
       "extractionState": "manual",
@@ -120146,6 +120332,378 @@
         }
       }
     },
+    "store.foldersCaption": {
+      "comment": "Store edition, settings: below the heading store.foldersTitle.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقرأ Right Here مستودعات git الموجودة في هذه المجلدات لإنشاء الروابط."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here এই ফোল্ডারগুলোর git রিপোজিটরি পড়ে লিংক তৈরি করে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here liest die Git-Repositorys in diesen Ordnern, um Links zu erstellen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Right Here διαβάζει τα αποθετήρια git σε αυτούς τους φακέλους για να δημιουργεί συνδέσμους."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here reads the git repositories in these folders to make links."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here lee los repositorios de git de estas carpetas para crear enlaces."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Right Here مخزن‌های git این پوشه‌ها را برای ساختن پیوند می‌خواند."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here lit les dépôts git de ces dossiers pour créer des liens."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Right Here קוראת את מאגרי ה-git שבתיקיות האלה כדי ליצור קישורים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here इन फ़ोल्डरों की git रिपॉज़िटरी पढ़ता है, ताकि लिंक बनाए जा सकें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here membaca repositori git di folder-folder ini untuk membuat tautan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here legge i repository git in queste cartelle per creare i link."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here は、これらのフォルダ内のgitリポジトリを読み取り、リンクを作成します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here는 링크를 만들기 위해 이 폴더들 안의 git 저장소를 읽습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here लिंक तयार करण्यासाठी या फोल्डरमधील git रेपॉझिटरी वाचते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here membaca repositori git dalam folder ini untuk membuat pautan."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here leest de git-repositories in deze mappen om links te maken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here odczytuje repozytoria git w tych folderach, aby tworzyć łącza."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Right Here lê os repositórios git nestas pastas para criar links."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here citește depozitele git din aceste dosare pentru a crea linkuri."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here читает репозитории git в этих папках, чтобы создавать ссылки."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இணைப்புகளை உருவாக்க, இந்தக் கோப்புறைகளில் உள்ள git repositories ஐ Right Here படிக்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "లింక్‌లు తయారు చేయడానికి Right Here ఈ ఫోల్డర్‌లలోని git రిపోజిటరీలను చదువుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here อ่านรีโพซิทอรี git ในโฟลเดอร์เหล่านี้เพื่อสร้างลิงก์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here, bağlantı oluşturmak için bu klasörlerdeki git depolarını okur."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here читає git-репозиторії в цих папках, щоб створювати посилання."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Right Here لنک بنانے کے لیے ان فولڈرز میں git ریپازٹریز پڑھتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here đọc kho git trong các thư mục này để tạo liên kết."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here 会读取这些文件夹中的 git 仓库，以生成链接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here 會讀取這些檔案夾中的 git 儲存庫，以產生連結。"
+          }
+        }
+      }
+    },
+    "store.foldersTitle": {
+      "comment": "Store edition, settings: heading of the list of folders whose git repositories the app may read.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصول إلى المستودعات"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রিপোজিটরি অ্যাক্সেস"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repository-Zugriff"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πρόσβαση σε αποθετήρια"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repository Access"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso a repositorios"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دسترسی به مخزن‌ها"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès aux dépôts"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גישה למאגרים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिपॉज़िटरी तक पहुँच"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses Repositori"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso ai repository"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リポジトリへのアクセス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장소 접근"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रेपॉझिटरी प्रवेश"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akses Repositori"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toegang tot repositories"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostęp do repozytoriów"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acesso aos Repositórios"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acces la depozite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ к репозиториям"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repository அணுகல்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రిపోజిటరీ యాక్సెస్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การเข้าถึงรีโพซิทอรี"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depo Erişimi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ до репозиторіїв"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریپازٹری تک رسائی"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Truy cập kho git"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仓库访问"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存庫存取權限"
+          }
+        }
+      }
+    },
     "store.intro": {
       "comment": "What the store window lets you do with selected items.",
       "extractionState": "manual",
@@ -120328,6 +120886,378 @@
           "stringUnit": {
             "state": "translated",
             "value": "選擇檔案或檔案夾，即可打開或拷貝路徑。"
+          }
+        }
+      }
+    },
+    "store.notOpened": {
+      "comment": "Store edition: the name of an app that did not open.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر فتح %1$@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ খোলা যায়নি।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ konnte nicht geöffnet werden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το %1$@ δεν μπόρεσε να ανοίξει."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ couldn’t be opened."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo abrir %1$@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%1$@ باز نشد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ n’a pas pu être ouvert."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לפתוח את %1$@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ नहीं खुल सका।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tidak dapat dibuka."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire %1$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@を開けませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 앱을 열 수 없습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ उघडता आले नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tidak dapat dibuka."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kon niet worden geopend."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się otworzyć %1$@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível abrir %1$@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nu s-a putut deschide."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось открыть «%1$@»."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ஐத் திறக்க முடியவில்லை."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ను తెరవడం సాధ్యం కాలేదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด %1$@ ไม่ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ açılamadı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося відкрити %1$@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%1$@ نہیں کھل سکا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ không mở được."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开“%1$@”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 無法開啟。"
+          }
+        }
+      }
+    },
+    "store.otherFolder": {
+      "comment": "Store edition: the person chose another folder than the one that was asked for. %1$@ is the folder's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقع مستودع git في «%1$@». اختر هذا المجلد."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git রিপোজিটরিটি আছে “%1$@”-এ। ওই ফোল্ডারটি বেছে নিন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Git-Repository liegt in „%1$@“. Wähle diesen Ordner aus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το αποθετήριο git βρίσκεται στο «%1$@». Επιλέξτε αυτόν τον φάκελο."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The git repository is in “%1$@”. Choose that folder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El repositorio de git está en «%1$@». Elige esa carpeta."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مخزن git در «%1$@» است. آن پوشه را انتخاب کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dépôt git se trouve dans « %1$@ ». Choisissez ce dossier."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מאגר ה-git נמצא בתיקיה ״%1$@״. יש לבחור בתיקיה הזו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git रिपॉज़िटरी “%1$@” में है। वह फ़ोल्डर चुनें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repositori git berada di “%1$@”. Pilih folder tersebut."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il repository git si trova in “%1$@”. Scegli quella cartella."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gitリポジトリは「%1$@」にあります。そのフォルダを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git 저장소는 “%1$@” 폴더에 있습니다. 그 폴더를 선택하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git रेपॉझिटरी “%1$@” मध्ये आहे. तो फोल्डर निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repositori git berada dalam “%1$@”. Pilih folder itu."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De git-repository staat in „%1$@”. Kies die map."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repozytorium git znajduje się w „%1$@”. Wybierz ten folder."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O repositório git está em “%1$@”. Escolha essa pasta."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depozitul git se află în „%1$@”. Alegeți acest dosar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Репозиторий git находится в «%1$@». Выберите эту папку."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git repository “%1$@” இல் உள்ளது. அந்தக் கோப்புறையைத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git రిపోజిటరీ “%1$@”లో ఉంది. ఆ ఫోల్డర్‌ను ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รีโพซิทอรี git อยู่ใน “%1$@” โปรดเลือกโฟลเดอร์นั้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git deposu “%1$@” içinde. Bu klasörü seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git-репозиторій розташований у «%1$@». Виберіть цю папку."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏git ریپازٹری “%1$@” میں ہے۔ وہ فولڈر منتخب کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kho git nằm trong “%1$@”. Hãy chọn thư mục đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git 仓库位于“%1$@”中，请选择该文件夹。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git 儲存庫位於「%1$@」。請選擇該檔案夾。"
           }
         }
       }
@@ -120518,6 +121448,378 @@
         }
       }
     },
+    "store.repositoryAccess": {
+      "comment": "Store edition, above the list of folders in macOS's own panel: the sandbox lets the app read a folder only after the person chose it. %1$@ is the folder's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر «%1$@» حتى يتمكن Right Here من قراءة مستودع git الخاص به."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here যেন “%1$@”-এর git রিপোজিটরি পড়তে পারে, তার জন্য এই ফোল্ডারটি বেছে নিন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle „%1$@“, damit Right Here dessen Git-Repository lesen kann."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιλέξτε «%1$@» ώστε το Right Here να μπορεί να διαβάζει το αποθετήριο git του."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “%1$@” so that Right Here can read its git repository."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige «%1$@» para que Right Here pueda leer su repositorio de git."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏«%1$@» را انتخاب کنید تا Right Here بتواند مخزن git آن را بخواند."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez « %1$@ » pour que Right Here puisse lire son dépôt git."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור ״%1$@״ כדי ש-Right Here תוכל לקרוא את מאגר ה-git שבתוכה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” चुनें, ताकि Right Here इसकी git रिपॉज़िटरी पढ़ सके।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih “%1$@” agar Right Here dapat membaca repositori git-nya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli “%1$@” così Right Here può leggere il suo repository git."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here が git リポジトリを読み取れるように、「%1$@」を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git 저장소를 Right Here가 읽을 수 있도록 “%1$@” 폴더를 선택하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here ला git रेपॉझिटरी वाचता यावी म्हणून “%1$@” निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih “%1$@” supaya Right Here boleh membaca repositori git-nya."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies „%1$@” zodat Right Here de git-repository ervan kan lezen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz „%1$@”, aby aplikacja Right Here mogła odczytać jego repozytorium git."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha “%1$@” para que o Right Here possa ler o repositório git dela."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alegeți „%1$@” pentru ca Right Here să poată citi depozitul său git."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите «%1$@», чтобы приложение могло читать его репозиторий git."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "git repository ஐ Right Here படிக்க முடியும் வகையில் “%1$@” ஐத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here దాని git రిపోజిటరీని చదవగలిగేలా “%1$@”ని ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือก “%1$@” เพื่อให้ Right Here อ่านรีโพซิทอรี git ของโฟลเดอร์นั้นได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right Here’ın git deposunu okuyabilmesi için “%1$@” klasörünü seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть «%1$@», щоб Right Here могла читати його git-репозиторій."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Right Here کو git ریپازٹری پڑھنے کے لیے “%1$@” منتخب کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn “%1$@” để Right Here có thể đọc kho git của thư mục đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择“%1$@”，以便 Right Here 读取其中的 git 仓库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請選擇「%1$@」，讓 Right Here 能讀取其中的 git 儲存庫。"
+          }
+        }
+      }
+    },
+    "store.requestTooLong": {
+      "comment": "Store edition: why a request was not handed to an AI agent. %1$@ is the agent's name, %2$@ a number.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الطلب أطول مما يقبله %1$@. الحد الأقصى هو %2$@ حرفاً."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@-এর জন্য এই অনুরোধটি বেশি লম্বা। এতে সর্বোচ্চ %2$@টি অক্ষর থাকতে পারে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Anfrage ist zu lang für %1$@. Sie darf höchstens %2$@ Zeichen lang sein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το αίτημα είναι πολύ μεγάλο για το %1$@. Μπορεί να έχει το πολύ %2$@ χαρακτήρες."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This request is too long for %1$@. It takes at most %2$@ characters."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta petición es demasiado larga para %1$@. Admite como máximo %2$@ caracteres."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این درخواست برای %1$@ بیش از حد طولانی است. حداکثر %2$@ نویسه می‌پذیرد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette demande est trop longue pour %1$@. Elle compte au plus %2$@ caractères."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הבקשה ארוכה מדי עבור %1$@. מותר לכל היותר %2$@ תווים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह अनुरोध %1$@ के लिए बहुत लंबा है। इसमें ज़्यादा से ज़्यादा %2$@ अक्षर हो सकते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan ini terlalu panjang untuk %1$@. Permintaan boleh berisi paling banyak %2$@ karakter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa richiesta è troppo lunga per %1$@. Può contenere al massimo %2$@ caratteri."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この依頼は%1$@には長すぎます。最大%2$@文字までです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 요청은 너무 깁니다. %1$@ 에이전트는 최대 %2$@자까지 받습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ही विनंती %1$@ साठी खूप लांब आहे. तिच्यात जास्तीत जास्त %2$@ अक्षरे असू शकतात."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permintaan ini terlalu panjang untuk %1$@. Ia boleh mengandungi paling banyak %2$@ aksara."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit verzoek is te lang voor %1$@. Het mag hoogstens %2$@ tekens bevatten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta prośba jest za długa dla %1$@. Może mieć najwyżej %2$@ znaków."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este pedido é longo demais para %1$@. Ele pode ter no máximo %2$@ caracteres."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Această solicitare este prea lungă pentru %1$@. Poate avea cel mult %2$@ de caractere."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот запрос слишком длинный для %1$@: не более %2$@ символов."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ க்கு இந்தக் கோரிக்கை மிக நீளமானது. அதில் அதிகபட்சம் %2$@ எழுத்துகள் மட்டுமே இருக்கலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ అభ్యర్థన %1$@కు చాలా పొడవుగా ఉంది. గరిష్ఠంగా %2$@ అక్షరాలు మాత్రమే ఉండవచ్చు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คำขอนี้ยาวเกินไปสำหรับ %1$@ ระบุได้มากที่สุด %2$@ ตัวอักษร"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek %1$@ için çok uzun. En fazla %2$@ karakter kabul eder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей запит занадто довгий для %1$@. Він може містити не більше %2$@ символів."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%1$@ کے لیے یہ درخواست بہت لمبی ہے۔ اس میں زیادہ سے زیادہ %2$@ حروف ہو سکتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu này quá dài đối với %1$@. Yêu cầu chỉ được tối đa %2$@ ký tự."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此请求对 %1$@ 来说太长。最多可包含 %2$@ 个字符。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這則要求對 %1$@ 來說太長，最多只能包含 %2$@ 個字元。"
+          }
+        }
+      }
+    },
     "store.selection": {
       "comment": "Heading above the currently selected files and folders.",
       "extractionState": "manual",
@@ -120700,6 +122002,564 @@
           "stringUnit": {
             "state": "translated",
             "value": "所選項目"
+          }
+        }
+      }
+    },
+    "store.serviceHint": {
+      "comment": "Store edition, at the bottom of the window. %1$@ is a key combination such as ⇧⌘J.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط ⁦%1$@⁩ في Finder لإحضار العناصر المحددة إلى هنا. يعمل ذلك أيضاً في iCloud Drive."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নির্বাচিত আইটেমগুলো এখানে আনতে Finder-এ %1$@ চাপুন। iCloud Drive-এও এটি কাজ করে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücke im Finder %1$@, um die ausgewählten Objekte hierher zu holen. Das funktioniert auch in iCloud Drive."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πατήστε %1$@ στο Finder για να εμφανιστούν εδώ τα επιλεγμένα στοιχεία. Αυτό λειτουργεί και στο iCloud Drive."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press %1$@ in Finder to bring the selected items here. This also works in iCloud Drive."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa %1$@ en Finder para traer aquí los elementos seleccionados. Esto también funciona en iCloud Drive."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای آوردن موارد انتخاب‌شده به اینجا در Finder، ⁦%1$@⁩ را فشار دهید. این کار در iCloud Drive هم ممکن است."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyez sur %1$@ dans le Finder pour amener ici les éléments sélectionnés. Cela fonctionne aussi dans iCloud Drive."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר להקיש ⁦%1$@⁩ ב-Finder כדי להביא לכאן את הפריטים שנבחרו. זה עובד גם ב-iCloud Drive."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder में %1$@ दबाकर चुने हुए आइटम यहाँ लाएँ। यह iCloud Drive में भी काम करता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekan %1$@ di Finder untuk membawa item yang dipilih ke sini. Ini juga berfungsi di iCloud Drive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premi %1$@ nel Finder per portare qui gli elementi selezionati. Funziona anche in iCloud Drive."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder で選択した項目をここに持ってくるには %1$@ を押します。iCloud Drive でも使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder에서 %1$@ 키를 누르면 선택한 항목을 여기로 가져옵니다. iCloud Drive에서도 사용할 수 있습니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder मध्ये निवडलेले आयटम येथे आणण्यासाठी %1$@ दाबा. हे iCloud Drive मध्येही चालते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekan %1$@ dalam Finder untuk membawa item yang dipilih ke sini. Ini juga berfungsi dalam iCloud Drive."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druk in de Finder op %1$@ om de geselecteerde onderdelen hierheen te halen. Dit werkt ook in iCloud Drive."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naciśnij %1$@ w Finderze, aby pokazać tutaj zaznaczone elementy. Działa to również w iCloud Drive."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressione %1$@ no Finder para trazer os itens selecionados para cá. Isso também funciona no iCloud Drive."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apăsați %1$@ în Finder ca să aduceți aici elementele selectate. Funcționează și în iCloud Drive."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажмите %1$@ в Finder, чтобы передать сюда выбранные объекты. Это работает и в iCloud Drive."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தேர்ந்தெடுத்த உருப்படிகளை இங்கே கொண்டுவர, Finder இல் %1$@ ஐ அழுத்தவும். இது iCloud Drive இலும் செயல்படும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఎంచుకున్న అంశాలను ఇక్కడికి తీసుకురావడానికి Finder లో %1$@ నొక్కండి. ఇది iCloud Drive లోనూ పనిచేస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กด %1$@ ใน Finder เพื่อนำรายการที่เลือกมาที่นี่ วิธีนี้ใช้ได้ใน iCloud Drive ด้วย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili öğeleri buraya getirmek için Finder’da %1$@ tuşlarına basın. Bu, iCloud Drive’da da çalışır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Натисніть %1$@ у Finder, щоб показати тут вибрані елементи. Це працює й в iCloud Drive."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏Finder میں ⁦%1$@⁩ دبائیں تاکہ منتخب آئٹمز یہاں آ جائیں۔ یہ iCloud Drive میں بھی کام کرتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhấn %1$@ trong Finder để đưa các mục đã chọn vào đây. Cách này cũng dùng được trong iCloud Drive."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在访达中按 %1$@，即可将所选项目带到这里。在 iCloud 云盘中同样有效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Finder 中按下 %1$@，即可將所選項目帶到這裡。在 iCloud 雲碟中也能使用。"
+          }
+        }
+      }
+    },
+    "store.templateRefused": {
+      "comment": "Store edition: %1$@ is the name of a file, %2$@ a size such as 50 MB.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن أن يكون «%1$@» قالباً. اختر ملفاً له ملحق في اسمه، ولا يتجاوز حجمه %2$@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ টেমপ্লেট হতে পারবে না। এমন একটি ফাইল বেছে নিন যার নামে এক্সটেনশন আছে এবং যেটি %2$@-এর বেশি বড় নয়।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kann keine Vorlage sein. Wähle eine Datei mit Endung, die höchstens %2$@ groß ist."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το %1$@ δεν μπορεί να είναι πρότυπο. Επιλέξτε αρχείο με επέκταση ονόματος που δεν είναι μεγαλύτερο από %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ can’t be a template. Choose a file that has a name extension and is no larger than %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ no puede ser una plantilla. Elige un archivo con extensión de nombre que no ocupe más de %2$@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%1$@ نمی‌تواند الگو باشد. فایلی با پسوند نام انتخاب کنید که بزرگ‌تر از %2$@ نباشد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %1$@ » ne peut pas être un modèle. Choisissez un fichier dont le nom comporte une extension et qui ne dépasse pas %2$@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אי אפשר להשתמש ב-%1$@ כתבנית. יש לבחור קובץ עם סיומת שם, שגודלו אינו עולה על %2$@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ टेम्पलेट नहीं बन सकती। ऐसी फ़ाइल चुनें जिसके नाम में एक्सटेंशन हो और जो %2$@ से बड़ी न हो।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tidak dapat dijadikan templat. Pilih file yang memiliki ekstensi nama dan berukuran tidak lebih dari %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ non può essere un modello. Scegli un file con un’estensione nel nome, non più grande di %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@はテンプレートにできません。拡張子のあるファイルで、サイズが%2$@以下のものを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 파일은 템플릿이 될 수 없습니다. 확장자가 있고 %2$@ 이하인 파일을 선택하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ टेम्प्लेट होऊ शकत नाही. एक्सटेंशन असलेली आणि %2$@ पेक्षा मोठी नसलेली फाइल निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ tidak boleh dijadikan templat. Pilih fail yang mempunyai sambungan nama dan tidak lebih besar daripada %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ kan geen sjabloon zijn. Kies een bestand met een extensie in de naam dat niet groter is dan %2$@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można użyć pliku „%1$@” jako szablonu. Wybierz plik z rozszerzeniem nazwy, który nie jest większy niż %2$@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ não pode ser um modelo. Escolha um arquivo com extensão no nome e com no máximo %2$@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ nu poate fi un șablon. Alegeți un fișier care are o extensie de nume și nu depășește %2$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%1$@» не может быть шаблоном. Выберите файл с расширением в имени и размером не более %2$@."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ஒரு வார்ப்புருவாக இருக்க முடியாது. பெயர் நீட்டிப்பு உள்ள, %2$@ ஐ விடப் பெரிதாக இல்லாத ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ను టెంప్లేట్‌గా ఉపయోగించలేరు. పొడిగింపు (extension) ఉన్న, %2$@ కంటే పెద్దది కాని ఫైల్‌ను ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ใช้เป็นเทมเพลตไม่ได้ โปรดเลือกไฟล์ที่มีนามสกุลและมีขนาดไม่เกิน %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ şablon olamaz. Adında uzantı bulunan ve en fazla %2$@ boyutunda bir dosya seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%1$@» не може бути шаблоном. Виберіть файл із розширенням імені, розміром не більше %2$@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏%1$@ ٹیمپلیٹ نہیں بن سکتا۔ ایسی فائل منتخب کریں جس کے نام میں توسیع ہو اور جو %2$@ سے بڑی نہ ہو۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ không thể làm mẫu tệp. Hãy chọn tệp có phần mở rộng tên tệp và có dung lượng không quá %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@”不能用作模板。请选择带扩展名且不超过 %2$@ 的文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 不能作為範本。請選擇有副檔名、且不大於 %2$@ 的檔案。"
+          }
+        }
+      }
+    },
+    "store.templatesCaption": {
+      "comment": "Store edition, settings: what the list of the person's own templates is for. New File is the submenu group.newFile.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضِف ملفاً لديك بالفعل، وينشئ «ملف جديد» نسخاً منه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার আগে থেকে থাকা কোনো ফাইল যোগ করুন; নতুন ফাইল সেটির কপি তৈরি করে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge eine vorhandene Datei hinzu, und „Neue Datei“ erstellt Kopien davon."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προσθέστε ένα αρχείο που έχετε ήδη, και το «Νέο αρχείο» δημιουργεί αντίγραφά του."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a file you already have, and New File makes copies of it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade un archivo que ya tengas, y Nuevo archivo crea copias de él."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فایلی را که دارید اضافه کنید؛ «فایل جدید» از روی آن نسخه می‌سازد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez un fichier que vous avez déjà, et Nouveau fichier en fera des copies."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להוסיף קובץ שכבר יש לך. ״קובץ חדש״ ייצור ממנו עותקים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी कोई फ़ाइल जोड़ें। नई फ़ाइल उसकी प्रतियाँ बनाती है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan file yang sudah Anda miliki, lalu File Baru akan membuat salinannya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi un file che hai già, e Nuovo file ne creerà delle copie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既にあるファイルを追加すると、「新規ファイル」からそのコピーを作成できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 가진 파일을 추가하면 새로운 파일 메뉴에서 그 복사본을 만듭니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्याकडे आधीपासून असलेली फाइल जोडा, आणि नवीन फाइल तिच्या प्रती तयार करते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah fail yang sudah anda ada, dan Fail Baharu membuat salinan daripadanya."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg een bestand toe dat je al hebt, dan maakt Nieuw bestand kopieën ervan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj plik, który już masz, a Nowy plik utworzy jego kopie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione um arquivo que você já tem. O menu Novo Arquivo cria cópias dele."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adăugați un fișier pe care îl aveți deja, iar Fișier nou creează copii ale acestuia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте файл, который у вас уже есть, и «Новый файл» будет создавать его копии."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஏற்கெனவே உள்ள ஒரு கோப்பைச் சேர்க்கவும், புதிய கோப்பு அதன் நகல்களை உருவாக்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ దగ్గర ఇప్పటికే ఉన్న ఫైల్‌ను జోడించండి; కొత్త ఫైల్ దాని కాపీలను సృష్టిస్తుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มไฟล์ที่มีอยู่แล้ว เมนู “ไฟล์ใหม่” จะสร้างสำเนาจากไฟล์เหล่านั้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sahip olduğunuz bir dosyayı ekleyin; Yeni Dosya bunun kopyalarını oluşturur."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додайте файл, який у вас уже є, і «Новий файл» створюватиме його копії."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے پاس موجود کوئی فائل شامل کریں، اور “نئی فائل” اس کی کاپیاں بناتی ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm tệp bạn đã có, và Tệp mới sẽ tạo bản sao của tệp đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加你已有的文件，“新建文件”会据此制作副本。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入你已有的檔案，「新增檔案」會依此建立副本。"
           }
         }
       }

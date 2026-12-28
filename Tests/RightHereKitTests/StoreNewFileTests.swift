@@ -9,9 +9,9 @@ struct StoreNewFileTests {
             for template in NewFileTemplate.builtIn {
                 let directory = URL(filePath: path, directoryHint: .isDirectory)
                 let request = try #require(StoreNewFileRequest(templateID: template.id, directory: directory))
-                let url = try #require(request.url)
-                let received = try #require(StoreNewFileRequest(url: url))
-                #expect(received.template == template)
+                let url = try #require(StoreRequest.newFile(request).url)
+                guard case .newFile(let received)? = StoreRequest(url: url) else { Issue.record("not a request"); return }
+                #expect(received.templateID == template.id)
                 #expect(received.directory.path.utf8.elementsEqual(path.utf8))
             }
         }
@@ -19,13 +19,18 @@ struct StoreNewFileTests {
 
     @Test(arguments: [
         "https://new-file/md?folder=/tmp", "righthere-finder://open/md?folder=/tmp",
-        "righthere-finder://new-file/other?folder=/tmp", "righthere-finder://new-file/md?folder=relative",
+        "righthere-finder://new-file/../md?folder=/tmp", "righthere-finder://new-file/a/b?folder=/tmp", "righthere-finder://new-file/?folder=/tmp",
+        "righthere-finder://new-file/md?folder=relative", "righthere-finder://ask?q=hello", "righthere-finder://selection/tmp", "righthere-finder://ask#x",
         "righthere-finder://new-file/md?folder=/tmp&folder=/", "righthere-finder://new-file/md?folder=/tmp&name=x",
         "righthere-finder://new-file/md?folder=/tmp%00x", "righthere-finder://new-file/md?folder=//server/share",
         "righthere-finder://new-file/md?folder=/tmp#fragment", "righthere-finder://name@new-file/md?folder=/tmp",
     ])
-    func onlyASingleFolderHintAndAKnownTemplateAreAccepted(_ raw: String) throws {
-        #expect(StoreNewFileRequest(url: try #require(URL(string: raw))) == nil)
+    func onlyASingleFolderHintAndAPlainTemplateNameAreAccepted(_ raw: String) throws {
+        #expect(StoreRequest(url: try #require(URL(string: raw))) == nil)
+    }
+
+    @Test func theOtherRequestsCarryNothing() throws {
+        for request in [StoreRequest.ask, .selection] { #expect(StoreRequest(url: try #require(request.url)) == request) }
     }
 
     @Test func newFilesGoInsideFoldersAndBesideFilesOrPackages() throws {

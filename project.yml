@@ -29,8 +29,8 @@ settings:
     CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
     MARKETING_VERSION: 1.6.0
     CURRENT_PROJECT_VERSION: 43
-    STORE_MARKETING_VERSION: "1.0.1"
-    STORE_BUILD_NUMBER: 8
+    STORE_MARKETING_VERSION: "1.1.0"
+    STORE_BUILD_NUMBER: 9
 
 targets:
   RightHere:
@@ -177,10 +177,13 @@ targets:
     sources:
       - path: Apps/StoreApp
         excludes: [Generated-Info.plist]
+      - path: Apps/RightHere/WindowDesign.swift
       - path: Apps/RightHere/AppIcon.icon
       - path: Apps/RightHere/Assets.xcassets
       - path: Apps/RightHere/PrivacyInfo.xcprivacy
       - path: Localization/Localizable.xcstrings
+        buildPhase: resources
+      - path: Localization/AppIntents.xcstrings
         buildPhase: resources
       - path: LICENSE
         buildPhase: resources
@@ -198,6 +201,17 @@ targets:
           - CFBundleURLName: com.boyugou.righthere.store.new-file
             CFBundleTypeRole: Editor
             CFBundleURLSchemes: [righthere-finder]
+        # The items that are selected in Finder come with the service, and the permission to read them. The port is the app's name.
+        NSServices:
+          - NSMenuItem:
+              default: Right Here for Finder…
+            NSMessage: showSelection
+            NSPortName: Right Here for Finder
+            NSSendFileTypes: [public.item]
+            NSKeyEquivalent:
+              default: J
+            NSRequiredContext:
+              NSApplicationIdentifier: com.apple.finder
         LSApplicationCategoryType: public.app-category.utilities
         NSHumanReadableCopyright: Licensed under the Apache License 2.0.
         ITSAppUsesNonExemptEncryption: false

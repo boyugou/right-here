@@ -7,7 +7,7 @@ fail to open in the combined native review (0034). Real-control previews verify 
 Borderless plain buttons still draw whole-row labels grey (0029). The plain-button Menu combination is also refused: .buttonStyle(.plain)
 alone is fine for a Button, but not following .menuStyle(.button). An unchecked choice uses a labeled Toggle so its name is clickable.
 
-    uv run script/verify_window_styles.py            the window's files
+    uv run script/verify_window_styles.py            the files of the windows of both editions
     uv run script/verify_window_styles.py <folder>   the Swift files of another folder (to try it against an older tree)
 """
 import pathlib
@@ -17,7 +17,7 @@ import sys
 from swiftui_literals import tokenize
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-WINDOW = ROOT / "Apps" / "RightHere"
+WINDOWS = [ROOT / "Apps" / "RightHere", ROOT / "Apps" / "StoreApp"]
 
 # Each pattern with the decision it comes from. A comment that names a style (to say why it is not used) is not a use: the check looks at
 # code with the comments taken out.
@@ -114,11 +114,14 @@ Spacer(minLength: 8)
 
 def main() -> int:
     self_test()
-    folder = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else WINDOW
-    files = sorted(folder.glob("*.swift"))
-    if not files:
-        print(f"error: no Swift files in {folder}", file=sys.stderr)
-        return 1
+    folders = [pathlib.Path(sys.argv[1])] if len(sys.argv) > 1 else WINDOWS
+    files = []
+    for folder in folders:
+        found = sorted(folder.glob("*.swift"))
+        if not found:
+            print(f"error: no Swift files in {folder}", file=sys.stderr)
+            return 1
+        files += found
     problems = []
     for file in files:
         source = file.read_text(encoding="utf-8")

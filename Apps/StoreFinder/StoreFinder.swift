@@ -7,23 +7,54 @@ import RightHereKit
 /// Finder may return a menu item to a different extension instance. Encode the menu
 /// origin and action in its tag, and resolve both again at click time.
 final class StoreFinder: FIFinderSync {
+    /// What is installed is asked in the background, and again when a menu finds an answer older than this.
+    private static let lifetime: Duration = .seconds(30)
+
+    private struct Installed {
+        var destinations: [StoreDestination] = []
+        var settings = StoreSettings()
+        var asked: ContinuousClock.Instant?
+    }
+
     private let localizer = Localizer.system
     private static let tags = Mutex(ActionTags())
-    private static let destinations = Mutex<[StoreDestination]>([])
+    private static let installed = Mutex(Installed())
+    private static let icons = IconProvider(facts: LiveSystemFacts())
 
     override init() {
         super.init()
         FIFinderSyncController.default().directoryURLs = [URL(fileURLWithPath: "/")]
-        Task { @MainActor in
-            let apps = StoreDestination.installed()
-            Self.destinations.withLock { $0 = apps }
-        }
+        Self.refresh(localizer)
     }
 
-    override var toolbarItemName: String { "Right Here for Finder" }
+    override var toolbarItemName: String { Self.appName }
     override var toolbarItemToolTip: String { localizer.string(.storeIntro) }
     override var toolbarItemImage: NSImage {
         NSImage(named: "rh-toolbar") ?? NSImage(systemSymbolName: "cursorarrow", accessibilityDescription: toolbarItemName) ?? NSImage()
+    }
+
+    private static let appName = "Right Here for Finder"
+
+    /// The app this extension is in, even when another copy of it answers to the same links.
+    private static var host: URL { Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent() }
+
+    private static func refresh(_ localizer: Localizer) {
+        let settings = StoreLibrary.shared.settings()
+        let isDue = installed.withLock { state in
+            let isFresh = state.asked.map { $0.duration(to: .now) < lifetime } ?? false
+            guard !isFresh || state.settings != settings else { return false }
+            state.asked = .now
+            return true
+        }
+        guard isDue else { return }
+        Task { @MainActor in
+            let found = StoreDestination.installed(settings: settings, facts: LiveSystemFacts(), localizer: localizer)
+            installed.withLock {
+                $0.destinations = found
+                $0.settings = settings
+            }
+            Task.detached(priority: .utility) { icons.prewarm(found.map(\.icon)) }
+        }
     }
 
     private func urls(for kind: FinderMenuKind) -> [URL] {
@@ -47,69 +78,67 @@ final class StoreFinder: FIFinderSync {
         case .toolbarItemMenu: kind = .toolbar
         @unknown default: return nil
         }
-        let urls = urls(for: kind)
-        guard !urls.isEmpty else { return nil }
+        Self.refresh(localizer)
+        // An app that was just hidden in the settings is gone from this menu already.
+        let settings = StoreLibrary.shared.settings()
+        let destinations = Self.installed.withLock { $0.destinations.filter { !settings.hidden.contains($0.id) } }
+        let lines = StoreMenu.lines(for: urls(for: kind), settings: settings, destinations: destinations, productName: Self.appName, localizer: localizer)
+        return lines.isEmpty ? nil : menu(lines, kind: kind)
+    }
+
+    private func menu(_ lines: [StoreMenu.Line], kind: FinderMenuKind) -> NSMenu {
         let menu = NSMenu()
-        func item(_ title: String, symbol: String, id: String) -> NSMenuItem {
-            let result = NSMenuItem(title: title, action: #selector(runStoreAction(_:)), keyEquivalent: "")
-            result.target = self
-            result.tag = Self.tags.withLock { $0.tag(for: id, kind: kind) }
-            result.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
-            return result
-        }
-        let copy = NSMenuItem(title: localizer.string(.groupCopyPath), action: nil, keyEquivalent: "")
-        copy.image = NSImage(systemSymbolName: "document.on.document", accessibilityDescription: nil)
-        let formats = NSMenu()
-        for format in StorePathFormat.allCases {
-            formats.addItem(item(format.title(in: localizer), symbol: "textformat", id: format.rawValue))
-        }
-        copy.submenu = formats
-        menu.addItem(copy)
-        if urls.count == 1 {
-            let create = NSMenuItem(title: localizer.string(.groupNewFile), action: nil, keyEquivalent: "")
-            create.image = NSImage(systemSymbolName: "document.badge.plus", accessibilityDescription: nil)
-            let templates = NSMenu()
-            for template in NewFileTemplate.builtIn {
-                templates.addItem(item(template.localizedTitle(localizer), symbol: "document", id: "new-file." + template.id))
+        for line in lines {
+            switch line {
+            case .action(let id, let title, let icon):
+                let item = NSMenuItem(title: title, action: #selector(runStoreAction(_:)), keyEquivalent: "")
+                item.target = self
+                item.tag = Self.tags.withLock { $0.tag(for: id, kind: kind) }
+                item.image = Self.icons.image(for: icon)
+                menu.addItem(item)
+            case .submenu(let title, let icon, let lines):
+                let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+                item.image = Self.icons.image(for: icon)
+                item.submenu = self.menu(lines, kind: kind)
+                menu.addItem(item)
             }
-            create.submenu = templates
-            menu.addItem(create)
-        }
-        let available = Self.destinations.withLock { $0.filter { $0.accepts(urls) } }
-        if !available.isEmpty {
-            let open = NSMenuItem(title: localizer.string(.groupOpenWith), action: nil, keyEquivalent: "")
-            open.image = NSImage(systemSymbolName: "arrow.up.forward.app", accessibilityDescription: nil)
-            let apps = NSMenu()
-            for app in available {
-                apps.addItem(item(app.title, symbol: app.symbol, id: app.id))
-            }
-            open.submenu = apps
-            menu.addItem(open)
         }
         return menu
     }
 
     @objc private func runStoreAction(_ item: NSMenuItem) {
-        guard let entry = Self.tags.withLock({ $0.resolve(item.tag) }) else { return }
+        guard let entry = Self.tags.withLock({ $0.resolve(item.tag) }), let action = StoreMenu.Action(id: entry.actionID) else { return }
         let urls = urls(for: entry.kind)
-        if let format = StorePathFormat(rawValue: entry.actionID) {
-            guard let text = format.text(for: urls) else { NSSound.beep(); return }
+        guard !urls.isEmpty else { return NSSound.beep() }
+        switch action {
+        case .copy(let format):
+            guard let text = format.text(for: urls, facts: LiveSystemFacts()) else { return NSSound.beep() }
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
-        } else if let template = NewFileTemplate.builtIn.first(where: { entry.actionID == "new-file." + $0.id }) {
-            guard urls.count == 1, let item = urls.first else { NSSound.beep(); return }
+        case .newFile(let template):
+            guard urls.count == 1, let item = urls.first else { return NSSound.beep() }
             let folder = entry.kind == .container ? item : StoreNewFileRequest.directory(near: item)
-            guard let link = StoreNewFileRequest(templateID: template.id, directory: folder)?.url else { NSSound.beep(); return }
-            // Address the host containing this extension, even when another copy handles the same URL scheme.
-            let host = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            guard let request = StoreNewFileRequest(templateID: template, directory: folder) else { return NSSound.beep() }
+            handOver([], then: .newFile(request))
+        case .open(let app):
+            guard let app = Self.installed.withLock({ $0.destinations.first { $0.id == app } }) else { return NSSound.beep() }
             Task { @MainActor in
-                do { _ = try await NSWorkspace.shared.open([link], withApplicationAt: host, configuration: .init()) }
-                catch { NSSound.beep() }
-            }
-        } else {
-            Task { @MainActor in
-                guard let app = Self.destinations.withLock({ $0.first { $0.id == entry.actionID } }) else { NSSound.beep(); return }
                 do { try await app.open(urls) } catch { NSSound.beep() }
+            }
+        case .ask: handOver(urls, then: .ask)
+        case .window: handOver(urls, then: .selection)
+        }
+    }
+
+    /// Opens the app with the items, which carries Finder's permission to read them over to it, and then with what it is to do.
+    private func handOver(_ urls: [URL], then request: StoreRequest) {
+        guard let link = request.url else { return NSSound.beep() }
+        Task { @MainActor in
+            do {
+                if !urls.isEmpty { _ = try await NSWorkspace.shared.open(urls, withApplicationAt: Self.host, configuration: .init()) }
+                _ = try await NSWorkspace.shared.open([link], withApplicationAt: Self.host, configuration: .init())
+            } catch {
+                NSSound.beep()
             }
         }
     }

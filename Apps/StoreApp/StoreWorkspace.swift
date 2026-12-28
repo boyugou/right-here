@@ -7,311 +7,311 @@ import UniformTypeIdentifiers
 
 /// A selection belongs to the open window. Its granted access ends when replaced or when the window closes.
 struct StoreWorkspace: View {
+    @Bindable var model: StoreModel
     @Environment(\.scenePhase) private var phase
-    @State private var urls: [URL] = []
-    @State private var scoped: [URL] = []
-    @State private var destinations: [StoreDestination] = []
-    @State private var finderEnabled = false
-    @AppStorage("copyPathFormat") private var format = StorePathFormat.absolute
-    @State private var copied = false
-    @State private var failure: String?
-    @State private var isOpening = false
     @State private var dropHighlighted = false
     @State private var activePanel: NSSavePanel?
-    @State private var pendingNewFile: StoreNewFileRequest?
     @State private var workspaceWindow = StoreWindow.Reference()
-    private let l10n = Localizer.system.isolatingNames()
+    private var l10n: Localizer { model.l10n }
+    /// The key of the service in the app's Info.plist. A person can change it in System Settings.
+    private static let serviceKey = "⇧⌘J"
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: WindowSpacing.none) {
             Group {
-                if urls.isEmpty {
+                if model.urls.isEmpty {
                     emptySelection
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    StorePathPreview(urls: urls, format: $format, copied: $copied, localizer: l10n) {
+                    StorePathPreview(text: model.pathText, refusal: model.pathRefusal, format: $model.format, copied: model.copied == .path,
+                                     localizer: l10n, copy: model.copyPaths) {
                         selectionHeader
-                        Divider()
-                        actions
+                        if !model.available.isEmpty { apps }
+                        if let agent = model.agent { StoreAskView(model: model, agent: agent) }
                     }
                 }
             }
             .background(Color(nsColor: .windowBackgroundColor))
             .overlay {
-                if urls.isEmpty || dropHighlighted {
-                    RoundedRectangle(cornerRadius: 12)
+                if model.urls.isEmpty || dropHighlighted {
+                    RoundedRectangle(cornerRadius: WindowRadius.card)
                         .strokeBorder(dropHighlighted ? Color.accentColor : Color.secondary.opacity(0.25),
                                       style: StrokeStyle(lineWidth: dropHighlighted ? 2 : 1, dash: dropHighlighted ? [] : [5, 4]))
-                        .padding(12)
+                        .padding(WindowSpacing.group)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                 }
             }
             .dropDestination(for: URL.self, action: { items, _ in
-                let scopes = items.filter { $0.startAccessingSecurityScopedResource() }
-                return replaceSelection(items, holding: scopes)
+                model.select(items, holding: items.filter { $0.startAccessingSecurityScopedResource() })
             }, isTargeted: { entered in
-                dropHighlighted = entered && !isOpening
+                dropHighlighted = entered && !model.isBusy
             })
             Divider()
-            finderSettings
+            StoreFinderBar(isEnabled: model.isExtensionEnabled, localizer: l10n)
         }
-        .frame(minWidth: 500, minHeight: 410)
+        .frame(minWidth: 500, minHeight: 430)
         .background {
             StoreWindow { window in
                 workspaceWindow.value = window
-                showPendingNewFile()
+                showPendingPanel()
             }
         }
-        .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
-                if !urls.isEmpty {
-                    chooseButton.help(l10n.string(.storeChooseItems))
-                }
-                Menu {
-                    ForEach(NewFileTemplate.builtIn) { template in
-                        Button(template.localizedTitle(l10n)) {
-                            newFile(template, in: urls.first.map(StoreNewFileRequest.directory(near:)))
-                        }
-                    }
-                } label: {
-                    Label(l10n.string(.groupNewFile), systemImage: "document.badge.plus")
-                }
-                .help(l10n.string(.groupNewFile))
-                .disabled(isOpening)
-            }
-        }
-        .onAppear(perform: refresh)
+        .toolbar { toolbar }
+        .onAppear(perform: model.refresh)
         .onOpenURL { url in
-            guard let request = StoreNewFileRequest(url: url) else { return }
-            pendingNewFile = request
-            showPendingNewFile()
+            model.open(url)
+            workspaceWindow.value?.makeKeyAndOrderFront(nil)
         }
-        .onChange(of: isOpening) { _, opening in
-            if !opening { showPendingNewFile() }
-        }
+        .onChange(of: model.pendingNewFile) { showPendingPanel() }
+        .onChange(of: model.neededAccess) { showPendingPanel() }
+        .onChange(of: model.isBusy) { showPendingPanel() }
         .onChange(of: phase) { _, newValue in
-            if newValue == .active { refresh() }
+            if newValue == .active { model.refresh() }
         }
-        .onDisappear {
-            releaseSelection()
-            urls.removeAll()
-        }
+        .onDisappear(perform: model.clear)
         .alert(StoreApp.displayName, isPresented: Binding(
-            get: { failure != nil },
-            set: { if !$0 { failure = nil } }
+            get: { model.failure != nil },
+            set: { if !$0 { model.failure = nil } }
         )) {
-            Button(l10n.string(.alertOk)) { failure = nil }
+            Button(l10n.string(.alertOk)) { model.failure = nil }
         } message: {
-            Text(verbatim: failure ?? "")
+            Text(verbatim: model.failure ?? "")
         }
     }
 
+    // MARK: Parts
+
     private var emptySelection: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: WindowSpacing.none) {
             Image(nsImage: NSWorkspace.shared.icon(for: .folder))
                 .resizable()
                 .interpolation(.high)
                 .frame(width: 76, height: 76)
                 .accessibilityHidden(true)
             Text(l10n.string(.storeDropItems))
-                .font(.system(.title, design: .default, weight: .semibold))
+                .font(.system(.title, weight: .semibold))
                 .multilineTextAlignment(.center)
-                .padding(.top, 10)
+                .padding(.top, WindowSpacing.row)
                 .accessibilityAddTraits(.isHeader)
             Text(l10n.string(.storeIntro))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
-                .padding(.top, 5)
+                .padding(.top, WindowSpacing.compact)
             chooseButton
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
-                .padding(.top, 20)
+                .padding(.top, WindowSpacing.panel)
+            Text(verbatim: l10n.render(.storeServiceHint(Self.serviceKey), isolatingValues: true))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, WindowSpacing.panel)
         }
-        .padding(24)
+        .padding(WindowSpacing.section)
     }
 
     private var chooseButton: some View {
         Button(l10n.string(.storeChooseItems), systemImage: "folder", action: choose)
             .keyboardShortcut("o", modifiers: .command)
-            .disabled(isOpening)
+            .disabled(model.isBusy)
     }
 
     private var selectionHeader: some View {
-        HStack(spacing: 12) {
-            if let first = urls.first {
-                Image(nsImage: NSWorkspace.shared.icon(forFile: first.path))
-                    .resizable()
-                    .interpolation(.high)
-                    .frame(width: 42, height: 42)
-                    .accessibilityHidden(true)
-            }
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
-                    Text(verbatim: urls.count == 1 ? (urls.first?.lastPathComponent ?? "") : l10n.string(.storeSelection))
-                    if urls.count > 1 { Text(verbatim: l10n.number(urls.count)).foregroundStyle(.secondary) }
+        HStack(spacing: WindowSpacing.group) {
+            if let first = model.urls.first { StoreIcon(url: first, size: 42) }
+            VStack(alignment: .leading, spacing: WindowSpacing.tight) {
+                HStack(spacing: WindowSpacing.small) {
+                    Text(verbatim: model.urls.count == 1 ? (model.urls.first?.lastPathComponent ?? "") : l10n.string(.storeSelection))
+                    if model.urls.count > 1 { Text(verbatim: l10n.number(model.urls.count)).foregroundStyle(.secondary) }
                 }
-                    .font(.title2.weight(.semibold))
-                    .lineLimit(2)
-                    .truncationMode(.middle)
-                    .accessibilityAddTraits(.isHeader)
-                if let first = urls.first {
-                    Text(verbatim: urls.count == 1 ? first.deletingLastPathComponent().path : l10n.list(urls.prefix(3).map(\.lastPathComponent)))
+                .font(.title2.weight(.semibold))
+                .lineLimit(2)
+                .truncationMode(.middle)
+                .accessibilityAddTraits(.isHeader)
+                if let first = model.urls.first {
+                    Text(verbatim: model.urls.count == 1 ? shownFolder(of: first) : l10n.list(model.urls.prefix(3).map(\.lastPathComponent)))
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
             }
-            Spacer(minLength: 0)
+            Spacer(minLength: WindowSpacing.none)
         }
     }
 
-    private var actions: some View {
-        let available = destinations.filter { $0.accepts(urls) }
-        return Group {
-            if !available.isEmpty {
-                VStack(alignment: .leading, spacing: 9) {
-                    sectionTitle(.groupOpenWith)
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 8) {
-                            ForEach(available) { destination in
-                                destinationButton(destination)
-                            }
-                        }
-                        .fixedSize()
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), alignment: .leading)], alignment: .leading, spacing: 8) {
-                            ForEach(available) { destination in
-                                destinationButton(destination)
-                            }
-                        }
+    private func shownFolder(of url: URL) -> String {
+        PathDisplay.abbreviatingHome(url.deletingLastPathComponent().path, home: model.around.facts.homeDirectory.path)
+    }
+
+    private var apps: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: WindowSpacing.related, alignment: .leading)], alignment: .leading, spacing: WindowSpacing.related) {
+            ForEach(model.available) { app in
+                Button { model.open(in: app) } label: {
+                    HStack(spacing: WindowSpacing.small) {
+                        StoreIcon(url: app.application, size: WindowSpacing.editor, icon: app.icon)
+                        Text(verbatim: app.name).lineLimit(1)
+                        Spacer(minLength: WindowSpacing.none)
                     }
-                    .disabled(isOpening)
+                    .frame(maxWidth: .infinity)
                 }
+                .controlSize(.large)
+                .help(l10n.render(.menuOpenIn(app.title)))
             }
+        }
+        .disabled(model.isBusy)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(l10n.string(.groupOpenWith))
+    }
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
+            if !model.urls.isEmpty {
+                chooseButton.help(l10n.string(.storeChooseItems))
+                Menu {
+                    Button(l10n.string(.actionCopyRepositoryLink)) { model.makeLink(.copyRepositoryLink) }
+                        .keyboardShortcut("l", modifiers: [.option, .command])
+                    Button(l10n.string(.actionOpenRepositoryPage)) { model.makeLink(.openRepositoryPage) }
+                        .disabled(model.urls.count > 1)
+                } label: {
+                    Label(l10n.string(model.copied == .link ? .intentCopied : .actionCopyRepositoryLink), systemImage: model.copied == .link ? "checkmark" : "link")
+                }
+                .help(l10n.string(.actionCopyRepositoryLink))
+                .disabled(model.isBusy || !model.isInRepository)
+            }
+            Menu {
+                ForEach(NewFileTemplate.builtIn) { template in
+                    Button(template.localizedTitle(l10n)) { startNewFile(template.id) }
+                }
+                if !model.settings.templates.isEmpty { Divider() }
+                ForEach(model.settings.templates) { template in
+                    Button { startNewFile(template.id) } label: { Text(verbatim: template.title) }
+                }
+            } label: {
+                Label(l10n.string(.groupNewFile), systemImage: "document.badge.plus")
+            }
+            .help(l10n.string(.groupNewFile))
+            .disabled(model.isBusy)
         }
     }
 
-    private func destinationButton(_ destination: StoreDestination) -> some View {
-        Button {
-            let selection = urls
-            let scopes = selection.filter { $0.startAccessingSecurityScopedResource() }
-            isOpening = true
-            Task { @MainActor in
-                defer {
-                    for url in scopes { url.stopAccessingSecurityScopedResource() }
-                    isOpening = false
-                }
-                do { try await destination.open(selection) }
-                catch { failure = error.localizedDescription }
-            }
-        } label: {
-            Label {
-                Text(verbatim: destination.title).lineLimit(2)
-            } icon: {
-                Image(nsImage: NSWorkspace.shared.icon(forFile: destination.application.path))
-                    .resizable().interpolation(.high).frame(width: 18, height: 18)
-            }
+    // MARK: macOS's own panels
+
+    /// One panel at a time: what Finder or a link asks for meanwhile waits for it.
+    private func showPendingPanel() {
+        guard !model.isBusy, activePanel == nil, let window = workspaceWindow.value else { return }
+        if let request = model.pendingNewFile {
+            model.pendingNewFile = nil
+            window.makeKeyAndOrderFront(nil)
+            newFile(request.templateID, in: request.directory)
+        } else if let access = model.neededAccess {
+            model.neededAccess = nil
+            askForAccess(access)
         }
     }
 
-    private var finderSettings: some View {
-        HStack(spacing: 12) {
-            Image(systemName: finderEnabled ? "checkmark.circle" : "cursorarrow.click.2")
-                .font(.title2)
-                .foregroundStyle(finderEnabled ? Color.accentColor : .secondary)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 3) {
-                sectionTitle(finderEnabled ? .appMenuTitle : .appStepTwoTitle)
-                if finderEnabled {
-                    Text(l10n.render(.appFirstFinderAction(l10n.string(.groupCopyPath))))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            Spacer(minLength: 6)
-            Button(l10n.string(.appExtensionSettings)) { FIFinderSyncController.showExtensionManagementInterface() }
-        }
-        .padding(.horizontal, 22)
-        .padding(.vertical, 14)
-        .background(.bar)
-    }
-
-    private func sectionTitle(_ key: LocalizationKey) -> some View {
-        Text(l10n.string(key)).font(.headline).accessibilityAddTraits(.isHeader)
-    }
-
-    private func refresh() {
-        destinations = StoreDestination.installed()
-        finderEnabled = FIFinderSyncController.isExtensionEnabled
-    }
-
-    private func showPendingNewFile() {
-        guard !isOpening, activePanel == nil, let request = pendingNewFile,
-              let window = workspaceWindow.value else { return }
-        pendingNewFile = nil
-        window.makeKeyAndOrderFront(nil)
-        newFile(request.template, in: request.directory)
-    }
-
-    private func present(_ panel: NSSavePanel, in window: NSWindow,
-                         completion: @escaping @MainActor (NSApplication.ModalResponse) -> Void) {
+    private func present(_ panel: NSSavePanel, completion: @escaping @MainActor (NSApplication.ModalResponse) -> Void) {
+        guard activePanel == nil, let window = workspaceWindow.value else { return }
         activePanel = panel
         panel.beginSheetModal(for: window) { response in
             completion(response)
             activePanel = nil
-            if pendingNewFile != nil { Task { @MainActor in showPendingNewFile() } }
+            Task { @MainActor in showPendingPanel() }
         }
     }
 
-    private func newFile(_ template: NewFileTemplate, in directory: URL?) {
-        guard activePanel == nil, let window = workspaceWindow.value else { return }
+    private func startNewFile(_ id: String) {
+        newFile(id, in: model.urls.first.map(StoreNewFileRequest.directory(near:)))
+    }
+
+    private func newFile(_ id: String, in directory: URL?) {
         do {
-            let panel = try StoreDocument.savePanel(for: template, in: directory, localizer: l10n)
-            present(panel, in: window) { result in
+            guard let document = try model.document(id) else { return }
+            let panel = try document.savePanel(in: directory)
+            present(panel) { result in
                 guard result == .OK, let url = panel.url else { return }
                 do {
-                    try StoreDocument.create(template, at: url)
-                    _ = replaceSelection([url], holding: [url])
+                    try document.create(at: url)
+                    model.select([url], holding: [url])
                 } catch {
                     url.stopAccessingSecurityScopedResource()
-                    failure = error.localizedDescription
+                    model.failure = l10n.describe(error)
                 }
             }
         } catch {
-            failure = error.localizedDescription
+            model.failure = l10n.describe(error)
         }
     }
 
     private func choose() {
-        guard activePanel == nil, let window = workspaceWindow.value else { return }
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
         panel.prompt = l10n.string(.appChooseFolderPrompt)
-        present(panel, in: window) { result in
+        present(panel) { result in
             guard result == .OK, !panel.urls.isEmpty else { return }
             // AppKit starts one scope for each URL chosen in either system panel.
-            _ = replaceSelection(panel.urls, holding: panel.urls)
+            model.select(panel.urls, holding: panel.urls)
         }
     }
 
-    private func replaceSelection(_ items: [URL], holding newScopes: [URL]) -> Bool {
-        guard !isOpening, !items.isEmpty, items.allSatisfy(\.isLocalStoreItem) else {
-            for url in newScopes { url.stopAccessingSecurityScopedResource() }
-            return false
+    /// The folder is what the panel opens in, so that its button chooses it at once.
+    private func askForAccess(_ access: StoreModel.RepositoryAccess) {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.directoryURL = access.folder
+        panel.message = l10n.render(.storeRepositoryAccess(access.folder.lastPathComponent), isolatingValues: true)
+        panel.prompt = l10n.string(.appChooseFolderPrompt)
+        present(panel) { result in
+            model.grant(result == .OK ? panel.url : nil, for: access)
         }
-        releaseSelection()
-        scoped = newScopes
-        urls = items
-        copied = false
-        return true
+    }
+}
+
+/// Whether Finder shows the menu, and what to do for it or with it.
+struct StoreFinderBar: View {
+    let isEnabled: Bool
+    let localizer: Localizer
+
+    var body: some View {
+        // In a narrow window a long name of the button goes below the text.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: WindowSpacing.group) {
+                explanation
+                settings
+            }
+            VStack(alignment: .leading, spacing: WindowSpacing.related) {
+                explanation
+                settings
+            }
+        }
+        .padding(.horizontal, WindowSpacing.section)
+        .padding(.vertical, WindowSpacing.card)
+        .background(.bar)
     }
 
-    private func releaseSelection() {
-        for url in scoped { url.stopAccessingSecurityScopedResource() }
-        scoped.removeAll()
+    private var settings: some View {
+        Button(localizer.string(.appExtensionSettings)) { FIFinderSyncController.showExtensionManagementInterface() }.fixedSize()
+    }
+
+    private var explanation: some View {
+        HStack(spacing: WindowSpacing.group) {
+            Image(systemName: isEnabled ? "checkmark.circle" : "cursorarrow.click.2")
+                .font(.title2)
+                .foregroundStyle(isEnabled ? Color.accentColor : .secondary)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: WindowSpacing.tight) {
+                Text(localizer.string(isEnabled ? .appMenuTitle : .appStepTwoTitle)).font(.headline).accessibilityAddTraits(.isHeader)
+                Text(localizer.string(isEnabled ? .appAllSetHint : .appFixExtensionEnable))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(minWidth: 0, idealWidth: 220, maxWidth: .infinity, alignment: .leading)
+        }
     }
 }

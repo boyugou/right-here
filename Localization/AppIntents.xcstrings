@@ -1,6 +1,192 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Ask ${agent} about ${item}": {
+      "comment": "The sentence on the card of an action in the Shortcuts app. Ask an Agent: ${agent} is the agent, ${item} the files or folders.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل ${agent} عن ${item}"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item} নিয়ে ${agent}-কে জিজ্ঞাসা করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${agent} zu ${item} fragen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ερώτηση σε ${agent} για ${item}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask ${agent} about ${item}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar a ${agent} sobre ${item}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "درخواست از ${agent} درباره ${item}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interroger ${agent} à propos de ${item}"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשאול את ${agent} על ${item}"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item} के बारे में ${agent} से पूछें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya ${agent} tentang ${item}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interroga ${agent} su ${item}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item}について${agent}に依頼"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${agent}에게 ${item}에 대해 요청"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${agent} ला ${item} बद्दल विचारा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya ${agent} tentang ${item}"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vraag ${agent} iets over ${item}"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapytaj ${agent} o ${item}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perguntar a ${agent} sobre ${item}"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întreabă ${agent} despre ${item}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросить ${agent} о ${item}"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item} பற்றி ${agent} இடம் கேள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${item} గురించి ${agent}ను అడగండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถาม ${agent} เกี่ยวกับ ${item}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${agent} ajanına ${item} hakkında sor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запитати ${agent} про ${item}"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏${agent} سے ${item} کے بارے میں پوچھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hỏi ${agent} về ${item}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就${item}询问${agent}"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向${agent}詢問${item}"
+          }
+        }
+      }
+    },
     "Copy ${style} of ${item}": {
       "comment": "The sentence on the card of an action in the Shortcuts app. Copy Path: ${style} is a kind of path such as Full Path, ${item} the file or folder. A value that is not set yet shows the name of its parameter.",
       "extractionState": "manual",
@@ -369,6 +555,192 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷貝${savedFolder}的${style}"
+          }
+        }
+      }
+    },
+    "Create ${template}": {
+      "comment": "The sentence on the card of an action in the Shortcuts app. Create New File: ${template} is the kind of file.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء ${template}"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} তৈরি করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} erstellen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δημιουργία ${template}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create ${template}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear ${template}"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایجاد ${template}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer ${template}"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יצירת ${template}"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} बनाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat ${template}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea ${template}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template}を作成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} 만들기"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} तयार करा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cipta ${template}"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak ${template} aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz ${template}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar ${template}"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează ${template}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать ${template}"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} ஐ உருவாக்கு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template}ని సృష్టించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้าง ${template}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${template} oluştur"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створити ${template}"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏${template} بنائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo ${template}"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建${template}"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立${template}"
           }
         }
       }
@@ -1489,6 +1861,378 @@
         }
       }
     },
+    "intent.askAgent.description": {
+      "comment": "Description of that action.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح وكيل الذكاء الاصطناعي وطلبك وأسماء العناصر مكتوبة فيه. ترسله أنت من هناك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার অনুরোধ ও আইটেমের নাম লেখা অবস্থায় একটি এজেন্ট খোলে। সেখানে আপনি সেটি পাঠান।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet einen Agenten mit deiner Anfrage und den Namen der Objekte. Dort sendest du sie ab."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανοίγει έναν πράκτορα AI με το αίτημά σας και τα ονόματα των στοιχείων συμπληρωμένα. Εσείς το στέλνετε εκεί."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens an AI agent with your request and the names of the items filled in. You send it there."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un agente de IA con tu petición y los nombres de los elementos ya escritos. La envías allí."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یک عامل را باز می‌کند که درخواست شما و نام موارد در آن نوشته شده است. ارسال آن با شماست."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre un agent IA avec votre demande et les noms des éléments déjà saisis. C’est là que vous l’envoyez."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פותח סוכן AI כשהבקשה שלך ושמות הפריטים כבר כתובים בו. את הבקשה שולחים שם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक AI एजेंट खोलता है, जिसमें आपका अनुरोध और आइटमों के नाम पहले से लिखे होते हैं। उसे आप वहीं भेजते हैं।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membuka agen AI dengan permintaan dan nama item yang sudah terisi. Anda mengirimkannya di sana."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apre un agente IA con la tua richiesta e i nomi degli elementi già inseriti. La invii da lì."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依頼と項目の名前を入力した状態でAIエージェントを開きます。送信はエージェント側で行ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "요청과 항목 이름이 채워진 AI 에이전트를 엽니다. 요청은 에이전트 앱에서 직접 보내야 합니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक एजंट उघडते, ज्यात तुमची विनंती आणि आयटमची नावे आधीच लिहिलेली असतात. ती तुम्ही तिथे पाठवता."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membuka ejen AI dengan permintaan dan nama item anda sudah diisi. Anda menghantarnya di sana."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opent een agent met je verzoek en de namen van de onderdelen al ingevuld. Daar verstuur je het."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwiera agenta AI z wpisaną prośbą i nazwami elementów. Prośbę wysyłasz w nim."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre um agente de IA com o seu pedido e os nomes dos itens já preenchidos. Você o envia por lá."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide un agent AI cu solicitarea dvs. și cu numele elementelor deja completate. Acolo o trimiteți."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывает агента с вашим запросом и названиями выбранных объектов. Отправить запрос нужно будет там."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் கோரிக்கையும் உருப்படிகளின் பெயர்களும் நிரப்பப்பட்ட AI முகவரைத் திறக்கும். அதை அங்கேயே அனுப்பவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ అభ్యర్థన, అంశాల పేర్లతో AI ఏజెంట్‌ను తెరుస్తుంది. అక్కడ మీరు దానిని పంపుతారు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดเอเจนต์พร้อมคำขอและชื่อรายการที่กรอกไว้ แล้วคุณส่งคำขอจากที่นั่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğiniz ve öğelerin adları doldurulmuş olarak bir ajan açar. İsteği orada siz gönderirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкриває ШІ-агента із заповненим запитом і назвами елементів. Надішліть запит там."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‏AI ایجنٹ کھولتا ہے جس میں آپ کی درخواست اور آئٹمز کے نام پہلے سے لکھے ہوتے ہیں۔ آپ اسے وہیں بھیجتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở tác tử AI với yêu cầu của bạn và tên các mục đã được điền sẵn. Bạn gửi yêu cầu ở đó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开智能体，并填好你的要求和所选项目的名称，由你在那里发送。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟代理程式，並填好你的要求與項目名稱，由你在那裡送出。"
+          }
+        }
+      }
+    },
+    "intent.askAgent.title": {
+      "comment": "Title of an action that opens an AI agent with a request filled in.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اطلب من وكيل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এজেন্টকে জিজ্ঞাসা করুন"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agenten fragen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ερώτηση σε πράκτορα"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask an Agent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedir a un agente"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "درخواست از عامل"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander à un agent"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לבקש מסוכן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एजेंट से पूछें"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya Agen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi a un agente"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エージェントに依頼"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에이전트에 요청"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एजंटला विचारा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya Ejen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vraag het een agent"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapytaj agenta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedir a um Agente"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Întreabă un agent"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросить агента"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "முகவரிடம் கேள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఏజెంట్‌ను అడగండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถามเอเจนต์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajana Sor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запитати агента"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایجنٹ سے پوچھیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hỏi tác tử"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交给智能体"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "交給代理程式"
+          }
+        }
+      }
+    },
     "intent.copyPath.description": {
       "comment": "Description of that action.",
       "extractionState": "manual",
@@ -1857,6 +2601,192 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷貝路徑"
+          }
+        }
+      }
+    },
+    "intent.makeFile.description": {
+      "comment": "Description of the App Store edition's action Create New File, which hands the file to the next action of the shortcut. Save File is the name of an action of Apple's Shortcuts app: use the name it has there in your language.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينشئ ملفاً جديداً من قالب. استخدم إجراء «حفظ الملف» بعده لاختيار مكان حفظه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "একটি টেমপ্লেট থেকে নতুন ফাইল তৈরি করে। কোথায় রাখা হবে তা বেছে নিতে এর পরে “Save File” অ্যাকশনটি ব্যবহার করুন।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt aus einer Vorlage eine neue Datei. Verwende danach die Aktion „Datei sichern“, um den Ort zu wählen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δημιουργεί ένα νέο αρχείο από ένα πρότυπο. Χρησιμοποιήστε μετά την ενέργεια «Αποθήκευση αρχείου» για να επιλέξετε πού θα αποθηκευτεί."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makes a new file from a template. Use the Save File action after it to choose where it goes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un archivo nuevo a partir de una plantilla. Después usa la acción Guardar archivo para elegir dónde se guarda."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از یک الگو فایل جدیدی می‌سازد. برای انتخاب مکان آن، پس از آن کنش «Save File» را به کار ببرید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crée un fichier à partir d’un modèle. Utilisez ensuite l’action Enregistrer le fichier pour choisir où il sera placé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יוצר קובץ חדש מתבנית. אחר כך יש להפעיל את הפעולה ״שמירת קובץ״ כדי לבחור איפה הקובץ יישמר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेम्पलेट से नई फ़ाइल बनाता है। यह कहाँ रखी जाए, यह चुनने के लिए इसके बाद “फ़ाइल सहेजें” क्रिया का उपयोग करें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membuat file baru dari templat. Setelahnya, gunakan tindakan Simpan File untuk memilih lokasinya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un nuovo file da un modello. Poi usa l’azione Salva file per scegliere dove salvarlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テンプレートから新しいファイルを作成します。その後に「ファイルを保存」アクションを使って保存先を選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "템플릿으로 새 파일을 만듭니다. 그다음에 “파일 저장” 동작을 사용해 저장할 위치를 고르세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेम्प्लेटवरून नवीन फाइल तयार करते. ती कुठे जाईल ते निवडण्यासाठी त्यानंतर “Save File” क्रिया वापरा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membuat fail baharu daripada templat. Gunakan tindakan Simpan Fail selepasnya untuk memilih lokasi simpanannya."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maakt een nieuw bestand op basis van een sjabloon. Gebruik daarna de actie Bewaar bestand om te kiezen waar het komt te staan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tworzy nowy plik z szablonu. Następnie użyj czynności Zachowaj plik, aby wybrać miejsce zapisu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cria um arquivo novo a partir de um modelo. Depois, use a ação Salvar Arquivo para escolher onde ele será salvo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează un fișier nou dintr-un șablon. Folosiți apoi acțiunea Salvare fișier pentru a alege unde se salvează."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создает новый файл из шаблона. Чтобы выбрать, куда его сохранить, используйте после этого действие «Сохранить файл»."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஒரு வார்ப்புருவிலிருந்து புதிய கோப்பை உருவாக்கும். அது எங்கே போக வேண்டும் என்பதைத் தேர்ந்தெடுக்க, அதற்குப் பின் “Save File” செயலைப் பயன்படுத்தவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "టెంప్లేట్ నుండి కొత్త ఫైల్‌ను సృష్టిస్తుంది. అది ఎక్కడికి వెళ్లాలో ఎంచుకోవడానికి, దాని తర్వాత “Save File” చర్యను ఉపయోగించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างไฟล์ใหม่จากเทมเพลต ใช้การกระทำ “บันทึกไฟล์” ต่อจากนั้นเพื่อเลือกตำแหน่งที่จะบันทึก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şablondan yeni dosya oluşturur. Nereye kaydedileceğini seçmek için bundan sonra Dosyayı Kaydet eylemini kullanın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створює новий файл із шаблону. Після цього використайте дію «Зберегти файл», щоб вибрати, куди його зберегти."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایک ٹیمپلیٹ سے نئی فائل بناتا ہے۔ اس کے بعد “Save File” ایکشن استعمال کریں تاکہ طے ہو کہ وہ کہاں جائے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo tệp mới từ một mẫu tệp. Sau đó dùng hành động Lưu tệp để chọn nơi lưu tệp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "根据模板新建文件。之后使用“保存文件”操作选择保存位置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依據範本建立新檔案。之後可使用「儲存檔案」動作選擇存放位置。"
           }
         }
       }

@@ -71,14 +71,17 @@ grants = plistlib.loads(Path(profile).read_bytes())["Entitlements"]
 team = grants["com.apple.developer.team-identifier"]
 if grants["com.apple.application-identifier"] != f"{team}.{identifier}":
     sys.exit(f"Provisioning profile does not match {identifier}")
-entitlements = plistlib.loads(Path(source).read_bytes())
+entitlements = plistlib.loads(Path(source).read_text().replace("$(TeamIdentifierPrefix)", f"{team}.").encode())
 for key in ("com.apple.application-identifier", "com.apple.developer.team-identifier"):
     entitlements[key] = grants[key]
 Path(output).write_bytes(plistlib.dumps(entitlements))
 PY
     install -m 644 "$profile" "$embedded"
-    entitlements="$scratch/sign.plist"
+  else
+    # An ad hoc signature has no team, and the shared folder belongs to one: the app and its extension work without it, each with its own settings.
+    grep -v TeamIdentifierPrefix "$entitlements" > "$scratch/sign.plist"
   fi
+  entitlements="$scratch/sign.plist"
   codesign --force --options runtime --sign "$identity" --entitlements "$entitlements" "$bundle"
 }
 

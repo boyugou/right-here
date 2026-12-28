@@ -1,5 +1,6 @@
 import AppKit
 import RightHereCore
+import RightHereKit
 import SwiftUI
 import Testing
 @testable import AppModel
@@ -26,7 +27,8 @@ struct StorePathPreviewTests {
         _ = NSApplication.shared
         let position = ButtonPosition()
         let urls = (0..<300).map { URL(filePath: "/Example/Notes-\($0).md", directoryHint: .notDirectory) }
-        let preview = StorePathPreview(urls: urls, format: .constant(.markdown), copied: .constant(false), localizer: .english) {
+        let preview = StorePathPreview(text: StorePathFormat.markdown.text(for: urls, facts: LiveSystemFacts()), refusal: nil, format: .constant(.markdown), copied: false,
+                                       localizer: .english, copy: {}) {
             Text(verbatim: "Selection").frame(height: 90)
         }
         .buttonStyle(MeasureButton(position: position))

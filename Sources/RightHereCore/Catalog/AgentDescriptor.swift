@@ -28,10 +28,13 @@ public struct AgentDescriptor: Sendable, Equatable, Identifiable {
     public struct Link: Sendable, Equatable {
         public var template: String
         public var promptParameter: String?
+        /// The most characters the agent takes there; it cuts a longer text or opens without it.
+        public var promptLimit: Int?
 
-        public init(template: String, promptParameter: String? = nil) {
+        public init(template: String, promptParameter: String? = nil, promptLimit: Int? = nil) {
             self.template = template
             self.promptParameter = promptParameter
+            self.promptLimit = promptLimit
         }
     }
 
@@ -112,8 +115,10 @@ public enum KnownAgents {
             .init(id: "resume", title: "Resume a Session…", arguments: ["--resume"], titleKey: .variantResume)
         ],
         iconBundleID: "com.anthropic.claudefordesktop",
-        terminalLink: .init(template: "claude-cli://open?cwd={dir}", promptParameter: "q"),
-        desktopLink: .init(template: "claude://code/new?folder={dir}"),
+        // What each link takes is documented (read on 2026-12-27): code.claude.com/docs/en/deep-links, "Open Claude Desktop with a link" on support.claude.com, and
+        // below developers.openai.com/codex/app/commands. None sends the text by itself.
+        terminalLink: .init(template: "claude-cli://open?cwd={dir}", promptParameter: "q", promptLimit: 5000),
+        desktopLink: .init(template: "claude://code/new?folder={dir}", promptParameter: "q", promptLimit: 14_000),
         promptArgument: .positional,
         bypassPermissionArgument: "--dangerously-skip-permissions",
         installPage: URL(string: "https://code.claude.com/docs/en/setup")
@@ -128,7 +133,7 @@ public enum KnownAgents {
             .init(id: "resume", title: "Resume a Session…", arguments: ["resume"], titleKey: .variantResume)
         ],
         iconBundleID: "com.openai.codex",
-        desktopLink: .init(template: "codex://threads/new?path={dir}"),
+        desktopLink: .init(template: "codex://threads/new?path={dir}", promptParameter: "prompt"),
         promptArgument: .positional,
         bypassPermissionArgument: "--dangerously-bypass-approvals-and-sandbox",
         installPage: URL(string: "https://github.com/openai/codex")

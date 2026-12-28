@@ -10,7 +10,7 @@ struct StoreDocumentTests {
         let folder = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: folder) }
         let file = folder.appending(path: "会议 notes #2." + template.fileExtension.uppercased())
-        try StoreDocument.create(template, at: file)
+        try StoreDocument(template, localizer: .english).create(at: file)
         let document = CreateFileStep(path: file.path, contents: template.contents, format: template.format)
         #expect(try Data(contentsOf: file) == Data(document.bytes))
     }
@@ -21,7 +21,7 @@ struct StoreDocumentTests {
         let file = folder.appending(path: "draft.md")
         let original = Data("My existing draft".utf8)
         try original.write(to: file)
-        #expect(throws: CocoaError.self) { try StoreDocument.create(.markdown, at: file) }
+        #expect(throws: CocoaError.self) { try StoreDocument(.markdown, localizer: .english).create(at: file) }
         #expect(try Data(contentsOf: file) == original)
     }
 
@@ -29,7 +29,7 @@ struct StoreDocumentTests {
         let folder = try makeTemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: folder) }
         let file = folder.appending(path: "draft.docx")
-        #expect(throws: CocoaError(.fileWriteInvalidFileName)) { try StoreDocument.create(.excel, at: file) }
+        #expect(throws: CocoaError(.fileWriteInvalidFileName)) { try StoreDocument(.excel, localizer: .english).create(at: file) }
         #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).isEmpty)
     }
 }

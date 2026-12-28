@@ -243,8 +243,8 @@ MUTANTS = [
      "if found == nil, ignoresCase, let commit", "if found == nil, let commit"),
     ("a name that matches two of the commit in another case is guessed", "Sources/RightHereKit/RepositoryReader.swift",
      "guard matches.count == 1, let match = matches.first", "guard let match = matches.first"),
-    ("the branch's upstream and push remote are not read from the settings", "Sources/RightHereKit/RepositoryReader.swift",
-     "preferred += [settings.last(\"branch\", branch, \"remote\"), settings.last(\"branch\", branch, \"pushremote\")].compactMap { $0 }",
+    ("the branch's upstream and push remote are not read from the settings", "Sources/RightHereKit/GitSettings.swift",
+     "preferred += [last(\"branch\", branch, \"remote\"), last(\"branch\", branch, \"pushremote\")].compactMap { $0 }",
      "preferred += []"),
     # Copy Path, after an independent review (2026-11-12).
     ("a shell form copies a name with a control character", "Sources/RightHereCore/Paths/PathStyle.swift",

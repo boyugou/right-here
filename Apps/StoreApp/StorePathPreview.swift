@@ -1,52 +1,40 @@
-import AppKit
 import RightHereCore
 import SwiftUI
 
+/// The paths of the selection in the form that is chosen. The button and the choice stay in reach while a long list is read.
 struct StorePathPreview<Header: View>: View {
-    let urls: [URL]
+    let text: String?
+    let refusal: String?
     @Binding var format: StorePathFormat
-    @Binding var copied: Bool
+    let copied: Bool
     let localizer: Localizer
+    let copy: () -> Void
     @ViewBuilder var header: Header
 
     var body: some View {
-        let text = format.text(for: urls)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 0, pinnedViews: .sectionHeaders) {
-                VStack(alignment: .leading, spacing: 18) {
-                    header
-                }
-                .padding(.horizontal, 26)
-                .padding(.top, 24)
-                .padding(.bottom, 8)
+            LazyVStack(alignment: .leading, spacing: WindowSpacing.none, pinnedViews: .sectionHeaders) {
+                VStack(alignment: .leading, spacing: WindowSpacing.panel) { header }
+                    .padding(.horizontal, WindowSpacing.section)
+                    .padding(.top, WindowSpacing.panel)
+                    .padding(.bottom, WindowSpacing.row)
 
                 Section {
-                    output(text)
-                        .padding(.horizontal, 26)
-                        .padding(.bottom, 24)
+                    output
+                        .padding(.horizontal, WindowSpacing.section)
+                        .padding(.bottom, WindowSpacing.section)
                 } header: {
-                    controls(text)
-                        .padding(.horizontal, 26)
-                        .padding(.vertical, 10)
+                    controls
+                        .padding(.horizontal, WindowSpacing.section)
+                        .padding(.vertical, WindowSpacing.row)
                         .background(Color(nsColor: .windowBackgroundColor))
                 }
             }
         }
     }
 
-    private func controls(_ text: String?) -> some View {
+    private var controls: some View {
         HStack {
-            Button {
-                guard let text else { return }
-                NSPasteboard.general.clearContents()
-                copied = NSPasteboard.general.setString(text, forType: .string)
-                if !copied { NSSound.beep() }
-            } label: {
-                Label(localizer.string(copied ? .intentCopied : .groupCopyPath), systemImage: copied ? "checkmark" : "doc.on.doc")
-            }
-            .disabled(text == nil)
-            .keyboardShortcut("c", modifiers: [.option, .command])
-            Spacer()
             Picker(localizer.string(.groupCopyPath), selection: $format) {
                 ForEach(StorePathFormat.allCases, id: \.self) { style in
                     Text(style.title(in: localizer)).tag(style)
@@ -55,26 +43,29 @@ struct StorePathPreview<Header: View>: View {
             .pickerStyle(.menu)
             .labelsHidden()
             .fixedSize()
-            .onChange(of: format) { copied = false }
+            Spacer()
+            Button(action: copy) {
+                Label(localizer.string(copied ? .intentCopied : .groupCopyPath), systemImage: copied ? "checkmark" : "document.on.document")
+            }
+            .disabled(text == nil)
+            .keyboardShortcut("c", modifiers: [.option, .command])
         }
     }
 
-    private func output(_ text: String?) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private var output: some View {
+        Group {
             if let text {
                 Text(verbatim: text)
                     .font(.system(.body, design: .monospaced))
                     .textSelection(.enabled)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            } else if let invalid = urls.first(where: { ShellQuoting.containsControlCharacter($0.path) }) {
-                Text(localizer.render(.refusalCopyPathControlCharacter(invalid.lastPathComponent.withControlCharactersEscaped)))
+            } else if let refusal {
+                Text(verbatim: refusal)
                     .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(14)
+        .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 9))
+        .padding(WindowSpacing.card)
+        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: WindowRadius.selection))
     }
 }

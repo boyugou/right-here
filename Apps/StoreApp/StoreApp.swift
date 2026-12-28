@@ -1,17 +1,21 @@
 import AppKit
 import RightHereCore
+import RightHereKit
 import SwiftUI
 
 @main
 struct StoreApp: App {
     static let displayName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? AppIdentity.productName
 
+    @NSApplicationDelegateAdaptor private var delegate: StoreAppDelegate
+
     var body: some Scene {
         Window(Self.displayName, id: "main") {
-            StoreWorkspace()
-                .handlesExternalEvents(preferring: [StoreNewFileRequest.scheme], allowing: [])
+            StoreWorkspace(model: delegate.model)
+                .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         }
-        .defaultSize(width: 640, height: 475)
+        .handlesExternalEvents(matching: ["*"])
+        .defaultSize(width: 660, height: 540)
         .windowResizability(.contentMinSize)
         .defaultLaunchBehavior(.presented)
         .windowToolbarStyle(.unifiedCompact)
@@ -25,5 +29,24 @@ struct StoreApp: App {
                 }
             }
         }
+        Settings { StoreSettingsView(model: delegate.model) }
+    }
+}
+
+@MainActor
+final class StoreAppDelegate: NSObject, NSApplicationDelegate {
+    let model = StoreModel()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.servicesProvider = self
+    }
+
+    /// The service "Right Here for Finder…". macOS hands over the selected items with the permission to read them, in iCloud Drive too, where Finder asks no
+    /// extension for a menu.
+    @objc func showSelection(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
+        let items = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+        guard model.select(items, holding: []), let link = StoreRequest.selection.url else { return }
+        // SwiftUI opens the window for a link when the person has closed it.
+        NSWorkspace.shared.open([link], withApplicationAt: Bundle.main.bundleURL, configuration: NSWorkspace.OpenConfiguration())
     }
 }

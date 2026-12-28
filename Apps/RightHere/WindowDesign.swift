@@ -43,6 +43,7 @@ enum WindowType {
 }
 
 enum WindowSpacing {
+    static let none: CGFloat = 0
     static let segmentEdge: CGFloat = 0.5
     static let hairline: CGFloat = 1
     static let badgeInset: CGFloat = 1.5
