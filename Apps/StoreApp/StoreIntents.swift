@@ -72,7 +72,7 @@ struct OpenInTerminalIntent: AppIntent {
         guard let terminal = StoreMenu.defaultTerminal(settings, apps) else { throw IntentFailure.because(.appFixTerminalWindow) }
         // The person says that it is a folder by choosing it for this parameter. The terminal's own check reads the disk.
         let urls = try locations(of: [folder]).map { URL(filePath: $0.path, directoryHint: .isDirectory) }
-        do { try await terminal.open(urls) } catch { throw IntentFailure.because(error) }
+        do { try await terminal.open(urls, with: StoreFolders(library: .shared)) } catch { throw IntentFailure.because(error) }
         return .result()
     }
 }

@@ -120332,374 +120332,932 @@
         }
       }
     },
+    "store.folderAccess": {
+      "comment": "Store edition, above the list of folders in macOS's own panel, which starts in the person's home folder: the sandbox lets the app open only what is in a folder that the person chose.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اختر المكان الذي يمكن لـ Right Here فتح الملفات والمجلدات فيه. يشمل مجلد المنزل كل ما بداخله."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here কোথাকার ফাইল ও ফোল্ডার খুলতে পারবে, তা বেছে নিন। আপনার হোম ফোল্ডার বেছে নিলে তার ভেতরের সবকিছুই এর আওতায় আসে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wähle aus, wo Right Here Dateien und Ordner öffnen darf. Dein Benutzerordner schließt alles darin ein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Επιλέξτε από πού μπορεί το Right Here να ανοίγει αρχεία και φακέλους. Ο φάκελος αφετηρίας σας καλύπτει όλα όσα περιέχει."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose where Right Here may open files and folders. Your home folder covers everything in it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elige dónde puede Right Here abrir archivos y carpetas. Tu carpeta de inicio incluye todo su contenido."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انتخاب کنید Right Here فایل‌ها و پوشه‌های کجا را می‌تواند باز کند. پوشهٔ خانهٔ شما همهٔ محتوای درونش را در بر می‌گیرد."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisissez où Right Here peut ouvrir des fichiers et des dossiers. Votre dossier de départ comprend tout ce qu’il contient."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "יש לבחור היכן Right Here רשאית לפתוח קבצים ותיקיות. תיקיית הבית שלך כוללת את כל מה שבתוכה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "चुनें कि Right Here कहाँ की फ़ाइलें और फ़ोल्डर खोल सकता है। आपके होम फ़ोल्डर में उसके अंदर की हर चीज़ शामिल है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pilih tempat Right Here boleh membuka file dan folder. Folder rumah Anda mencakup semua isinya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scegli dove Right Here può aprire file e cartelle. La tua cartella Inizio comprende tutto il suo contenuto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here がファイルやフォルダを開ける場所を選んでください。ホームフォルダを選ぶと、その中のすべてが含まれます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here가 파일과 폴더를 열 수 있는 위치를 선택하세요. 홈 폴더를 선택하면 그 안의 모든 항목이 포함됩니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here कुठल्या फाइल आणि फोल्डर उघडू शकते ते निवडा. तुमच्या होम फोल्डरमध्ये त्यातील सर्व काही समाविष्ट असते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pilih tempat Right Here boleh membuka fail dan folder. Folder utama anda merangkumi semua kandungannya."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kies waar Right Here bestanden en mappen mag openen. Je thuismap omvat alles wat erin staat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wybierz, gdzie aplikacja Right Here może otwierać pliki i foldery. Twój folder domowy obejmuje całą swoją zawartość."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escolha onde o Right Here pode abrir arquivos e pastas. Sua pasta pessoal inclui tudo o que há nela."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alegeți unde poate Right Here să deschidă fișiere și dosare. Dosarul dvs. de utilizator include tot ce se află în el."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Выберите, где приложению Right Here можно открывать файлы и папки. Домашняя папка включает всё, что в ней находится."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here எங்குள்ள கோப்புகளையும் கோப்புறைகளையும் திறக்கலாம் என்பதைத் தேர்ந்தெடுக்கவும். உங்கள் முகப்புக் கோப்புறை அதில் உள்ள அனைத்தையும் உள்ளடக்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here ఎక్కడి ఫైల్‌లు, ఫోల్డర్‌లను తెరవవచ్చో ఎంచుకోండి. మీ హోమ్ ఫోల్డర్‌లో దానిలోని అన్నీ ఉంటాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เลือกตำแหน่งที่ Right Here เปิดไฟล์และโฟลเดอร์ได้ โฟลเดอร์เริ่มต้นของคุณครอบคลุมทุกอย่างที่อยู่ในนั้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here’ın dosya ve klasörleri nerede açabileceğini seçin. Ana klasörünüz, içindeki her şeyi kapsar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Виберіть, де Right Here може відкривати файли та папки. Ваша домашня папка охоплює все, що в ній є."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "منتخب کریں کہ Right Here کہاں کی فائلیں اور فولڈرز کھول سکتا ہے۔ آپ کے ہوم فولڈر میں اس کے اندر کی ہر چیز شامل ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chọn nơi Right Here được mở tệp và thư mục. Thư mục chính của bạn bao gồm mọi thứ bên trong nó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "请选择 Right Here 可以打开哪里的文件和文件夹。选择个人文件夹，即包含其中的所有内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "請選擇 Right Here 可以打開哪裡的檔案和檔案夾。選擇個人專屬檔案夾，即包含其中的所有內容。"
+          }
+        }
+      }
+    },
+    "store.folderClosed": {
+      "comment": "Store edition: %1$@ is the name of a file or folder that the person wanted to open in another app.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لا يسمح macOS بعد لـ Right Here بفتح «%1$@». أضف مجلدًا يحتوي عليه في إعدادات Right Here."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS এখনও Right Here-কে “%1$@” খুলতে দিচ্ছে না। Right Here-এর সেটিংসে এমন একটি ফোল্ডার যোগ করুন, যার ভেতরে এটি আছে।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS lässt Right Here „%1$@“ noch nicht öffnen. Füge in den Einstellungen von Right Here einen Ordner hinzu, der es enthält."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Το macOS δεν επιτρέπει ακόμη στο Right Here να ανοίξει το «%1$@». Προσθέστε έναν φάκελο που το περιέχει στις ρυθμίσεις του Right Here."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS doesn’t let Right Here open “%1$@” yet. Add a folder it is in, in the settings of Right Here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS todavía no permite que Right Here abra «%1$@». Añade una carpeta que lo contenga en los ajustes de Right Here."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "هنوز macOS به Right Here اجازه نمی‌دهد «%1$@» را باز کند. در تنظیمات Right Here پوشه‌ای را که آن را در خود دارد اضافه کنید."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS n’autorise pas encore Right Here à ouvrir « %1$@ ». Ajoutez un dossier qui le contient dans les réglages de Right Here."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "עדיין אין ל-Right Here הרשאה מ-macOS לפתוח את ״%1$@״. יש להוסיף תיקיה שמכילה אותו בהגדרות של Right Here."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS अभी Right Here को “%1$@” खोलने नहीं देता। Right Here की सेटिंग्स में वह फ़ोल्डर जोड़ें जिसमें यह मौजूद है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS belum mengizinkan Right Here membuka “%1$@”. Tambahkan folder yang memuatnya di pengaturan Right Here."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS non consente ancora a Right Here di aprire “%1$@”. Aggiungi una cartella che lo contiene nelle impostazioni di Right Here."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here が「%1$@」を開くことを、macOS はまだ許可していません。Right Here の設定で、この項目が入っているフォルダを追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "아직 macOS가 Right Here에서 “%1$@” 항목을 여는 것을 허용하지 않습니다. Right Here 설정에서 이 항목이 들어 있는 폴더를 추가하세요."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS अजून Right Here ला “%1$@” उघडू देत नाही. Right Here च्या सेटिंग्जमध्ये हे ज्यात आहे तो फोल्डर जोडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS belum membenarkan Right Here membuka “%1$@”. Tambahkan folder yang mengandunginya dalam tetapan Right Here."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS laat Right Here „%1$@” nog niet openen. Voeg in de instellingen van Right Here een map toe waar het in staat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS nie pozwala jeszcze aplikacji Right Here otworzyć „%1$@”. Dodaj folder, w którym się to znajduje, w ustawieniach Right Here."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "O macOS ainda não permite que o Right Here abra “%1$@”. Adicione uma pasta que contenha esse item nos ajustes do Right Here."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS încă nu permite ca Right Here să deschidă „%1$@”. Adăugați un dosar care îl conține în configurările Right Here."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS пока не разрешает Right Here открыть «%1$@». Добавьте папку, в которой находится этот объект, в настройках Right Here."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“%1$@” ஐத் திறக்க Right Here ஐ macOS இன்னும் அனுமதிக்கவில்லை. அது உள்ள கோப்புறையை Right Here அமைப்புகளில் சேர்க்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "“%1$@”ని తెరవడానికి macOS ఇంకా Right Here ను అనుమతించడం లేదు. అది ఉన్న ఫోల్డర్‌ను Right Here సెట్టింగ్‌లలో జోడించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS ยังไม่อนุญาตให้ Right Here เปิด “%1$@” เพิ่มโฟลเดอร์ที่มีรายการนี้ในการตั้งค่าของ Right Here"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS, Right Here’ın “%1$@” öğesini açmasına henüz izin vermiyor. Right Here ayarlarında bu öğenin bulunduğu bir klasör ekleyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS поки не дозволяє Right Here відкрити «%1$@». Додайте папку, у якій це міститься, у параметрах Right Here."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ابھی macOS نے Right Here کو “%1$@” کھولنے کی اجازت نہیں دی۔ Right Here کی سیٹنگز میں وہ فولڈر شامل کریں جس میں یہ موجود ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS chưa cho phép Right Here mở “%1$@”. Hãy thêm một thư mục chứa mục này trong phần cài đặt của Right Here."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS 尚未允许 Right Here 打开“%1$@”。请在 Right Here 的设置中添加它所在的文件夹。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "macOS 尚未允許 Right Here 打開「%1$@」。請在 Right Here 的設定中加入它所在的檔案夾。"
+          }
+        }
+      }
+    },
     "store.foldersCaption": {
       "comment": "Store edition, settings: below the heading store.foldersTitle.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "يقرأ Right Here مستودعات git الموجودة في هذه المجلدات لإنشاء الروابط."
+            "state": "needs_review",
+            "value": "يمكن لـ Right Here فتح محتويات هذه المجلدات في تطبيقات أخرى، وقراءة مستودعات git الموجودة فيها لإنشاء الروابط."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here এই ফোল্ডারগুলোর git রিপোজিটরি পড়ে লিংক তৈরি করে।"
+            "state": "needs_review",
+            "value": "Right Here এই ফোল্ডারগুলোর ভেতরের সবকিছু অন্য অ্যাপে খুলতে পারে এবং লিংক তৈরির জন্য এগুলোর git রিপোজিটরি পড়তে পারে।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here liest die Git-Repositorys in diesen Ordnern, um Links zu erstellen."
+            "state": "needs_review",
+            "value": "Right Here darf den Inhalt dieser Ordner in anderen Apps öffnen und ihre Git-Repositorys für Links lesen."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Το Right Here διαβάζει τα αποθετήρια git σε αυτούς τους φακέλους για να δημιουργεί συνδέσμους."
+            "state": "needs_review",
+            "value": "Το Right Here μπορεί να ανοίγει το περιεχόμενο αυτών των φακέλων σε άλλες εφαρμογές και να διαβάζει τα αποθετήρια git τους για συνδέσμους."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Right Here reads the git repositories in these folders to make links."
+            "value": "Right Here may open what is in these folders in other apps, and read their git repositories for links."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here lee los repositorios de git de estas carpetas para crear enlaces."
+            "state": "needs_review",
+            "value": "Right Here puede abrir en otras apps el contenido de estas carpetas y leer sus repositorios de git para crear enlaces."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here مخزن‌های git این پوشه‌ها را برای ساختن پیوند می‌خواند."
+            "state": "needs_review",
+            "value": "برنامهٔ Right Here می‌تواند محتوای این پوشه‌ها را در برنامه‌های دیگر باز کند و مخزن‌های git آن‌ها را برای ساختن پیوند بخواند."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here lit les dépôts git de ces dossiers pour créer des liens."
+            "state": "needs_review",
+            "value": "Right Here peut ouvrir le contenu de ces dossiers dans d’autres apps et lire leurs dépôts git pour créer des liens."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here קוראת את מאגרי ה-git שבתיקיות האלה כדי ליצור קישורים."
+            "state": "needs_review",
+            "value": "האפליקציה Right Here רשאית לפתוח ביישומים אחרים את מה שבתיקיות האלה, ולקרוא את מאגרי ה-git שבהן כדי ליצור קישורים."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here इन फ़ोल्डरों की git रिपॉज़िटरी पढ़ता है, ताकि लिंक बनाए जा सकें।"
+            "state": "needs_review",
+            "value": "Right Here इन फ़ोल्डरों की चीज़ें दूसरे ऐप में खोल सकता है और लिंक बनाने के लिए इनकी git रिपॉज़िटरी पढ़ सकता है।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here membaca repositori git di folder-folder ini untuk membuat tautan."
+            "state": "needs_review",
+            "value": "Right Here boleh membuka isi folder-folder ini di aplikasi lain, dan membaca repositori git-nya untuk membuat tautan."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here legge i repository git in queste cartelle per creare i link."
+            "state": "needs_review",
+            "value": "Right Here può aprire in altre app il contenuto di queste cartelle e leggerne i repository git per creare link."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here は、これらのフォルダ内のgitリポジトリを読み取り、リンクを作成します。"
+            "state": "needs_review",
+            "value": "Right Here は、これらのフォルダの中にあるものをほかのアプリで開き、リンクの作成のために git リポジトリを読み取ることができます。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here는 링크를 만들기 위해 이 폴더들 안의 git 저장소를 읽습니다."
+            "state": "needs_review",
+            "value": "Right Here는 이 폴더들 안의 항목을 다른 앱에서 열고, 링크를 만들기 위해 git 저장소를 읽을 수 있습니다."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here लिंक तयार करण्यासाठी या फोल्डरमधील git रेपॉझिटरी वाचते."
+            "state": "needs_review",
+            "value": "Right Here या फोल्डरमधील गोष्टी इतर अ‍ॅपमध्ये उघडू शकते आणि लिंकसाठी त्यांतील git रेपॉझिटरी वाचू शकते."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here membaca repositori git dalam folder ini untuk membuat pautan."
+            "state": "needs_review",
+            "value": "Right Here boleh membuka kandungan folder ini dalam aplikasi lain, dan membaca repositori git-nya untuk membuat pautan."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here leest de git-repositories in deze mappen om links te maken."
+            "state": "needs_review",
+            "value": "Right Here mag openen wat er in deze mappen staat in andere apps, en de git-repositories erin lezen om links te maken."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here odczytuje repozytoria git w tych folderach, aby tworzyć łącza."
+            "state": "needs_review",
+            "value": "Right Here może otwierać zawartość tych folderów w innych aplikacjach i odczytywać ich repozytoria git, aby tworzyć łącza."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "O Right Here lê os repositórios git nestas pastas para criar links."
+            "state": "needs_review",
+            "value": "O Right Here pode abrir em outros apps o que está nestas pastas e ler os repositórios git delas para criar links."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here citește depozitele git din aceste dosare pentru a crea linkuri."
+            "state": "needs_review",
+            "value": "Right Here poate deschide în alte aplicații ce se află în aceste dosare și poate citi depozitele lor git pentru linkuri."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here читает репозитории git в этих папках, чтобы создавать ссылки."
+            "state": "needs_review",
+            "value": "Right Here может открывать содержимое этих папок в других приложениях и читать их репозитории git для создания ссылок."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "இணைப்புகளை உருவாக்க, இந்தக் கோப்புறைகளில் உள்ள git repositories ஐ Right Here படிக்கும்."
+            "state": "needs_review",
+            "value": "இந்தக் கோப்புறைகளில் உள்ளவற்றை Right Here மற்ற ஆப்களில் திறக்கலாம், இணைப்புகளுக்காக அவற்றின் git repositories ஐப் படிக்கலாம்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "లింక్‌లు తయారు చేయడానికి Right Here ఈ ఫోల్డర్‌లలోని git రిపోజిటరీలను చదువుతుంది."
+            "state": "needs_review",
+            "value": "Right Here ఈ ఫోల్డర్‌లలో ఉన్నవాటిని ఇతర యాప్‌లలో తెరవగలదు, లింక్‌ల కోసం వాటి git రిపోజిటరీలను చదవగలదు."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here อ่านรีโพซิทอรี git ในโฟลเดอร์เหล่านี้เพื่อสร้างลิงก์"
+            "state": "needs_review",
+            "value": "Right Here เปิดสิ่งที่อยู่ในโฟลเดอร์เหล่านี้ในแอปอื่นได้ และอ่านรีโพซิทอรี git ในโฟลเดอร์เพื่อสร้างลิงก์ได้"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here, bağlantı oluşturmak için bu klasörlerdeki git depolarını okur."
+            "state": "needs_review",
+            "value": "Right Here, bu klasörlerdekileri başka uygulamalarda açabilir ve bağlantılar için git depolarını okuyabilir."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here читає git-репозиторії в цих папках, щоб створювати посилання."
+            "state": "needs_review",
+            "value": "Right Here може відкривати вміст цих папок в інших програмах і читати їхні git-репозиторії для посилань."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏Right Here لنک بنانے کے لیے ان فولڈرز میں git ریپازٹریز پڑھتا ہے۔"
+            "state": "needs_review",
+            "value": "ایپ Right Here ان فولڈرز کی چیزیں دوسری ایپس میں کھول سکتی ہے اور لنک بنانے کے لیے ان کی git ریپازٹریز پڑھ سکتی ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here đọc kho git trong các thư mục này để tạo liên kết."
+            "state": "needs_review",
+            "value": "Right Here được mở những gì có trong các thư mục này bằng ứng dụng khác và đọc kho git trong đó để tạo liên kết."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Right Here 会读取这些文件夹中的 git 仓库，以生成链接。"
+            "state": "needs_review",
+            "value": "Right Here 可以用其他 App 打开这些文件夹中的内容，并读取其中的 git 仓库以生成链接。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
+            "state": "needs_review",
+            "value": "Right Here 可以用其他 App 打開這些檔案夾中的內容，並讀取其中的 git 儲存庫以產生連結。"
+          }
+        }
+      }
+    },
+    "store.foldersHint": {
+      "comment": "Store edition, at the bottom of the window, below the heading store.foldersTitle and beside the button app.worktreesChoose. Finder keeps its macOS name.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "اختر المكان الذي يمكن لقائمة فايندر أن تفتح ملفاته ومجلداته في تطبيقات أخرى. تفعل ذلك مرة واحدة فقط."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder মেনু কোথাকার ফাইল ও ফোল্ডার অন্য অ্যাপে খুলতে পারবে, তা বেছে নিন। এটি একবারই করতে হয়।"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wähle aus, wo das Finder-Menü Dateien und Ordner in anderen Apps öffnen darf. Das ist nur einmal nötig."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Επιλέξτε από πού μπορεί το μενού του Finder να ανοίγει αρχεία και φακέλους σε άλλες εφαρμογές. Αυτό γίνεται μία φορά."
+          }
+        },
+        "en": {
+          "stringUnit": {
             "state": "translated",
-            "value": "Right Here 會讀取這些檔案夾中的 git 儲存庫，以產生連結。"
+            "value": "Choose where the Finder menu may open files and folders in other apps. You do this once."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Elige dónde puede el menú del Finder abrir archivos y carpetas en otras apps. Solo tienes que hacerlo una vez."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "انتخاب کنید منوی Finder فایل‌ها و پوشه‌های کجا را می‌تواند در برنامه‌های دیگر باز کند. این کار فقط یک بار لازم است."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Choisissez où le menu du Finder peut ouvrir des fichiers et des dossiers dans d’autres apps. Vous ne le faites qu’une fois."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "יש לבחור היכן תפריט ה-Finder רשאי לפתוח קבצים ותיקיות ביישומים אחרים. עושים זאת פעם אחת בלבד."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "चुनें कि Finder मेन्यू कहाँ की फ़ाइलें और फ़ोल्डर दूसरे ऐप में खोल सकता है। यह सिर्फ़ एक बार करना होता है।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pilih tempat menu Finder boleh membuka file dan folder di aplikasi lain. Anda hanya perlu melakukannya sekali."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scegli dove il menu del Finder può aprire file e cartelle in altre app. Lo fai una volta sola."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder のメニューから、ほかのアプリでファイルやフォルダを開ける場所を選んでください。この操作は一度だけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder 메뉴가 다른 앱에서 파일과 폴더를 열 수 있는 위치를 선택하세요. 한 번만 하면 됩니다."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder मेनू कुठल्या फाइल आणि फोल्डर इतर अ‍ॅपमध्ये उघडू शकतो ते निवडा. हे एकदाच करावे लागते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Pilih tempat menu Finder boleh membuka fail dan folder dalam aplikasi lain. Anda hanya perlu melakukannya sekali."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Kies waar het Finder-menu bestanden en mappen in andere apps mag openen. Je doet dit één keer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Wybierz, gdzie menu Findera może otwierać pliki i foldery w innych aplikacjach. Robisz to tylko raz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Escolha onde o menu do Finder pode abrir arquivos e pastas em outros apps. Você só faz isso uma vez."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Alegeți unde poate meniul din Finder să deschidă fișiere și dosare în alte aplicații. Faceți acest lucru o singură dată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Выберите, где меню Finder может открывать файлы и папки в других приложениях. Это нужно сделать один раз."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder மெனு எங்குள்ள கோப்புகளையும் கோப்புறைகளையும் மற்ற ஆப்களில் திறக்கலாம் என்பதைத் தேர்ந்தெடுக்கவும். இதை ஒரு முறை மட்டும் செய்தால் போதும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder మెనూ ఎక్కడి ఫైల్‌లు, ఫోల్డర్‌లను ఇతర యాప్‌లలో తెరవవచ్చో ఎంచుకోండి. ఇది ఒక్కసారి చేస్తే చాలు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "เลือกตำแหน่งที่เมนู Finder เปิดไฟล์และโฟลเดอร์ในแอปอื่นได้ คุณทำขั้นตอนนี้เพียงครั้งเดียว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Finder menüsünün dosya ve klasörleri başka uygulamalarda nerede açabileceğini seçin. Bunu yalnızca bir kez yaparsınız."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Виберіть, де меню Finder може відкривати файли та папки в інших програмах. Це потрібно зробити лише раз."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "منتخب کریں کہ Finder مینو کہاں کی فائلیں اور فولڈرز دوسری ایپس میں کھول سکتا ہے۔ یہ صرف ایک بار کرنا ہوتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chọn nơi menu Finder được mở tệp và thư mục trong các ứng dụng khác. Bạn chỉ cần làm việc này một lần."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "请选择访达菜单可以用其他 App 打开哪里的文件和文件夹。只需选择一次。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "請選擇 Finder 選單可以用其他 App 打開哪裡的檔案和檔案夾。只需選擇一次。"
           }
         }
       }
     },
     "store.foldersTitle": {
-      "comment": "Store edition, settings: heading of the list of folders whose git repositories the app may read.",
+      "comment": "Store edition, settings: heading of the list of folders that the app may open.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "الوصول إلى المستودعات"
+            "state": "needs_review",
+            "value": "الوصول إلى المجلدات"
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "রিপোজিটরি অ্যাক্সেস"
+            "state": "needs_review",
+            "value": "ফোল্ডার অ্যাক্সেস"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Repository-Zugriff"
+            "state": "needs_review",
+            "value": "Ordnerzugriff"
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Πρόσβαση σε αποθετήρια"
+            "state": "needs_review",
+            "value": "Πρόσβαση σε φακέλους"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repository Access"
+            "value": "Folder Access"
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Acceso a repositorios"
+            "state": "needs_review",
+            "value": "Acceso a carpetas"
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "دسترسی به مخزن‌ها"
+            "state": "needs_review",
+            "value": "دسترسی به پوشه‌ها"
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Accès aux dépôts"
+            "state": "needs_review",
+            "value": "Accès aux dossiers"
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "גישה למאגרים"
+            "state": "needs_review",
+            "value": "גישה לתיקיות"
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "रिपॉज़िटरी तक पहुँच"
+            "state": "needs_review",
+            "value": "फ़ोल्डर तक पहुँच"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Akses Repositori"
+            "state": "needs_review",
+            "value": "Akses Folder"
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Accesso ai repository"
+            "state": "needs_review",
+            "value": "Accesso alle cartelle"
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "リポジトリへのアクセス"
+            "state": "needs_review",
+            "value": "フォルダへのアクセス"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "저장소 접근"
+            "state": "needs_review",
+            "value": "폴더 접근"
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "रेपॉझिटरी प्रवेश"
+            "state": "needs_review",
+            "value": "फोल्डर प्रवेश"
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Akses Repositori"
+            "state": "needs_review",
+            "value": "Akses Folder"
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Toegang tot repositories"
+            "state": "needs_review",
+            "value": "Toegang tot mappen"
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Dostęp do repozytoriów"
+            "state": "needs_review",
+            "value": "Dostęp do folderów"
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Acesso aos Repositórios"
+            "state": "needs_review",
+            "value": "Acesso às Pastas"
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Acces la depozite"
+            "state": "needs_review",
+            "value": "Acces la dosare"
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Доступ к репозиториям"
+            "state": "needs_review",
+            "value": "Доступ к папкам"
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Repository அணுகல்"
+            "state": "needs_review",
+            "value": "கோப்புறை அணுகல்"
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "రిపోజిటరీ యాక్సెస్"
+            "state": "needs_review",
+            "value": "ఫోల్డర్ యాక్సెస్"
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "การเข้าถึงรีโพซิทอรี"
+            "state": "needs_review",
+            "value": "การเข้าถึงโฟลเดอร์"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Depo Erişimi"
+            "state": "needs_review",
+            "value": "Klasör Erişimi"
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Доступ до репозиторіїв"
+            "state": "needs_review",
+            "value": "Доступ до папок"
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "ریپازٹری تک رسائی"
+            "state": "needs_review",
+            "value": "فولڈر تک رسائی"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Truy cập kho git"
+            "state": "needs_review",
+            "value": "Truy cập thư mục"
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "仓库访问"
+            "state": "needs_review",
+            "value": "文件夹访问"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "儲存庫存取權限"
+            "state": "needs_review",
+            "value": "檔案夾存取權限"
           }
         }
       }
@@ -121077,187 +121635,187 @@
       }
     },
     "store.otherFolder": {
-      "comment": "Store edition: the person chose another folder than the one that was asked for. %1$@ is the folder's name.",
+      "comment": "Store edition: the person chose a folder that does not have the item in it. %1$@ is the name of a file or folder.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
-            "state": "translated",
-            "value": "يقع مستودع git في «%1$@». اختر هذا المجلد."
+            "state": "needs_review",
+            "value": "لا يوجد «%1$@» في ذلك المجلد. اختر مجلدًا يحتوي عليه."
           }
         },
         "bn": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git রিপোজিটরিটি আছে “%1$@”-এ। ওই ফোল্ডারটি বেছে নিন।"
+            "state": "needs_review",
+            "value": "“%1$@” ওই ফোল্ডারে নেই। যে ফোল্ডারে এটি আছে, সেটি বেছে নিন।"
           }
         },
         "de": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Das Git-Repository liegt in „%1$@“. Wähle diesen Ordner aus."
+            "state": "needs_review",
+            "value": "„%1$@“ liegt nicht in diesem Ordner. Wähle einen Ordner aus, der es enthält."
           }
         },
         "el": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Το αποθετήριο git βρίσκεται στο «%1$@». Επιλέξτε αυτόν τον φάκελο."
+            "state": "needs_review",
+            "value": "Το «%1$@» δεν βρίσκεται σε αυτόν τον φάκελο. Επιλέξτε έναν φάκελο που το περιέχει."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The git repository is in “%1$@”. Choose that folder."
+            "value": "“%1$@” isn’t in that folder. Choose a folder that contains it."
           }
         },
         "es": {
           "stringUnit": {
-            "state": "translated",
-            "value": "El repositorio de git está en «%1$@». Elige esa carpeta."
+            "state": "needs_review",
+            "value": "«%1$@» no está en esa carpeta. Elige una carpeta que lo contenga."
           }
         },
         "fa": {
           "stringUnit": {
-            "state": "translated",
-            "value": "مخزن git در «%1$@» است. آن پوشه را انتخاب کنید."
+            "state": "needs_review",
+            "value": "‏«%1$@» در آن پوشه نیست. پوشه‌ای را انتخاب کنید که آن را در خود دارد."
           }
         },
         "fr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Le dépôt git se trouve dans « %1$@ ». Choisissez ce dossier."
+            "state": "needs_review",
+            "value": "« %1$@ » ne se trouve pas dans ce dossier. Choisissez un dossier qui le contient."
           }
         },
         "he": {
           "stringUnit": {
-            "state": "translated",
-            "value": "מאגר ה-git נמצא בתיקיה ״%1$@״. יש לבחור בתיקיה הזו."
+            "state": "needs_review",
+            "value": "הפריט ״%1$@״ לא נמצא בתיקיה הזו. יש לבחור בתיקיה שמכילה אותו."
           }
         },
         "hi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git रिपॉज़िटरी “%1$@” में है। वह फ़ोल्डर चुनें।"
+            "state": "needs_review",
+            "value": "“%1$@” उस फ़ोल्डर में नहीं है। वह फ़ोल्डर चुनें जिसमें यह मौजूद है।"
           }
         },
         "id": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Repositori git berada di “%1$@”. Pilih folder tersebut."
+            "state": "needs_review",
+            "value": "“%1$@” tidak ada di folder tersebut. Pilih folder yang memuatnya."
           }
         },
         "it": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Il repository git si trova in “%1$@”. Scegli quella cartella."
+            "state": "needs_review",
+            "value": "“%1$@” non si trova in quella cartella. Scegli una cartella che lo contiene."
           }
         },
         "ja": {
           "stringUnit": {
-            "state": "translated",
-            "value": "gitリポジトリは「%1$@」にあります。そのフォルダを選んでください。"
+            "state": "needs_review",
+            "value": "「%1$@」はそのフォルダにはありません。この項目が入っているフォルダを選んでください。"
           }
         },
         "ko": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git 저장소는 “%1$@” 폴더에 있습니다. 그 폴더를 선택하세요."
+            "state": "needs_review",
+            "value": "“%1$@” 항목은 그 폴더에 없습니다. 이 항목이 들어 있는 폴더를 선택하세요."
           }
         },
         "mr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git रेपॉझिटरी “%1$@” मध्ये आहे. तो फोल्डर निवडा."
+            "state": "needs_review",
+            "value": "“%1$@” त्या फोल्डरमध्ये नाही. हे ज्यात आहे तो फोल्डर निवडा."
           }
         },
         "ms": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Repositori git berada dalam “%1$@”. Pilih folder itu."
+            "state": "needs_review",
+            "value": "“%1$@” tiada dalam folder itu. Pilih folder yang mengandunginya."
           }
         },
         "nl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "De git-repository staat in „%1$@”. Kies die map."
+            "state": "needs_review",
+            "value": "„%1$@” staat niet in die map. Kies een map waar het in staat."
           }
         },
         "pl": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Repozytorium git znajduje się w „%1$@”. Wybierz ten folder."
+            "state": "needs_review",
+            "value": "„%1$@” nie znajduje się w tym folderze. Wybierz folder, który to zawiera."
           }
         },
         "pt-BR": {
           "stringUnit": {
-            "state": "translated",
-            "value": "O repositório git está em “%1$@”. Escolha essa pasta."
+            "state": "needs_review",
+            "value": "“%1$@” não está nessa pasta. Escolha uma pasta que contenha esse item."
           }
         },
         "ro": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Depozitul git se află în „%1$@”. Alegeți acest dosar."
+            "state": "needs_review",
+            "value": "„%1$@” nu se află în acel dosar. Alegeți un dosar care îl conține."
           }
         },
         "ru": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Репозиторий git находится в «%1$@». Выберите эту папку."
+            "state": "needs_review",
+            "value": "«%1$@» не находится в этой папке. Выберите папку, в которой есть этот объект."
           }
         },
         "ta": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git repository “%1$@” இல் உள்ளது. அந்தக் கோப்புறையைத் தேர்ந்தெடுக்கவும்."
+            "state": "needs_review",
+            "value": "“%1$@” அந்தக் கோப்புறையில் இல்லை. அது உள்ள கோப்புறையைத் தேர்ந்தெடுக்கவும்."
           }
         },
         "te": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git రిపోజిటరీ “%1$@”లో ఉంది. ఆ ఫోల్డర్‌ను ఎంచుకోండి."
+            "state": "needs_review",
+            "value": "“%1$@” ఆ ఫోల్డర్‌లో లేదు. అది ఉన్న ఫోల్డర్‌ను ఎంచుకోండి."
           }
         },
         "th": {
           "stringUnit": {
-            "state": "translated",
-            "value": "รีโพซิทอรี git อยู่ใน “%1$@” โปรดเลือกโฟลเดอร์นั้น"
+            "state": "needs_review",
+            "value": "“%1$@” ไม่ได้อยู่ในโฟลเดอร์นั้น เลือกโฟลเดอร์ที่มีรายการนี้"
           }
         },
         "tr": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Git deposu “%1$@” içinde. Bu klasörü seçin."
+            "state": "needs_review",
+            "value": "“%1$@” o klasörde değil. Bu öğenin bulunduğu bir klasör seçin."
           }
         },
         "uk": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Git-репозиторій розташований у «%1$@». Виберіть цю папку."
+            "state": "needs_review",
+            "value": "«%1$@» немає в цій папці. Виберіть папку, у якій це міститься."
           }
         },
         "ur": {
           "stringUnit": {
-            "state": "translated",
-            "value": "‏git ریپازٹری “%1$@” میں ہے۔ وہ فولڈر منتخب کریں۔"
+            "state": "needs_review",
+            "value": "‏“%1$@” اس فولڈر میں نہیں ہے۔ وہ فولڈر منتخب کریں جس میں یہ موجود ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
-            "state": "translated",
-            "value": "Kho git nằm trong “%1$@”. Hãy chọn thư mục đó."
+            "state": "needs_review",
+            "value": "“%1$@” không nằm trong thư mục đó. Hãy chọn một thư mục chứa mục này."
           }
         },
         "zh-Hans": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git 仓库位于“%1$@”中，请选择该文件夹。"
+            "state": "needs_review",
+            "value": "“%1$@”不在该文件夹中。请选择包含它的文件夹。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
-            "state": "translated",
-            "value": "git 儲存庫位於「%1$@」。請選擇該檔案夾。"
+            "state": "needs_review",
+            "value": "「%1$@」不在該檔案夾中。請選擇包含它的檔案夾。"
           }
         }
       }

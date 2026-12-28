@@ -39,7 +39,8 @@ public enum StoreMenu {
         }
     }
 
-    public static func lines(for urls: [URL], settings: StoreSettings, destinations: [StoreDestination], productName: String, localizer: Localizer) -> [Line] {
+    /// - Parameter productName: For the line that opens the window; `nil` where macOS shows the service of the same name.
+    public static func lines(for urls: [URL], settings: StoreSettings, destinations: [StoreDestination], productName: String?, localizer: Localizer) -> [Line] {
         guard !urls.isEmpty, urls.allSatisfy(\.isLocalStoreItem) else { return [] }
         func line(_ action: Action, _ title: String, _ icon: Icon?) -> Line { .action(id: action.id, title: title, icon: icon) }
         let available = destinations.filter { $0.accepts(urls) }
@@ -57,7 +58,7 @@ public enum StoreMenu {
         }
         lines.append(.submenu(title: localizer.string(.groupCopyPath), icon: .symbol("doc.on.doc"),
                               lines: StorePathFormat.allCases.map { line(.copy($0), $0.title(in: localizer), nil) }))
-        lines.append(line(.window, productName + "…", .symbol("macwindow")))
+        if let productName { lines.append(line(.window, productName + "…", .symbol("macwindow"))) }
         return lines
     }
 

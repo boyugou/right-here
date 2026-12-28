@@ -165,6 +165,14 @@ struct StoreEditionTests {
         #expect(menu([]).isEmpty)
     }
 
+    @Test func theLineOfTheWindowIsLeftToTheServiceWhereThatIsShown() {
+        func last(_ name: String?) -> StoreMenu.Line? {
+            StoreMenu.lines(for: [URL(filePath: "/tmp/a.md")], settings: StoreSettings(), destinations: [], productName: name, localizer: .english).last
+        }
+        #expect(last("App") == .action(id: "window", title: "App…", icon: .symbol("macwindow")))
+        guard case .submenu("Copy Path", _, _) = last(nil) else { Issue.record("another last line"); return }
+    }
+
     @Test func theMenuShowsTheIconsOfAppsAndOfKindsOfFiles() {
         func icon(_ bundleID: String) -> Icon {
             StoreDestination(id: "a", title: "A", name: "A", application: URL(filePath: "/app"), bundleID: bundleID, kind: .editor).icon

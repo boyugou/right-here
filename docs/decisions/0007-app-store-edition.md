@@ -34,6 +34,7 @@ claim carries its source; items marked UNVERIFIED are inferences or could not be
 - **Opening a folder in another app from the sandbox is the open question.** NSWorkspace open can fail for a URL
   outside the sandbox (developer.apple.com/forums/thread/731972). Whether a URL handed to a
   FinderSync menu action carries a sandbox extension that LaunchServices honors is UNVERIFIED and decides the scope.
+  (Measured on 2026-12-28: it carries none. See [0055](0055-the-store-edition-does-more.md).)
 - **A bundled CLI** must itself be sandboxed (ITMS-90296), so `rh` could not be an unsandboxed binary on PATH; the
   tool would ship inside the bundle and the person would link it.
 

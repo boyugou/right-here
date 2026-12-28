@@ -26,18 +26,19 @@ WITH THE KEYBOARD, IN ICLOUD DRIVE TOO
 Press Shift-Command-J in Finder to bring the selected items to the window. Finder shows no extension menus in iCloud Drive, and the key works there as well.
 
 LINKS TO YOUR REPOSITORY
-Copy the web link of a file at the commit you have checked out, or open its page on GitHub, GitLab and other hosts. You choose the folder of the repository once.
+Copy the web link of a file at the commit you have checked out, or open its page on GitHub, GitLab and other hosts.
 
 SHORTCUTS
 Four actions for the Shortcuts app: Copy Path, Open in Terminal, Ask an Agent and Create New File.
 
 PRIVATE
-No account, no tracking and no network connections. Right Here works with the files you select, on your Mac.
+No account, no tracking and no network connections. You choose once which folder Right Here may open, such as your home folder, and it opens only what you select there.
 
 The agents and editors are apps of their own, which you install separately.
 
 ## What's New in 1.1
 
+• Fixed: Open With in the Finder menu opened nothing. macOS now asks once which folder Right Here may open, and files and folders in it open from the menu.
 • Ask an agent about the selected files, from Finder or the window. Claude Code, Claude or Codex opens with your request filled in.
 • Press Shift-Command-J in Finder to bring the selected items to the window, in iCloud Drive too.
 • Your default terminal and editor have their own lines in the Finder menu, and many more apps are found. Add any other app in Settings.
@@ -66,8 +67,8 @@ are seen small, so each has one headline and one thing to look at.
 
 ## Checks
 
-`script/desktop_store.sh` uses the app in the real Finder on a CI machine with macOS 15 and 26: the menu, Ask an Agent, the key, a repository link before and after the app quit, a
-new file and the settings. In TestFlight, with the group that the app and its extension share under the real signature:
+`script/desktop_store.sh` uses the app in the real Finder on a CI machine with macOS 15 and 26: the menu, the choice of a folder, a terminal and an editor
+with and without the app running, Ask an Agent, the key, a repository link before and after the app quit, a new file and the settings. In TestFlight, with the group that the app and its extension share under the real signature:
 
 - Choose another default editor in the settings. The next Finder menu has it.
 - Hide an app and add one. Add a template, and make a file from it in the Finder menu.
@@ -78,10 +79,10 @@ new file and the settings. In TestFlight, with the group that the app and its ex
 
 ## Review notes
 
-The app uses user-selected read/write access for the system's open and save panels, and app-scoped bookmarks for the folders whose git repositories the person let it read. The app and its Finder extension share the settings through an app group. Both use Launch Services to open items and links. The app has no command-line tool, no Apple-event entitlement and no network code.
+The app uses user-selected read/write access for the system's open and save panels. The first time an item is opened from the Finder menu, the app shows the system's open panel, and the person chooses the folder it may open (the home folder is suggested). App-scoped bookmarks in the app and in its Finder extension keep that choice. The app and the extension share the settings and the list of folders through an app group. Both use Launch Services to open items and links. The app has no command-line tool, no Apple-event entitlement and no network code.
 
 Ask an Agent opens a documented link of an app that is installed (claude-cli, claude or codex). Nothing is sent: the other app shows the text, and the person sends it. Without such an app the field is not shown. Everything else works without other apps.
 
-To try it: turn on the Finder extension with the button at the bottom of the window, then right-click a folder. Or select files in Finder and press Shift-Command-J.
+To try it: turn on the Finder extension with the button at the bottom of the window, then right-click a folder and choose Open in Terminal. Press Choose in the panel. Terminal opens in that folder. Or select files in Finder and press Shift-Command-J.
 
 Help → Privacy policy opens the store edition section of the public policy.

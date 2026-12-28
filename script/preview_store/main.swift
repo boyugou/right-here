@@ -17,12 +17,15 @@ let show = arguments.firstIndex(of: "--show").map { arguments[$0 + 1] } ?? "file
 /// The sample folders, which are on no disk.
 struct SampleFacts: SystemFacts {
     static let home = URL(filePath: "/Users/you", directoryHint: .isDirectory)
+    /// Where the sample settings are. The list of folders shows it as the home folder, since only a folder that is there can be on it.
+    static let support = FileManager.default.temporaryDirectory.appending(path: "preview-store-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
+        .resolvingSymlinksInPath()
     static let project = home.appending(path: "Projects/Field Guide", directoryHint: .isDirectory)
     /// Of the apps on this Mac the pictures show only these, so that they look the same wherever they are drawn.
     private static let apps = ["com.apple.Terminal", "com.mitchellh.ghostty", "com.apple.dt.Xcode", "com.jetbrains.pycharm", "com.microsoft.VSCode", "com.apple.TextEdit"]
     private let live = LiveSystemFacts()
 
-    var homeDirectory: URL { Self.home }
+    var homeDirectory: URL { show == "settings" ? Self.support : Self.home }
     var currentDirectory: URL { Self.home }
     var loginShell: String { "/bin/zsh" }
     func isDirectory(_ url: URL) -> Bool? { url.hasDirectoryPath }
@@ -41,13 +44,12 @@ struct SampleFacts: SystemFacts {
 
 @MainActor
 func sampleModel() throws -> StoreModel {
-    let folder = FileManager.default.temporaryDirectory.appending(path: "preview-store-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
-    let library = StoreLibrary(folder: folder)
+    let library = StoreLibrary(folder: SampleFacts.support)
     try library.save(StoreSettings(hidden: flag("--card") && show == "settings" ? ["xcode", "claude-desktop"] : [], templates: [.init(id: "1", title: "Weekly report", fileExtension: "docx"), .init(id: "2", title: "Meeting notes", fileExtension: "md")]))
     guard let defaults = UserDefaults(suiteName: "preview-store") else { throw CocoaError(.featureUnsupported) }
     defaults.removePersistentDomain(forName: "preview-store")
-    let folders = StoreFolders(defaults: defaults, sandboxed: false)
-    if show == "settings" { try folders.add(folder) }
+    let folders = StoreFolders(defaults: defaults, library: library, sandboxed: false)
+    if !flag("--no-folder") { try folders.add(SampleFacts.support) }
     let localizer = Localizer.system.isolatingNames()
     let facts = SampleFacts()
     let model = StoreModel(.init(library: library, folders: folders, defaults: defaults, facts: facts, localizer: localizer, destinations: { settings in

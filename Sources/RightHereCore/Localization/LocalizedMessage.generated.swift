@@ -1295,15 +1295,21 @@ extension LocalizedMessage {
     public static var storeChooseItems: LocalizedMessage { LocalizedMessage(.storeChooseItems) }
     /// Drop files or folders here
     public static var storeDropItems: LocalizedMessage { LocalizedMessage(.storeDropItems) }
-    /// Right Here reads the git repositories in these folders to make links.
+    /// Choose where Right Here may open files and folders. Your home folder covers everything in it.
+    public static var storeFolderAccess: LocalizedMessage { LocalizedMessage(.storeFolderAccess) }
+    /// macOS doesn’t let Right Here open “%1$@” yet. Add a folder it is in, in the settings of Right Here.
+    public static func storeFolderClosed(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeFolderClosed, [argument1]) }
+    /// Right Here may open what is in these folders in other apps, and read their git repositories for links.
     public static var storeFoldersCaption: LocalizedMessage { LocalizedMessage(.storeFoldersCaption) }
-    /// Repository Access
+    /// Choose where the Finder menu may open files and folders in other apps. You do this once.
+    public static var storeFoldersHint: LocalizedMessage { LocalizedMessage(.storeFoldersHint) }
+    /// Folder Access
     public static var storeFoldersTitle: LocalizedMessage { LocalizedMessage(.storeFoldersTitle) }
     /// Choose files or a folder to open, or copy their paths.
     public static var storeIntro: LocalizedMessage { LocalizedMessage(.storeIntro) }
     /// %1$@ couldn’t be opened.
     public static func storeNotOpened(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeNotOpened, [argument1]) }
-    /// The git repository is in “%1$@”. Choose that folder.
+    /// “%1$@” isn’t in that folder. Choose a folder that contains it.
     public static func storeOtherFolder(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeOtherFolder, [argument1]) }
     /// Privacy policy
     public static var storePrivacyPolicy: LocalizedMessage { LocalizedMessage(.storePrivacyPolicy) }

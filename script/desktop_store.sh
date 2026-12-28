@@ -4,9 +4,10 @@
 #
 #   ./script/desktop_store.sh <Right Here for Finder.app> <folder for the pictures>
 #
-# It chooses from the Finder menu, brings a selection to the window by the menu and by the key of the service, asks an agent, makes a file and copies the link of
-# a file in a git repository. The app is in its sandbox, so this shows what macOS lets it do. Like script/desktop_check.sh it moves the pointer and takes over the
-# desktop, sends no Apple events, and refuses to run anywhere but on a machine that GitHub hosts (docs/decisions/0044 and 0055).
+# It chooses from the Finder menu, lets the app have a folder, opens items in a terminal and an editor, brings a selection to the window by the menu and by the key of
+# the service, asks an agent, makes a file and copies the link of a file in a git repository. The app is in its sandbox, so this shows what macOS lets it do. Like
+# script/desktop_check.sh it moves the pointer and takes over the desktop, sends no Apple events, and refuses to run anywhere but on a machine that GitHub hosts
+# (docs/decisions/0044 and 0055).
 
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/desktop/common.sh"
@@ -73,6 +74,10 @@ open "$DEMO"
 sleep 8
 read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder)
 pgrep -fl "$EXTENSION" || FAULTS+=("the Finder extension does not run")
+# As after a visit to System Settings.
+open "$INSTALLED"
+sleep 3
+shows 01b-window "Choose Folder" || FAULTS+=("the window does not see that the extension was switched on")
 
 close_menu() { for _ in 1 2 3; do "$POINTER" key 53; done; }
 through_menu() { # picture, entry, entry of its submenu...
@@ -113,12 +118,48 @@ copied() { # what, by when: whether the clipboard has it
   return 1
 }
 
-log "A terminal in the folder"
+started_in() { # folder: whether a shell was started in it, by when. Ends the terminal.
+  local found=1
+  for _ in {1..12}; do
+    if /usr/sbin/lsof -a -c zsh -c bash -d cwd -Fn 2>/dev/null | grep -qxF "n$1"; then found=0; break; fi
+    sleep 1
+  done
+  shot "$2"
+  killall Terminal 2>/dev/null || true
+  sleep 2
+  return $found
+}
+app_runs() { pgrep -qx "Right Here for Finder"; }
+
+log "A terminal in the folder: the first time macOS wants to know which folder the app may open"
 choose 02-menu-folder "Open in Terminal" || FAULTS+=("the Finder menu has no Open in Terminal")
+shows 02b-panel "Your home folder covers" || FAULTS+=("the app does not ask which folder it may open")
+"$POINTER" key 36
+started_in "$DEMO" 02c-terminal || FAULTS+=("Open in Terminal started no shell in the folder after the person chose one")
+
+log "From then on the extension opens items itself, without the app"
+killall "Right Here for Finder" || true
+sleep 2
+choose 02d-menu-folder "Open in Terminal" || true
+started_in "$DEMO" 02e-terminal || FAULTS+=("Open in Terminal started no shell in the folder without the app")
+if app_runs; then FAULTS+=("the app was started for an item that the extension may open"); fi
+killall StoreFinderExtension || true
+sleep 3
+choose 02f-menu-folder "Open in Terminal" || true
+started_in "$DEMO" 02g-terminal || FAULTS+=("the extension lost the folder when it was started again")
+if app_runs; then FAULTS+=("the app was started for an item that the extension may open, after a new start of the extension"); fi
+
+log "An editor in a sandbox of its own, which has to save"
+choose_on Herons.md 02h-menu-file "Open in TextEdit" || FAULTS+=("the Finder menu has no Open in TextEdit")
 sleep 6
-shot 02b-terminal
-/usr/sbin/lsof -a -c zsh -c bash -d cwd -Fn 2>/dev/null | grep -qxF "n$DEMO" || FAULTS+=("Open in Terminal started no shell in the folder")
-killall Terminal || true
+# w a d e
+type_keys 13 0 2 14
+"$POINTER" chord 1 cmd
+sleep 3
+shot 02i-editor
+grep -q wade "$DEMO/Herons.md" || FAULTS+=("the editor did not save the file it was handed")
+killall TextEdit || true
+(cd "$DEMO" && git checkout -q -- Herons.md)
 sleep 2
 
 log "Paths of a file: from the git root, and from home"
@@ -141,36 +182,46 @@ cat "$ASKED" || true
 [[ "$(cat "$ASKED" 2>/dev/null)" == "claude-cli://open?cwd=%2FUsers%2F$USER%2FField%20Guide&q=explain%20%40Herons.md" ]] || FAULTS+=("the agent did not get the request with the selected file")
 shot 04d-asked
 
-log "The key of the service brings another file to the window"
-open "$DEMO"
-sleep 2
-click_words 05-item Chapters click || true
-sleep 1
-"$POINTER" chord 38 cmd+shift
-sleep 5
-shows 05b-service "~/Field Guide/Chapters" || true
-shot 05c-service
+log "The window, from the menu of the folder and by the key of the service"
+choose 05-menu-window "Right Here for Finder" || FAULTS+=("the Finder menu does not lead to the window")
+sleep 4
+shows 05b-window "~/Field Guide" || true
+[[ "$("$POINTER" front)" == "Right Here for Finder" ]] || FAULTS+=("the Finder menu did not bring the window to the front")
+bring() { # folder, item, picture: to the window, by the key
+  open "$1"
+  sleep 2
+  click_words "$3-item" "$2" click || true
+  sleep 1
+  "$POINTER" chord 38 cmd+shift
+  sleep 5
+  shot "$3"
+}
+bring "$DEMO" Chapters 05c-service
 [[ "$("$POINTER" front)" == "Right Here for Finder" ]] || FAULTS+=("the key of the service did not bring the window to the front")
 
-log "The link of a file in a repository, which the person lets the app read once"
-choose_on Herons.md 06-menu-window "Right Here for Finder" || FAULTS+=("the Finder menu does not lead to the window")
-sleep 4
-shot 06b-window
+log "The link of a file in a repository: in the folder that was chosen, and in one that has to be chosen first"
+link_of() { echo "https://github.com/ann/guide/blob/$(git -C "$1" rev-parse HEAD)/$2"; }
+bring "$DEMO" Herons.md 06-window
 "$POINTER" chord 37 cmd+alt
-sleep 4
-click_words 06c-access Choose || FAULTS+=("the app does not ask for the folder of the repository")
-LINK="https://github.com/ann/guide/blob/$(git -C "$DEMO" rev-parse HEAD)/Herons.md"
-copied "$LINK" || FAULTS+=("the link of the file is not on the clipboard")
+copied "$(link_of "$DEMO" Herons.md)" || FAULTS+=("the link of the file is not on the clipboard")
+OUTSIDE="$(dirname "$HOME")/Shared/Atlas"
+cp -R "$DEMO" "$OUTSIDE"
+mv "$OUTSIDE/Herons.md" "$OUTSIDE/Coasts.md"
+(cd "$OUTSIDE" && git add -A && git -c user.name=Ann -c user.email=ann commit -qm Two && git update-ref refs/remotes/origin/main HEAD)
+bring "$OUTSIDE" Coasts.md 06b-window
+"$POINTER" chord 37 cmd+alt
+shows 06c-access "can read its git repository" || FAULTS+=("the app does not ask for the folder of the repository")
+"$POINTER" key 36
+copied "$(link_of "$OUTSIDE" Coasts.md)" || FAULTS+=("the link of the file is not on the clipboard after its folder was chosen")
 shot 06d-link
 
 log "The folder stays readable after the app quit"
 killall "Right Here for Finder" || true
 sleep 2
 printf nothing | pbcopy
-choose_on Herons.md 07-menu-window "Right Here for Finder" || true
-sleep 5
+bring "$OUTSIDE" Coasts.md 07-window
 "$POINTER" chord 37 cmd+alt
-copied "$LINK" || FAULTS+=("the app asks for the folder again after it was opened again")
+copied "$(link_of "$OUTSIDE" Coasts.md)" || FAULTS+=("the app asks for the folder again after it was opened again")
 shot 07b-link
 
 log "A new file, saved in the panel of macOS"

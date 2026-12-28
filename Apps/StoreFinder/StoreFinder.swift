@@ -47,6 +47,8 @@ final class StoreFinder: FIFinderSync {
             return true
         }
         guard isDue else { return }
+        // Now, and not at the first click: what the app left for this program can be used until the Mac starts again.
+        Task.detached(priority: .utility) { StoreFolders(library: .shared).adopt() }
         Task { @MainActor in
             let found = StoreDestination.installed(settings: settings, facts: LiveSystemFacts(), localizer: localizer)
             installed.withLock {
@@ -61,7 +63,7 @@ final class StoreFinder: FIFinderSync {
         let finder = FIFinderSyncController.default()
         let items = (finder.selectedItemURLs() ?? []).filter(\.isLocalStoreItem)
         let target = finder.targetedURL().flatMap { $0.isLocalStoreItem ? $0 : nil }
-        // Keep Finder's original URLs including directory hints and the attached sandbox grants.
+        // Finder's own URLs say which items are folders.
         switch kind {
         case .items: return items
         case .toolbar where !items.isEmpty: return items
@@ -82,7 +84,8 @@ final class StoreFinder: FIFinderSync {
         // An app that was just hidden in the settings is gone from this menu already.
         let settings = StoreLibrary.shared.settings()
         let destinations = Self.installed.withLock { $0.destinations.filter { !settings.hidden.contains($0.id) } }
-        let lines = StoreMenu.lines(for: urls(for: kind), settings: settings, destinations: destinations, productName: Self.appName, localizer: localizer)
+        // On items Finder shows the service of the app with the same name below these lines.
+        let lines = StoreMenu.lines(for: urls(for: kind), settings: settings, destinations: destinations, productName: kind == .items ? nil : Self.appName, localizer: localizer)
         return lines.isEmpty ? nil : menu(lines, kind: kind)
     }
 
@@ -118,28 +121,30 @@ final class StoreFinder: FIFinderSync {
         case .newFile(let template):
             guard urls.count == 1, let item = urls.first else { return NSSound.beep() }
             let folder = entry.kind == .container ? item : StoreNewFileRequest.directory(near: item)
-            guard let request = StoreNewFileRequest(templateID: template, directory: folder) else { return NSSound.beep() }
-            handOver([], then: .newFile(request))
+            guard let link = StoreNewFileRequest(templateID: template, directory: folder).flatMap({ StoreRequest.newFile($0).url }) else { return NSSound.beep() }
+            openApp(link)
         case .open(let app):
             guard let app = Self.installed.withLock({ $0.destinations.first { $0.id == app } }) else { return NSSound.beep() }
             Task { @MainActor in
-                do { try await app.open(urls) } catch { NSSound.beep() }
+                let folders = StoreFolders(library: .shared)
+                await Task.detached { folders.adopt() }.value
+                do { try await app.open(urls, with: folders) } catch is StoreFolders.Closed { handOver(.open(app.id), urls) } catch { NSSound.beep() }
             }
-        case .ask: handOver(urls, then: .ask)
-        case .window: handOver(urls, then: .selection)
+        case .ask: handOver(.ask, urls)
+        case .window: handOver(.window, urls)
         }
     }
 
-    /// Opens the app with the items, which carries Finder's permission to read them over to it, and then with what it is to do.
-    private func handOver(_ urls: [URL], then request: StoreRequest) {
-        guard let link = request.url else { return NSSound.beep() }
+    /// Leaves the items and what to do with them for the app, and opens it. The app can show macOS's panel, which an extension cannot.
+    private func handOver(_ purpose: StoreHandover.Purpose, _ urls: [URL]) {
+        let handover = StoreHandover(purpose, urls)
+        do { try StoreLibrary.shared.leave(handover) } catch { return NSSound.beep() }
+        StoreRequest.handover(handover.id).url.map(openApp)
+    }
+
+    private func openApp(_ link: URL) {
         Task { @MainActor in
-            do {
-                if !urls.isEmpty { _ = try await NSWorkspace.shared.open(urls, withApplicationAt: Self.host, configuration: .init()) }
-                _ = try await NSWorkspace.shared.open([link], withApplicationAt: Self.host, configuration: .init())
-            } catch {
-                NSSound.beep()
-            }
+            do { _ = try await NSWorkspace.shared.open([link], withApplicationAt: Self.host, configuration: .init()) } catch { NSSound.beep() }
         }
     }
 }

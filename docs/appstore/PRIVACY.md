@@ -14,9 +14,10 @@ ask. The window holds its selection until you replace it or close the window. Ne
 location you choose. When you ask an agent, its app opens with your request and the names of the selected items filled
 in. You send it there, and that app's own privacy policy applies from then on.
 
-When you copy a repository link, the app reads the repository's `.git` folder on your Mac. You choose the repository's
-folder first, and the app remembers that it may read it until you remove the folder in its settings. The settings, the
-copies of your own templates and that list of folders stay in the app's own folders on your Mac.
+To open items from the Finder menu, the app needs a folder that you choose once, such as your home folder. It opens only
+what you select there, and remembers the folder until you remove it in the settings. When you copy a repository link, the
+app reads the repository's `.git` folder on your Mac. The settings, the copies of your own templates and the list of
+folders stay in the app's own folders on your Mac.
 
 The sections below on shell setup, TOML configuration, command history, MCP and terminal automation describe the direct edition. TestFlight is operated by Apple and has its own beta feedback and
 diagnostic reporting.

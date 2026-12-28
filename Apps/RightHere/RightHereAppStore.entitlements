@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.security.files.user-selected.read-write</key>
 	<true/>
-	<!-- The folders whose repositories the person let the app read stay readable after it quit. -->
+	<!-- The folders that the person let the app open stay open to it after it quit. -->
 	<key>com.apple.security.files.bookmarks.app-scope</key>
 	<true/>
 	<!-- What the person set, for the Finder extension. script/archive_mas.sh puts the team's identifier in when it signs. -->

@@ -7,6 +7,7 @@
 #   ./script/preview_store.sh out.png ar --dark              dark mode
 #   ./script/preview_store.sh out.png en --minimum           the smallest window
 #   ./script/preview_store.sh out.png en --extension-off     before the Finder extension is switched on
+#   ./script/preview_store.sh out.png en --no-folder         before a folder is chosen that the app may open
 #   ./script/preview_store.sh out.png en --card              four pixels to the point, for the App Store page (script/store_gallery.sh)
 #
 # It builds a throwaway package under .build/preview-store that links the app's own files. The window is never put on the screen, and is drawn as the one
@@ -14,7 +15,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT="${1:?usage: preview_store.sh out.png [language] [--show empty|file|folder|several|typed|refused|settings|finder|paths] [--dark] [--minimum] [--extension-off] [--card]}"
+OUT="${1:?usage: preview_store.sh out.png [language] [--show empty|file|folder|several|typed|refused|settings|finder|paths] [--dark] [--minimum] [--extension-off] [--no-folder] [--card]}"
 case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
 LANGUAGE="en"
 FLAGS=()
@@ -24,7 +25,7 @@ while [[ $# -gt 0 ]]; do
     --show)
       case "${2:-}" in empty|file|folder|several|typed|refused|settings|finder|paths) FLAGS+=(--show "$2") ;; *) echo "preview_store.sh: no such thing to show: ${2:-}" >&2; exit 2 ;; esac
       shift ;;
-    --dark | --minimum | --extension-off | --card) FLAGS+=("$1") ;;
+    --dark | --minimum | --extension-off | --no-folder | --card) FLAGS+=("$1") ;;
     --*) echo "preview_store.sh: unknown option $1" >&2; exit 2 ;;
     *) LANGUAGE="$1" ;;
   esac

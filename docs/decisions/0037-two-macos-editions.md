@@ -1,7 +1,8 @@
 # 0037. Two macOS editions share action logic and have independent app identities
 
 Date: 2026-11-30. Status: accepted. Supersedes the proposal in [0007](0007-app-store-edition.md). What the store edition does
-was widened on 2026-12-27 by [0055](0055-the-store-edition-does-more.md).
+was widened on 2026-12-27 by [0055](0055-the-store-edition-does-more.md), which also measured that Finder grants its extension nothing: the row about opening items
+below held only for folders that the sender could open itself.
 
 Right Here (direct download) keeps its terminal and shell integrations. Right Here for Finder (store distribution)
 has separate app and Finder extension targets, bundle identifiers and version numbers. Both can be installed.

@@ -57,24 +57,108 @@ struct StoreLibraryTests {
         for file in [package, large] { #expect(throws: StoreLibrary.NotATemplate.self) { try library.addTemplate(file) } }
     }
 
-    @Test func aFolderThatWasChosenIsKeptAndHoldsTheOnesInIt() throws {
+    @Test func theAppTakesWhatWasLeftForItOnce() throws {
         defer { try? FileManager.default.removeItem(at: folder) }
+        let library = StoreLibrary(folder: folder.appending(path: "library", directoryHint: .isDirectory))
+        let items = [URL(filePath: "/tmp/Notes #1\n\u{301}.md"), URL(filePath: "/tmp/Work", directoryHint: .isDirectory)]
+        let first = StoreHandover(.ask, items)
+        let second = StoreHandover(.open("zed"), items)
+        #expect(library.take(first.id) == nil)
+        try library.leave(first)
+        try library.leave(second)
+        // A link with another number, such as one from a page on the web, gets nothing and takes nothing away.
+        #expect(library.take(first.id) == nil && library.take(UUID()) == nil)
+        let taken = try #require(library.take(second.id))
+        #expect(taken == second && taken.items.map(\.hasDirectoryPath) == [false, true])
+        #expect(library.take(second.id) == nil)
+        for items in [[], [try #require(URL(string: "file://server/share/a.md"))], [try #require(URL(string: "https://example.com"))]] {
+            let refused = StoreHandover(.window, items)
+            try library.leave(refused)
+            #expect(library.take(refused.id) == nil)
+        }
+    }
+
+    /// The folders of the app and those of the extension, each with settings of its own and the same shared folder.
+    private func withFolders(_ body: (_ app: StoreFolders, _ finder: StoreFolders) throws -> Void) throws {
+        let suites = (0..<2).map { _ in "store-folders-" + UUID().uuidString }
+        defer {
+            for suite in suites { UserDefaults().removePersistentDomain(forName: suite) }
+            try? FileManager.default.removeItem(at: folder)
+        }
+        let library = StoreLibrary(folder: folder.appending(path: "library", directoryHint: .isDirectory))
+        let both = try suites.map { StoreFolders(defaults: try #require(UserDefaults(suiteName: $0)), library: library, sandboxed: false) }
+        try body(both[0], both[1])
+    }
+
+    private func make(_ name: String) throws -> URL {
+        let made = folder.appending(path: name, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: made, withIntermediateDirectories: true)
+        return made
+    }
+
+    private func names(_ folders: StoreFolders) -> [String] { folders.all.map { $0.resolvingSymlinksInPath().lastPathComponent } }
+
+    @Test func aFolderThatWasChosenIsKeptAndHoldsTheOnesInIt() throws {
+        try withFolders { folders, _ in
+            let inner = try make("work/site")
+            let other = try make("worktree")
+            try folders.add(inner)
+            try folders.add(other)
+            #expect(names(folders) == ["site", "worktree"])
+            try folders.add(folder.appending(path: "work", directoryHint: .isDirectory))
+            #expect(names(folders) == ["worktree", "work"])
+            #expect(StoreFolders.contains(folder.appending(path: "work"), inner) && !StoreFolders.contains(folder.appending(path: "work"), other))
+            folders.remove(try #require(folders.all.first))
+            #expect(names(folders) == ["work"])
+            #expect(folders.whileOpen { 7 } == 7)
+        }
+    }
+
+    @Test func theExtensionHasTheFoldersOfTheAppAndNoOthers() throws {
+        try withFolders { app, finder in
+            finder.adopt()
+            #expect(finder.all.isEmpty)
+            try app.add(try make("work"))
+            try app.add(try make("notes"))
+            finder.adopt()
+            #expect(names(finder) == ["work", "notes"])
+            // What the app left works until the Mac starts again, and what the extension made of it goes on.
+            let shared = StoreLibrary(folder: folder.appending(path: "library", directoryHint: .isDirectory)).sharedFolders
+            let left = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: shared)) as? [[String: Any]])
+            try JSONSerialization.data(withJSONObject: left.map { ["path": $0["path"], "data": Data("old".utf8).base64EncodedString()] }).write(to: shared)
+            finder.adopt()
+            #expect(names(finder) == ["work", "notes"])
+            app.remove(try #require(app.all.first))
+            finder.adopt()
+            #expect(names(finder) == ["notes"])
+            // A folder that was moved is still the one the person chose.
+            try FileManager.default.moveItem(at: folder.appending(path: "notes"), to: folder.appending(path: "journal"))
+            app.share()
+            finder.adopt()
+            #expect(names(app) == ["journal"] && names(finder) == ["journal"])
+        }
+    }
+
+    @Test func thePanelStartsInTheLargestFolderThatIsTheirs() {
+        let home = URL(filePath: "/Users/tester", directoryHint: .isDirectory)
+        func start(_ path: String, _ hint: URL.DirectoryHint = .notDirectory) -> String {
+            StoreFolders.suggestion(for: URL(filePath: path, directoryHint: hint), home: home).path
+        }
+        #expect(start("/Users/tester/Work/a.md") == "/Users/tester" && start("/Users/tester", .isDirectory) == "/Users/tester")
+        #expect(start("/Volumes/Backup/2026/a.md") == "/Volumes/Backup" && start("/Volumes/Backup", .isDirectory) == "/Volumes/Backup")
+        #expect(start("/opt/tools/a.md") == "/opt/tools" && start("/opt/tools", .isDirectory) == "/opt/tools" && start("/Users/tester2/a.md") == "/Users/tester2")
+    }
+
+    @MainActor @Test func anItemThatIsClosedIsNotHandedOver() async throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let file = try write("closed.md")
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: file.path)
+        #expect(!StoreFolders.mayOpen(file) && StoreFolders.mayOpen(folder))
         let suite = "store-folders-" + UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let inner = folder.appending(path: "work/site", directoryHint: .isDirectory)
-        let other = folder.appending(path: "worktree", directoryHint: .isDirectory)
-        for each in [inner, other] { try FileManager.default.createDirectory(at: each, withIntermediateDirectories: true) }
-        let folders = StoreFolders(defaults: defaults, sandboxed: false)
-        func paths() -> [String] { folders.all.map { $0.resolvingSymlinksInPath().lastPathComponent } }
-        try folders.add(inner)
-        try folders.add(other)
-        #expect(paths() == ["site", "worktree"])
-        try folders.add(folder.appending(path: "work", directoryHint: .isDirectory))
-        #expect(paths() == ["worktree", "work"])
-        #expect(StoreFolders.contains(folder.appending(path: "work"), inner) && !StoreFolders.contains(folder.appending(path: "work"), other))
-        folders.remove(try #require(folders.all.first))
-        #expect(paths() == ["work"])
-        #expect(folders.whileOpen { 7 } == 7)
+        defer { UserDefaults().removePersistentDomain(forName: suite) }
+        let folders = StoreFolders(defaults: try #require(UserDefaults(suiteName: suite)), library: StoreLibrary(folder: folder), sandboxed: false)
+        // The app is nowhere, so that nothing opens when the check is gone.
+        let editor = StoreDestination(id: "editor", title: "Editor", name: "Editor", application: folder.appending(path: "Nowhere.app"), bundleID: "com.example.nowhere", kind: .editor)
+        await #expect(throws: StoreFolders.Closed(item: file)) { try await editor.open([file], with: folders) }
     }
 }

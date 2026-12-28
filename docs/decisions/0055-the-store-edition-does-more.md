@@ -7,13 +7,19 @@ Date: 2026-12-27. Status: accepted. Extends [0037](0037-two-macos-editions.md), 
 Right Here for Finder 1.1 takes over from the direct edition what the App Sandbox does not forbid. The rule for what stays out: macOS refuses it, or it would need a
 program outside the app.
 
+It also repairs what the edition was made for. **Open With in the Finder menu of 1.0 and 1.0.1 opened nothing**: macOS answered that the app has no permission to open the
+item. [0007](0007-app-store-edition.md) had left open whether an item that Finder shows its extension comes with a permission, [0037](0037-two-macos-editions.md) had asked
+for a test with the real Finder, and the edition was released without one. The first run of `script/desktop_store.sh` found it, with a build of 1.1 whose extension opened
+items as that of 1.0.1 does and has the same rights to files. Copying paths, New File and the window were not affected.
+
 | Now in the App Store edition | How |
 | --- | --- |
+| Items open from the Finder menu | The person chooses once, in macOS's panel, which folder the edition may open. The panel starts in the home folder. |
 | A line for the default terminal and one for the default editor in the Finder menu, and every known app under Open With | Launch Services opens the folder or the files. A terminal is handed a folder that was checked again, and never a file. |
 | Apps the person adds, and apps they leave out | Kept in the settings. An added app that says it runs shell scripts is treated as a terminal. |
 | Ask an Agent, in the window and in the Finder menu | The link of Claude Code, Claude or Codex opens the agent with the request and the names of the items filled in. The person sends it there. |
 | The selection in the window by a key (⇧⌘J), in iCloud Drive too | A service of the app. macOS hands the selected items over with the permission to read them. |
-| The link of a file on GitHub, GitLab and others, and its page | The app reads the files of the repository itself. The person chooses the repository's folder once. |
+| The link of a file on GitHub, GitLab and others, and its page | The app reads the files of the repository itself. One outside the chosen folders is asked for once. |
 | Paths from home, from the git root, and as an @ mention | As in the direct edition. |
 | New File from the person's own files | A copy of the file is kept by the app. |
 | Four actions for Shortcuts | App Intents of the app. |
@@ -38,15 +44,21 @@ These stay in the direct edition:
   pushed. It writes nothing and runs nothing, so the programs that a repository's config can name do not matter here. Every size and offset is checked, and 300
   damaged copies of a repository end with an answer or a refusal. A repository with the newer `reftable` format is refused with a sentence that says so.
 - **Finding the git root needs no permission**, since the sandbox lets an app ask whether a path exists. Reading in it does: the app then asks for the folder in
-  macOS's own panel and keeps a security-scoped bookmark that only allows reading. The settings list the folders, and a button forgets one.
+  macOS's own panel, unless it is in one that was chosen before.
+- **One list of folders for everything** (`StoreFolders`). Another app is handed only what the sender may open itself, and Finder gives its extension names without a
+  permission. An extension cannot show macOS's panel, so the app does: at the first action that needs it, or before that with the button at the bottom of the window. The
+  permission includes writing, because an editor from the App Store could otherwise not save the file it is handed. The app itself writes only where a Save panel says.
+- **The extension opens items without the app.** A bookmark that keeps a permission works only in the program that made it. The app therefore leaves a plain bookmark of each
+  folder in the shared folder, which works until the Mac starts again, and the extension makes one of its own from it. It drops the folders that the person removed. When
+  it has none for an item, it hands the item to the app, which asks.
+- **What the extension hands to the app is a file in the shared folder**, with the items, what to do with them and a random number. The link that opens the app has only the
+  number, and the app takes the file once. A link can come from any web page, so it can show a panel or the window, and names no item.
 - **Links only fill a request in.** Claude documents its two links that way, and Codex its one. A request is refused, and never cut, when it is longer than the link
   takes, has a character that cannot be seen, or names an item that the agent would read as another one.
 - **The app and its extension share a folder** (an App Group whose name starts with the team's identifier, which macOS allows without a question to the person). The
-  extension only reads it. The identifier is in no file of the repository: `script/archive_mas.sh` takes it from the provisioning profile when it signs, and the
-  programs read the name of their group from their own signature. The settings are a JSON file and not shared preferences, because macOS drops those of a group
+  extension reads it, and writes only what it hands to the app. The identifier is in no file of the repository: `script/archive_mas.sh` takes it from the provisioning
+  profile when it signs, and the programs read the name of their group from their own signature. The settings are a JSON file and not shared preferences, because macOS drops those of a group
   silently in some cases ([DESIGN, section 5](../DESIGN.md)). When the folder is missing, the menu shows what is installed.
-- **What Finder hands over goes to the app as files**, with the permission on them, followed by a link that says what to do. A link of the app can come from any web
-  page, so it can show a panel or put the cursor in a field, and never acts by itself.
 
 ## Evidence
 
@@ -59,6 +71,17 @@ the same answers, for a project in the home folder and for one in Documents:
 | The contents of `HEAD` or of a file, and the names in a folder | Refused (`EPERM`) |
 | The shared folder of a group whose name starts with a team's identifier | Made on the first use. The second app read there what the first had written. No question was on the screen. |
 
+A second experiment put a test extension into the real Finder of both systems (2026-12-28), with 3 sets of entitlements. The answers were the same line for line:
+
+| Asked by the extension | Answer |
+| --- | --- |
+| Open the folder of the window, a selected file or a selected folder | `EPERM`. `startAccessingSecurityScopedResource` is false. The entitlement for files that a person selects changes nothing. |
+| Hand it to Terminal or TextEdit | -54, no permission |
+| Hand it to its own app | -10820: an app without document types takes no documents |
+| Open a plain bookmark that the app made of the home folder, and hand over items in it | Opened, in Documents too, and nothing was asked on the screen |
+| Make a bookmark of its own from that | Works with the entitlement for app-scoped bookmarks alone |
+| Open its own bookmark after both programs were ended | Opened |
+
 `script/desktop_store.sh` uses the edition itself in the real Finder on the same machines. It signs the app and the extension with a made-up team, so that they share
 their settings as the released ones do.
 
@@ -68,4 +91,8 @@ their settings as the released ones do.
   the direct edition does would still not fit: it starts terminals through their own commands too.
 - **A script that the person installs in `~/Library/Application Scripts`** would run outside the sandbox. It asks a person to copy a file into a hidden folder to get
   what the direct download does by itself.
-- **Reading the repository in the Finder extension.** It has the permission of the selected items only, and it can show no panel.
+- **Reading the repository in the Finder extension.** It can show no panel for a repository outside the chosen folders, and the app has a window to say what is wrong.
+- **An exception for all files** (`com.apple.security.temporary-exception.files.absolute-path.read-only`). Nothing would have to be chosen. App Review seldom grants
+  it, and a person could not say which folders are meant.
+- **Opening everything through the app.** Its window would come forward at each click in the Finder menu.
+- **Links of the apps** (`vscode://file/…`). They need no permission, but Terminal and most editors have none.

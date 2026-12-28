@@ -4,7 +4,7 @@ import RightHereKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The apps of the menu, the person's own templates, and the folders whose repositories may be read.
+/// The apps of the menu, the person's own templates, and the folders that may be opened.
 struct StoreSettingsView: View {
     @Bindable var model: StoreModel
     private var l10n: Localizer { model.l10n }
@@ -51,19 +51,18 @@ struct StoreSettingsView: View {
             } header: {
                 heading(.groupNewFile, .storeTemplatesCaption)
             }
-            if !model.repositoryFolders.isEmpty {
-                Section {
-                    ForEach(model.repositoryFolders, id: \.self) { folder in
-                        HStack(spacing: WindowSpacing.related) {
-                            Image(systemName: "folder").foregroundStyle(.secondary).accessibilityHidden(true)
-                            Text(verbatim: PathDisplay.abbreviatingHome(folder.path, home: model.around.facts.homeDirectory.path)).lineLimit(1).truncationMode(.middle)
-                            Spacer(minLength: WindowSpacing.none)
-                            RemoveButton(name: folder.lastPathComponent, localizer: l10n) { model.forget(folder) }
-                        }
+            Section {
+                ForEach(model.folders, id: \.self) { folder in
+                    HStack(spacing: WindowSpacing.related) {
+                        Image(nsImage: NSWorkspace.shared.icon(for: .folder)).resizable().frame(width: WindowSpacing.panel, height: WindowSpacing.panel).accessibilityHidden(true)
+                        Text(verbatim: PathDisplay.abbreviatingHome(folder.path, home: model.around.facts.homeDirectory.path)).lineLimit(1).truncationMode(.middle)
+                        Spacer(minLength: WindowSpacing.none)
+                        RemoveButton(name: folder.lastPathComponent, localizer: l10n) { model.forget(folder) }
                     }
-                } header: {
-                    heading(.storeFoldersTitle, .storeFoldersCaption)
                 }
+                Button(l10n.string(.appWorktreesChoose), systemImage: "plus", action: addFolder)
+            } header: {
+                heading(.storeFoldersTitle, .storeFoldersCaption)
             }
         }
         .formStyle(.grouped)
@@ -106,6 +105,16 @@ struct StoreSettingsView: View {
         panel.allowedContentTypes = [.applicationBundle]
         panel.directoryURL = URL(filePath: "/Applications", directoryHint: .isDirectory)
         choose(panel) { $0.forEach(model.addApp) }
+    }
+
+    private func addFolder() {
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.directoryURL = model.around.facts.homeDirectory
+        panel.message = l10n.string(.storeFolderAccess)
+        panel.prompt = l10n.string(.appChooseFolderPrompt)
+        choose(panel) { $0.forEach { model.grant($0, for: .init(purpose: .later, folder: nil, start: $0)) } }
     }
 
     private func addTemplate() {

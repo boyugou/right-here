@@ -20,7 +20,8 @@ struct StoreNewFileTests {
     @Test(arguments: [
         "https://new-file/md?folder=/tmp", "righthere-finder://open/md?folder=/tmp",
         "righthere-finder://new-file/../md?folder=/tmp", "righthere-finder://new-file/a/b?folder=/tmp", "righthere-finder://new-file/?folder=/tmp",
-        "righthere-finder://new-file/md?folder=relative", "righthere-finder://ask?q=hello", "righthere-finder://selection/tmp", "righthere-finder://ask#x",
+        "righthere-finder://new-file/md?folder=relative", "righthere-finder://window?q=hello", "righthere-finder://window/tmp", "righthere-finder://window#x",
+        "righthere-finder://handover", "righthere-finder://handover/latest", "righthere-finder://handover/B1E0F5A4-0D0E-4E6B-9C39-9C2B6E0B7F11?item=/tmp",
         "righthere-finder://new-file/md?folder=/tmp&folder=/", "righthere-finder://new-file/md?folder=/tmp&name=x",
         "righthere-finder://new-file/md?folder=/tmp%00x", "righthere-finder://new-file/md?folder=//server/share",
         "righthere-finder://new-file/md?folder=/tmp#fragment", "righthere-finder://name@new-file/md?folder=/tmp",
@@ -29,8 +30,8 @@ struct StoreNewFileTests {
         #expect(StoreRequest(url: try #require(URL(string: raw))) == nil)
     }
 
-    @Test func theOtherRequestsCarryNothing() throws {
-        for request in [StoreRequest.ask, .selection] { #expect(StoreRequest(url: try #require(request.url)) == request) }
+    @Test func theOtherRequestsNameNoItem() throws {
+        for request in [StoreRequest.window, .handover(UUID())] { #expect(StoreRequest(url: try #require(request.url)) == request) }
     }
 
     @Test func newFilesGoInsideFoldersAndBesideFilesOrPackages() throws {

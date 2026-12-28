@@ -633,13 +633,13 @@ test folder in iCloud Drive. Use disposable documents throughout.
 
 ### Version 1.1 (ADR 0055)
 
-1. Install 1.1 over 1.0.1. The Finder menu still works, and macOS asks for nothing.
+1. Install 1.1 over 1.0.1. Right-click a folder in Finder and choose Open in Terminal. The app asks for a folder: press Choose with the home folder. Terminal opens in the
+   folder that you clicked. Quit the app and do it again: Terminal opens, and the app does not. Restart the Mac and do it once more.
 2. In the app's settings choose another terminal and editor, add an app and a template, and switch an app off. Right-click a file: the menu shows the choices at once
    or after half a minute. This is the shared folder of the app and its extension, which needs the signature of a team.
 3. Right-click a file and choose Ask an Agent…. The window comes forward with the file and the cursor in the field. Type a request and press Return.
    The agent's app opens with the request and the name of the file, and nothing is sent.
-4. Copy a repository link for a file in a cloned repository. macOS's panel asks for the repository's folder once. Paste the link in a browser. Quit the app, open it and
-   copy a link again: nothing is asked.
+4. Copy a repository link for a file in a cloned repository. Paste it in a browser. For a repository outside the chosen folder, macOS's panel asks for its folder once.
 5. Select files in iCloud Drive and press ⇧⌘J. The window has them.
 6. In Shortcuts, try each of the four actions with a file from Finder. Copy Path copies the path of that file and not of a copy.
 

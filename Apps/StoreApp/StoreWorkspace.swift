@@ -8,7 +8,6 @@ import UniformTypeIdentifiers
 /// A selection belongs to the open window. Its granted access ends when replaced or when the window closes.
 struct StoreWorkspace: View {
     @Bindable var model: StoreModel
-    @Environment(\.scenePhase) private var phase
     @State private var dropHighlighted = false
     @State private var activePanel: NSSavePanel?
     @State private var workspaceWindow = StoreWindow.Reference()
@@ -48,7 +47,7 @@ struct StoreWorkspace: View {
                 dropHighlighted = entered && !model.isBusy
             })
             Divider()
-            StoreFinderBar(isEnabled: model.isExtensionEnabled, localizer: l10n)
+            StoreFinderBar(model: model)
         }
         .frame(minWidth: 500, minHeight: 430)
         .background {
@@ -66,9 +65,6 @@ struct StoreWorkspace: View {
         .onChange(of: model.pendingNewFile) { showPendingPanel() }
         .onChange(of: model.neededAccess) { showPendingPanel() }
         .onChange(of: model.isBusy) { showPendingPanel() }
-        .onChange(of: phase) { _, newValue in
-            if newValue == .active { model.refresh() }
-        }
         .onDisappear(perform: model.clear)
         .alert(StoreApp.displayName, isPresented: Binding(
             get: { model.failure != nil },
@@ -258,13 +254,17 @@ struct StoreWorkspace: View {
         }
     }
 
-    /// The folder is what the panel opens in, so that its button chooses it at once.
-    private func askForAccess(_ access: StoreModel.RepositoryAccess) {
+    /// The panel starts in the folder that is meant, so that its button chooses it at once.
+    private func askForAccess(_ access: StoreModel.FolderAccess) {
         let panel = NSOpenPanel()
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
-        panel.directoryURL = access.folder
-        panel.message = l10n.render(.storeRepositoryAccess(access.folder.lastPathComponent), isolatingValues: true)
+        panel.directoryURL = access.start
+        if case .link = access.purpose, let folder = access.folder {
+            panel.message = l10n.render(.storeRepositoryAccess(folder.lastPathComponent), isolatingValues: true)
+        } else {
+            panel.message = l10n.string(.storeFolderAccess)
+        }
         panel.prompt = l10n.string(.appChooseFolderPrompt)
         present(panel) { result in
             model.grant(result == .OK ? panel.url : nil, for: access)
@@ -272,21 +272,24 @@ struct StoreWorkspace: View {
     }
 }
 
-/// Whether Finder shows the menu, and what to do for it or with it.
+/// Whether Finder shows the menu and what it may open, and what to do for it.
 struct StoreFinderBar: View {
-    let isEnabled: Bool
-    let localizer: Localizer
+    let model: StoreModel
+    private var localizer: Localizer { model.l10n }
+
+    private enum Stage { case off, noFolder, ready }
+    private var stage: Stage { !model.isExtensionEnabled ? .off : model.needsFolder ? .noFolder : .ready }
 
     var body: some View {
         // In a narrow window a long name of the button goes below the text.
         ViewThatFits(in: .horizontal) {
             HStack(spacing: WindowSpacing.group) {
                 explanation
-                settings
+                button
             }
             VStack(alignment: .leading, spacing: WindowSpacing.related) {
                 explanation
-                settings
+                button
             }
         }
         .padding(.horizontal, WindowSpacing.section)
@@ -294,19 +297,34 @@ struct StoreFinderBar: View {
         .background(.bar)
     }
 
-    private var settings: some View {
-        Button(localizer.string(.appExtensionSettings)) { FIFinderSyncController.showExtensionManagementInterface() }.fixedSize()
+    private var button: some View {
+        Group {
+            if stage == .noFolder {
+                Button(localizer.string(.appWorktreesChoose), action: model.chooseFolder).disabled(model.isBusy)
+            } else {
+                Button(localizer.string(.appExtensionSettings)) { FIFinderSyncController.showExtensionManagementInterface() }
+            }
+        }
+        .fixedSize()
+    }
+
+    private var words: (symbol: String, title: LocalizationKey, text: LocalizationKey) {
+        switch stage {
+        case .off: ("cursorarrow.click.2", .appStepTwoTitle, .appFixExtensionEnable)
+        case .noFolder: ("folder.badge.plus", .storeFoldersTitle, .storeFoldersHint)
+        case .ready: ("checkmark.circle", .appMenuTitle, .appAllSetHint)
+        }
     }
 
     private var explanation: some View {
         HStack(spacing: WindowSpacing.group) {
-            Image(systemName: isEnabled ? "checkmark.circle" : "cursorarrow.click.2")
+            Image(systemName: words.symbol)
                 .font(.title2)
-                .foregroundStyle(isEnabled ? Color.accentColor : .secondary)
+                .foregroundStyle(stage == .off ? .secondary : Color.accentColor)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: WindowSpacing.tight) {
-                Text(localizer.string(isEnabled ? .appMenuTitle : .appStepTwoTitle)).font(.headline).accessibilityAddTraits(.isHeader)
-                Text(localizer.string(isEnabled ? .appAllSetHint : .appFixExtensionEnable))
+                Text(localizer.string(words.title)).font(.headline).accessibilityAddTraits(.isHeader)
+                Text(localizer.string(words.text))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

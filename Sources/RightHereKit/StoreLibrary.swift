@@ -3,7 +3,7 @@ import RightHereCore
 import Security
 
 /// Where the store edition keeps what a person chose and the templates they added: a folder that its app and its Finder extension share
-/// (docs/decisions/0055). Only the app writes there.
+/// (docs/decisions/0055). The extension writes nothing there but what it leaves for the app.
 public struct StoreLibrary: Sendable {
     /// The most a template may hold. A larger file is not a form that new ones start from.
     public static let largestTemplate = 50 << 20
@@ -16,6 +16,9 @@ public struct StoreLibrary: Sendable {
 
     private let folder: URL
     private var settingsFile: URL { folder.appending(path: "settings.json") }
+    /// The bookmarks that the app leaves for the extension (`StoreFolders`).
+    var sharedFolders: URL { folder.appending(path: "folders.json") }
+    private var handover: URL { folder.appending(path: "handover.json") }
     private var templates: URL { folder.appending(path: "Templates", directoryHint: .isDirectory) }
 
     public init(folder: URL) { self.folder = folder }
@@ -45,6 +48,20 @@ public struct StoreLibrary: Sendable {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try encoder.encode(settings).write(to: settingsFile, options: .atomic)
+    }
+
+    /// Leaves word for the app. Only the last one counts, since a person waits for what they chose last.
+    public func leave(_ handover: StoreHandover) throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try JSONEncoder().encode(handover).write(to: self.handover, options: .atomic)
+    }
+
+    /// What was left under this number, once.
+    public func take(_ id: UUID) -> StoreHandover? {
+        guard let data = try? Data(contentsOf: handover), data.count < 32 << 20, let left = try? JSONDecoder().decode(StoreHandover.self, from: data),
+              left.id == id, !left.items.isEmpty, left.items.allSatisfy(\.isLocalStoreItem) else { return nil }
+        do { try FileManager.default.removeItem(at: handover) } catch { return nil }
+        return left
     }
 
     /// Keeps a copy of the file, so that a change of it or its removal does not change what new files start with.

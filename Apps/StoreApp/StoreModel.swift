@@ -10,7 +10,7 @@ final class StoreModel {
     /// What the window asks of the Mac around it, so that a test or a preview can have its own.
     struct Surroundings {
         var library = StoreLibrary.shared
-        var folders = StoreFolders()
+        var folders = StoreFolders(library: .shared)
         var defaults = UserDefaults.standard
         var facts: any SystemFacts = LiveSystemFacts()
         var localizer = Localizer.system.isolatingNames()
@@ -39,7 +39,8 @@ final class StoreModel {
     private(set) var settings: StoreSettings
     private(set) var destinations: [StoreDestination] = []
     private(set) var agents: [StoreAgent] = []
-    private(set) var repositoryFolders: [URL] = []
+    /// The folders the person let the edition open.
+    private(set) var folders: [URL] = []
     private(set) var isExtensionEnabled = false
     private(set) var isBusy = false
     private(set) var copied: Copied?
@@ -52,12 +53,24 @@ final class StoreModel {
     /// The Finder menu's "Ask an Agent…": the cursor belongs in the field for the request.
     var wantsRequestField = false
     var pendingNewFile: StoreNewFileRequest?
-    /// The folder that has to be chosen before the link of `RepositoryAccess.action` can be made.
-    var neededAccess: RepositoryAccess?
+    /// The folder that has to be chosen before something can go on.
+    var neededAccess: FolderAccess?
 
-    struct RepositoryAccess: Equatable {
-        let folder: URL
-        let action: ActionRef
+    struct FolderAccess: Equatable {
+        enum Purpose: Equatable {
+            /// Read the repository in `folder`, for a link.
+            case link(ActionRef)
+            /// Open the selection, with `folder` in it, in the app with this id.
+            case open(String)
+            /// Nothing yet: the person chooses ahead of the first action, or adds one in the settings.
+            case later
+        }
+
+        let purpose: Purpose
+        /// What the chosen folder has to be, or to have in it.
+        let folder: URL?
+        /// Where the panel starts.
+        let start: URL
     }
 
     var format: StorePathFormat {
@@ -83,9 +96,12 @@ final class StoreModel {
     func refresh() {
         destinations = around.destinations(settings)
         agents = around.agents()
-        repositoryFolders = around.folders.all
+        folders = around.folders.all
         isExtensionEnabled = around.isExtensionEnabled()
     }
+
+    /// The Finder menu is there, and what it opens in other apps is still closed to it.
+    var needsFolder: Bool { isExtensionEnabled && folders.isEmpty }
 
     var shownDestinations: [StoreDestination] { destinations.filter { !settings.hidden.contains($0.id) } }
 
@@ -108,8 +124,17 @@ final class StoreModel {
         if url.isFileURL { return arrive(url) }
         switch StoreRequest(url: url) {
         case .newFile(let request): pendingNewFile = request
+        case .handover(let id): around.library.take(id).map(take)
+        case .window, nil: break
+        }
+    }
+
+    private func take(_ handover: StoreHandover) {
+        guard select(handover.items, holding: []) else { return }
+        switch handover.purpose {
+        case .window: break
         case .ask: wantsRequestField = true
-        case .selection, nil: break
+        case .open(let id): destinations.first { $0.id == id }.map { open(in: $0) }
         }
     }
 
@@ -175,9 +200,17 @@ final class StoreModel {
 
     // MARK: Apps and agents
 
-    func open(in destination: StoreDestination) {
-        perform { [urls] in
-            do { try await destination.open(urls) } catch { self.failure = self.l10n.describe(error) }
+    /// - Parameter granted: Whether the person has just chosen a folder for it. An item that stays closed then is not asked about again.
+    func open(in destination: StoreDestination, granted: Bool = false) {
+        perform { [urls, around] in
+            do {
+                try await destination.open(urls, with: around.folders)
+            } catch let closed as StoreFolders.Closed where !granted {
+                self.neededAccess = FolderAccess(purpose: .open(destination.id), folder: closed.item,
+                                                 start: StoreFolders.suggestion(for: closed.item, home: around.facts.homeDirectory))
+            } catch {
+                self.failure = self.l10n.describe(error)
+            }
         }
     }
 
@@ -230,7 +263,7 @@ final class StoreModel {
                 if let granted, StoreFolders.contains(granted, needed.folder) {
                     self.failure = localizer.render(.refusalRepositoryGitFailed(needed.folder.lastPathComponent), isolatingValues: true)
                 } else {
-                    self.neededAccess = RepositoryAccess(folder: needed.folder, action: action)
+                    self.neededAccess = FolderAccess(purpose: .link(action), folder: needed.folder, start: needed.folder)
                 }
             } catch {
                 self.failure = localizer.describe(error)
@@ -238,17 +271,28 @@ final class StoreModel {
         }
     }
 
+    // MARK: Folders
+
+    func chooseFolder() {
+        let home = around.facts.homeDirectory
+        neededAccess = FolderAccess(purpose: .later, folder: nil, start: home)
+    }
+
     /// - Parameter folder: What the person chose for `access`; `nil` when they cancelled.
-    func grant(_ folder: URL?, for access: RepositoryAccess) {
+    func grant(_ folder: URL?, for access: FolderAccess) {
         guard let folder else { return }
-        guard StoreFolders.contains(folder, access.folder) else {
-            failure = l10n.render(.storeOtherFolder(access.folder.lastPathComponent), isolatingValues: true)
+        if let needed = access.folder, !StoreFolders.contains(folder, needed) {
+            failure = l10n.render(.storeOtherFolder(needed.lastPathComponent), isolatingValues: true)
             return
         }
         do {
             try around.folders.add(folder)
-            repositoryFolders = around.folders.all
-            makeLink(access.action, granted: folder)
+            folders = around.folders.all
+            switch access.purpose {
+            case .link(let action): makeLink(action, granted: folder)
+            case .open(let id): destinations.first { $0.id == id }.map { open(in: $0, granted: true) }
+            case .later: break
+            }
         } catch {
             failure = l10n.describe(error)
         }
@@ -256,7 +300,7 @@ final class StoreModel {
 
     func forget(_ folder: URL) {
         around.folders.remove(folder)
-        repositoryFolders = around.folders.all
+        folders = around.folders.all
     }
 
     // MARK: New files

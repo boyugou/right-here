@@ -39,13 +39,20 @@ final class StoreAppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = self
+        let folders = model.around.folders
+        Task.detached { folders.share() }
+    }
+
+    /// The person may come back from System Settings, where the Finder extension is switched on.
+    func applicationDidBecomeActive(_ notification: Notification) {
+        model.refresh()
     }
 
     /// The service "Right Here for Finder…". macOS hands over the selected items with the permission to read them, in iCloud Drive too, where Finder asks no
     /// extension for a menu.
     @objc func showSelection(_ pasteboard: NSPasteboard, userData: String, error: AutoreleasingUnsafeMutablePointer<NSString>) {
         let items = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
-        guard model.select(items, holding: []), let link = StoreRequest.selection.url else { return }
+        guard model.select(items, holding: []), let link = StoreRequest.window.url else { return }
         // SwiftUI opens the window for a link when the person has closed it.
         NSWorkspace.shared.open([link], withApplicationAt: Bundle.main.bundleURL, configuration: NSWorkspace.OpenConfiguration())
     }

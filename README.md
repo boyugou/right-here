@@ -33,7 +33,7 @@ You can install both on the same Mac. The App Store edition runs in the macOS sa
 ### Mac App Store
 
 1. Get [Right Here for Finder](https://apps.apple.com/app/id6840927510) and open it.
-2. Click **Finder Extension Settings** and turn on **Right Here for Finder**. Right-click a file or folder in Finder to open it in your terminal or editor, copy its path, make a new file or ask an agent about it.
+2. Click **Finder Extension Settings** and turn on **Right Here for Finder**. Right-click a file or folder in Finder to open it in your terminal or editor, copy its path, make a new file or ask an agent about it. The first time, macOS asks which folder the app may open: choose your home folder to include everything in it.
 3. To work in the window, select items in Finder and press **Shift-Command-J**. This also works in iCloud Drive, where Finder shows no menu. Dropping files on the window works too.
 4. Type what an agent should do with the items. Claude Code, Claude or Codex opens with your request filled in, and you send it there.
 5. Choose your default apps, add other apps and your own templates in **Right Here for Finder → Settings**.

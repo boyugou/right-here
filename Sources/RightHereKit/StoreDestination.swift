@@ -90,7 +90,6 @@ public struct StoreDestination: Identifiable, Sendable {
                     guard let link = URL(string: target) else { throw CocoaError(.fileReadInvalidFileName) }
                     return link
                 }
-                // The URL as it was handed over carries the permission to open it.
                 return folder
             }
         case .agent(let link):
@@ -111,9 +110,17 @@ public struct StoreDestination: Identifiable, Sendable {
         return folder
     }
 
-    @MainActor public func open(_ urls: [URL]) async throws {
+    /// Opens the items while the folders that the person chose are open.
+    /// - Throws: `StoreFolders.Closed` for an item that is in none of them, before macOS shows a message about it. A link needs no folder.
+    @MainActor public func open(_ urls: [URL], with folders: StoreFolders) async throws {
         let documents = try documents(for: urls)
-        _ = try await NSWorkspace.shared.open(documents, withApplicationAt: application, configuration: .init())
+        let application = application
+        try await folders.whileOpen {
+            // macOS may ask the person about the Documents folder here, and the program answers Finder meanwhile.
+            let closed = await Task.detached { documents.first { $0.isFileURL && !StoreFolders.mayOpen($0) } }.value
+            if let closed { throw StoreFolders.Closed(item: closed) }
+            _ = try await NSWorkspace.shared.open(documents, withApplicationAt: application, configuration: .init())
+        }
     }
 }
 

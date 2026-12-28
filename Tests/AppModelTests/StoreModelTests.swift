@@ -18,10 +18,16 @@ struct StoreModelTests {
         defaults = try #require(UserDefaults(suiteName: suite))
     }
 
-    private func model() -> StoreModel {
+    private var library: StoreLibrary { StoreLibrary(folder: folder.appending(path: "library", directoryHint: .isDirectory)) }
+
+    /// - Parameter apps: Of `KnownApps`. They are installed nowhere, so that no test opens one.
+    private func model(apps: Set<String> = []) -> StoreModel {
         let clipboard = clipboard
-        return StoreModel(.init(library: StoreLibrary(folder: folder.appending(path: "library", directoryHint: .isDirectory)), folders: StoreFolders(defaults: defaults, sandboxed: false),
-                                defaults: defaults, facts: LiveSystemFacts(), localizer: .english, destinations: { _ in [] }, agents: { [] }, isExtensionEnabled: { false },
+        let nowhere = folder.appending(path: "Nowhere.app", directoryHint: .isDirectory)
+        let installed = Dictionary(uniqueKeysWithValues: KnownApps.all.filter { apps.contains($0.id) }.map { ($0.bundleIDs[0], nowhere) })
+        let destinations = StoreDestination.installed(facts: FakeSystemFacts(applications: installed), localizer: .english).filter { apps.contains($0.id) }
+        return StoreModel(.init(library: library, folders: StoreFolders(defaults: defaults, library: library, sandboxed: false),
+                                defaults: defaults, facts: LiveSystemFacts(), localizer: .english, destinations: { _ in destinations }, agents: { [] }, isExtensionEnabled: { true },
                                 copy: { clipboard.texts.append($0); return true }, openPage: { clipboard.pages.append($0); return true }))
     }
 
@@ -74,14 +80,57 @@ struct StoreModelTests {
         let model = model()
         let files = [try file("a.md"), try file("b.md"), try file("c.md")]
         files.forEach(model.open)
-        model.open(try #require(StoreRequest.ask.url))
-        #expect(model.wantsRequestField)
         try await wait { model.urls == files }
         model.open(try #require(URL(string: "righthere-finder://new-file/md?folder=/tmp")))
         #expect(model.pendingNewFile?.templateID == "md" && model.urls == files)
         model.pendingNewFile = nil
         model.open(try #require(URL(string: "righthere-finder://new-file/md?folder=/tmp&name=x")))
         #expect(model.pendingNewFile == nil)
+    }
+
+    @Test func theFinderMenuBringsItsItems() throws {
+        defer { finish() }
+        let model = model()
+        func hand(_ handover: StoreHandover, as id: UUID? = nil) throws {
+            try library.leave(handover)
+            model.open(try #require(StoreRequest.handover(id ?? handover.id).url))
+        }
+        try hand(StoreHandover(.window, [try file("a.md")]))
+        #expect(model.urls.map(\.lastPathComponent) == ["a.md"] && !model.wantsRequestField)
+        try hand(StoreHandover(.ask, [try file("b.md")]), as: UUID())
+        #expect(model.urls.map(\.lastPathComponent) == ["a.md"] && !model.wantsRequestField)
+        try hand(StoreHandover(.ask, [try file("b.md"), try file("c.md")]))
+        #expect(model.urls.map(\.lastPathComponent) == ["b.md", "c.md"] && model.wantsRequestField)
+        try hand(StoreHandover(.open("not installed"), [try file("d.md")]))
+        #expect(model.urls.map(\.lastPathComponent) == ["d.md"] && model.neededAccess == nil && model.failure == nil)
+    }
+
+    @Test func aFileThatIsClosedIsAskedForOnce() async throws {
+        defer { finish() }
+        let closed = try file("a.md")
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: closed.path)
+        let model = model(apps: ["zed"])
+        let handover = StoreHandover(.open("zed"), [closed])
+        try library.leave(handover)
+        model.open(try #require(StoreRequest.handover(handover.id).url))
+        try await wait { model.neededAccess != nil }
+        let access = try #require(model.neededAccess)
+        #expect(access.purpose == .open("zed") && access.folder == closed && model.needsFolder && model.failure == nil)
+        model.neededAccess = nil
+        model.grant(folder, for: access)
+        try await wait { model.failure != nil }
+        #expect(model.failure?.contains("a.md") == true && model.neededAccess == nil && !model.needsFolder)
+    }
+
+    @Test func aFolderCanBeChosenAheadOfTheFirstAction() throws {
+        defer { finish() }
+        let model = model()
+        #expect(model.needsFolder)
+        model.chooseFolder()
+        let access = try #require(model.neededAccess)
+        #expect(access.purpose == .later && access.folder == nil && access.start == model.around.facts.homeDirectory)
+        model.grant(folder, for: access)
+        #expect(!model.needsFolder && model.failure == nil && self.model().folders.count == 1)
     }
 
     @Test func settingsAreKept() throws {
@@ -132,15 +181,15 @@ struct StoreModelTests {
         let repository = folder.appending(path: "site", directoryHint: .isDirectory)
         let other = folder.appending(path: "other", directoryHint: .isDirectory)
         for each in [repository, other] { try FileManager.default.createDirectory(at: each, withIntermediateDirectories: true) }
-        let access = StoreModel.RepositoryAccess(folder: repository, action: .copyRepositoryLink)
+        let access = StoreModel.FolderAccess(purpose: .link(.copyRepositoryLink), folder: repository, start: repository)
         model.grant(nil, for: access)
-        #expect(model.failure == nil && model.repositoryFolders.isEmpty)
+        #expect(model.failure == nil && model.folders.isEmpty)
         model.grant(other, for: access)
-        #expect(model.failure?.contains("site") == true && model.repositoryFolders.isEmpty)
+        #expect(model.failure?.contains("site") == true && model.folders.isEmpty)
         model.grant(folder, for: access)
-        #expect(model.repositoryFolders.count == 1)
-        model.forget(try #require(model.repositoryFolders.first))
-        #expect(model.repositoryFolders.isEmpty)
+        #expect(model.folders.count == 1)
+        model.forget(try #require(model.folders.first))
+        #expect(model.folders.isEmpty)
     }
 
     @Test func aFolderThatStaysClosedIsAskedForOnce() async throws {
@@ -155,7 +204,7 @@ struct StoreModelTests {
         model.makeLink(.copyRepositoryLink)
         try await wait { model.neededAccess != nil }
         let access = try #require(model.neededAccess)
-        #expect(access.folder.lastPathComponent == "site" && model.failure == nil)
+        #expect(access.folder?.lastPathComponent == "site" && model.failure == nil)
         model.neededAccess = nil
         model.grant(repository, for: access)
         try await wait { model.failure != nil }

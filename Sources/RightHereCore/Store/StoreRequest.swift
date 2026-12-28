@@ -7,10 +7,10 @@ public enum StoreRequest: Equatable, Sendable {
 
     /// Show the Save panel for a template, starting in a folder.
     case newFile(StoreNewFileRequest)
-    /// Show the window with the items that were handed over beside the link.
-    case selection
-    /// The same, ready to type what an agent is asked.
-    case ask
+    /// Show the window.
+    case window
+    /// Do what the extension left under this number.
+    case handover(UUID)
 
     public var url: URL? {
         var parts = URLComponents()
@@ -20,8 +20,10 @@ public enum StoreRequest: Equatable, Sendable {
             parts.host = "new-file"
             parts.path = "/" + request.templateID
             parts.queryItems = [URLQueryItem(name: "folder", value: request.directory.path)]
-        case .selection: parts.host = "selection"
-        case .ask: parts.host = "ask"
+        case .window: parts.host = "window"
+        case .handover(let id):
+            parts.host = "handover"
+            parts.path = "/" + id.uuidString
         }
         return parts.url
     }
@@ -30,8 +32,10 @@ public enum StoreRequest: Equatable, Sendable {
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.scheme == Self.scheme,
               parts.user == nil, parts.password == nil, parts.port == nil, parts.fragment == nil else { return nil }
         switch parts.host {
-        case "selection" where parts.path.isEmpty && parts.query == nil: self = .selection
-        case "ask" where parts.path.isEmpty && parts.query == nil: self = .ask
+        case "window" where parts.path.isEmpty && parts.query == nil: self = .window
+        case "handover" where parts.query == nil:
+            guard parts.path.hasPrefix("/"), let id = UUID(uuidString: String(parts.path.dropFirst())) else { return nil }
+            self = .handover(id)
         case "new-file":
             guard parts.path.hasPrefix("/"), let items = parts.queryItems, items.count == 1,
                   items[0].name == "folder", let path = items[0].value,
