@@ -61,6 +61,36 @@ LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchSe
 # Rows of a list are at known places.
 defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
 
+shows() { # picture, words: whether they are on the screen by now
+  click_words "$1" "$2" move
+}
+# Only the interactive login shell started by Terminal can leave this receipt. lsof -c bash
+# misses a login shell named -bash, and a build shell in the same folder proves nothing.
+RECEIPT="$HOME/terminal-start.txt"
+for profile in .bash_profile .zprofile; do
+  cat >> "$HOME/$profile" <<'S'
+
+if [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && [ -t 0 ]; then
+  printf '%s\n' "$PWD" > "$HOME/terminal-start.txt"
+fi
+S
+done
+
+extension_pid() { pgrep -f "^$EXTENSION/Contents/MacOS/StoreFinderExtension( |$)" | head -1; }
+wait_for_extension() {
+  local pid
+  for _ in {1..15}; do
+    pid="$(extension_pid || true)"
+    if [[ -n "$pid" && "$pid" != "$1" ]]; then
+      echo "Finder extension pid $pid (previous: ${1:-none})"
+      return 0
+    fi
+    sleep 1
+  done
+  pluginkit -m -i com.boyugou.righthere.store.FinderExtension || true
+  return 1
+}
+
 log "The window, with nothing selected"
 open "$INSTALLED"
 sleep 8
@@ -72,8 +102,7 @@ killall Finder || true
 sleep 5
 open "$DEMO"
 sleep 8
-read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder)
-pgrep -fl "$EXTENSION" || FAULTS+=("the Finder extension does not run")
+wait_for_extension "" || { FAULTS+=("the Finder extension does not run"); finish; }
 # As after a visit to System Settings.
 open "$INSTALLED"
 sleep 3
@@ -95,6 +124,8 @@ through_menu() { # picture, entry, entry of its submenu...
 choose() { # picture, entries: in the menu of the folder's empty part
   open "$DEMO"
   sleep 2
+  local X Y WIDTH HEIGHT
+  read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder) || return 1
   "$POINTER" right-click $((X + WIDTH - 160)) $((Y + HEIGHT - 60))
   sleep 2
   through_menu "$@"
@@ -109,9 +140,6 @@ choose_on() { # item, picture, entries
   through_menu "$@"
 }
 type_keys() { for code in "$@"; do "$POINTER" key "$code"; done; }
-shows() { # picture, words: whether they are on the screen by now
-  click_words "$1" "$2" move
-}
 copied() { # what, by when: whether the clipboard has it
   for _ in {1..15}; do [[ "$(pbpaste)" != "$1" ]] || return 0; sleep 1; done
   echo "the clipboard has: $(pbpaste)"
@@ -121,15 +149,26 @@ copied() { # what, by when: whether the clipboard has it
 started_in() { # folder: whether a shell was started in it, by when. Ends the terminal.
   local found=1
   for _ in {1..12}; do
-    if /usr/sbin/lsof -a -c zsh -c bash -d cwd -Fn 2>/dev/null | grep -qxF "n$1"; then found=0; break; fi
+    if [[ -f "$RECEIPT" && "$(cat "$RECEIPT")" == "$1" ]]; then found=0; break; fi
     sleep 1
   done
   shot "$2"
+  if [[ -f "$RECEIPT" ]]; then mv "$RECEIPT" "$OUT/$2-cwd.txt"; fi
   killall Terminal 2>/dev/null || true
   sleep 2
+  if pgrep -x Terminal >/dev/null; then FAULTS+=("Terminal did not quit after $2"); fi
   return $found
 }
-app_runs() { pgrep -qx "Right Here for Finder"; }
+app_runs() { pgrep -f "^$INSTALLED/Contents/MacOS/" >/dev/null; }
+
+# Capture the real first grant and launch, without the agent fixture or test tooling.
+screencapture -x -v -V 60 -k "$OUT/finder.mov" &
+recorder=$!
+stop_recording() {
+  kill -INT "$recorder" 2>/dev/null || true
+  wait "$recorder" || echo "Check the video before using it"
+}
+trap stop_recording EXIT
 
 log "A terminal in the folder: the first time macOS wants to know which folder the app may open"
 choose 02-menu-folder "Open in Terminal" || FAULTS+=("the Finder menu has no Open in Terminal")
@@ -137,21 +176,34 @@ shows 02b-panel "Your home folder covers" || FAULTS+=("the app does not ask whic
 "$POINTER" key 36
 started_in "$DEMO" 02c-terminal || FAULTS+=("Open in Terminal started no shell in the folder after the person chose one")
 
+stop_recording
+trap - EXIT
 log "From then on the extension opens items itself, without the app"
 killall "Right Here for Finder" || true
 sleep 2
-choose 02d-menu-folder "Open in Terminal" || true
+choose 02d-menu-folder "Open in Terminal" || FAULTS+=("the Finder menu disappeared when the app quit")
 started_in "$DEMO" 02e-terminal || FAULTS+=("Open in Terminal started no shell in the folder without the app")
 if app_runs; then FAULTS+=("the app was started for an item that the extension may open"); fi
-killall StoreFinderExtension || true
+previous="$(extension_pid)"
+kill "$previous"
+# Finder owns the extension lifetime. Some hosts leave a terminated plug-in unloaded
+# until the next Finder session. Never toggle the extension or reopen the granting app.
+if ! wait_for_extension "$previous"; then
+  log "Finder did not restart the extension on its own. Starting a new Finder session"
+  killall Finder
+  sleep 5
+  open "$DEMO"
+  wait_for_extension "$previous" || { FAULTS+=("no new extension after Finder restarted"); finish; }
+fi
 sleep 3
-choose 02f-menu-folder "Open in Terminal" || true
+choose 02f-menu-folder "Open in Terminal" || { FAULTS+=("no Open in Terminal after restart"); finish; }
 started_in "$DEMO" 02g-terminal || FAULTS+=("the extension lost the folder when it was started again")
 if app_runs; then FAULTS+=("the app was started for an item that the extension may open, after a new start of the extension"); fi
 
 log "An editor in a sandbox of its own, which has to save"
 choose_on Herons.md 02h-menu-file "Open in TextEdit" || FAULTS+=("the Finder menu has no Open in TextEdit")
 sleep 6
+[[ "$("$POINTER" front)" == TextEdit ]] || { shot 02i-editor; FAULTS+=("TextEdit did not come to the front"); finish; }
 # w a d e
 type_keys 13 0 2 14
 "$POINTER" chord 1 cmd
@@ -185,12 +237,12 @@ shot 04d-asked
 log "The window, from the menu of the folder and by the key of the service"
 choose 05-menu-window "Right Here for Finder" || FAULTS+=("the Finder menu does not lead to the window")
 sleep 4
-shows 05b-window "~/Field Guide" || true
+shows 05b-window "Field Guide" || FAULTS+=("the window does not show the selected folder")
 [[ "$("$POINTER" front)" == "Right Here for Finder" ]] || FAULTS+=("the Finder menu did not bring the window to the front")
 bring() { # folder, item, picture: to the window, by the key
   open "$1"
   sleep 2
-  click_words "$3-item" "$2" click || true
+  click_words "$3-item" "$2" click || { FAULTS+=("cannot select $2 for the service"); finish; }
   sleep 1
   "$POINTER" chord 38 cmd+shift
   sleep 5
@@ -202,6 +254,7 @@ bring "$DEMO" Chapters 05c-service
 log "The link of a file in a repository: in the folder that was chosen, and in one that has to be chosen first"
 link_of() { echo "https://github.com/ann/guide/blob/$(git -C "$1" rev-parse HEAD)/$2"; }
 bring "$DEMO" Herons.md 06-window
+printf nothing | pbcopy
 "$POINTER" chord 37 cmd+alt
 copied "$(link_of "$DEMO" Herons.md)" || FAULTS+=("the link of the file is not on the clipboard")
 OUTSIDE="$(dirname "$HOME")/Shared/Atlas"
@@ -209,6 +262,7 @@ cp -R "$DEMO" "$OUTSIDE"
 mv "$OUTSIDE/Herons.md" "$OUTSIDE/Coasts.md"
 (cd "$OUTSIDE" && git add -A && git -c user.name=Ann -c user.email=ann commit -qm Two && git update-ref refs/remotes/origin/main HEAD)
 bring "$OUTSIDE" Coasts.md 06b-window
+printf nothing | pbcopy
 "$POINTER" chord 37 cmd+alt
 shows 06c-access "can read its git repository" || FAULTS+=("the app does not ask for the folder of the repository")
 "$POINTER" key 36
@@ -234,12 +288,20 @@ shot 08c-saved
 [[ "$(find "$DEMO" -maxdepth 1 -name '*.md' | wc -l)" -eq 2 ]] || FAULTS+=("New File made no file in the folder")
 
 log "The Finder menu follows the settings"
+open "$INSTALLED"
+sleep 3
+[[ "$("$POINTER" front)" == "Right Here for Finder" ]] || { FAULTS+=("the app could not be reopened"); finish; }
 "$POINTER" chord 43 cmd
 sleep 3
 shot 09-settings
 click_words 09b-settings "Claude Code" || FAULTS+=("the settings do not list the agent")
 sleep 2
 shot 09c-settings
-if choose_on Herons.md 10-menu-hidden "Ask an Agent"; then FAULTS+=("the Finder menu still asks an agent after the settings switched it off"); fi
+open "$DEMO"
+sleep 2
+click_words 10-item Herons.md right-click || { FAULTS+=("cannot select Herons.md"); finish; }
+shows 10-menu-hidden "Copy Path" || FAULTS+=("the extension menu is missing after the settings changed")
+if "$POINTER" text "$OUT/10-menu-hidden.png" "Ask an Agent" 2>/dev/null; then FAULTS+=("the Finder menu still asks an agent after the settings switched it off"); fi
+close_menu
 
 finish

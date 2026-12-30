@@ -1,5 +1,6 @@
 import Foundation
 import RightHereCore
+import Synchronization
 
 /// The folders that the store edition may open. The sandbox opens a folder only after the person chose it in macOS's own panel, and no item that Finder shows its
 /// extension comes with a permission (docs/decisions/0055). The app shows the panel and keeps a bookmark, which opens the folder again the next time. A bookmark that
@@ -17,6 +18,10 @@ public struct StoreFolders: Sendable {
         let data: Data
     }
 
+    // Startup refresh and an edit can overlap in the app. The extension can also refresh
+    // its own bookmarks both on launch and when an item is clicked.
+    private static let updates = Mutex(())
+    private static let limit = 1 << 20
     private static let key = "folders"
     /// Any thread may use the defaults (Apple's documentation of `UserDefaults`), which the compiler does not know.
     private nonisolated(unsafe) let defaults: UserDefaults
@@ -65,40 +70,69 @@ public struct StoreFolders: Sendable {
     /// Keeps the folder. One that is inside it needs no place of its own any more.
     public func add(_ folder: URL) throws {
         let bookmark = Bookmark(path: folder.path, data: try folder.bookmarkData(options: options.create))
-        kept = kept.filter { old in Self.resolve(old, options.resolve).map { !Self.contains(folder, $0) } ?? true } + [bookmark]
-        share()
-    }
-
-    public func remove(_ folder: URL) {
-        kept = kept.filter { Self.resolve($0, options.resolve)?.lexicallyNormalized.path != folder.lexicallyNormalized.path }
-        share()
-    }
-
-    /// Leaves the folders for the extension. The plain bookmarks work until the Mac starts again, so the app leaves new ones whenever it starts.
-    public func share() {
-        whileOpen {
-            // A folder that was moved is found all the same, and its bookmark is due for a new one.
-            let current = kept.map { old -> Bookmark in
-                var isStale = false
-                guard let folder = Self.resolve(old, options.resolve, isStale: &isStale), isStale || folder.path != old.path,
-                      let data = try? folder.bookmarkData(options: options.create) else { return old }
-                return Bookmark(path: folder.path, data: data)
+        try Self.updates.withLock { _ in
+            let others = kept.filter { old in
+                Self.resolve(old, options.resolve).map { !Self.contains(folder, $0) } ?? (old.path != folder.path)
             }
-            if current != kept { kept = current }
-            let plain = all.compactMap { folder in (try? folder.bookmarkData()).map { Bookmark(path: folder.path, data: $0) } }
-            try? FileManager.default.createDirectory(at: shared.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try? JSONEncoder().encode(plain).write(to: shared, options: .atomic)
+            try publish(others + [bookmark])
         }
+    }
+
+    public func remove(_ folder: URL) throws {
+        try Self.updates.withLock { _ in
+            try publish(kept.filter { Self.resolve($0, options.resolve)?.lexicallyNormalized.path != folder.lexicallyNormalized.path })
+        }
+    }
+
+    /// Refresh the plain bookmarks when the app starts. An offline volume keeps its place in the private list.
+    public func share() throws {
+        try Self.updates.withLock { _ in try publish(kept) }
+    }
+
+    /// Update the extension before committing an edit locally. If the write fails, Settings
+    /// must not say that access was revoked when the extension can still use it.
+    private func publish(_ bookmarks: [Bookmark]) throws {
+        var current: [Bookmark] = []
+        var plain: [Bookmark] = []
+        for old in bookmarks {
+            var stale = false
+            guard let folder = Self.resolve(old, options.resolve, isStale: &stale) else {
+                current.append(old)
+                continue
+            }
+            let opened = folder.startAccessingSecurityScopedResource()
+            defer { if opened { folder.stopAccessingSecurityScopedResource() } }
+            if stale || folder.path != old.path {
+                current.append(Bookmark(path: folder.path, data: try folder.bookmarkData(options: options.create)))
+            } else {
+                current.append(old)
+            }
+            plain.append(Bookmark(path: folder.path, data: try folder.bookmarkData()))
+        }
+        let data = try JSONEncoder().encode(plain)
+        guard data.count <= Self.limit else { throw CocoaError(.fileWriteOutOfSpace) }
+        try FileManager.default.createDirectory(at: shared.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try data.write(to: shared, options: .atomic)
+        if current != kept { kept = current }
     }
 
     // MARK: In the extension
 
     /// Takes over what the app left: the folders that are new to this program, and none that the person removed.
     public func adopt() {
-        guard let data = try? Data(contentsOf: shared), data.count < 1 << 20, let left = try? JSONDecoder().decode([Bookmark].self, from: data) else { return }
+        Self.updates.withLock { _ in adoptCurrentList() }
+    }
+
+    private func adoptCurrentList() {
+        guard case .data(let data) = BoundedRead.read(shared, limit: Self.limit),
+              let left = try? JSONDecoder().decode([Bookmark].self, from: data) else {
+            if !kept.isEmpty { kept = [] }
+            return
+        }
         let own = kept
         let adopted = left.compactMap { bookmark -> Bookmark? in
-            if let old = own.first(where: { $0.path == bookmark.path }), Self.resolve(old, options.resolve) != nil { return old }
+            if let old = own.first(where: { $0.path == bookmark.path }),
+               let resolved = Self.resolve(old, options.resolve), resolved.path == bookmark.path { return old }
             guard let folder = Self.resolve(bookmark, []), let data = try? folder.bookmarkData(options: options.create) else { return nil }
             return Bookmark(path: folder.path, data: data)
         }
@@ -121,11 +155,8 @@ public struct StoreFolders: Sendable {
         return item.resolvingSymlinksInPath().pathComponents.starts(with: folder)
     }
 
-    /// Where the panel starts for an item: a folder so large that the question comes once. It is the home folder, or the whole of another disk.
-    public static func suggestion(for item: URL, home: URL) -> URL {
-        if contains(home, item) { return home }
-        let parts = item.resolvingSymlinksInPath().pathComponents
-        if parts.count > 2, parts[1] == "Volumes" { return URL(filePath: "/Volumes/" + parts[2], directoryHint: .isDirectory) }
-        return item.hasDirectoryPath ? item : item.deletingLastPathComponent()
+    /// Start with the requested folder or the file's parent. A broader grant is an explicit choice.
+    public static func suggestion(for item: URL) -> URL {
+        item.hasDirectoryPath ? item : item.deletingLastPathComponent()
     }
 }

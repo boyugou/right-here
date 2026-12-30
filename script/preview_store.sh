@@ -60,8 +60,8 @@ for file in "$ROOT/Apps/StoreApp/"*.swift "$ROOT/Apps/RightHere/WindowDesign.swi
 done
 cp "$ROOT/script/preview_store/"*.swift "$PREVIEW/Sources/preview/"
 cd "$PREVIEW"
-if ! swift build > "$PREVIEW/build.log" 2>&1; then
+if ! swift build ${JOBS:+-j $JOBS} > "$PREVIEW/build.log" 2>&1; then
   grep -E "error" "$PREVIEW/build.log" >&2 || tail -20 "$PREVIEW/build.log" >&2
   exit 1
 fi
-"$(swift build --show-bin-path)/preview" "$OUT" ${FLAGS[@]+"${FLAGS[@]}"} -AppleLanguages "($LANGUAGE)"
+"$(swift build ${JOBS:+-j $JOBS} --show-bin-path)/preview" "$OUT" ${FLAGS[@]+"${FLAGS[@]}"} -AppleLanguages "($LANGUAGE)"

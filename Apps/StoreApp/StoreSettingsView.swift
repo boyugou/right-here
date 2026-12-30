@@ -96,7 +96,12 @@ struct StoreSettingsView: View {
 
     private func choose(_ panel: NSOpenPanel, _ chosen: @escaping @MainActor ([URL]) -> Void) {
         guard let window = NSApp.keyWindow else { return }
-        panel.beginSheetModal(for: window) { if $0 == .OK { chosen(panel.urls) } }
+        panel.beginSheetModal(for: window) { result in
+            guard result == .OK else { return }
+            let urls = panel.urls
+            defer { urls.forEach { $0.stopAccessingSecurityScopedResource() } }
+            chosen(urls)
+        }
     }
 
     private func addApp() {

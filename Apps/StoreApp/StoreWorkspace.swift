@@ -168,14 +168,13 @@ struct StoreWorkspace: View {
                 chooseButton.help(l10n.string(.storeChooseItems))
                 Menu {
                     Button(l10n.string(.actionCopyRepositoryLink)) { model.makeLink(.copyRepositoryLink) }
-                        .keyboardShortcut("l", modifiers: [.option, .command])
                     Button(l10n.string(.actionOpenRepositoryPage)) { model.makeLink(.openRepositoryPage) }
                         .disabled(model.urls.count > 1)
                 } label: {
                     Label(l10n.string(model.copied == .link ? .intentCopied : .actionCopyRepositoryLink), systemImage: model.copied == .link ? "checkmark" : "link")
                 }
                 .help(l10n.string(.actionCopyRepositoryLink))
-                .disabled(model.isBusy || !model.isInRepository)
+                .disabled(!model.canMakeLink)
             }
             Menu {
                 ForEach(NewFileTemplate.builtIn) { template in
@@ -267,7 +266,9 @@ struct StoreWorkspace: View {
         }
         panel.prompt = l10n.string(.appChooseFolderPrompt)
         present(panel) { result in
-            model.grant(result == .OK ? panel.url : nil, for: access)
+            guard result == .OK, let folder = panel.url else { return }
+            defer { folder.stopAccessingSecurityScopedResource() }
+            model.grant(folder, for: access)
         }
     }
 }

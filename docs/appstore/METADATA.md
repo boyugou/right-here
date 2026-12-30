@@ -32,7 +32,7 @@ SHORTCUTS
 Four actions for the Shortcuts app: Copy Path, Open in Terminal, Ask an Agent and Create New File.
 
 PRIVATE
-No account, no tracking and no network connections. You choose once which folder Right Here may open, such as your home folder, and it opens only what you select there.
+No account, no tracking and no network connections. You choose which folders Right Here may open and can remove them in Settings.
 
 The agents and editors are apps of their own, which you install separately.
 
@@ -79,7 +79,7 @@ with and without the app running, Ask an Agent, the key, a repository link befor
 
 ## Review notes
 
-The app uses user-selected read/write access for the system's open and save panels. The first time an item is opened from the Finder menu, the app shows the system's open panel, and the person chooses the folder it may open (the home folder is suggested). App-scoped bookmarks in the app and in its Finder extension keep that choice. The app and the extension share the settings and the list of folders through an app group. Both use Launch Services to open items and links. The app has no command-line tool, no Apple-event entitlement and no network code.
+The app uses user-selected read/write access for the system's open and save panels. The first time an item is opened from the Finder menu, the app shows the system's open panel, and the person chooses the folder it may open (the selected folder or the parent of the selected file is suggested). App-scoped bookmarks in the app and in its Finder extension keep that choice. The app and the extension share the settings and the list of folders through an app group. Both use Launch Services to open items and links. The app has no command-line tool, no Apple-event entitlement and no network code.
 
 Ask an Agent opens a documented link of an app that is installed (claude-cli, claude or codex). Nothing is sent: the other app shows the text, and the person sends it. Without such an app the field is not shown. Everything else works without other apps.
 

@@ -14,7 +14,7 @@ items as that of 1.0.1 does and has the same rights to files. Copying paths, New
 
 | Now in the App Store edition | How |
 | --- | --- |
-| Items open from the Finder menu | The person chooses once, in macOS's panel, which folder the edition may open. The panel starts in the home folder. |
+| Items open from the Finder menu | The person chooses once, in macOS's panel, which folder the edition may open. The panel starts at the selected folder or the parent of the file. |
 | A line for the default terminal and one for the default editor in the Finder menu, and every known app under Open With | Launch Services opens the folder or the files. A terminal is handed a folder that was checked again, and never a file. |
 | Apps the person adds, and apps they leave out | Kept in the settings. An added app that says it runs shell scripts is treated as a terminal. |
 | Ask an Agent, in the window and in the Finder menu | The link of Claude Code, Claude or Codex opens the agent with the request and the names of the items filled in. The person sends it there. |
@@ -96,3 +96,11 @@ their settings as the released ones do.
   it, and a person could not say which folders are meant.
 - **Opening everything through the app.** Its window would come forward at each click in the Finder menu.
 - **Links of the apps** (`vscode://file/…`). They need no permission, but Terminal and most editors have none.
+
+## First access and revocation
+
+The first run of the desktop check (52218184622, picture 02b on both systems) offered the entire home directory to open one project.
+Starting at that project limits the default grant and still lets the person move up to a parent. The separate setup button starts at home when no item is selected.
+Each process serializes changes to its own bookmarks. The app publishes a complete list atomically before accepting an edit, so a failed write cannot report a
+successful removal. The extension discards its local list if the shared list is absent or corrupt. For a valid list, it can still reuse its own bookmark after a
+restart, when an ordinary bookmark can no longer transfer access. StoreLibraryTests exercise these cases with separate defaults and a shared directory.

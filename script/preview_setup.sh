@@ -183,9 +183,9 @@ PLIST
 cp "$ROOT/script/preview/main.swift" "$ROOT/script/preview/panel.swift" "$PREVIEW/Sources/preview/"
 
 cd "$PREVIEW"
-if ! swift build > "$PREVIEW/build.log" 2>&1; then
+if ! swift build ${JOBS:+-j $JOBS} > "$PREVIEW/build.log" 2>&1; then
   grep -E "error" "$PREVIEW/build.log" >&2 || tail -20 "$PREVIEW/build.log" >&2
   exit 1
 fi
-BIN="$(swift build --show-bin-path)/preview"
+BIN="$(swift build ${JOBS:+-j $JOBS} --show-bin-path)/preview"
 PREVIEW_GENERIC_APP="$STANDIN/Generic.app" "$BIN" "$OUT" ${FLAGS[@]+"${FLAGS[@]}"} -AppleLanguages "($LANGUAGE)"

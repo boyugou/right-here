@@ -207,7 +207,7 @@ final class StoreModel {
                 try await destination.open(urls, with: around.folders)
             } catch let closed as StoreFolders.Closed where !granted {
                 self.neededAccess = FolderAccess(purpose: .open(destination.id), folder: closed.item,
-                                                 start: StoreFolders.suggestion(for: closed.item, home: around.facts.homeDirectory))
+                                                 start: StoreFolders.suggestion(for: closed.item))
             } catch {
                 self.failure = self.l10n.describe(error)
             }
@@ -237,6 +237,8 @@ final class StoreModel {
     }
 
     // MARK: Repositories
+
+    var canMakeLink: Bool { isInRepository && !isBusy }
 
     /// Copies the link of the selected items to the web, or opens the page of the one that is selected.
     /// - Parameter granted: The folder the person has just chosen for it. A folder in it that still cannot be read is not asked for again.
@@ -299,8 +301,12 @@ final class StoreModel {
     }
 
     func forget(_ folder: URL) {
-        around.folders.remove(folder)
-        folders = around.folders.all
+        do {
+            try around.folders.remove(folder)
+            folders = around.folders.all
+        } catch {
+            failure = l10n.describe(error)
+        }
     }
 
     // MARK: New files

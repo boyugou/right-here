@@ -108,7 +108,7 @@ struct StoreLibraryTests {
             try folders.add(folder.appending(path: "work", directoryHint: .isDirectory))
             #expect(names(folders) == ["worktree", "work"])
             #expect(StoreFolders.contains(folder.appending(path: "work"), inner) && !StoreFolders.contains(folder.appending(path: "work"), other))
-            folders.remove(try #require(folders.all.first))
+            try folders.remove(try #require(folders.all.first))
             #expect(names(folders) == ["work"])
             #expect(folders.whileOpen { 7 } == 7)
         }
@@ -128,24 +128,55 @@ struct StoreLibraryTests {
             try JSONSerialization.data(withJSONObject: left.map { ["path": $0["path"], "data": Data("old".utf8).base64EncodedString()] }).write(to: shared)
             finder.adopt()
             #expect(names(finder) == ["work", "notes"])
-            app.remove(try #require(app.all.first))
+            try app.remove(try #require(app.all.first))
             finder.adopt()
             #expect(names(finder) == ["notes"])
             // A folder that was moved is still the one the person chose.
             try FileManager.default.moveItem(at: folder.appending(path: "notes"), to: folder.appending(path: "journal"))
-            app.share()
+            try app.share()
             finder.adopt()
             #expect(names(app) == ["journal"] && names(finder) == ["journal"])
         }
     }
 
-    @Test func thePanelStartsInTheLargestFolderThatIsTheirs() {
-        let home = URL(filePath: "/Users/tester", directoryHint: .isDirectory)
-        func start(_ path: String, _ hint: URL.DirectoryHint = .notDirectory) -> String {
-            StoreFolders.suggestion(for: URL(filePath: path, directoryHint: hint), home: home).path
+    @Test func missingOrDamagedSharedListCannotPreserveOldAccess() throws {
+        try withFolders { app, finder in
+            let shared = StoreLibrary(folder: folder.appending(path: "library", directoryHint: .isDirectory)).sharedFolders
+            try app.add(try make("work"))
+            finder.adopt()
+            #expect(names(finder) == ["work"])
+            try Data("{".utf8).write(to: shared)
+            finder.adopt()
+            #expect(finder.all.isEmpty)
+            try app.share()
+            finder.adopt()
+            #expect(names(finder) == ["work"])
+            try FileManager.default.removeItem(at: shared)
+            finder.adopt()
+            #expect(finder.all.isEmpty)
         }
-        #expect(start("/Users/tester/Work/a.md") == "/Users/tester" && start("/Users/tester", .isDirectory) == "/Users/tester")
-        #expect(start("/Volumes/Backup/2026/a.md") == "/Volumes/Backup" && start("/Volumes/Backup", .isDirectory) == "/Volumes/Backup")
+    }
+
+    @Test func aFailedShareDoesNotReportAChangeInAccess() throws {
+        try withFolders { app, _ in
+            let work = try make("work")
+            try app.add(work)
+            let shared = folder.appending(path: "library")
+            try FileManager.default.removeItem(at: shared)
+            try Data().write(to: shared)
+            #expect(throws: (any Error).self) { try app.remove(work) }
+            let more = try make("notes")
+            #expect(throws: (any Error).self) { try app.add(more) }
+            #expect(names(app) == ["work"])
+        }
+    }
+
+    @Test func thePanelSuggestsOnlyTheFolderNeeded() {
+        func start(_ path: String, _ hint: URL.DirectoryHint = .notDirectory) -> String {
+            StoreFolders.suggestion(for: URL(filePath: path, directoryHint: hint)).path
+        }
+        #expect(start("/Users/tester/Work/a.md") == "/Users/tester/Work" && start("/Users/tester/Work", .isDirectory) == "/Users/tester/Work")
+        #expect(start("/Volumes/Backup/2026/a.md") == "/Volumes/Backup/2026" && start("/Volumes/Backup", .isDirectory) == "/Volumes/Backup")
         #expect(start("/opt/tools/a.md") == "/opt/tools" && start("/opt/tools", .isDirectory) == "/opt/tools" && start("/Users/tester2/a.md") == "/Users/tester2")
     }
 

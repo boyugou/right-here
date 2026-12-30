@@ -268,6 +268,8 @@ MUTANTS = [
      "do { try FileManager.default.removeItem(at: handover) } catch { return nil }", ""),
     ("the store edition hands over an item that macOS does not let it open", "Sources/RightHereKit/StoreDestination.swift",
      "if let closed { throw StoreFolders.Closed(item: closed) }", ""),
+    ("the Finder extension trusts old access when the shared list is gone", "Sources/RightHereKit/StoreFolders.swift",
+     "if !kept.isEmpty { kept = [] }", ""),
     ("the Finder extension of the store edition keeps a folder that the person removed", "Sources/RightHereKit/StoreFolders.swift",
      "if adopted != own { kept = adopted }", "if adopted.count > own.count { kept = adopted }"),
     ("the settings of the store edition name a template outside their folder", "Sources/RightHereCore/Store/StoreSettings.swift",

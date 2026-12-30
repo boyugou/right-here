@@ -12,6 +12,7 @@ struct StoreApp: App {
     var body: some Scene {
         Window(Self.displayName, id: "main") {
             StoreWorkspace(model: delegate.model)
+                .focusedSceneValue(delegate.model)
                 .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         }
         .handlesExternalEvents(matching: ["*"])
@@ -20,6 +21,7 @@ struct StoreApp: App {
         .defaultLaunchBehavior(.presented)
         .windowToolbarStyle(.unifiedCompact)
         .commands {
+            RepositoryCommands()
             CommandGroup(replacing: .help) {
                 Button(Localizer.system.string(.storePrivacyPolicy)) {
                     var url = URLComponents(string: "https://boyugou.github.io/right-here/privacy.html")
@@ -33,6 +35,20 @@ struct StoreApp: App {
     }
 }
 
+/// A shortcut inside a toolbar Menu is not registered while the menu is closed.
+/// Only the selection window owns this command, never Settings.
+private struct RepositoryCommands: Commands {
+    @FocusedValue(StoreModel.self) private var model
+
+    var body: some Commands {
+        CommandGroup(after: .pasteboard) {
+            Button(Localizer.system.string(.actionCopyRepositoryLink)) { model?.makeLink(.copyRepositoryLink) }
+                .keyboardShortcut("l", modifiers: [.option, .command])
+                .disabled(model?.canMakeLink != true)
+        }
+    }
+}
+
 @MainActor
 final class StoreAppDelegate: NSObject, NSApplicationDelegate {
     let model = StoreModel()
@@ -40,7 +56,10 @@ final class StoreAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = self
         let folders = model.around.folders
-        Task.detached { folders.share() }
+        Task {
+            do { try await Task.detached(priority: .utility) { try folders.share() }.value }
+            catch { model.failure = model.l10n.describe(error) }
+        }
     }
 
     /// The person may come back from System Settings, where the Finder extension is switched on.

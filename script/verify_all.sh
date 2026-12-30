@@ -22,7 +22,7 @@ uv run script/verify_docs.py
 # The sync latency benchmark measures wall time. Keep its original workload and deadline,
 # and give it a separate run so other test suites do not consume the same CPU time.
 swift test ${JOBS:+-j $JOBS} --skip SyncCopyCostTests
-swift test --filter SyncCopyCostTests
+swift test ${JOBS:+-j $JOBS} --filter SyncCopyCostTests
 # The app and the Finder extension are not part of the package: build them too (ad hoc signed, into dist/), so a
 # broken target, project setting or entitlement file fails here and not at the next local install.
 if command -v xcodegen >/dev/null && [[ "$have_xcode" == 1 ]]; then
@@ -35,6 +35,7 @@ if command -v xcodegen >/dev/null && [[ "$have_xcode" == 1 ]]; then
     picture="$(mktemp -d)/check.png"
     ./script/preview_setup.sh "$picture" en --demo >/dev/null
     ./script/preview_setup.sh "$picture" en --demo --real-controls >/dev/null
+    ./script/preview_store.sh "$picture" en --show empty --extension-off --no-folder >/dev/null
     rm -rf "$(dirname "$picture")"
     echo "ok: the preview harness builds and renders with stand-ins and native controls"
 else

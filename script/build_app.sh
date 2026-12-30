@@ -58,7 +58,7 @@ fi
 
 log "Building rh (release, arm64)"
 swift build ${JOBS:+-j $JOBS} -c release --arch arm64 --product rh
-RH_BINARY="$(swift build -c release --arch arm64 --show-bin-path)/rh"
+RH_BINARY="$(swift build ${JOBS:+-j $JOBS} -c release --arch arm64 --show-bin-path)/rh"
 
 log "Generating the Xcode project"
 xcodegen generate --quiet

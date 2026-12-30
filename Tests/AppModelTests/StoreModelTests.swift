@@ -155,6 +155,7 @@ struct StoreModelTests {
         let model = model()
         model.select([try file("a.md")], holding: [])
         #expect(!model.isInRepository)
+        #expect(!model.canMakeLink)
         model.makeLink(.copyRepositoryLink)
         try await wait { model.failure != nil }
         #expect(clipboard.texts.isEmpty && model.failure?.contains("a.md") == true)
@@ -167,12 +168,17 @@ struct StoreModelTests {
         let model = model()
         model.select([repository.appending(path: "a.md")], holding: [])
         #expect(model.isInRepository)
+        #expect(model.canMakeLink)
         model.makeLink(.copyRepositoryLink)
+        #expect(!model.canMakeLink)
         try await wait { model.copied == .link }
+        #expect(model.canMakeLink)
         #expect(clipboard.texts.first?.hasPrefix("https://github.com/ann/site/") == true && clipboard.texts.first?.hasSuffix("/a.md") == true)
         model.makeLink(.openRepositoryPage)
         try await wait { !clipboard.pages.isEmpty }
         #expect(clipboard.pages.map(\.absoluteString) == clipboard.texts)
+        model.clear()
+        #expect(!model.canMakeLink)
     }
 
     @Test func theFolderThatIsAskedForIsTheOneThatCounts() throws {
