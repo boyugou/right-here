@@ -365,6 +365,7 @@
   "priv.effective": "Fecha de entrada en vigor:",
   "priv.intro2": "Right Here envía la carpeta que eliges en el Finder a una terminal, un editor o un agente de IA de tu Mac. Funciona en tu Mac. La edición de la App Store no realiza conexiones de red. La edición de descarga directa se conecta a GitHub para buscar actualizaciones, y solo si lo permites.",
   "priv.store.body": "Right Here for Finder usa los elementos que selecciones en Finder, arrastres a la aplicación o elijas en un cuadro del sistema. Envía las rutas a la aplicación que elijas, las copia cuando lo pidas y guarda los archivos nuevos en la ubicación que confirmes. Las secciones sobre la configuración de la shell, los archivos de configuración, el historial de comandos y MCP se refieren a la edición de descarga directa.",
+  "priv.store.access": "En la versión 1.1, los permisos de carpetas y las copias de plantillas se guardan en tu Mac. Revoca el acceso en Ajustes. Los enlaces usan datos locales de Git. La app del agente recibe tu borrador y los nombres seleccionados. Tú decides si lo envías allí. Se aplica la política de privacidad de esa app.",
   "priv.collect.title": "Qué recopila Right Here",
   "priv.collect.body2": "Nada. Right Here no tiene cuentas, analítica, publicidad, informes de fallos ni seguimiento. El desarrollador no recibe datos de la app. La edición de la App Store no realiza conexiones de red y no contiene código que pudiera hacerlo.",
   "priv.updates.title": "Actualizaciones de la edición de descarga directa",

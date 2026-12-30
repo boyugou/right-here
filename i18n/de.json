@@ -365,6 +365,7 @@
   "priv.effective": "Gültig ab:",
   "priv.intro2": "Right Here sendet den Ordner, den Sie im Finder auswählen, an ein Terminal, einen Editor oder einen KI-Agenten auf Ihrem Mac. Es arbeitet auf Ihrem Mac. Die App-Store-Version stellt keine Netzwerkverbindungen her. Die direkt heruntergeladene Version verbindet sich mit GitHub, um nach Updates zu suchen, und nur, wenn Sie das erlauben.",
   "priv.store.body": "Right Here for Finder verwendet Objekte, die du im Finder markierst, in die App ziehst oder in einem Systemdialog auswählst. Es übergibt Pfade an die von dir gewählte App, kopiert sie auf Wunsch und sichert neue Dateien am bestätigten Ort. Die Abschnitte zu Shell-Einrichtung, Konfigurationsdateien, Befehlsverlauf und MCP gelten für die direkt heruntergeladene Version.",
+  "priv.store.access": "In Version 1.1 bleiben Ordnerberechtigungen und Vorlagenkopien auf deinem Mac. Entziehe den Zugriff in den Einstellungen. Links zum Repository nutzen lokale Git-Daten. Die Agenten-App erhält den Entwurf und die ausgewählten Namen. Du entscheidest dort über den Versand. Es gilt deren Datenschutzerklärung.",
   "priv.collect.title": "Was Right Here erfasst",
   "priv.collect.body2": "Nichts. Right Here hat keine Konten, keine Analysen, keine Werbung, keine Absturzberichte und kein Tracking. Der Entwickler erhält keine Daten aus der App. Die App-Store-Version stellt keine Netzwerkverbindungen her und enthält keinen Code, der dazu in der Lage wäre.",
   "priv.updates.title": "Updates der direkt heruntergeladenen Version",

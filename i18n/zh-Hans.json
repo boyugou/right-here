@@ -365,6 +365,7 @@
   "priv.effective": "生效日期：",
   "priv.intro2": "Right Here 会把你在访达中选择的文件夹发送到你的 Mac 上的终端、编辑器或 AI 智能体。它在你的 Mac 上运行。App Store 版不建立任何网络连接。直接下载版会连接 GitHub 检查更新，但仅在你允许的情况下进行。",
   "priv.store.body": "Right Here for Finder 处理你在访达中选中、拖入 App 或通过系统面板选择的项目。它会把路径交给你指定的 App，按你的操作拷贝路径，并将新文件存到你确认的位置。下文涉及 shell 设置、配置文件、命令记录和 MCP 的内容适用于直接下载版。",
+  "priv.store.access": "从 1.1 版起，文件夹授权和模板副本保存在本机。你可以在设置中移除授权。仓库链接根据本地 Git 数据生成。向智能体提问时，你选择的应用会收到问题草稿和所选项目名称。是否发送由你在该应用中决定，相关数据处理适用该应用的隐私政策。",
   "priv.collect.title": "Right Here 收集什么",
   "priv.collect.body2": "什么都不收集。Right Here 没有账户、分析统计、广告、崩溃报告或跟踪功能。开发者不会从该应用接收任何数据。App Store 版不建立任何网络连接，也不包含可以建立网络连接的代码。",
   "priv.updates.title": "直接下载版的更新",

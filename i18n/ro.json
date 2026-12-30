@@ -365,6 +365,7 @@
   "priv.effective": "Data intrării în vigoare:",
   "priv.intro2": "Right Here trimite dosarul ales în Finder către un terminal, un editor sau un agent AI de pe Mac-ul tău. Funcționează pe Mac-ul tău. Ediția din Mac App Store nu stabilește nicio conexiune de rețea. Ediția descărcată direct se conectează la GitHub ca să caute actualizări, și numai dacă îi permiți asta.",
   "priv.store.body": "Right Here for Finder lucrează cu elementele selectate în Finder, trase în aplicație sau alese într-un dialog al sistemului. Trimite căile către aplicația aleasă, le copiază la cerere și salvează fișierele noi în locul confirmat. Secțiunile de mai jos despre configurarea shell-ului, fișierele de configurare, istoricul comenzilor și MCP se aplică ediției descărcate direct.",
+  "priv.store.access": "În versiunea 1.1, permisiunile dosarelor și copiile șabloanelor rămân pe Mac. Revocă accesul din Configurări. Linkurile folosesc date Git locale. Aplicația agentului primește ciorna și numele selectate. Decizi acolo dacă trimiți mesajul. Se aplică politica de confidențialitate a acelei aplicații.",
   "priv.collect.title": "Ce colectează Right Here",
   "priv.collect.body2": "Nimic. Right Here nu are conturi, analize, publicitate, raportare a erorilor sau urmărire. Dezvoltatorul nu primește nicio dată din aplicație. Ediția din Mac App Store nu face conexiuni de rețea și nu conține niciun cod care ar putea să o facă.",
   "priv.updates.title": "Actualizările ediției descărcate direct",

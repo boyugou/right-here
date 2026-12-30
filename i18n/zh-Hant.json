@@ -365,6 +365,7 @@
   "priv.effective": "生效日期：",
   "priv.intro2": "Right Here 會把您在 Finder 中選取的檔案夾傳送到您的 Mac 上的終端機、編輯器或 AI 代理程式。它在您的 Mac 上運作。App Store 版本不建立任何網路連線。直接下載版本會連線到 GitHub 檢查更新，但僅在您允許的情況下進行。",
   "priv.store.body": "Right Here for Finder 處理你在 Finder 選取、拖入 App 或透過系統面板選擇的項目。它會將路徑交給你指定的 App，依你的操作拷貝路徑，並將新檔案儲存到你確認的位置。下文關於 shell 設定、設定檔、指令記錄和 MCP 的內容適用於直接下載版。",
+  "priv.store.access": "從 1.1 版起，檔案夾授權和範本副本儲存在這台 Mac 上。你可以在設定中移除授權。儲存庫連結由本機 Git 資料產生。提問時，所選的 AI 助理 App 會收到問題草稿和所選項目名稱。是否送出由你在該 App 中決定，並適用該 App 的隱私權政策。",
   "priv.collect.title": "Right Here 收集什麼",
   "priv.collect.body2": "什麼都不收集。Right Here 沒有帳號、分析、廣告、當機回報或追蹤功能。開發者不會從此 App 收到任何資料。App Store 版本不進行任何網路連線，也不包含可以進行網路連線的程式碼。",
   "priv.updates.title": "直接下載版本的更新",

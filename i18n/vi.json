@@ -365,6 +365,7 @@
   "priv.effective": "Ngày có hiệu lực:",
   "priv.intro2": "Right Here gửi thư mục bạn chọn trong Finder đến terminal, trình soạn thảo hoặc tác tử AI trên Mac của bạn. Ứng dụng hoạt động trên Mac của bạn. Phiên bản App Store không thực hiện kết nối mạng nào. Phiên bản tải xuống trực tiếp kết nối tới GitHub để tìm bản cập nhật, và chỉ khi bạn cho phép.",
   "priv.store.body": "Right Here for Finder dùng các mục bạn chọn trong Finder, kéo vào ứng dụng hoặc chọn trong hộp thoại hệ thống. Ứng dụng gửi đường dẫn đến ứng dụng bạn chọn, sao chép khi bạn yêu cầu và lưu tệp mới tại vị trí bạn xác nhận. Các mục bên dưới về thiết lập shell, tệp cấu hình, lịch sử lệnh và MCP áp dụng cho bản tải xuống trực tiếp.",
+  "priv.store.access": "Trong phiên bản 1.1, quyền truy cập thư mục và bản sao mẫu nằm trên máy Mac. Thu hồi quyền trong Cài đặt. Liên kết dùng dữ liệu Git cục bộ. Ứng dụng trợ lý nhận bản nháp và các tên đã chọn. Bạn quyết định có gửi hay không trong ứng dụng đó và chính sách quyền riêng tư của ứng dụng đó được áp dụng.",
   "priv.collect.title": "Right Here thu thập gì",
   "priv.collect.body2": "Không gì cả. Right Here không có tài khoản, phân tích dữ liệu, quảng cáo, báo cáo sự cố hay theo dõi. Nhà phát triển không nhận được dữ liệu nào từ ứng dụng. Phiên bản App Store không thực hiện kết nối mạng nào và không chứa mã nào có thể làm việc đó.",
   "priv.updates.title": "Cập nhật của phiên bản tải xuống trực tiếp",

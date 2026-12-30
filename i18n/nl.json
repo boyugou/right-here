@@ -365,6 +365,7 @@
   "priv.effective": "Ingangsdatum:",
   "priv.intro2": "Right Here stuurt de map die je in Finder kiest naar een terminal, een editor of een AI-agent op je Mac. Het werkt op je Mac. De App Store-versie maakt geen netwerkverbindingen. De directe downloadversie maakt verbinding met GitHub om naar updates te zoeken, en alleen als je dat toestaat.",
   "priv.store.body": "Right Here for Finder werkt met onderdelen die je in de Finder selecteert, naar de app sleept of in een systeemvenster kiest. Het geeft paden door aan de app die je kiest, kopieert ze op verzoek en bewaart nieuwe bestanden op de plek die je bevestigt. De onderdelen hieronder over shellinstellingen, configuratiebestanden, de opdrachtgeschiedenis en MCP gelden voor de versie die je rechtstreeks downloadt.",
+  "priv.store.access": "In versie 1.1 blijven maprechten en kopieën van sjablonen op je Mac. Trek toegang in via Instellingen. Links gebruiken lokale Git-gegevens. De app van de agent ontvangt je concept en de geselecteerde namen. Je beslist daar of je het verstuurt. Het privacybeleid van die app geldt.",
   "priv.collect.title": "Wat Right Here verzamelt",
   "priv.collect.body2": "Niets. Right Here heeft geen accounts, geen analyse, geen advertenties, geen crashrapportage en geen tracking. De ontwikkelaar ontvangt geen gegevens van de app. De App Store-versie maakt geen netwerkverbindingen en bevat geen code die dat zou kunnen.",
   "priv.updates.title": "Updates van de directe downloadversie",

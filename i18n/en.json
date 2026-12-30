@@ -365,6 +365,7 @@
   "priv.effective": "Effective date:",
   "priv.intro2": "Right Here sends the folder you picked in Finder to a terminal, an editor or an AI agent on your Mac. It works on your Mac. The store edition makes no network connections. The direct edition connects to GitHub to look for updates, and only if you allow it.",
   "priv.store.body": "Right Here for Finder works with items you select in Finder, drop into the app, or choose in a system panel. It sends paths only to the app you choose, copies them only when asked, and saves new files only where you confirm. The sections below about shell setup, configuration files, command history and MCP apply to the direct-download edition.",
+  "priv.store.access": "In version 1.1, folder permissions and template copies stay on your Mac. Remove access in Settings. Repository links use local Git data. When you ask an agent, its app receives your draft and the selected names. You decide whether to send it there. That app’s privacy policy applies.",
   "priv.collect.title": "What Right Here collects",
   "priv.collect.body2": "Nothing. Right Here has no accounts, no analytics, no advertising, no crash reporting and no tracking. The developer receives no data from the app. The store edition makes no network connections, and it does not contain any code that could.",
   "priv.updates.title": "Updates of the direct edition",

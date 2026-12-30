@@ -365,6 +365,7 @@
   "priv.effective": "Tanggal berlaku:",
   "priv.intro2": "Right Here mengirim folder yang Anda pilih di Finder ke terminal, editor, atau agen AI di Mac Anda. Right Here berjalan di Mac Anda. Edisi App Store tidak membuat koneksi jaringan. Edisi unduhan langsung terhubung ke GitHub untuk memeriksa pembaruan, dan hanya jika Anda mengizinkannya.",
   "priv.store.body": "Right Here for Finder memakai item yang Anda pilih di Finder, seret ke aplikasi, atau pilih di dialog sistem. Aplikasi mengirim jalur ke aplikasi pilihan Anda, menyalinnya atas permintaan, dan menyimpan file baru di lokasi yang Anda konfirmasi. Bagian tentang pengaturan shell, berkas konfigurasi, riwayat perintah, dan MCP di bawah berlaku untuk edisi unduhan langsung.",
+  "priv.store.access": "Di versi 1.1, izin folder dan salinan templat tetap di Mac. Cabut akses di Pengaturan. Tautan dibuat dari data Git lokal. App agen menerima draf dan nama yang dipilih. Anda memutuskan apakah akan mengirimnya di sana. Kebijakan privasi app tersebut berlaku.",
   "priv.collect.title": "Apa yang dikumpulkan Right Here",
   "priv.collect.body2": "Tidak ada. Right Here tidak memiliki akun, analitik, iklan, pelaporan crash, atau pelacakan. Pengembang tidak menerima data apa pun dari aplikasi. Edisi App Store tidak membuat koneksi jaringan, dan tidak berisi kode yang bisa melakukannya.",
   "priv.updates.title": "Pembaruan edisi unduhan langsung",

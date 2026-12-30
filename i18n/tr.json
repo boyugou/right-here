@@ -365,6 +365,7 @@
   "priv.effective": "Yürürlük tarihi:",
   "priv.intro2": "Right Here, Finder’da seçtiğiniz klasörü Mac’inizdeki bir terminale, düzenleyiciye veya yapay zekâ ajanına gönderir. Mac’inizde çalışır. Mac App Store sürümü hiçbir ağ bağlantısı kurmaz. Doğrudan indirilen sürüm, güncellemeleri denetlemek için GitHub’a bağlanır ve yalnızca siz izin verirseniz bunu yapar.",
   "priv.store.body": "Right Here for Finder, Finder’da seçtiğiniz, uygulamaya sürüklediğiniz veya sistem penceresinde belirlediğiniz öğelerle çalışır. Yolları seçtiğiniz uygulamaya gönderir, istediğinizde kopyalar ve yeni dosyaları onayladığınız konuma kaydeder. Kabuk kurulumu, yapılandırma dosyaları, komut geçmişi ve MCP hakkındaki aşağıdaki bölümler doğrudan indirilen sürüm için geçerlidir.",
+  "priv.store.access": "1.1 sürümünde klasör izinleri ve şablon kopyaları Mac’inizde kalır. Erişimi Ayarlar’dan kaldırabilirsiniz. Bağlantılar yerel Git verilerini kullanır. Asistan uygulaması taslağınızı ve seçilen adları alır. Gönderip göndermeyeceğinize orada karar verirsiniz. O uygulamanın gizlilik politikası geçerlidir.",
   "priv.collect.title": "Right Here neyi toplar",
   "priv.collect.body2": "Hiçbir şey. Right Here’in hesapları, analitiği, reklamı, çökme raporlaması veya izleme özelliği yoktur. Geliştirici uygulamadan hiçbir veri almaz. Mac App Store sürümü ağ bağlantısı kurmaz ve bunu yapabilecek hiçbir kod içermez.",
   "priv.updates.title": "Doğrudan indirilen sürümün güncellemeleri",
