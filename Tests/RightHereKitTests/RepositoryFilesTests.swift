@@ -254,10 +254,19 @@ struct RepositoryFilesTests {
 
     @Test func aReferenceCannotLeaveTheRepository() throws {
         let lab = try pushed()
-        let secret = lab.folder.appendingPathComponent("secret")
-        try String(repeating: "a", count: 40).write(to: secret, atomically: true, encoding: .utf8)
-        try write("ref: refs/../../../secret\n", to: ".git/HEAD", in: lab.repository)
-        #expect(try RepositoryFiles.read(items: [lab.repository], facts: LiveSystemFacts())[lab.repository]?.commit == nil)
+        // An invented ID also fails when the guard is gone, because the object is missing.
+        // Use a real commit, first through a valid ref, then through the same bytes outside .git.
+        let id = try lab.git(["rev-parse", "HEAD"]).trimmingCharacters(in: .whitespacesAndNewlines)
+        func readHead() throws -> RepositoryState {
+            try #require(RepositoryFiles.read(items: [lab.repository], facts: LiveSystemFacts())[lab.repository])
+        }
+        #expect(try readHead().commit == id)
+        try write(id, to: "secret", in: lab.folder)
+        for name in ["refs/../../../secret", "../../secret"] {
+            try write("ref: \(name)\n", to: ".git/HEAD", in: lab.repository)
+            let state = try readHead()
+            #expect(state.commit == nil && state.gitError == nil)
+        }
     }
 
     @Test func theConfigIsReadAsGitReadsIt() throws {
