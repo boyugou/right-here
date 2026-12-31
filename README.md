@@ -37,7 +37,7 @@ You can install both on the same Mac. The App Store edition runs in the macOS sa
 1. Get [Right Here for Finder](https://apps.apple.com/app/id6840927510) and open it.
 2. Click **Finder Extension Settings** and turn on **Right Here for Finder**. Right-click a file or folder in Finder to open it in your terminal or editor, copy its path, make a new file or ask an agent about it. The first time you open an item, confirm its folder in the macOS panel. Choose a parent folder only if you want to include its other projects. Remove access in Settings.
 3. To work in the window, select items in Finder and press **Shift-Command-J**. This also works in iCloud Drive, where Finder shows no menu. Dropping files on the window works too.
-4. Type what an agent should do with the items. Claude Code, Claude or Codex opens with your request filled in, and you send it there.
+4. Choose **Ask an Agent** and type your request. Review the draft in Claude Code, Claude or Codex before sending. This option appears when a supported app has registered its link. If Claude Code is missing, [use it once in an interactive session](https://code.claude.com/docs/en/deep-links). [Claude Desktop](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) asks you to confirm the project folder.
 5. In **Right Here for Finder → Settings**, use **Open With** for default apps and **New File** for templates. To revoke access to a project, open **Folder Access** and click **Remove Access** next to the folder. The files stay where they are.
 6. For a file in a Git repository, press **Option-Command-L** in the window to copy its link. Right Here reads Git data locally. If it cannot read the repository yet, select the project folder when prompted.
 

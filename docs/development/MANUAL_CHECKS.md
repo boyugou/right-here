@@ -611,7 +611,8 @@ Tests build the menu from what the extension is told; whether Finder tells it th
 
 ## 13. The App Store edition
 
-`script/desktop_store.sh` tries the edition in the real Finder on a CI machine (section 15). It signs the app without a team, so what depends on one is for a person.
+`script/desktop_store.sh` runs the sandboxed app in Finder on an isolated CI Mac (section 15). The app and extension use ad hoc signatures with a test group.
+Repeat the grant, relaunch and settings checks in TestFlight to verify the group under the distribution team's identity.
 
 ### New File
 
@@ -640,8 +641,9 @@ test folder in iCloud Drive. Use disposable documents throughout.
    Retry, grant the project again, and save a file in it through Open in TextEdit. Verify that a sibling project still requires a separate grant.
 2. In the app's settings choose another terminal and editor, add an app and a template, and switch an app off. Right-click a file: the menu shows the choices at once
    or after half a minute. This is the shared folder of the app and its extension, which needs the signature of a team.
-3. Right-click a file and choose Ask an Agent…. The window comes forward with the file and the cursor in the field. Type a request and press Return.
-   The agent's app opens with the request and the name of the file, and nothing is sent.
+3. Right-click a disposable file and choose Ask an Agent…. The window comes forward with the file and the cursor in the field. Type a request and press Return.
+   For each installed target (Claude Code, Claude Desktop and Codex), check the folder, request and file name in the draft. Claude Desktop asks for folder confirmation.
+   Discard the draft without sending it. The CI receiver only checks the Claude Code URL.
 4. Copy a repository link for a file in a cloned repository. Paste it in a browser. For a repository outside the chosen folder, macOS's panel asks for its folder once.
 5. Select files in iCloud Drive and press ⇧⌘J. The window has them.
 6. In Shortcuts, try each of the four actions with a file from Finder. Copy Path copies the path of that file and not of a copy.
