@@ -198,6 +198,60 @@ struct RepositoryFilesTests {
         #expect(try RepositoryFiles.read(items: [item], facts: LiveSystemFacts())[item] == good)
     }
 
+    @Test func aRemoteNameIsOneLiteralPathUnderRemotes() {
+        for name in ["me/fork", "long..name", "upstream-2"] {
+            #expect(GitSettings.isPlainRemoteName(name))
+        }
+        for name in ["", "-a", "/outside", "..", "../heads", "origin/../other", "origin/..", "origin/*", "o?igin", "[a-z]", "fork\n"] {
+            #expect(!GitSettings.isPlainRemoteName(name))
+        }
+    }
+
+    @Test func unsupportedReferencesAreReportedInsteadOfTreatingTheBranchAsEmpty() throws {
+        let lab = try pushed()
+        try write("[extensions]\nrefStorage = reftable\n", to: ".git/config", in: lab.repository)
+        let state = try #require(RepositoryFiles.read(items: [lab.repository], facts: LiveSystemFacts())[lab.repository])
+        guard case .said(let message) = state.gitError else {
+            Issue.record("Expected a specific refusal for reftable")
+            return
+        }
+        #expect(message.contains("reftable"))
+    }
+
+    @Test func packedCopiesStayWithinBothTheBaseAndTheDeclaredResult() throws {
+        let lab = try GitTestRepository()
+        let pack = lab.folder.appending(path: "pack")
+        try FileManager.default.createDirectory(at: pack, withIntermediateDirectories: true)
+        // One indexed object, an offset delta over the three bytes "abc". Use stored DEFLATE
+        // blocks so only the exact copy instruction changes, independently of git's packing heuristics.
+        func stored(_ bytes: [UInt8]) -> [UInt8] {
+            let count = UInt8(bytes.count)
+            var a = 1
+            var b = 0
+            for byte in bytes { a += Int(byte); b += a }
+            let checksum = [b >> 8, b & 255, a >> 8, a & 255].map { UInt8($0) }
+            return [0x78, 1, 1, count, 0, ~count, 255] + bytes + checksum
+        }
+        let base = [UInt8(0x23)] + stored(Array("abc".utf8))
+        let header = Array("PACK".utf8) + [0, 0, 0, 2, 0, 0, 0, 2]
+        var index = Data([255, 116, 79, 99, 0, 0, 0, 2])
+        for _ in 0..<256 { index.append(contentsOf: [0, 0, 0, 1]) }
+        index.append(Data(count: 27))
+        index.append(UInt8(header.count + base.count))
+        try index.write(to: pack.appending(path: "sample.idx"))
+        func read(offset: UInt8, output: UInt8) throws -> [UInt8]? {
+            // 0x91 supplies a one-byte source offset and a one-byte length (always two).
+            let delta: [UInt8] = [0x65, UInt8(base.count)] + stored([3, output, 0x91, offset, 2])
+            try Data(header + base + delta).write(to: pack.appending(path: "sample.pack"), options: .atomic)
+            let objects = GitObjects(folder: lab.folder, idLength: 20)
+            return try objects.object(String(repeating: "0", count: 40))?.bytes
+        }
+        #expect(try read(offset: 1, output: 2) == Array("bc".utf8))
+        #expect(throws: GitObjects.Damaged.self) { try read(offset: 2, output: 2) }
+        #expect(throws: GitObjects.Damaged.self) { try read(offset: 1, output: 3) }
+        #expect(throws: GitObjects.Damaged.self) { try read(offset: 1, output: 1) }
+    }
+
     @Test func aReferenceCannotLeaveTheRepository() throws {
         let lab = try pushed()
         let secret = lab.folder.appendingPathComponent("secret")
