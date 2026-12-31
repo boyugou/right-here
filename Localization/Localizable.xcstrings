@@ -120333,187 +120333,187 @@
       }
     },
     "store.folderAccess": {
-      "comment": "Store edition, above the list of folders in macOS's own panel, which starts in the person's home folder: the sandbox lets the app open only what is in a folder that the person chose.",
+      "comment": "Store edition, folder selection. The first open suggests the project folder. The user can change the scope.",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "اختر المكان الذي يمكن لـ Right Here فتح الملفات والمجلدات فيه. يشمل مجلد المنزل كل ما بداخله."
+            "value": "اختر مجلدًا يستطيع Right Here فتح محتوياته. يمكنك إلغاء الوصول في الإعدادات."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here কোথাকার ফাইল ও ফোল্ডার খুলতে পারবে, তা বেছে নিন। আপনার হোম ফোল্ডার বেছে নিলে তার ভেতরের সবকিছুই এর আওতায় আসে।"
+            "value": "Right Here যে ফোল্ডারের ভেতরের আইটেম খুলতে পারবে সেটি বেছে নিন। সেটিংস থেকে অনুমতি সরাতে পারবেন।"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Wähle aus, wo Right Here Dateien und Ordner öffnen darf. Dein Benutzerordner schließt alles darin ein."
+            "value": "Wähle einen Ordner, dessen Inhalt Right Here öffnen darf. Du kannst den Zugriff in den Einstellungen entziehen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Επιλέξτε από πού μπορεί το Right Here να ανοίγει αρχεία και φακέλους. Ο φάκελος αφετηρίας σας καλύπτει όλα όσα περιέχει."
+            "value": "Επιλέξτε έναν φάκελο του οποίου τα περιεχόμενα θα ανοίγει το Right Here. Μπορείτε να ανακαλέσετε την πρόσβαση στις Ρυθμίσεις."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose where Right Here may open files and folders. Your home folder covers everything in it."
+            "value": "Choose a folder whose contents Right Here may open. You can remove access in Settings."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Elige dónde puede Right Here abrir archivos y carpetas. Tu carpeta de inicio incluye todo su contenido."
+            "value": "Elige una carpeta cuyo contenido pueda abrir Right Here. Puedes revocar el acceso en Ajustes."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "انتخاب کنید Right Here فایل‌ها و پوشه‌های کجا را می‌تواند باز کند. پوشهٔ خانهٔ شما همهٔ محتوای درونش را در بر می‌گیرد."
+            "value": "پوشه‌ای را انتخاب کنید که Right Here بتواند محتوای آن را باز کند. می‌توانید دسترسی را در تنظیمات لغو کنید."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Choisissez où Right Here peut ouvrir des fichiers et des dossiers. Votre dossier de départ comprend tout ce qu’il contient."
+            "value": "Choisissez un dossier dont Right Here pourra ouvrir le contenu. Vous pouvez retirer cet accès dans Réglages."
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "יש לבחור היכן Right Here רשאית לפתוח קבצים ותיקיות. תיקיית הבית שלך כוללת את כל מה שבתוכה."
+            "value": "יש לבחור תיקייה שאת תוכנה Right Here יוכל לפתוח. ניתן לבטל את הגישה בהגדרות."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "चुनें कि Right Here कहाँ की फ़ाइलें और फ़ोल्डर खोल सकता है। आपके होम फ़ोल्डर में उसके अंदर की हर चीज़ शामिल है।"
+            "value": "वह फ़ोल्डर चुनें जिसकी सामग्री Right Here खोल सकता है। आप सेटिंग्ज़ में ऐक्सेस हटा सकते हैं।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pilih tempat Right Here boleh membuka file dan folder. Folder rumah Anda mencakup semua isinya."
+            "value": "Pilih folder yang isinya boleh dibuka Right Here. Anda bisa mencabut akses di Pengaturan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Scegli dove Right Here può aprire file e cartelle. La tua cartella Inizio comprende tutto il suo contenuto."
+            "value": "Scegli una cartella di cui Right Here può aprire il contenuto. Puoi revocare l’accesso in Impostazioni."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here がファイルやフォルダを開ける場所を選んでください。ホームフォルダを選ぶと、その中のすべてが含まれます。"
+            "value": "Right Here で内容を開いてよいフォルダを選んでください。アクセス権は設定で解除できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here가 파일과 폴더를 열 수 있는 위치를 선택하세요. 홈 폴더를 선택하면 그 안의 모든 항목이 포함됩니다."
+            "value": "Right Here에서 내용을 열 수 있는 폴더를 선택하세요. 설정에서 접근 권한을 삭제할 수 있습니다."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here कुठल्या फाइल आणि फोल्डर उघडू शकते ते निवडा. तुमच्या होम फोल्डरमध्ये त्यातील सर्व काही समाविष्ट असते."
+            "value": "Right Here ज्यातील सामग्री उघडू शकेल असे फोल्डर निवडा. तुम्ही सेटिंग्जमध्ये प्रवेश रद्द करू शकता."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Pilih tempat Right Here boleh membuka fail dan folder. Folder utama anda merangkumi semua kandungannya."
+            "value": "Pilih folder yang kandungannya boleh dibuka oleh Right Here. Anda boleh membatalkan akses dalam Seting."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Kies waar Right Here bestanden en mappen mag openen. Je thuismap omvat alles wat erin staat."
+            "value": "Kies een map waarvan Right Here de inhoud mag openen. Je kunt de toegang intrekken in Instellingen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Wybierz, gdzie aplikacja Right Here może otwierać pliki i foldery. Twój folder domowy obejmuje całą swoją zawartość."
+            "value": "Wybierz folder, którego zawartość może otwierać Right Here. Dostęp możesz cofnąć w Ustawieniach."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Escolha onde o Right Here pode abrir arquivos e pastas. Sua pasta pessoal inclui tudo o que há nela."
+            "value": "Escolha uma pasta cujo conteúdo o Right Here pode abrir. Você pode revogar o acesso nos Ajustes."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Alegeți unde poate Right Here să deschidă fișiere și dosare. Dosarul dvs. de utilizator include tot ce se află în el."
+            "value": "Alege un dosar al cărui conținut poate fi deschis de Right Here. Poți revoca accesul în Configurări."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Выберите, где приложению Right Here можно открывать файлы и папки. Домашняя папка включает всё, что в ней находится."
+            "value": "Выберите папку, содержимое которой может открывать Right Here. Доступ можно отозвать в настройках."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here எங்குள்ள கோப்புகளையும் கோப்புறைகளையும் திறக்கலாம் என்பதைத் தேர்ந்தெடுக்கவும். உங்கள் முகப்புக் கோப்புறை அதில் உள்ள அனைத்தையும் உள்ளடக்கும்."
+            "value": "Right Here உள்ளடக்கத்தைத் திறக்கக்கூடிய கோப்புறையைத் தேர்ந்தெடுக்கவும். அமைப்புகளில் அணுகலை நீக்கலாம்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here ఎక్కడి ఫైల్‌లు, ఫోల్డర్‌లను తెరవవచ్చో ఎంచుకోండి. మీ హోమ్ ఫోల్డర్‌లో దానిలోని అన్నీ ఉంటాయి."
+            "value": "Right Here తెరవగల అంశాలు ఉన్న ఫోల్డర్‌ను ఎంచుకోండి. సెట్టింగ్‌లలో యాక్సెస్‌ను రద్దు చేయవచ్చు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "เลือกตำแหน่งที่ Right Here เปิดไฟล์และโฟลเดอร์ได้ โฟลเดอร์เริ่มต้นของคุณครอบคลุมทุกอย่างที่อยู่ในนั้น"
+            "value": "เลือกโฟลเดอร์ที่อนุญาตให้ Right Here เปิดเนื้อหาภายใน คุณถอนสิทธิ์ได้ในการตั้งค่า"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here’ın dosya ve klasörleri nerede açabileceğini seçin. Ana klasörünüz, içindeki her şeyi kapsar."
+            "value": "Right Here’ın içeriğini açabileceği bir klasör seçin. Erişimi Ayarlar’dan kaldırabilirsiniz."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Виберіть, де Right Here може відкривати файли та папки. Ваша домашня папка охоплює все, що в ній є."
+            "value": "Виберіть папку, вміст якої може відкривати Right Here. Доступ можна відкликати в параметрах."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "منتخب کریں کہ Right Here کہاں کی فائلیں اور فولڈرز کھول سکتا ہے۔ آپ کے ہوم فولڈر میں اس کے اندر کی ہر چیز شامل ہے۔"
+            "value": "وہ فولڈر منتخب کریں جس کا مواد Right Here کھول سکے۔ آپ ترتیبات میں رسائی منسوخ کر سکتے ہیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Chọn nơi Right Here được mở tệp và thư mục. Thư mục chính của bạn bao gồm mọi thứ bên trong nó."
+            "value": "Chọn thư mục mà Right Here được phép mở nội dung. Bạn có thể thu hồi quyền trong Cài đặt."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "请选择 Right Here 可以打开哪里的文件和文件夹。选择个人文件夹，即包含其中的所有内容。"
+            "value": "请选择允许 Right Here 打开其中项目的文件夹。你可以随时在设置中移除授权。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "請選擇 Right Here 可以打開哪裡的檔案和檔案夾。選擇個人專屬檔案夾，即包含其中的所有內容。"
+            "value": "請選擇允許 Right Here 打開其中項目的檔案夾。你可以隨時在設定中移除授權。"
           }
         }
       }
@@ -122002,6 +122002,192 @@
           "stringUnit": {
             "state": "translated",
             "value": "隱私權政策"
+          }
+        }
+      }
+    },
+    "store.removeAccess": {
+      "comment": "Folder Access in the store edition. Removes the app’s permission without deleting any files.",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "إلغاء الوصول"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "অনুমতি সরান"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Zugriff entziehen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ανάκληση πρόσβασης"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Access"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Revocar acceso"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "لغو دسترسی"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Retirer l’accès"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ביטול גישה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ऐक्सेस हटाएँ"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cabut Akses"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Revoca accesso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "アクセスを解除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "접근 권한 삭제"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "प्रवेश रद्द करा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Batalkan Akses"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Trek toegang in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cofnij dostęp"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Revogar Acesso"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Revocă accesul"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Отозвать доступ"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "அணுகலை நீக்கு"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "యాక్సెస్ రద్దు చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "ถอนสิทธิ์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Erişimi Kaldır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Відкликати доступ"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "رسائی منسوخ کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Thu hồi quyền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "移除授权"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "移除授權"
           }
         }
       }

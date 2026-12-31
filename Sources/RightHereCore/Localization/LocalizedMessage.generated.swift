@@ -1295,7 +1295,7 @@ extension LocalizedMessage {
     public static var storeChooseItems: LocalizedMessage { LocalizedMessage(.storeChooseItems) }
     /// Drop files or folders here
     public static var storeDropItems: LocalizedMessage { LocalizedMessage(.storeDropItems) }
-    /// Choose where Right Here may open files and folders. Your home folder covers everything in it.
+    /// Choose a folder whose contents Right Here may open. You can remove access in Settings.
     public static var storeFolderAccess: LocalizedMessage { LocalizedMessage(.storeFolderAccess) }
     /// macOS doesn’t let Right Here open “%1$@” yet. Add a folder it is in, in the settings of Right Here.
     public static func storeFolderClosed(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeFolderClosed, [argument1]) }
@@ -1313,6 +1313,8 @@ extension LocalizedMessage {
     public static func storeOtherFolder(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeOtherFolder, [argument1]) }
     /// Privacy policy
     public static var storePrivacyPolicy: LocalizedMessage { LocalizedMessage(.storePrivacyPolicy) }
+    /// Remove Access
+    public static var storeRemoveAccess: LocalizedMessage { LocalizedMessage(.storeRemoveAccess) }
     /// Choose “%1$@” so that Right Here can read its git repository.
     public static func storeRepositoryAccess(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeRepositoryAccess, [argument1]) }
     /// This request is too long for %1$@. It takes at most %2$@ characters.

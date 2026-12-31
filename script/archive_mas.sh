@@ -29,7 +29,7 @@ build() {
   preflight
   mkdir -p "$work"
   xcodegen generate --quiet
-  if ! xcodebuild ${JOBS:+-jobs $JOBS} -project RightHere.xcodeproj -scheme RightHereStore -configuration Release \
+  if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+"OTHER_SWIFT_FLAGS=\$(inherited) -num-threads $JOBS"} -project RightHere.xcodeproj -scheme RightHereStore -configuration Release \
     -derivedDataPath "$work" CODE_SIGNING_ALLOWED=NO build >"$log" 2>&1; then
     tail -n 65 "$log" >&2
     return 1
@@ -104,6 +104,9 @@ case "${1:-}" in
     sign_component "$app" "$app_id" "$app_ent" "${MAS_APP_PROVISIONING_PROFILE:-}"
     codesign --verify --deep --strict "$app"
     if [[ "$mode" == --package ]]; then
+      # Inspect what was signed, not just the input plists. An extension signed by
+      # another team or with a different group cannot receive the app's grants.
+      uv run script/verify_store_signature.py "$app" "$extension"
       mkdir -p "$(dirname "$pkg")"
       productbuild --component "$app" /Applications --sign "$MAS_INSTALLER_SIGN_IDENTITY" "$pkg"
     fi

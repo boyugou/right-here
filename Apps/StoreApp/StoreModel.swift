@@ -30,6 +30,9 @@ final class StoreModel {
     /// The button that shows a check mark, since what it copied is on the clipboard.
     enum Copied { case path, link }
 
+    enum SettingsPane: Hashable { case apps, templates, folders }
+    var settingsPane = SettingsPane.apps
+
     @ObservationIgnored let around: Surroundings
     var l10n: Localizer { around.localizer }
 
@@ -71,6 +74,8 @@ final class StoreModel {
         let folder: URL?
         /// Where the panel starts.
         let start: URL
+        /// The selection a pending action was made for. A service can replace it while the sheet is open.
+        var selection: [URL]?
     }
 
     var format: StorePathFormat {
@@ -168,6 +173,11 @@ final class StoreModel {
     }
 
     func clear() {
+        arrival?.cancel()
+        arriving = []
+        pendingNewFile = nil
+        neededAccess = nil
+        wantsRequestField = false
         release()
         urls = []
         isInRepository = false
@@ -206,8 +216,9 @@ final class StoreModel {
             do {
                 try await destination.open(urls, with: around.folders)
             } catch let closed as StoreFolders.Closed where !granted {
+                guard self.urls == urls else { return }
                 self.neededAccess = FolderAccess(purpose: .open(destination.id), folder: closed.item,
-                                                 start: StoreFolders.suggestion(for: closed.item))
+                                                 start: StoreFolders.suggestion(for: closed.item), selection: urls)
             } catch {
                 self.failure = self.l10n.describe(error)
             }
@@ -254,6 +265,7 @@ final class StoreModel {
                         return try Planner(facts: facts, localizer: localizer, repositories: states).plan(action, context: HereContext(origin: .items, items: items)).steps
                     }
                 }.value
+                guard self.urls == items else { return }
                 for step in steps {
                     switch step {
                     case .copyToPasteboard(let text): self.finishCopy(text, as: .link)
@@ -262,10 +274,11 @@ final class StoreModel {
                     }
                 }
             } catch let needed as RepositoryFiles.NeedsAccess {
+                guard self.urls == items else { return }
                 if let granted, StoreFolders.contains(granted, needed.folder) {
                     self.failure = localizer.render(.refusalRepositoryGitFailed(needed.folder.lastPathComponent), isolatingValues: true)
                 } else {
-                    self.neededAccess = FolderAccess(purpose: .link(action), folder: needed.folder, start: needed.folder)
+                    self.neededAccess = FolderAccess(purpose: .link(action), folder: needed.folder, start: needed.folder, selection: items)
                 }
             } catch {
                 self.failure = localizer.describe(error)
@@ -283,6 +296,7 @@ final class StoreModel {
     /// - Parameter folder: What the person chose for `access`; `nil` when they cancelled.
     func grant(_ folder: URL?, for access: FolderAccess) {
         guard let folder else { return }
+        if let selection = access.selection, selection != urls { return }
         if let needed = access.folder, !StoreFolders.contains(folder, needed) {
             failure = l10n.render(.storeOtherFolder(needed.lastPathComponent), isolatingValues: true)
             return
@@ -342,8 +356,14 @@ final class StoreModel {
 
     func addApp(_ application: URL) {
         guard let bundle = Bundle(url: application), let id = bundle.bundleIdentifier else { return }
-        let known = destinations.first { $0.application.resolvingSymlinksInPath() == application.resolvingSymlinksInPath() }
+        let known = destinations.first {
+            $0.bundleID.caseInsensitiveCompare(id) == .orderedSame || $0.application.resolvingSymlinksInPath() == application.resolvingSymlinksInPath()
+        }
         if let known { return setHidden(false, known.id) }
+        if let saved = settings.apps.first(where: { $0.id.caseInsensitiveCompare(id) == .orderedSame }) {
+            setHidden(false, saved.id)
+            return refresh()
+        }
         let name = FileManager.default.displayName(atPath: application.path)
         change { $0.apps.append(.init(id: id, name: name.hasSuffix(".app") ? String(name.dropLast(4)) : name)) }
         destinations = around.destinations(settings)

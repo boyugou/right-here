@@ -659,6 +659,7 @@ public enum LocalizationKey: String, Sendable, CaseIterable {
     case storeNotOpened = "store.notOpened"
     case storeOtherFolder = "store.otherFolder"
     case storePrivacyPolicy = "store.privacyPolicy"
+    case storeRemoveAccess = "store.removeAccess"
     case storeRepositoryAccess = "store.repositoryAccess"
     case storeRequestTooLong = "store.requestTooLong"
     case storeSelection = "store.selection"

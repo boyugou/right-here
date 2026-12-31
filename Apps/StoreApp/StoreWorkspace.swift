@@ -32,10 +32,9 @@ struct StoreWorkspace: View {
             }
             .background(Color(nsColor: .windowBackgroundColor))
             .overlay {
-                if model.urls.isEmpty || dropHighlighted {
+                if dropHighlighted {
                     RoundedRectangle(cornerRadius: WindowRadius.card)
-                        .strokeBorder(dropHighlighted ? Color.accentColor : Color.secondary.opacity(0.25),
-                                      style: StrokeStyle(lineWidth: dropHighlighted ? 2 : 1, dash: dropHighlighted ? [] : [5, 4]))
+                        .strokeBorder(Color.accentColor, lineWidth: 2)
                         .padding(WindowSpacing.group)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
@@ -94,10 +93,15 @@ struct StoreWorkspace: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.top, WindowSpacing.compact)
-            chooseButton
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .padding(.top, WindowSpacing.panel)
+            Group {
+                if model.isExtensionEnabled {
+                    chooseButton.buttonStyle(.borderedProminent)
+                } else {
+                    chooseButton.buttonStyle(.bordered)
+                }
+            }
+            .controlSize(.large)
+            .padding(.top, WindowSpacing.panel)
             Text(verbatim: l10n.render(.storeServiceHint(Self.serviceKey), isolatingValues: true))
                 .font(.callout)
                 .foregroundStyle(.secondary)
@@ -119,7 +123,7 @@ struct StoreWorkspace: View {
             if let first = model.urls.first { StoreIcon(url: first, size: 42) }
             VStack(alignment: .leading, spacing: WindowSpacing.tight) {
                 HStack(spacing: WindowSpacing.small) {
-                    Text(verbatim: model.urls.count == 1 ? (model.urls.first?.lastPathComponent ?? "") : l10n.string(.storeSelection))
+                    Text(verbatim: model.urls.count == 1 ? (model.urls.first?.lastPathComponent.withControlCharactersEscaped ?? "") : l10n.string(.storeSelection))
                     if model.urls.count > 1 { Text(verbatim: l10n.number(model.urls.count)).foregroundStyle(.secondary) }
                 }
                 .font(.title2.weight(.semibold))
@@ -127,7 +131,7 @@ struct StoreWorkspace: View {
                 .truncationMode(.middle)
                 .accessibilityAddTraits(.isHeader)
                 if let first = model.urls.first {
-                    Text(verbatim: model.urls.count == 1 ? shownFolder(of: first) : l10n.list(model.urls.prefix(3).map(\.lastPathComponent)))
+                    Text(verbatim: model.urls.count == 1 ? shownFolder(of: first) : l10n.list(model.urls.prefix(3).map(\.lastPathComponent.withControlCharactersEscaped)))
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
@@ -139,7 +143,7 @@ struct StoreWorkspace: View {
     }
 
     private func shownFolder(of url: URL) -> String {
-        PathDisplay.abbreviatingHome(url.deletingLastPathComponent().path, home: model.around.facts.homeDirectory.path)
+        PathDisplay.abbreviatingHome(url.deletingLastPathComponent().path, home: model.around.facts.homeDirectory.path).withControlCharactersEscaped
     }
 
     private var apps: some View {
@@ -278,10 +282,39 @@ struct StoreFinderBar: View {
     let model: StoreModel
     private var localizer: Localizer { model.l10n }
 
+    @Environment(\.openSettings) private var openSettings
     private enum Stage { case off, noFolder, ready }
     private var stage: Stage { !model.isExtensionEnabled ? .off : model.needsFolder ? .noFolder : .ready }
 
     var body: some View {
+        if stage == .ready {
+            HStack(spacing: WindowSpacing.group) {
+                Label(localizer.string(.appMenuTitle), systemImage: "checkmark.circle")
+                    .foregroundStyle(.secondary)
+                    .help(localizer.string(.appAllSetHint))
+                    .accessibilityHint(localizer.string(.appAllSetHint))
+                Spacer(minLength: WindowSpacing.related)
+                Button(localizer.string(.storeFoldersTitle), systemImage: "folder") {
+                    model.settingsPane = .folders
+                    openSettings()
+                }
+                Button(localizer.string(.appExtensionSettings), systemImage: "slider.horizontal.3") {
+                    FIFinderSyncController.showExtensionManagementInterface()
+                }
+                .labelStyle(.iconOnly)
+                .help(localizer.string(.appExtensionSettings))
+            }
+            .controlSize(.small)
+            .font(.callout)
+            .padding(.horizontal, WindowSpacing.section)
+            .padding(.vertical, WindowSpacing.row)
+            .background(.bar)
+        } else {
+            setup
+        }
+    }
+
+    private var setup: some View {
         // In a narrow window a long name of the button goes below the text.
         ViewThatFits(in: .horizontal) {
             HStack(spacing: WindowSpacing.group) {
@@ -304,6 +337,7 @@ struct StoreFinderBar: View {
                 Button(localizer.string(.appWorktreesChoose), action: model.chooseFolder).disabled(model.isBusy)
             } else {
                 Button(localizer.string(.appExtensionSettings)) { FIFinderSyncController.showExtensionManagementInterface() }
+                    .buttonStyle(.borderedProminent)
             }
         }
         .fixedSize()

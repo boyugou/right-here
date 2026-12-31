@@ -9,7 +9,7 @@ public struct StoreDestination: Identifiable, Sendable {
     /// Without where it opens, for a button that is about one folder anyway: "Claude Code" for "Claude Code in Last-Used Terminal".
     public let name: String
     public let application: URL
-    let bundleID: String
+    public let bundleID: String
     let kind: Kind
 
     enum Kind: Sendable {

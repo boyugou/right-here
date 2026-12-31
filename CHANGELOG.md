@@ -1,5 +1,14 @@
 # Changelog
 
+## Right Here for Finder 1.1.0 (in development)
+
+- Open files and folders from Finder using a folder you approve in macOS. Choose just the project you need and revoke access in **Folder Access**. This addresses the **Open With** failure in 1.0.1.
+- Set the default terminal and editor, choose other applications, and add personal templates in Settings.
+- Press ⇧⌘J in Finder to bring selected files to the app. Copy paths in nine formats or use ⌥⌘L for a repository link. The six previous path preferences carry over.
+- Draft a request in Claude Code, Claude or Codex and review it in that app before sending. The store edition also adds four Shortcuts actions.
+
+The direct download has its own version history below.
+
 ## 1.6.0 (2026-12-24)
 
 - **Find an action with the keyboard.** Press ⇧⌘L in Finder, type a few letters and press Return. The panel lists the actions of the Finder menu for the selected items or the open folder.

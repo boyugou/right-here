@@ -21,6 +21,7 @@ uv run script/setup_evaluation.py check
 uv run script/verify_version.py
 uv run script/test_publish_site_release.py
 uv run script/test_verify_testflight.py
+uv run script/verify_store_signature.py --check
 uv run script/test_mutation_check.py
 uv run script/mutation_check.py --check
 ./script/verify_public_safety.sh

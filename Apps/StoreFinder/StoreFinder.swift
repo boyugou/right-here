@@ -38,8 +38,7 @@ final class StoreFinder: FIFinderSync {
     /// The app this extension is in, even when another copy of it answers to the same links.
     private static var host: URL { Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent() }
 
-    private static func refresh(_ localizer: Localizer) {
-        let settings = StoreLibrary.shared.settings()
+    private static func refresh(_ localizer: Localizer, settings: StoreSettings = StoreLibrary.shared.settings()) {
         let isDue = installed.withLock { state in
             let isFresh = state.asked.map { $0.duration(to: .now) < lifetime } ?? false
             guard !isFresh || state.settings != settings else { return false }
@@ -80,9 +79,9 @@ final class StoreFinder: FIFinderSync {
         case .toolbarItemMenu: kind = .toolbar
         @unknown default: return nil
         }
-        Self.refresh(localizer)
         // An app that was just hidden in the settings is gone from this menu already.
         let settings = StoreLibrary.shared.settings()
+        Self.refresh(localizer, settings: settings)
         let destinations = Self.installed.withLock { $0.destinations.filter { !settings.hidden.contains($0.id) } }
         // On items Finder shows the service of the app with the same name below these lines.
         let lines = StoreMenu.lines(for: urls(for: kind), settings: settings, destinations: destinations, productName: kind == .items ? nil : Self.appName, localizer: localizer)

@@ -18,17 +18,18 @@ let show = arguments.firstIndex(of: "--show").map { arguments[$0 + 1] } ?? "file
 struct SampleFacts: SystemFacts {
     static let home = URL(filePath: "/Users/you", directoryHint: .isDirectory)
     /// Where the sample settings are. The list of folders shows it as the home folder, since only a folder that is there can be on it.
+    static let suite = "preview-store-" + UUID().uuidString
     static let support: URL = {
         // As a bookmark of it says it: under `/private`.
         let temporary = realpath(NSTemporaryDirectory(), nil).map { path in defer { free(path) }; return String(cString: path) } ?? NSTemporaryDirectory()
-        return URL(filePath: temporary, directoryHint: .isDirectory).appending(path: "preview-store-\(ProcessInfo.processInfo.processIdentifier)", directoryHint: .isDirectory)
+        return URL(filePath: temporary, directoryHint: .isDirectory).appending(path: suite, directoryHint: .isDirectory)
     }()
     static let project = home.appending(path: "Projects/Field Guide", directoryHint: .isDirectory)
     /// Of the apps on this Mac the pictures show only these, so that they look the same wherever they are drawn.
     private static let apps = ["com.apple.Terminal", "com.mitchellh.ghostty", "com.apple.dt.Xcode", "com.jetbrains.pycharm", "com.microsoft.VSCode", "com.apple.TextEdit"]
     private let live = LiveSystemFacts()
 
-    var homeDirectory: URL { show == "settings" ? Self.support : Self.home }
+    var homeDirectory: URL { ["settings", "folders", "templates"].contains(show) ? Self.support : Self.home }
     var currentDirectory: URL { Self.home }
     var loginShell: String { "/bin/zsh" }
     func isDirectory(_ url: URL) -> Bool? { url.hasDirectoryPath }
@@ -49,21 +50,26 @@ struct SampleFacts: SystemFacts {
 func sampleModel() throws -> StoreModel {
     let library = StoreLibrary(folder: SampleFacts.support)
     try library.save(StoreSettings(hidden: flag("--card") && show == "settings" ? ["xcode", "claude-desktop"] : [], templates: [.init(id: "1", title: "Weekly report", fileExtension: "docx"), .init(id: "2", title: "Meeting notes", fileExtension: "md")]))
-    guard let defaults = UserDefaults(suiteName: "preview-store") else { throw CocoaError(.featureUnsupported) }
-    defaults.removePersistentDomain(forName: "preview-store")
+    guard let defaults = UserDefaults(suiteName: SampleFacts.suite) else { throw CocoaError(.featureUnsupported) }
     let folders = StoreFolders(defaults: defaults, library: library, sandboxed: false)
-    if !flag("--no-folder") { try folders.add(SampleFacts.support) }
+    if !flag("--no-folder") {
+        let project = SampleFacts.support.appending(path: "Projects/Field Guide", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: project, withIntermediateDirectories: true)
+        try folders.add(project)
+    }
     let localizer = Localizer.system.isolatingNames()
     let facts = SampleFacts()
     let model = StoreModel(.init(library: library, folders: folders, defaults: defaults, facts: facts, localizer: localizer, destinations: { settings in
         StoreDestination.installed(settings: settings, facts: facts, localizer: localizer, includingHidden: true)
     }, agents: { show == "paths" ? [] : StoreAgent.installed() }, isExtensionEnabled: { !flag("--extension-off") }, copy: { _ in true }, openPage: { _ in true }))
+    if show == "folders" { model.settingsPane = .folders }
+    if show == "templates" { model.settingsPane = .templates }
     let project = SampleFacts.project
     func file(_ name: String) -> URL { project.appending(path: name, directoryHint: .notDirectory) }
     switch show {
     case "folder": model.select([project], holding: [])
     case "several", "paths": model.select([file("Chapters/Herons.md"), file("Chapters/Egrets.md"), file("Photos/Marsh at dawn.jpg")], holding: [])
-    case "empty", "settings", "finder": break
+    case "empty", "settings", "finder", "folders", "templates": break
     default: model.select([file("Chapters/Herons.md")], holding: [])
     }
     if show == "typed" { model.request = "Check the facts in this chapter, and list what needs a source." }
@@ -133,12 +139,16 @@ func drawFinder(_ model: StoreModel, to path: String) throws {
 
 do {
     _ = NSApplication.shared
+    defer {
+        try? FileManager.default.removeItem(at: SampleFacts.support)
+        UserDefaults.standard.removePersistentDomain(forName: SampleFacts.suite)
+    }
     let model = try sampleModel()
     let direction: LayoutDirection = Locale.Language(identifier: Locale.preferredLanguages.first ?? "en").characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
     if show == "finder" {
         try drawFinder(model, to: arguments[1])
-    } else if show == "settings" {
-        try draw(StoreSettingsView(model: model).environment(\.layoutDirection, direction).environment(\.controlActiveState, .key), size: NSSize(width: 500, height: flag("--minimum") ? 560 : 900), to: arguments[1])
+    } else if ["settings", "folders", "templates"].contains(show) {
+        try draw(StoreSettingsView(model: model).environment(\.layoutDirection, direction).environment(\.controlActiveState, .key), size: NSSize(width: 500, height: flag("--minimum") ? 560 : 640), to: arguments[1])
     } else {
         let size = flag("--minimum") ? NSSize(width: 500, height: 430) : flag("--card") ? NSSize(width: 570, height: 430) : NSSize(width: 660, height: 540)
         try draw(StoreWorkspace(model: model).environment(\.layoutDirection, direction).environment(\.controlActiveState, .key), size: size, to: arguments[1])

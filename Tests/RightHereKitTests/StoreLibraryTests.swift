@@ -78,6 +78,29 @@ struct StoreLibraryTests {
         }
     }
 
+    @Test func onlyOneOfManyReadersCanClaimAnAction() async throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let library = StoreLibrary(folder: folder)
+        let request = StoreHandover(.window, [try write("item.txt")])
+        try library.leave(request)
+        let taken = await withTaskGroup(of: Bool.self) { group in
+            for _ in 0..<16 { group.addTask { library.take(request.id) == request } }
+            var count = 0
+            for await claimed in group where claimed { count += 1 }
+            return count
+        }
+        #expect(taken == 1)
+    }
+
+    @Test func settingsTooLargeToReadCannotReplaceWorkingSettings() throws {
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let library = StoreLibrary(folder: folder)
+        try library.save(StoreSettings(editor: "zed"))
+        let oversized = StoreSettings(editor: String(repeating: "a", count: 1 << 20))
+        #expect(throws: (any Error).self) { try library.save(oversized) }
+        #expect(library.settings().editor == "zed")
+    }
+
     /// The folders of the app and those of the extension, each with settings of its own and the same shared folder.
     private func withFolders(_ body: (_ app: StoreFolders, _ finder: StoreFolders) throws -> Void) throws {
         let suites = (0..<2).map { _ in "store-folders-" + UUID().uuidString }

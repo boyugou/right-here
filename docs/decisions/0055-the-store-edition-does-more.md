@@ -104,3 +104,10 @@ Starting at that project limits the default grant and still lets the person move
 Each process serializes changes to its own bookmarks. The app publishes a complete list atomically before accepting an edit, so a failed write cannot report a
 successful removal. The extension discards its local list if the shared list is absent or corrupt. For a valid list, it can still reuse its own bookmark after a
 restart, when an ordinary bookmark can no longer transfer access. StoreLibraryTests exercise these cases with separate defaults and a shared directory.
+
+## Sending a selection once
+
+The Finder menu writes one request for the app. Deleting it after reading is not a claim on APFS (see `ProbeMarker`). The reader now claims the request by
+renaming it. An exclusive lock on a separate file keeps another Finder process from replacing the request between checking its identifier and claiming it.
+Locking the request itself would leave a replacement inode unlocked. Only a click or an incoming request takes this lock. The menu reads the settings once.
+The test races 16 readers for one request and requires one success.

@@ -3,7 +3,7 @@
 # Draw the store edition's window or its settings to a PNG, with sample data and without a screen.
 #
 #   ./script/preview_store.sh out.png                        English, light, one file selected
-#   ./script/preview_store.sh out.png de --show empty        nothing selected (also folder, several, typed, refused, settings, finder and paths)
+#   ./script/preview_store.sh out.png de --show empty        nothing selected (also folder, several, typed, refused, settings, folders, templates, finder and paths)
 #   ./script/preview_store.sh out.png ar --dark              dark mode
 #   ./script/preview_store.sh out.png en --minimum           the smallest window
 #   ./script/preview_store.sh out.png en --extension-off     before the Finder extension is switched on
@@ -15,7 +15,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OUT="${1:?usage: preview_store.sh out.png [language] [--show empty|file|folder|several|typed|refused|settings|finder|paths] [--dark] [--minimum] [--extension-off] [--no-folder] [--card]}"
+OUT="${1:?usage: preview_store.sh out.png [language] [--show empty|file|folder|several|typed|refused|settings|folders|templates|finder|paths] [--dark] [--minimum] [--extension-off] [--no-folder] [--card]}"
 case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
 LANGUAGE="en"
 FLAGS=()
@@ -23,7 +23,7 @@ shift
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --show)
-      case "${2:-}" in empty|file|folder|several|typed|refused|settings|finder|paths) FLAGS+=(--show "$2") ;; *) echo "preview_store.sh: no such thing to show: ${2:-}" >&2; exit 2 ;; esac
+      case "${2:-}" in empty|file|folder|several|typed|refused|settings|folders|templates|finder|paths) FLAGS+=(--show "$2") ;; *) echo "preview_store.sh: no such thing to show: ${2:-}" >&2; exit 2 ;; esac
       shift ;;
     --dark | --minimum | --extension-off | --no-folder | --card) FLAGS+=("$1") ;;
     --*) echo "preview_store.sh: unknown option $1" >&2; exit 2 ;;

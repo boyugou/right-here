@@ -47,6 +47,27 @@ struct StoreModelTests {
         #expect(done())
     }
 
+    @Test(arguments: ["absolute", "name", "parent", "shell", "fileURL", "markdown"])
+    func settingsFromThePublishedStoreEditionSurviveAnUpgrade(_ saved: String) {
+        defer { finish() }
+        defaults.set(saved, forKey: "copyPathFormat")
+        #expect(model().format.rawValue == saved)
+    }
+
+    @Test func aSecondCopyOfAnEditorRestoresTheExistingChoice() throws {
+        defer { finish() }
+        let model = model(apps: ["zed"])
+        let editor = try #require(model.destinations.first)
+        let copy = folder.appending(path: "Another.app", directoryHint: .isDirectory)
+        let contents = copy.appending(path: "Contents", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+        let info = ["CFBundleIdentifier": editor.bundleID, "CFBundlePackageType": "APPL"]
+        try PropertyListEncoder().encode(info).write(to: contents.appending(path: "Info.plist"))
+        model.setHidden(true, editor.id)
+        model.addApp(copy)
+        #expect(model.settings.apps.isEmpty && model.settings.hidden.isEmpty)
+    }
+
     @Test func thePathsFollowTheSelectionAndTheForm() throws {
         defer { finish() }
         let model = model()
@@ -120,6 +141,18 @@ struct StoreModelTests {
         model.grant(folder, for: access)
         try await wait { model.failure != nil }
         #expect(model.failure?.contains("a.md") == true && model.neededAccess == nil && !model.needsFolder)
+    }
+
+    @Test func anOldPermissionSheetCannotActOnANewSelection() throws {
+        defer { finish() }
+        let first = try file("first.md")
+        let model = model(apps: ["zed"])
+        model.select([first], holding: [])
+        let access = StoreModel.FolderAccess(purpose: .open("zed"), folder: first, start: folder, selection: model.urls)
+        let second = try file("second.md")
+        model.select([second], holding: [])
+        model.grant(folder, for: access)
+        #expect(model.urls == [second] && model.folders.isEmpty && !model.isBusy)
     }
 
     @Test func aFolderCanBeChosenAheadOfTheFirstAction() throws {

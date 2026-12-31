@@ -57,7 +57,8 @@ else
 fi
 
 log "Building rh (release, arm64)"
-swift build ${JOBS:+-j $JOBS} -c release --arch arm64 --product rh
+# -j bounds the number of build jobs. A whole-module job otherwise uses every core for code generation.
+swift build ${JOBS:+-j $JOBS -Xswiftc -num-threads -Xswiftc $JOBS} -c release --arch arm64 --product rh
 RH_BINARY="$(swift build ${JOBS:+-j $JOBS} -c release --arch arm64 --show-bin-path)/rh"
 
 log "Generating the Xcode project"
@@ -66,7 +67,7 @@ xcodegen generate --quiet
 log "Building the app and the Finder extension ($CONFIGURATION)"
 mkdir -p "$DERIVED"
 XCODEBUILD_LOG="$DERIVED/xcodebuild.log"
-if ! xcodebuild ${JOBS:+-jobs $JOBS} -project RightHere.xcodeproj -scheme RightHere -configuration "$CONFIGURATION" \
+if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+"OTHER_SWIFT_FLAGS=\$(inherited) -num-threads $JOBS"} -project RightHere.xcodeproj -scheme RightHere -configuration "$CONFIGURATION" \
   -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO build > "$XCODEBUILD_LOG" 2>&1; then
   grep -E "error:" "$XCODEBUILD_LOG" >&2 || true
   # A compiler that crashes prints a stack dump and no "error:" line, so show how the log ends as well.

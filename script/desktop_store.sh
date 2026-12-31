@@ -172,7 +172,7 @@ trap stop_recording EXIT
 
 log "A terminal in the folder: the first time macOS wants to know which folder the app may open"
 choose 02-menu-folder "Open in Terminal" || FAULTS+=("the Finder menu has no Open in Terminal")
-shows 02b-panel "Your home folder covers" || FAULTS+=("the app does not ask which folder it may open")
+shows 02b-panel "Choose a folder whose contents" || { FAULTS+=("the app does not ask which folder it may open"); finish; }
 "$POINTER" key 36
 started_in "$DEMO" 02c-terminal || FAULTS+=("Open in Terminal started no shell in the folder after the person chose one")
 
@@ -303,5 +303,25 @@ click_words 10-item Herons.md right-click || { FAULTS+=("cannot select Herons.md
 shows 10-menu-hidden "Copy Path" || FAULTS+=("the extension menu is missing after the settings changed")
 if "$POINTER" text "$OUT/10-menu-hidden.png" "Ask an Agent" 2>/dev/null; then FAULTS+=("the Finder menu still asks an agent after the settings switched it off"); fi
 close_menu
+
+log "Revoke the first folder, cancel the next request, then grant it again"
+open "$INSTALLED"
+sleep 2
+click_words 11-window "Folder Access" || { FAULTS+=("no way to manage folders from the window"); finish; }
+sleep 2
+click_words 11b-folders "Remove Access" || { FAULTS+=("cannot remove a folder"); finish; }
+sleep 2
+shot 11c-removed
+killall "Right Here for Finder"
+sleep 2
+choose 12-folder "Open in Terminal" || { FAULTS+=("no menu after revoking access"); finish; }
+shows 12b-panel "Choose a folder whose contents" || { FAULTS+=("the extension kept access after removal"); finish; }
+"$POINTER" key 53
+sleep 2
+if [[ -f "$RECEIPT" ]] || pgrep -x Terminal >/dev/null; then FAULTS+=("the cancelled request opened Terminal"); fi
+choose 13-folder "Open in Terminal" || { FAULTS+=("no menu after cancelling"); finish; }
+shows 13b-panel "Choose a folder whose contents" || { FAULTS+=("cancellation unexpectedly granted access"); finish; }
+"$POINTER" key 36
+started_in "$DEMO" 13c-terminal || FAULTS+=("the folder did not open after granting it again")
 
 finish

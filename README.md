@@ -21,6 +21,8 @@ Both editions require Apple silicon.
 
 ## Editions
 
+**Mac App Store availability.** The Store features and instructions below describe 1.1.0, currently in development. The public version, 1.0.1, offers six path formats and built-in file templates. If **Open With** fails from its Finder menu, open the app and choose the item in the window.
+
 | Choose | Best for | Requires |
 | --- | --- | --- |
 | [Right Here](https://github.com/boyugou/right-here/releases/latest/download/Right-Here.dmg) | Custom Finder menus, terminal commands, coding agents, Git worktrees, Shortcuts, CLI and MCP | macOS 15+ |
@@ -36,7 +38,10 @@ You can install both on the same Mac. The App Store edition runs in the macOS sa
 2. Click **Finder Extension Settings** and turn on **Right Here for Finder**. Right-click a file or folder in Finder to open it in your terminal or editor, copy its path, make a new file or ask an agent about it. The first time you open an item, confirm its folder in the macOS panel. Choose a parent folder only if you want to include its other projects. Remove access in Settings.
 3. To work in the window, select items in Finder and press **Shift-Command-J**. This also works in iCloud Drive, where Finder shows no menu. Dropping files on the window works too.
 4. Type what an agent should do with the items. Claude Code, Claude or Codex opens with your request filled in, and you send it there.
-5. Choose your default apps, add other apps and your own templates in **Right Here for Finder → Settings**.
+5. In **Right Here for Finder → Settings**, use **Open With** for default apps and **New File** for templates. To revoke access to a project, open **Folder Access** and click **Remove Access** next to the folder. The files stay where they are.
+6. For a file in a Git repository, press **Option-Command-L** in the window to copy its link. Right Here reads Git data locally. If it cannot read the repository yet, select the project folder when prompted.
+
+The store edition keeps its settings and template copies on this Mac. It does not sync them with the direct edition or through iCloud. If both extensions are on and show duplicate actions, turn off the extension you do not use in System Settings. Both apps remain installed.
 
 ### Direct download
 

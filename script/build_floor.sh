@@ -36,7 +36,7 @@ command -v xcodegen >/dev/null || { echo "note: xcodegen is missing, so the app 
 xcodegen generate --quiet
 LOG=.build/floor-xcode.log
 mkdir -p .build
-if ! xcodebuild ${JOBS:+-jobs $JOBS} -project RightHere.xcodeproj -scheme RightHere -configuration Release -derivedDataPath .build/floor-xcode \
+if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+"OTHER_SWIFT_FLAGS=\$(inherited) -num-threads $JOBS"} -project RightHere.xcodeproj -scheme RightHere -configuration Release -derivedDataPath .build/floor-xcode \
   CODE_SIGNING_ALLOWED=NO build > "$LOG" 2>&1; then
   grep -E "error:" "$LOG" >&2 || true
   echo "error: the app does not build with Xcode $FLOOR. The end of $LOG:" >&2

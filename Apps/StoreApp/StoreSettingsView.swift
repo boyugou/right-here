@@ -10,66 +10,99 @@ struct StoreSettingsView: View {
     private var l10n: Localizer { model.l10n }
 
     var body: some View {
-        Form {
-            Section {
-                defaultApp(.appCheckTerminal, .terminal, \.terminal, StoreMenu.defaultTerminal(model.settings, model.shownDestinations))
-                defaultApp(.appCheckEditor, .editor, \.editor, StoreMenu.defaultEditor(model.settings, model.shownDestinations))
+        VStack(spacing: WindowSpacing.none) {
+            Picker(StoreApp.displayName, selection: $model.settingsPane) {
+                Text(l10n.string(.groupOpenWith)).tag(StoreModel.SettingsPane.apps)
+                Text(l10n.string(.groupNewFile)).tag(StoreModel.SettingsPane.templates)
+                Text(l10n.string(.storeFoldersTitle)).tag(StoreModel.SettingsPane.folders)
             }
-            Section {
-                ForEach(model.destinations) { app in
-                    HStack(spacing: WindowSpacing.related) {
-                        Toggle(isOn: Binding(get: { !model.settings.hidden.contains(app.id) }, set: { model.setHidden(!$0, app.id) })) {
-                            HStack(spacing: WindowSpacing.related) {
-                                StoreIcon(url: app.application, size: WindowSpacing.panel, icon: app.icon)
-                                Text(verbatim: app.title)
-                            }
-                        }
-                        .toggleStyle(.checkbox)
-                        Spacer(minLength: WindowSpacing.none)
-                        if model.settings.apps.contains(where: { $0.id == app.id }) {
-                            RemoveButton(name: app.title, localizer: l10n) { model.removeApp(app.id) }
-                        }
-                    }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding(.horizontal, WindowSpacing.section)
+            .padding(.vertical, WindowSpacing.group)
+            Divider()
+            Form {
+                switch model.settingsPane {
+                case .apps: apps
+                case .templates: templates
+                case .folders: folders
                 }
-                Button(l10n.string(.appAppsAdd), systemImage: "plus", action: addApp)
-            } header: {
-                heading(.groupOpenWith, .appOpenWithCaption)
             }
-            Section {
-                ForEach(model.settings.templates) { template in
-                    HStack(spacing: WindowSpacing.related) {
-                        if let type = UTType(filenameExtension: template.fileExtension) {
-                            Image(nsImage: NSWorkspace.shared.icon(for: type)).resizable().frame(width: WindowSpacing.panel, height: WindowSpacing.panel).accessibilityHidden(true)
-                        }
-                        Text(verbatim: template.title)
-                        Text(verbatim: "." + template.fileExtension).foregroundStyle(.secondary)
-                        Spacer(minLength: WindowSpacing.none)
-                        RemoveButton(name: template.title, localizer: l10n) { model.removeTemplate(template) }
-                    }
-                }
-                Button(l10n.string(.appNewFileNew), systemImage: "plus", action: addTemplate)
-            } header: {
-                heading(.groupNewFile, .storeTemplatesCaption)
-            }
-            Section {
-                ForEach(model.folders, id: \.self) { folder in
-                    HStack(spacing: WindowSpacing.related) {
-                        Image(nsImage: NSWorkspace.shared.icon(for: .folder)).resizable().frame(width: WindowSpacing.panel, height: WindowSpacing.panel).accessibilityHidden(true)
-                        Text(verbatim: folder.lastPathComponent).lineLimit(1).truncationMode(.middle).layoutPriority(1)
-                        Text(verbatim: PathDisplay.abbreviatingHome(folder.path, home: model.around.facts.homeDirectory.path)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
-                        Spacer(minLength: WindowSpacing.none)
-                        RemoveButton(name: folder.lastPathComponent, localizer: l10n) { model.forget(folder) }
-                    }
-                }
-                Button(l10n.string(.appWorktreesChoose), systemImage: "plus", action: addFolder)
-            } header: {
-                heading(.storeFoldersTitle, .storeFoldersCaption)
-            }
+            .formStyle(.grouped)
         }
-        .formStyle(.grouped)
-        .frame(width: 500)
-        .frame(minHeight: 420, idealHeight: 640)
+        .frame(minWidth: 500, idealWidth: 500, minHeight: 420, idealHeight: 620)
         .onAppear(perform: model.refresh)
+    }
+
+    @ViewBuilder private var apps: some View {
+        Section {
+            defaultApp(.appCheckTerminal, .terminal, \.terminal, StoreMenu.defaultTerminal(model.settings, model.shownDestinations))
+            defaultApp(.appCheckEditor, .editor, \.editor, StoreMenu.defaultEditor(model.settings, model.shownDestinations))
+        }
+        Section {
+            ForEach(model.destinations) { app in
+                HStack(spacing: WindowSpacing.related) {
+                    Toggle(isOn: Binding(get: { !model.settings.hidden.contains(app.id) }, set: { model.setHidden(!$0, app.id) })) {
+                        HStack(spacing: WindowSpacing.related) {
+                            StoreIcon(url: app.application, size: WindowSpacing.panel, icon: app.icon)
+                            Text(verbatim: app.title)
+                        }
+                    }
+                    .toggleStyle(.checkbox)
+                    Spacer(minLength: WindowSpacing.none)
+                    if model.settings.apps.contains(where: { $0.id == app.id }) {
+                        RemoveButton(name: app.title, localizer: l10n) { model.removeApp(app.id) }
+                    }
+                }
+            }
+            Button(l10n.string(.appAppsAdd), systemImage: "plus", action: addApp)
+        } header: {
+            heading(.groupOpenWith, .appOpenWithCaption)
+        }
+    }
+
+    private var templates: some View {
+        Section {
+            ForEach(model.settings.templates) { template in
+                HStack(spacing: WindowSpacing.related) {
+                    if let type = UTType(filenameExtension: template.fileExtension) {
+                        Image(nsImage: NSWorkspace.shared.icon(for: type)).resizable().frame(width: WindowSpacing.panel, height: WindowSpacing.panel).accessibilityHidden(true)
+                    }
+                    Text(verbatim: template.title)
+                    Text(verbatim: "." + template.fileExtension).foregroundStyle(.secondary)
+                    Spacer(minLength: WindowSpacing.none)
+                    RemoveButton(name: template.title, localizer: l10n) { model.removeTemplate(template) }
+                }
+            }
+            Button(l10n.string(.appNewFileNew), systemImage: "plus", action: addTemplate)
+        } header: {
+            heading(.groupNewFile, .storeTemplatesCaption)
+        }
+    }
+
+    private var folders: some View {
+        Section {
+            ForEach(model.folders, id: \.self) { folder in
+                HStack(spacing: WindowSpacing.related) {
+                    Image(nsImage: NSWorkspace.shared.icon(for: .folder)).resizable().frame(width: WindowSpacing.panel, height: WindowSpacing.panel).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: WindowSpacing.tight) {
+                        Text(verbatim: folder.lastPathComponent.withControlCharactersEscaped)
+                        Text(verbatim: PathDisplay.abbreviatingHome(folder.path, home: model.around.facts.homeDirectory.path).withControlCharactersEscaped)
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .help(folder.path.withControlCharactersEscaped)
+                    Spacer(minLength: WindowSpacing.none)
+                    Button(l10n.string(.storeRemoveAccess)) { model.forget(folder) }
+                        .fixedSize()
+                        .accessibilityHint(folder.path.withControlCharactersEscaped)
+                }
+            }
+            Button(l10n.string(.appWorktreesChoose), systemImage: "plus", action: addFolder)
+        } header: {
+            heading(.storeFoldersTitle, .storeFoldersCaption)
+        }
     }
 
     private func heading(_ title: LocalizationKey, _ caption: LocalizationKey) -> some View {

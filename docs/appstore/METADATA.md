@@ -63,7 +63,7 @@ are seen small, so each has one headline and one thing to look at.
 
 - Version 1.0 (build 6) released on December 21, 2026 for Apple silicon Macs running macOS 26 or later.
 - Version 1.0.1 (build 8) is available for macOS 15 or later on Apple silicon. The direct download has its own version number.
-- Version 1.1.0 (build 9) does what [decision 0055](../decisions/0055-the-store-edition-does-more.md) lists.
+- Version 1.1.0 (build 9) is in development. [Decision 0055](../decisions/0055-the-store-edition-does-more.md) describes the intended changes.
 
 ## Checks
 

@@ -18,6 +18,8 @@ public struct StoreLibrary: Sendable {
     private var settingsFile: URL { folder.appending(path: "settings.json") }
     /// The bookmarks that the app leaves for the extension (`StoreFolders`).
     var sharedFolders: URL { folder.appending(path: "folders.json") }
+    private static let settingsLimit = 1 << 20
+    private static let handoverLimit = 32 << 20
     private var handover: URL { folder.appending(path: "handover.json") }
     private var templates: URL { folder.appending(path: "Templates", directoryHint: .isDirectory) }
 
@@ -39,7 +41,7 @@ public struct StoreLibrary: Sendable {
 
     /// Nothing chosen yet, or a file that cannot be read, is the same as an empty one.
     public func settings() -> StoreSettings {
-        guard let data = try? Data(contentsOf: settingsFile), data.count < 1 << 20 else { return StoreSettings() }
+        guard case .data(let data) = BoundedRead.read(settingsFile, limit: Self.settingsLimit) else { return StoreSettings() }
         return (try? JSONDecoder().decode(StoreSettings.self, from: data)) ?? StoreSettings()
     }
 
@@ -47,21 +49,39 @@ public struct StoreLibrary: Sendable {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try encoder.encode(settings).write(to: settingsFile, options: .atomic)
+        let data = try encoder.encode(settings)
+        guard data.count <= Self.settingsLimit else { throw CocoaError(.fileWriteOutOfSpace) }
+        try data.write(to: settingsFile, options: .atomic)
     }
 
     /// Leaves word for the app. Only the last one counts, since a person waits for what they chose last.
     public func leave(_ handover: StoreHandover) throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        try JSONEncoder().encode(handover).write(to: self.handover, options: .atomic)
+        let data = try JSONEncoder().encode(handover)
+        guard data.count <= Self.handoverLimit else { throw CocoaError(.fileWriteOutOfSpace) }
+        try withHandoverLock { try data.write(to: self.handover, options: .atomic) }
+    }
+
+    /// A second Finder process can replace a request between checking its id and
+    /// claiming it. Lock a separate inode because an atomic write replaces the file.
+    private func withHandoverLock<T>(_ body: () throws -> T) throws -> T {
+        let lock = open(folder.appending(path: "handover.lock").path, O_CREAT | O_RDWR | O_EXLOCK | O_CLOEXEC | O_NOFOLLOW, 0o600)
+        guard lock >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        defer { close(lock) }
+        return try body()
     }
 
     /// What was left under this number, once.
     public func take(_ id: UUID) -> StoreHandover? {
-        guard let data = try? Data(contentsOf: handover), data.count < 32 << 20, let left = try? JSONDecoder().decode(StoreHandover.self, from: data),
-              left.id == id, !left.items.isEmpty, left.items.allSatisfy(\.isLocalStoreItem) else { return nil }
-        do { try FileManager.default.removeItem(at: handover) } catch { return nil }
-        return left
+        try? withHandoverLock {
+            guard case .data(let data) = BoundedRead.read(handover, limit: Self.handoverLimit),
+                  let left = try? JSONDecoder().decode(StoreHandover.self, from: data),
+                  left.id == id, !left.items.isEmpty, left.items.allSatisfy(\.isLocalStoreItem) else { return nil }
+            let mine = folder.appending(path: "claimed-" + id.uuidString)
+            guard rename(handover.path, mine.path) == 0 else { return nil }
+            defer { unlink(mine.path) }
+            return left
+        }
     }
 
     /// Keeps a copy of the file, so that a change of it or its removal does not change what new files start with.
@@ -72,12 +92,16 @@ public struct StoreLibrary: Sendable {
         guard let size = values.fileSize, size <= Self.largestTemplate else { throw NotATemplate(name: name) }
         try FileManager.default.createDirectory(at: templates, withIntermediateDirectories: true)
         // The contents alone: a copy of the file would bring its tags, its dates and the mark of a download with it.
-        try Data(contentsOf: file).write(to: templates.appending(path: template.storedName), options: .withoutOverwriting)
+        guard case .data(let data) = BoundedRead.read(file, limit: Self.largestTemplate) else { throw NotATemplate(name: name) }
+        try data.write(to: templates.appending(path: template.storedName), options: .withoutOverwriting)
         return template
     }
 
     public func contents(of template: StoreSettings.Template) throws -> Data {
-        try Data(contentsOf: templates.appending(path: template.storedName))
+        guard case .data(let data) = BoundedRead.read(templates.appending(path: template.storedName), limit: Self.largestTemplate) else {
+            throw NotATemplate(name: template.title)
+        }
+        return data
     }
 
     public func removeTemplate(_ template: StoreSettings.Template) throws {
