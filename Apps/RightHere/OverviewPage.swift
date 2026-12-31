@@ -189,7 +189,7 @@ struct FirstRunCard: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             if action == .extensionSettings {
-                Text(l10n.string(.appStepTwoBody))
+                Text(l10n.render(.appStepTwoBody(AppIdentity.productName), isolatingValues: true))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

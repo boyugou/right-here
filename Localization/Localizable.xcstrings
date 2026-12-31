@@ -62860,187 +62860,187 @@
       }
     },
     "app.stepTwoBody": {
-      "comment": "Step 2 text; a button opens System Settings. macOS lists Finder extensions under File Providers and not under Finder: use the name that macOS itself shows for that entry (script/verify_macos_wording.py checks it).",
+      "comment": "A button opens System Settings. %1$@ is the name of this edition in the list of extensions. macOS lists Finder extensions under File Providers and not under Finder: use the name that macOS itself shows for that entry (script/verify_macos_wording.py checks it).",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "فعّل Right Here ضمن «موفرو الملفات». تتحدّث هذه الصفحة تلقائيًا."
+            "value": "فعّل %1$@ ضمن «موفرو الملفات». تتحدّث هذه الصفحة تلقائيًا."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“File Providers”-এর অধীনে Right Here চালু করুন। এই পৃষ্ঠা নিজে থেকে আপডেট হবে।"
+            "value": "“File Providers”-এর অধীনে %1$@ চালু করুন। এই পৃষ্ঠা নিজে থেকে আপডেট হবে।"
           }
         },
         "de": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Aktiviere Right Here unter „Dateianbieter“. Diese Seite aktualisiert sich automatisch."
+            "value": "Aktiviere %1$@ unter „Dateianbieter“. Diese Seite aktualisiert sich automatisch."
           }
         },
         "el": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ενεργοποιήστε το Right Here κάτω από το «Πάροχοι αρχείων». Αυτή η σελίδα ενημερώνεται αυτόματα."
+            "value": "Ενεργοποιήστε το %1$@ κάτω από το «Πάροχοι αρχείων». Αυτή η σελίδα ενημερώνεται αυτόματα."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch on Right Here under “File Providers”. This page updates by itself."
+            "value": "Switch on %1$@ under “File Providers”. This page updates by itself."
           }
         },
         "es": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activa Right Here en «Proveedores de archivos». Esta página se actualiza sola."
+            "value": "Activa %1$@ en «Proveedores de archivos». Esta página se actualiza sola."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "‏Right Here را زیر «File Providers» روشن کنید. این صفحه خودبه‌خود به‌روز می‌شود."
+            "value": "‏%1$@ را زیر «File Providers» روشن کنید. این صفحه خودبه‌خود به‌روز می‌شود."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activez Right Here sous « Fournisseurs de fichiers ». Cette page se met à jour automatiquement."
+            "value": "Activez %1$@ sous « Fournisseurs de fichiers ». Cette page se met à jour automatiquement."
           }
         },
         "he": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "יש להפעיל את Right Here תחת ״ספקי קבצים״. עמוד זה מתעדכן מעצמו."
+            "value": "יש להפעיל את %1$@ תחת ״ספקי קבצים״. עמוד זה מתעדכן מעצמו."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“फ़ाइल प्रदाता” के अंतर्गत Right Here चालू करें। यह पेज अपने आप अपडेट होता है।"
+            "value": "“फ़ाइल प्रदाता” के अंतर्गत %1$@ चालू करें। यह पेज अपने आप अपडेट होता है।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Aktifkan Right Here di bawah “Penyedia File”. Halaman ini diperbarui otomatis."
+            "value": "Aktifkan %1$@ di bawah “Penyedia File”. Halaman ini diperbarui otomatis."
           }
         },
         "it": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Attiva Right Here alla voce “Provider di file”. Questa pagina si aggiorna da sola."
+            "value": "Attiva %1$@ alla voce “Provider di file”. Questa pagina si aggiorna da sola."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "「ファイルプロバイダ」で Right Here をオンにしてください。このページは自動的に更新されます。"
+            "value": "「ファイルプロバイダ」で %1$@ をオンにしてください。このページは自動的に更新されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“파일 제공자”에서 Right Here를 켜십시오. 이 페이지는 자동으로 업데이트됩니다."
+            "value": "“파일 제공자”에서 %1$@를 켜십시오. 이 페이지는 자동으로 업데이트됩니다."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“File Providers” अंतर्गत Right Here सुरू करा. हे पृष्ठ आपोआप अपडेट होते."
+            "value": "“File Providers” अंतर्गत %1$@ सुरू करा. हे पृष्ठ आपोआप अपडेट होते."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Aktifkan Right Here di bawah “Penyedia Fail”. Halaman ini dikemas kini secara automatik."
+            "value": "Aktifkan %1$@ di bawah “Penyedia Fail”. Halaman ini dikemas kini secara automatik."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Schakel Right Here in onder „Bestandsaanbieders”. Deze pagina wordt automatisch bijgewerkt."
+            "value": "Schakel %1$@ in onder „Bestandsaanbieders”. Deze pagina wordt automatisch bijgewerkt."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Włącz Right Here w sekcji „Dostawcy pliku”. Ta strona aktualizuje się sama."
+            "value": "Włącz %1$@ w sekcji „Dostawcy pliku”. Ta strona aktualizuje się sama."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Ative o Right Here em “Provedores de Arquivo”. Esta página é atualizada sozinha."
+            "value": "Ative o %1$@ em “Provedores de Arquivo”. Esta página é atualizada sozinha."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Activați Right Here în secțiunea „Furnizori fișier”. Această pagină se actualizează singură."
+            "value": "Activați %1$@ în secțiunea „Furnizori fișier”. Această pagină se actualizează singură."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Включите Right Here в разделе «Источники файлов». Эта страница обновляется автоматически."
+            "value": "Включите %1$@ в разделе «Источники файлов». Эта страница обновляется автоматически."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“File Providers”-இன் கீழ் Right Here-ஐ இயக்கவும். இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்."
+            "value": "“File Providers”-இன் கீழ் %1$@-ஐ இயக்கவும். இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“File Providers” కింద Right Here ను ఆన్ చేయండి. ఈ పేజీ దానంతట అదే అప్‌డేట్ అవుతుంది."
+            "value": "“File Providers” కింద %1$@ ను ఆన్ చేయండి. ఈ పేజీ దానంతట అదే అప్‌డేట్ అవుతుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "เปิดสวิตช์ Right Here ใต้ “ผู้ให้บริการไฟล์” หน้านี้จะอัปเดตเองโดยอัตโนมัติ"
+            "value": "เปิดสวิตช์ %1$@ ใต้ “ผู้ให้บริการไฟล์” หน้านี้จะอัปเดตเองโดยอัตโนมัติ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "“Dosya Sağlayıcılar” altında Right Here’i açın. Bu sayfa kendiliğinden güncellenir."
+            "value": "“Dosya Sağlayıcılar” altında %1$@’i açın. Bu sayfa kendiliğinden güncellenir."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Увімкніть Right Here в розділі «Постачальники файлу». Ця сторінка оновлюватиметься автоматично."
+            "value": "Увімкніть %1$@ в розділі «Постачальники файлу». Ця сторінка оновлюватиметься автоматично."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "‏“File Providers” کے تحت Right Here آن کریں۔ یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔"
+            "value": "‏“File Providers” کے تحت %1$@ آن کریں۔ یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Bật Right Here ở mục “Nhà cung cấp tệp”. Trang này sẽ tự cập nhật."
+            "value": "Bật %1$@ ở mục “Nhà cung cấp tệp”. Trang này sẽ tự cập nhật."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "打开“文件提供程序”下的 Right Here 开关。此页面会自动更新。"
+            "value": "打开“文件提供程序”下的 %1$@ 开关。此页面会自动更新。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "開啟「檔案供應商」下的 Right Here。此頁面會自動更新。"
+            "value": "開啟「檔案供應商」下的 %1$@。此頁面會自動更新。"
           }
         }
       }
@@ -120507,7 +120507,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "请选择允许 Right Here 打开其中项目的文件夹。你可以随时在设置中移除授权。"
+            "value": "选择一个文件夹，允许 Right Here 打开其中的文件。你可以随时在设置中移除授权。"
           }
         },
         "zh-Hant": {
@@ -120735,7 +120735,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Right Here may open what is in these folders in other apps, and read their git repositories for links."
+            "value": "Right Here can open files in these folders with other apps and read local Git data to create links."
           }
         },
         "es": {
@@ -120879,7 +120879,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "Right Here 可以用其他 App 打开这些文件夹中的内容，并读取其中的 git 仓库以生成链接。"
+            "value": "Right Here 可以用其他 App 打开这些文件夹里的文件，也可以读取本地 Git 仓库信息来生成链接。"
           }
         },
         "zh-Hant": {
@@ -120921,7 +120921,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose where the Finder menu may open files and folders in other apps. You do this once."
+            "value": "Choose a folder once to open its contents from the Finder menu."
           }
         },
         "es": {
@@ -121065,13 +121065,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "请选择访达菜单可以用其他 App 打开哪里的文件和文件夹。只需选择一次。"
+            "value": "选择一个文件夹后，就能从访达菜单直接打开里面的文件。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "needs_review",
-            "value": "請選擇 Finder 選單可以用其他 App 打開哪裡的檔案和檔案夾。只需選擇一次。"
+            "value": "選擇一個檔案夾後，就能從 Finder 選單直接打開裡面的檔案。"
           }
         }
       }

@@ -12,8 +12,17 @@ struct ExtensionPlaceTests {
         #expect(!text.contains("Login Items & Extensions, Finder"))
     }
 
+    @Test(arguments: Localizations.languages) func theSwitchNamesTheInstalledEdition(_ language: String) {
+        let localizer = Localizer(languages: [language])
+        let direct = localizer.render(.appStepTwoBody(AppIdentity.productName))
+        let store = localizer.render(.appStepTwoBody("Right Here for Finder"))
+        #expect(direct.contains("Right Here"))
+        #expect(!direct.contains("Right Here for Finder"))
+        #expect(store.contains("Right Here for Finder"))
+    }
+
     @Test func theTextsOfTheAppNameFileProviders() {
-        let texts: [LocalizedMessage] = [.appFixExtensionEnable, .doctorFixExtensionEnable, .appStepTwoBody]
+        let texts: [LocalizedMessage] = [.appFixExtensionEnable, .doctorFixExtensionEnable, .appStepTwoBody(AppIdentity.productName)]
         for text in texts {
             let english: String = text.english()
             #expect(english.contains("File Providers"), "\(english)")

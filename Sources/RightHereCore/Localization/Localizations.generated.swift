@@ -11871,36 +11871,36 @@ enum Localizations {
     ]
 
     private static let appStepTwoBody: [String: String] = [
-        "en": "Switch on Right Here under “File Providers”. This page updates by itself.",
-        "ar": "فعّل Right Here ضمن «موفرو الملفات». تتحدّث هذه الصفحة تلقائيًا.",
-        "bn": "“File Providers”-এর অধীনে Right Here চালু করুন। এই পৃষ্ঠা নিজে থেকে আপডেট হবে।",
-        "de": "Aktiviere Right Here unter „Dateianbieter“. Diese Seite aktualisiert sich automatisch.",
-        "el": "Ενεργοποιήστε το Right Here κάτω από το «Πάροχοι αρχείων». Αυτή η σελίδα ενημερώνεται αυτόματα.",
-        "es": "Activa Right Here en «Proveedores de archivos». Esta página se actualiza sola.",
-        "fa": "‏Right Here را زیر «File Providers» روشن کنید. این صفحه خودبه‌خود به‌روز می‌شود.",
-        "fr": "Activez Right Here sous « Fournisseurs de fichiers ». Cette page se met à jour automatiquement.",
-        "he": "יש להפעיל את Right Here תחת ״ספקי קבצים״. עמוד זה מתעדכן מעצמו.",
-        "hi": "“फ़ाइल प्रदाता” के अंतर्गत Right Here चालू करें। यह पेज अपने आप अपडेट होता है।",
-        "id": "Aktifkan Right Here di bawah “Penyedia File”. Halaman ini diperbarui otomatis.",
-        "it": "Attiva Right Here alla voce “Provider di file”. Questa pagina si aggiorna da sola.",
-        "ja": "「ファイルプロバイダ」で Right Here をオンにしてください。このページは自動的に更新されます。",
-        "ko": "“파일 제공자”에서 Right Here를 켜십시오. 이 페이지는 자동으로 업데이트됩니다.",
-        "mr": "“File Providers” अंतर्गत Right Here सुरू करा. हे पृष्ठ आपोआप अपडेट होते.",
-        "ms": "Aktifkan Right Here di bawah “Penyedia Fail”. Halaman ini dikemas kini secara automatik.",
-        "nl": "Schakel Right Here in onder „Bestandsaanbieders”. Deze pagina wordt automatisch bijgewerkt.",
-        "pl": "Włącz Right Here w sekcji „Dostawcy pliku”. Ta strona aktualizuje się sama.",
-        "pt-BR": "Ative o Right Here em “Provedores de Arquivo”. Esta página é atualizada sozinha.",
-        "ro": "Activați Right Here în secțiunea „Furnizori fișier”. Această pagină se actualizează singură.",
-        "ru": "Включите Right Here в разделе «Источники файлов». Эта страница обновляется автоматически.",
-        "ta": "“File Providers”-இன் கீழ் Right Here-ஐ இயக்கவும். இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்.",
-        "te": "“File Providers” కింద Right Here ను ఆన్ చేయండి. ఈ పేజీ దానంతట అదే అప్‌డేట్ అవుతుంది.",
-        "th": "เปิดสวิตช์ Right Here ใต้ “ผู้ให้บริการไฟล์” หน้านี้จะอัปเดตเองโดยอัตโนมัติ",
-        "tr": "“Dosya Sağlayıcılar” altında Right Here’i açın. Bu sayfa kendiliğinden güncellenir.",
-        "uk": "Увімкніть Right Here в розділі «Постачальники файлу». Ця сторінка оновлюватиметься автоматично.",
-        "ur": "‏“File Providers” کے تحت Right Here آن کریں۔ یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔",
-        "vi": "Bật Right Here ở mục “Nhà cung cấp tệp”. Trang này sẽ tự cập nhật.",
-        "zh-Hans": "打开“文件提供程序”下的 Right Here 开关。此页面会自动更新。",
-        "zh-Hant": "開啟「檔案供應商」下的 Right Here。此頁面會自動更新。",
+        "en": "Switch on %1$@ under “File Providers”. This page updates by itself.",
+        "ar": "فعّل %1$@ ضمن «موفرو الملفات». تتحدّث هذه الصفحة تلقائيًا.",
+        "bn": "“File Providers”-এর অধীনে %1$@ চালু করুন। এই পৃষ্ঠা নিজে থেকে আপডেট হবে।",
+        "de": "Aktiviere %1$@ unter „Dateianbieter“. Diese Seite aktualisiert sich automatisch.",
+        "el": "Ενεργοποιήστε το %1$@ κάτω από το «Πάροχοι αρχείων». Αυτή η σελίδα ενημερώνεται αυτόματα.",
+        "es": "Activa %1$@ en «Proveedores de archivos». Esta página se actualiza sola.",
+        "fa": "‏%1$@ را زیر «File Providers» روشن کنید. این صفحه خودبه‌خود به‌روز می‌شود.",
+        "fr": "Activez %1$@ sous « Fournisseurs de fichiers ». Cette page se met à jour automatiquement.",
+        "he": "יש להפעיל את %1$@ תחת ״ספקי קבצים״. עמוד זה מתעדכן מעצמו.",
+        "hi": "“फ़ाइल प्रदाता” के अंतर्गत %1$@ चालू करें। यह पेज अपने आप अपडेट होता है।",
+        "id": "Aktifkan %1$@ di bawah “Penyedia File”. Halaman ini diperbarui otomatis.",
+        "it": "Attiva %1$@ alla voce “Provider di file”. Questa pagina si aggiorna da sola.",
+        "ja": "「ファイルプロバイダ」で %1$@ をオンにしてください。このページは自動的に更新されます。",
+        "ko": "“파일 제공자”에서 %1$@를 켜십시오. 이 페이지는 자동으로 업데이트됩니다.",
+        "mr": "“File Providers” अंतर्गत %1$@ सुरू करा. हे पृष्ठ आपोआप अपडेट होते.",
+        "ms": "Aktifkan %1$@ di bawah “Penyedia Fail”. Halaman ini dikemas kini secara automatik.",
+        "nl": "Schakel %1$@ in onder „Bestandsaanbieders”. Deze pagina wordt automatisch bijgewerkt.",
+        "pl": "Włącz %1$@ w sekcji „Dostawcy pliku”. Ta strona aktualizuje się sama.",
+        "pt-BR": "Ative o %1$@ em “Provedores de Arquivo”. Esta página é atualizada sozinha.",
+        "ro": "Activați %1$@ în secțiunea „Furnizori fișier”. Această pagină se actualizează singură.",
+        "ru": "Включите %1$@ в разделе «Источники файлов». Эта страница обновляется автоматически.",
+        "ta": "“File Providers”-இன் கீழ் %1$@-ஐ இயக்கவும். இந்தப் பக்கம் தானாகவே புதுப்பிக்கப்படும்.",
+        "te": "“File Providers” కింద %1$@ ను ఆన్ చేయండి. ఈ పేజీ దానంతట అదే అప్‌డేట్ అవుతుంది.",
+        "th": "เปิดสวิตช์ %1$@ ใต้ “ผู้ให้บริการไฟล์” หน้านี้จะอัปเดตเองโดยอัตโนมัติ",
+        "tr": "“Dosya Sağlayıcılar” altında %1$@’i açın. Bu sayfa kendiliğinden güncellenir.",
+        "uk": "Увімкніть %1$@ в розділі «Постачальники файлу». Ця сторінка оновлюватиметься автоматично.",
+        "ur": "‏“File Providers” کے تحت %1$@ آن کریں۔ یہ صفحہ خود بخود اپ ڈیٹ ہوتا ہے۔",
+        "vi": "Bật %1$@ ở mục “Nhà cung cấp tệp”. Trang này sẽ tự cập nhật.",
+        "zh-Hans": "打开“文件提供程序”下的 %1$@ 开关。此页面会自动更新。",
+        "zh-Hant": "開啟「檔案供應商」下的 %1$@。此頁面會自動更新。",
     ]
 
     private static let appStepTwoTitle: [String: String] = [
@@ -22096,7 +22096,7 @@ enum Localizations {
         "uk": "Виберіть папку, вміст якої може відкривати Right Here. Доступ можна відкликати в параметрах.",
         "ur": "وہ فولڈر منتخب کریں جس کا مواد Right Here کھول سکے۔ آپ ترتیبات میں رسائی منسوخ کر سکتے ہیں۔",
         "vi": "Chọn thư mục mà Right Here được phép mở nội dung. Bạn có thể thu hồi quyền trong Cài đặt.",
-        "zh-Hans": "请选择允许 Right Here 打开其中项目的文件夹。你可以随时在设置中移除授权。",
+        "zh-Hans": "选择一个文件夹，允许 Right Here 打开其中的文件。你可以随时在设置中移除授权。",
         "zh-Hant": "請選擇允許 Right Here 打開其中項目的檔案夾。你可以隨時在設定中移除授權。",
     ]
 
@@ -22134,7 +22134,7 @@ enum Localizations {
     ]
 
     private static let storeFoldersCaption: [String: String] = [
-        "en": "Right Here may open what is in these folders in other apps, and read their git repositories for links.",
+        "en": "Right Here can open files in these folders with other apps and read local Git data to create links.",
         "ar": "يمكن لـ Right Here فتح محتويات هذه المجلدات في تطبيقات أخرى، وقراءة مستودعات git الموجودة فيها لإنشاء الروابط.",
         "bn": "Right Here এই ফোল্ডারগুলোর ভেতরের সবকিছু অন্য অ্যাপে খুলতে পারে এবং লিংক তৈরির জন্য এগুলোর git রিপোজিটরি পড়তে পারে।",
         "de": "Right Here darf den Inhalt dieser Ordner in anderen Apps öffnen und ihre Git-Repositorys für Links lesen.",
@@ -22162,12 +22162,12 @@ enum Localizations {
         "uk": "Right Here може відкривати вміст цих папок в інших програмах і читати їхні git-репозиторії для посилань.",
         "ur": "ایپ Right Here ان فولڈرز کی چیزیں دوسری ایپس میں کھول سکتی ہے اور لنک بنانے کے لیے ان کی git ریپازٹریز پڑھ سکتی ہے۔",
         "vi": "Right Here được mở những gì có trong các thư mục này bằng ứng dụng khác và đọc kho git trong đó để tạo liên kết.",
-        "zh-Hans": "Right Here 可以用其他 App 打开这些文件夹中的内容，并读取其中的 git 仓库以生成链接。",
+        "zh-Hans": "Right Here 可以用其他 App 打开这些文件夹里的文件，也可以读取本地 Git 仓库信息来生成链接。",
         "zh-Hant": "Right Here 可以用其他 App 打開這些檔案夾中的內容，並讀取其中的 git 儲存庫以產生連結。",
     ]
 
     private static let storeFoldersHint: [String: String] = [
-        "en": "Choose where the Finder menu may open files and folders in other apps. You do this once.",
+        "en": "Choose a folder once to open its contents from the Finder menu.",
         "ar": "اختر المكان الذي يمكن لقائمة فايندر أن تفتح ملفاته ومجلداته في تطبيقات أخرى. تفعل ذلك مرة واحدة فقط.",
         "bn": "Finder মেনু কোথাকার ফাইল ও ফোল্ডার অন্য অ্যাপে খুলতে পারবে, তা বেছে নিন। এটি একবারই করতে হয়।",
         "de": "Wähle aus, wo das Finder-Menü Dateien und Ordner in anderen Apps öffnen darf. Das ist nur einmal nötig.",
@@ -22195,8 +22195,8 @@ enum Localizations {
         "uk": "Виберіть, де меню Finder може відкривати файли та папки в інших програмах. Це потрібно зробити лише раз.",
         "ur": "منتخب کریں کہ Finder مینو کہاں کی فائلیں اور فولڈرز دوسری ایپس میں کھول سکتا ہے۔ یہ صرف ایک بار کرنا ہوتا ہے۔",
         "vi": "Chọn nơi menu Finder được mở tệp và thư mục trong các ứng dụng khác. Bạn chỉ cần làm việc này một lần.",
-        "zh-Hans": "请选择访达菜单可以用其他 App 打开哪里的文件和文件夹。只需选择一次。",
-        "zh-Hant": "請選擇 Finder 選單可以用其他 App 打開哪裡的檔案和檔案夾。只需選擇一次。",
+        "zh-Hans": "选择一个文件夹后，就能从访达菜单直接打开里面的文件。",
+        "zh-Hant": "選擇一個檔案夾後，就能從 Finder 選單直接打開裡面的檔案。",
     ]
 
     private static let storeFoldersTitle: [String: String] = [

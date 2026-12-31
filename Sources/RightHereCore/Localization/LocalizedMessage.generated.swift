@@ -677,8 +677,8 @@ extension LocalizedMessage {
     public static var appStepThreeBody: LocalizedMessage { LocalizedMessage(.appStepThreeBody) }
     /// Try it
     public static var appStepThreeTitle: LocalizedMessage { LocalizedMessage(.appStepThreeTitle) }
-    /// Switch on Right Here under “File Providers”. This page updates by itself.
-    public static var appStepTwoBody: LocalizedMessage { LocalizedMessage(.appStepTwoBody) }
+    /// Switch on %1$@ under “File Providers”. This page updates by itself.
+    public static func appStepTwoBody(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.appStepTwoBody, [argument1]) }
     /// Turn on the Finder extension
     public static var appStepTwoTitle: LocalizedMessage { LocalizedMessage(.appStepTwoTitle) }
     /// Send a folder or selection to your terminals, editors and AI agents.
@@ -1299,9 +1299,9 @@ extension LocalizedMessage {
     public static var storeFolderAccess: LocalizedMessage { LocalizedMessage(.storeFolderAccess) }
     /// macOS doesn’t let Right Here open “%1$@” yet. Add a folder it is in, in the settings of Right Here.
     public static func storeFolderClosed(_ argument1: String) -> LocalizedMessage { LocalizedMessage(.storeFolderClosed, [argument1]) }
-    /// Right Here may open what is in these folders in other apps, and read their git repositories for links.
+    /// Right Here can open files in these folders with other apps and read local Git data to create links.
     public static var storeFoldersCaption: LocalizedMessage { LocalizedMessage(.storeFoldersCaption) }
-    /// Choose where the Finder menu may open files and folders in other apps. You do this once.
+    /// Choose a folder once to open its contents from the Finder menu.
     public static var storeFoldersHint: LocalizedMessage { LocalizedMessage(.storeFoldersHint) }
     /// Folder Access
     public static var storeFoldersTitle: LocalizedMessage { LocalizedMessage(.storeFoldersTitle) }

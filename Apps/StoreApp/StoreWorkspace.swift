@@ -343,9 +343,9 @@ struct StoreFinderBar: View {
         .fixedSize()
     }
 
-    private var words: (symbol: String, title: LocalizationKey, text: LocalizationKey) {
+    private var words: (symbol: String, title: LocalizationKey, text: LocalizedMessage) {
         switch stage {
-        case .off: ("cursorarrow.click.2", .appStepTwoTitle, .appFixExtensionEnable)
+        case .off: ("cursorarrow.click.2", .appStepTwoTitle, .appStepTwoBody(StoreApp.displayName))
         case .noFolder: ("folder.badge.plus", .storeFoldersTitle, .storeFoldersHint)
         case .ready: ("checkmark.circle", .appMenuTitle, .appAllSetHint)
         }
@@ -359,7 +359,7 @@ struct StoreFinderBar: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: WindowSpacing.tight) {
                 Text(localizer.string(words.title)).font(.headline).accessibilityAddTraits(.isHeader)
-                Text(localizer.string(words.text))
+                Text(localizer.render(words.text, isolatingValues: true))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
