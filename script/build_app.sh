@@ -57,7 +57,8 @@ else
 fi
 
 log "Building rh (release, arm64)"
-# -j bounds the number of build jobs. A whole-module job otherwise uses every core for code generation.
+# Limit build jobs and request the same limit for whole-module code generation.
+# Xcode appends its own thread count, so disable parallel code generation there when jobs are limited.
 swift build ${JOBS:+-j $JOBS -Xswiftc -num-threads -Xswiftc $JOBS} -c release --arch arm64 --product rh
 RH_BINARY="$(swift build ${JOBS:+-j $JOBS} -c release --arch arm64 --show-bin-path)/rh"
 
@@ -67,7 +68,7 @@ xcodegen generate --quiet
 log "Building the app and the Finder extension ($CONFIGURATION)"
 mkdir -p "$DERIVED"
 XCODEBUILD_LOG="$DERIVED/xcodebuild.log"
-if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+"OTHER_SWIFT_FLAGS=\$(inherited) -num-threads $JOBS"} -project RightHere.xcodeproj -scheme RightHere -configuration "$CONFIGURATION" \
+if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+SWIFT_USE_PARALLEL_WHOLE_MODULE_OPTIMIZATION=NO} -project RightHere.xcodeproj -scheme RightHere -configuration "$CONFIGURATION" \
   -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO build > "$XCODEBUILD_LOG" 2>&1; then
   grep -E "error:" "$XCODEBUILD_LOG" >&2 || true
   # A compiler that crashes prints a stack dump and no "error:" line, so show how the log ends as well.

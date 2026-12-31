@@ -29,7 +29,7 @@ build() {
   preflight
   mkdir -p "$work"
   xcodegen generate --quiet
-  if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+"OTHER_SWIFT_FLAGS=\$(inherited) -num-threads $JOBS"} -project RightHere.xcodeproj -scheme RightHereStore -configuration Release \
+  if ! xcodebuild ${JOBS:+-jobs $JOBS} ${JOBS:+SWIFT_USE_PARALLEL_WHOLE_MODULE_OPTIMIZATION=NO} -project RightHere.xcodeproj -scheme RightHereStore -configuration Release \
     -derivedDataPath "$work" CODE_SIGNING_ALLOWED=NO build >"$log" 2>&1; then
     tail -n 65 "$log" >&2
     return 1
@@ -91,6 +91,9 @@ case "${1:-}" in
     mode="$1"
     identity=-
     if [[ "$mode" == --package ]]; then
+      # Installer payloads are owned by root after installation. A private caller umask
+      # must not keep other accounts from reading the code signature.
+      umask 022
       identity=${MAS_APP_SIGN_IDENTITY:?Set the Apple Distribution signing identity}
       : "${MAS_INSTALLER_SIGN_IDENTITY:?Set the distribution installer identity}"
       : "${MAS_APP_PROVISIONING_PROFILE:?Set the store app profile path}"

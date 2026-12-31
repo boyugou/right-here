@@ -2,8 +2,10 @@
 
 import plistlib
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import tempfile
 
 
 APP = "com.boyugou.righthere.store"
@@ -34,13 +36,46 @@ def verify(host, extension, *, source=False):
 
 
 def signed(bundle):
-    return plistlib.loads(subprocess.check_output(["codesign", "-d", "--entitlements", "-", bundle], stderr=subprocess.DEVNULL))
+    return plistlib.loads(subprocess.check_output(["codesign", "-d", "--entitlements", "-", "--xml", bundle], stderr=subprocess.DEVNULL))
+
+
+def verify_readable(bundle):
+    # Apple checks the permissions of installed payloads (90255), even when codesign
+    # succeeds for the account that produced them. Include incremental build products.
+    for path in (bundle, *bundle.rglob("*")):
+        mode = path.stat().st_mode
+        required = 0o005 if path.is_dir() or mode & 0o100 else 0o004
+        if mode & required != required:
+            raise ValueError(f"Not readable by all users after installation: {path.relative_to(bundle)}")
 
 
 def check():
     host = plistlib.loads(Path("Apps/RightHere/RightHereAppStore.entitlements").read_bytes())
     extension = plistlib.loads(Path("Apps/FinderExtension/FinderExtensionAppStore.entitlements").read_bytes())
     verify(host, extension, source=True)
+    # codesign defaults to a human-readable dump on current macOS. Exercise the real
+    # reader on a disposable copy without ever running it or signing an installed file.
+    if sys.platform == "darwin":
+        with tempfile.TemporaryDirectory() as folder:
+            bundle = Path(folder) / "sample.app"
+            bundle.mkdir(mode=0o755)
+            bundle.chmod(0o755)
+            sample = bundle / "signature-fixture"
+            shutil.copyfile("/usr/bin/true", sample)
+            sample.chmod(0o700)
+            try:
+                verify_readable(bundle)
+            except ValueError:
+                pass
+            else:
+                raise SystemExit("Accepted an owner-only installer payload")
+            sample.chmod(0o755)
+            verify_readable(bundle)
+            entitlements = Path(folder) / "sample.plist"
+            entitlements.write_bytes(plistlib.dumps({BOOKMARKS: True}))
+            subprocess.run(["codesign", "--force", "--sign", "-", "--entitlements", entitlements, sample], check=True, stderr=subprocess.PIPE)
+            if signed(sample) != {BOOKMARKS: True}:
+                raise ValueError("Cannot read the signed entitlements")
     for identifier, values in [(APP, host), (APP + ".FinderExtension", extension)]:
         values.update({TEAM: "TEST", GROUPS: ["TEST." + APP], "com.apple.application-identifier": "TEST." + identifier})
     verify(host, extension)
@@ -57,5 +92,6 @@ if __name__ == "__main__":
         check()
     else:
         app, plugin = sys.argv[1:]
+        verify_readable(Path(app))
         verify(signed(app), signed(plugin))
     print("ok: store sandbox, folder permissions and shared app group")
