@@ -16,7 +16,7 @@ Right-click in Finder and go on in the app you need. Open a folder in your termi
 FROM THE FINDER MENU
 • Open a folder in Terminal, Ghostty, iTerm, Warp or cmux
 • Open files and projects in Visual Studio Code, Cursor, Zed, Xcode, JetBrains apps and others, or in any app you add
-• Copy a path in nine forms: full, from home, from the git root, quoted for the shell, as a file URL, a Markdown link or an @ mention
+• Copy a path in nine forms: full, relative to home or the Git root, file name, parent folder, shell argument, file URL, Markdown link or @ mention
 • Make a text, Markdown, Word, Excel or PowerPoint file, or a copy of your own template
 
 ASK AN AGENT ABOUT FILES
@@ -32,9 +32,9 @@ SHORTCUTS
 Four actions for the Shortcuts app: Copy Path, Open in Terminal, Ask an Agent and Create New File.
 
 PRIVATE
-No account, no tracking and no network connections. You choose which folders Right Here may open and can remove them in Settings.
+Right Here needs no account, does not track you and makes no network connections. You choose which folders Right Here may open and can remove them in Settings.
 
-The agents and editors are apps of their own, which you install separately.
+You install agents and editors separately. Their privacy policies apply to the items and drafts you share with them.
 
 ## What's New in 1.1
 
@@ -50,7 +50,7 @@ The agents and editors are apps of their own, which you install separately.
 ## Pictures
 
 `script/store_gallery.sh <folder>` makes the four cards (2880 x 1800) from the edition's own views with sample data. In the search results of the store the first ones
-are seen small, so each has one headline and one thing to look at.
+are seen small, so each has one headline and one thing to look at. For [Simplified Chinese](METADATA.zh-Hans.md), run `script/store_gallery.sh <folder> zh-Hans` in a separate output folder.
 
 | Card | Shows |
 | --- | --- |

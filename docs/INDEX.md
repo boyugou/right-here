@@ -36,7 +36,7 @@ a cached remote-tracking ref does not establish the current baseline.
 - [`development/UPSTREAM_REPORTS.md`](development/UPSTREAM_REPORTS.md): problems that we found in dependencies.
 - [`../ROADMAP.md`](../ROADMAP.md): what works and what comes next.
 - [`../CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md): community standards.
-- [App Store listing and review metadata](appstore/METADATA.md).
+- [App Store listing and review metadata](appstore/METADATA.md) and the [Simplified Chinese listing](appstore/METADATA.zh-Hans.md).
 - [App Store privacy statement](appstore/PRIVACY.md).
 
 ## Decisions

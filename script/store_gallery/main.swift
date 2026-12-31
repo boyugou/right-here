@@ -12,11 +12,18 @@ struct Card {
     let isDark: Bool
 }
 
-let cards = [
+let english = [
     Card(name: "1-finder", headline: "It starts with\na right-click", detail: "Your terminal, your editor, an agent, a new file or a path.", picture: "finder", width: 856, isDark: true),
     Card(name: "2-ask", headline: "Ask an agent\nabout your files", detail: "Claude Code, Claude or Codex opens with your request filled in. You send it.", picture: "typed", width: 800, isDark: false),
     Card(name: "3-paths", headline: "The path in the\nform you need", detail: "From home, from the git root, quoted for the shell, as a link or an @ mention.", picture: "paths", width: 800, isDark: true),
     Card(name: "4-settings", headline: "Only the apps\nyou use", detail: "Choose a terminal and an editor, add any app, and uncheck the rest.", picture: "settings", width: 640, isDark: false)
+]
+
+let chinese = [
+    Card(name: "1-finder", headline: "在访达里\n点一下右键", detail: "打开终端或编辑器，向智能体提问，新建文件，或拷贝路径。", picture: "finder", width: 856, isDark: true),
+    Card(name: "2-ask", headline: "选中文件，\n直接提问", detail: "Claude Code、Claude 或 Codex 会填好问题和文件名，由你确认发送。", picture: "typed", width: 800, isDark: false),
+    Card(name: "3-paths", headline: "同一条路径，\n九种写法", detail: "从主目录或 Git 根目录算起，也能拷贝为 Shell 参数、链接或 @ 引用。", picture: "paths", width: 800, isDark: true),
+    Card(name: "4-settings", headline: "只留下你\n常用的应用", detail: "设置默认终端和编辑器，添加其他应用，取消勾选不常用的选项。", picture: "settings", width: 640, isDark: false)
 ]
 
 let size = NSSize(width: 1440, height: 900)
@@ -78,13 +85,14 @@ func draw(_ card: Card, from folder: URL, to output: URL) throws {
 }
 
 let arguments = CommandLine.arguments
-guard arguments.count == 3 else {
-    FileHandle.standardError.write(Data("usage: store_gallery <folder with the pictures> <folder for the cards>\n".utf8))
+guard arguments.count == 4 else {
+    FileHandle.standardError.write(Data("usage: store_gallery <folder with the pictures> <folder for the cards> <en|zh-Hans>\n".utf8))
     exit(2)
 }
 do {
     let output = URL(filePath: arguments[2], directoryHint: .isDirectory)
     try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+    let cards = arguments[3] == "zh-Hans" ? chinese : english
     for card in cards { try draw(card, from: URL(filePath: arguments[1], directoryHint: .isDirectory), to: output) }
 } catch {
     FileHandle.standardError.write(Data("store_gallery: \(error)\n".utf8))

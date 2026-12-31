@@ -11,6 +11,7 @@ enum StoreApp {
 }
 
 let arguments = CommandLine.arguments
+let simplifiedChinese = Locale.preferredLanguages.first?.hasPrefix("zh-Hans") == true
 func flag(_ name: String) -> Bool { arguments.contains(name) }
 let show = arguments.firstIndex(of: "--show").map { arguments[$0 + 1] } ?? "file"
 
@@ -72,7 +73,7 @@ func sampleModel() throws -> StoreModel {
     case "empty", "settings", "finder", "folders", "templates": break
     default: model.select([file("Chapters/Herons.md")], holding: [])
     }
-    if show == "typed" { model.request = "Check the facts in this chapter, and list what needs a source." }
+    if show == "typed" { model.request = simplifiedChinese ? "请核对这章的内容，标出需要注明出处的地方。" : "Check the facts in this chapter, and list what needs a source." }
     if show == "paths" { model.format = .project }
     if show == "refused" {
         model.select([file("Chapters/Herons\n.md")], holding: [])

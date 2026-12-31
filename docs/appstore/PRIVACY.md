@@ -1,6 +1,6 @@
 # Right Here privacy policy
 
-Effective date: 2026-12-27
+Effective date: 2026-12-30
 
 Right Here sends the folder you picked in Finder to a terminal, an editor or an AI agent on your Mac. It works
 on your Mac. The store edition makes no network connections. The direct edition connects to GitHub to look for updates, and
@@ -12,10 +12,11 @@ The store edition works with files and folders you choose, drop or select in Fin
 locally, hands the selected items or a project link to the destination you choose and copies a path only when you
 ask. The window holds its selection until you replace it or close the window. New documents are saved at the
 location you choose. When you ask an agent, its app opens with your request and the names of the selected items filled
-in. You send it there, and that app's own privacy policy applies from then on.
+in. The receiving app’s privacy policy applies to that draft. You decide whether to send it there.
 
-To open items from the Finder menu, the app needs a folder that you choose once, such as your home folder. It opens only
-what you select there, and remembers the folder until you remove it in the settings. When you copy a repository link, the
+To open items from Finder, choose a folder in the macOS panel. The suggested folder is the selected project or the
+parent of the selected file. Access includes its contents and allows an editor to save changes. The app and extension
+keep local bookmarks until you remove the folder in Settings → Folder Access. When you copy a repository link, the
 app reads the repository's `.git` folder on your Mac. The settings, the copies of your own templates and the list of
 folders stay in the app's own folders on your Mac.
 
@@ -49,7 +50,7 @@ date of the next check and the version you skipped in a small file `update.json`
   shell the way a new terminal window does), to show only the menu items that can work. `rh doctor` also looks in the
   folder of crash reports for those of Right Here's own Finder extension.
 
-Right Here does not read the contents of your files, except a file that you add as a template in the store edition: it keeps a copy of that.
+The store edition reads local Git metadata for repository links and copies files you add as templates. It passes file names to agents without reading the selected documents into the draft.
 
 ## What Right Here stores
 

@@ -633,8 +633,11 @@ test folder in iCloud Drive. Use disposable documents throughout.
 
 ### Version 1.1 (ADR 0055)
 
-1. Install 1.1 over 1.0.1. Right-click a folder in Finder and choose Open in Terminal. The app asks for a folder: press Choose with the home folder. Terminal opens in the
-   folder that you clicked. Quit the app and do it again: Terminal opens, and the app does not. Restart the Mac and do it once more.
+1. In 1.0.1, select Markdown Link. Install the TestFlight build over it and verify the format. Also run these steps on a clean test Mac.
+   Right-click a local project in Finder and choose Open in Terminal. The panel should suggest just that project. Confirm it and check the working directory.
+   Quit Right Here and repeat. Terminal should open without launching Right Here. Repeat after restarting the test Mac.
+   In Settings → Folder Access, remove the project. Quit Right Here and retry from Finder. Cancel the panel and confirm that no terminal opens.
+   Retry, grant the project again, and save a file in it through Open in TextEdit. Verify that a sibling project still requires a separate grant.
 2. In the app's settings choose another terminal and editor, add an app and a template, and switch an app off. Right-click a file: the menu shows the choices at once
    or after half a minute. This is the shared folder of the app and its extension, which needs the signature of a team.
 3. Right-click a file and choose Ask an Agent…. The window comes forward with the file and the cursor in the field. Type a request and press Return.

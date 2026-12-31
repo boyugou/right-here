@@ -15,32 +15,33 @@ struct FinderPicture: View {
     let lines: [StoreMenu.Line]
     private let icons = IconProvider(facts: LiveSystemFacts())
     private let opened = 2
+    private var menuStart: CGFloat { simplifiedChinese ? 110 : 132 }
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
             finder
             menu {
-                ownLine("pencil", "Rename")
-                ownLine("plus.square.on.square", "Duplicate")
-                ownLine("eye", "Quick Look")
+                ownLine("pencil", simplifiedChinese ? "重新命名" : "Rename")
+                ownLine("plus.square.on.square", simplifiedChinese ? "复制" : "Duplicate")
+                ownLine("eye", simplifiedChinese ? "快速查看" : "Quick Look")
                 separator
-                ownLine("doc.on.doc", "Copy")
-                ownLine("square.and.arrow.up", "Share…")
+                ownLine("doc.on.doc", simplifiedChinese ? "拷贝" : "Copy")
+                ownLine("square.and.arrow.up", simplifiedChinese ? "共享…" : "Share…")
                 separator
                 tags
-                ownLine("tag", "Tags…")
+                ownLine("tag", simplifiedChinese ? "标签…" : "Tags…")
                 separator
-                row(nil, "Quick Actions", opens: true)
+                row(nil, simplifiedChinese ? "快速操作" : "Quick Actions", opens: true)
                 ForEach(lines.indices, id: \.self) { index in line(lines[index], isLit: index == opened) }
                 separator
                 // The service of the app, which macOS puts below the lines of the extension.
                 row(nil, StoreApp.displayName + "…", opens: false)
             }
-            .padding(.leading, 132)
+            .padding(.leading, menuStart)
             .padding(.bottom, Self.below)
             if case .submenu(_, _, let children) = lines[opened] {
                 menu { ForEach(children.indices, id: \.self) { index in line(children[index], isLit: false) } }
-                    .padding(.leading, 132 + 224)
+                    .padding(.leading, menuStart + 224)
                     // Its first line stands beside the line that opened it.
                     .padding(.bottom, Self.below + Self.rowHeight + Self.separatorHeight + CGFloat(lines.count - opened - children.count) * Self.rowHeight)
             }
