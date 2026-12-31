@@ -1,5 +1,14 @@
 # Troubleshooting
 
+## Right Here for Finder (Mac App Store)
+
+- **The menu is missing.** Open Right Here for Finder and use **Finder Extension Settings** to check that the extension for this edition is on. If it stopped after a crash, macOS may leave it unloaded. Finish any copies in Finder, then hold Option, right-click Finder in the Dock and choose **Relaunch**. Your saved folders stay in place.
+- **Open With does nothing in 1.0.1.** Use **Choose Files or Folders** in the app. Version 1.1 adds an access request when opening an item from Finder.
+- **The app asks for access again in 1.1.** Choose the folder containing the item. A sibling project needs its own permission unless you chose a common parent. To reset a grant, use **Settings → Folder Access → Remove Access**, then try the Finder action again. This leaves the files intact.
+- **iCloud Drive or a missing menu in 1.1.** Select the items in Finder and press ⇧⌘J. If another service uses that shortcut, check **System Settings → Keyboard → Keyboard Shortcuts → Services**. You can also drop the items onto the window.
+
+## Direct download
+
 Start with `rh doctor`. Each check says what is wrong and what to do.
 
 - `rh doctor --json` gives the same checks to scripts and AI agents.

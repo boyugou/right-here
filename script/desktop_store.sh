@@ -71,6 +71,7 @@ for profile in .bash_profile .zprofile; do
   cat >> "$HOME/$profile" <<'S'
 
 if [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && [ -t 0 ]; then
+  printf 'Working directory: %s\n' "$PWD"
   printf '%s\n' "$PWD" > "$HOME/terminal-start.txt"
 fi
 S
@@ -152,6 +153,7 @@ started_in() { # folder: whether a shell was started in it, by when. Ends the te
     if [[ -f "$RECEIPT" && "$(cat "$RECEIPT")" == "$1" ]]; then found=0; break; fi
     sleep 1
   done
+  if [[ "$2" == 02c-terminal ]]; then sleep 5; fi
   shot "$2"
   if [[ -f "$RECEIPT" ]]; then mv "$RECEIPT" "$OUT/$2-cwd.txt"; fi
   killall Terminal 2>/dev/null || true
@@ -162,7 +164,7 @@ started_in() { # folder: whether a shell was started in it, by when. Ends the te
 app_runs() { pgrep -f "^$INSTALLED/Contents/MacOS/" >/dev/null; }
 
 # Capture the real first grant and launch, without the agent fixture or test tooling.
-screencapture -x -v -V 60 -k "$OUT/finder.mov" &
+screencapture -x -v -V 40 -k "$OUT/finder.mov" &
 recorder=$!
 stop_recording() {
   kill -INT "$recorder" 2>/dev/null || true
@@ -201,15 +203,21 @@ started_in "$DEMO" 02g-terminal || FAULTS+=("the extension lost the folder when 
 if app_runs; then FAULTS+=("the app was started for an item that the extension may open, after a new start of the extension"); fi
 
 log "An editor in a sandbox of its own, which has to save"
+screencapture -x -v -V 36 -k "$OUT/editor.mov" &
+recorder=$!
+trap stop_recording EXIT
 choose_on Herons.md 02h-menu-file "Open in TextEdit" || FAULTS+=("the Finder menu has no Open in TextEdit")
 sleep 6
 [[ "$("$POINTER" front)" == TextEdit ]] || { shot 02i-editor; FAULTS+=("TextEdit did not come to the front"); finish; }
-# w a d e
-type_keys 13 0 2 14
+"$POINTER" chord 124 cmd
+# space w a d e .
+type_keys 49 13 0 2 14 47
 "$POINTER" chord 1 cmd
 sleep 3
 shot 02i-editor
-grep -q wade "$DEMO/Herons.md" || FAULTS+=("the editor did not save the file it was handed")
+grep -qxF 'Herons wade.' "$DEMO/Herons.md" || FAULTS+=("the editor did not save the file it was handed")
+stop_recording
+trap - EXIT
 killall TextEdit || true
 (cd "$DEMO" && git checkout -q -- Herons.md)
 sleep 2
@@ -240,16 +248,26 @@ sleep 4
 shows 05b-window "Field Guide" || FAULTS+=("the window does not show the selected folder")
 [[ "$("$POINTER" front)" == "Right Here for Finder" ]] || FAULTS+=("the Finder menu did not bring the window to the front")
 bring() { # folder, item, picture: to the window, by the key
+  local X Y WIDTH HEIGHT
   open "$1"
   sleep 2
+  # Clicking an already selected name starts inline renaming. Deselect on an
+  # empty row first, including when returning to the same Atlas window.
+  read -r X Y WIDTH HEIGHT < <("$POINTER" window Finder)
+  "$POINTER" click $((X + WIDTH - 160)) $((Y + HEIGHT - 70))
   click_words "$3-item" "$2" click || { FAULTS+=("cannot select $2 for the service"); finish; }
   sleep 1
   "$POINTER" chord 38 cmd+shift
-  sleep 5
+  for _ in {1..15}; do
+    if [[ "$("$POINTER" front)" == "Right Here for Finder" ]]; then break; fi
+    sleep 1
+  done
+  sleep 1
   shot "$3"
+  [[ "$("$POINTER" front)" == "Right Here for Finder" ]] || { FAULTS+=("the service did not bring $2 to the app"); finish; }
+  shows "$3-selected" "$2" || { FAULTS+=("the service lost the selection of $2"); finish; }
 }
 bring "$DEMO" Chapters 05c-service
-[[ "$("$POINTER" front)" == "Right Here for Finder" ]] || FAULTS+=("the key of the service did not bring the window to the front")
 
 log "The link of a file in a repository: in the folder that was chosen, and in one that has to be chosen first"
 link_of() { echo "https://github.com/ann/guide/blob/$(git -C "$1" rev-parse HEAD)/$2"; }
